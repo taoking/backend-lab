@@ -1,0 +1,18 @@
+$ ./run.sh reset
+ Container lab-redis-client-run-1fd2de5b38c1 Creating 
+ Container lab-redis-client-run-1fd2de5b38c1 Created 
+{"dataset": {"dbsize": 0, "keys": [{"bytes": 0, "name": "lab:redis:01:probe", "ttl_ms": -2}, {"bytes": 0, "name": "lab:redis:01:load:a", "ttl_ms": -2}, {"bytes": 0, "name": "lab:redis:01:load:b", "ttl_ms": -2}]}, "record": "reset", "removed": 3, "server": {"arch_bits": "64", "os": "Linux 6.12.76-linuxkit aarch64", "redis_version": "7.4.7", "run_id": "bcfddec6f994a2400d8b75395f0705e58be361d4"}}
+[exit 0]
+
+$ ./run.sh status
+ Container lab-redis-client-run-7289b3f588d1 Creating 
+ Container lab-redis-client-run-7289b3f588d1 Created 
+{"config": {"appendonly": "no", "io-threads": "1", "io-threads-do-reads": "no", "latency-tracking": "yes", "maxmemory": "0", "maxmemory-policy": "noeviction", "save": "", "slowlog-log-slower-than": "-1"}, "dataset": {"dbsize": 0, "keys": [{"bytes": 0, "name": "lab:redis:01:probe", "ttl_ms": -2}, {"bytes": 0, "name": "lab:redis:01:load:a", "ttl_ms": -2}, {"bytes": 0, "name": "lab:redis:01:load:b", "ttl_ms": -2}]}, "kernel": "6.12.76-linuxkit", "machine": "aarch64", "python": "3.12.12", "record": "status", "server": {"arch_bits": "64", "os": "Linux 6.12.76-linuxkit aarch64", "redis_version": "7.4.7", "run_id": "bcfddec6f994a2400d8b75395f0705e58be361d4"}}
+[exit 0]
+
+$ ./run.sh seed
+ Container lab-redis-client-run-8ae5cb2069af Creating 
+ Container lab-redis-client-run-8ae5cb2069af Created 
+{"dataset": {"dbsize": 3, "keys": [{"bytes": 16, "name": "lab:redis:01:probe", "ttl_ms": -1}, {"bytes": 1024, "name": "lab:redis:01:load:a", "ttl_ms": -1}, {"bytes": 524288, "name": "lab:redis:01:load:b", "ttl_ms": -1}]}, "record": "seed", "server": {"arch_bits": "64", "os": "Linux 6.12.76-linuxkit aarch64", "redis_version": "7.4.7", "run_id": "bcfddec6f994a2400d8b75395f0705e58be361d4"}}
+[exit 0]
+

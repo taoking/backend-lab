@@ -1,0 +1,47 @@
+$ ./run.sh up
+ Network lab-redis_default Creating 
+ Network lab-redis_default Created 
+ Container lab-redis-redis-1 Creating 
+ Container lab-redis-redis-1 Created 
+ Container lab-redis-redis-1 Starting 
+ Container lab-redis-redis-1 Started 
+ Container lab-redis-redis-1 Waiting 
+ Container lab-redis-redis-1 Healthy 
+ Container lab-redis-client-run-65dcd19c5a8d Creating 
+ Container lab-redis-client-run-65dcd19c5a8d Created 
+{"python": "3.12.12", "record": "ping", "reply": "PONG", "server": {"arch_bits": "64", "os": "Linux 6.12.76-linuxkit aarch64", "redis_version": "7.4.7", "run_id": "bcfddec6f994a2400d8b75395f0705e58be361d4"}}
+[exit 0]
+
+$ docker compose -f ../_env/compose.yaml ps
+NAME                IMAGE                                                                                        COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+lab-redis-redis-1   redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf   "docker-entrypoint.s…"   redis     2 seconds ago   Up 2 seconds (healthy)   127.0.0.1:13479->6379/tcp
+[exit 0]
+
+$ docker inspect dc23c3e12c8915786807efbb83eb6bcaaf06ecfb1c2a25bc0cc36589b03881e8 --format \{\{.Id\}\}\ image=\{\{.Image\}\}\ config_image=\{\{.Config.Image\}\}\ nano_cpus=\{\{.HostConfig.NanoCpus\}\}\ mem_bytes=\{\{.HostConfig.Memory\}\}
+dc23c3e12c8915786807efbb83eb6bcaaf06ecfb1c2a25bc0cc36589b03881e8 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf config_image=redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf nano_cpus=1000000000 mem_bytes=268435456
+[exit 0]
+
+$ docker compose -f ../_env/compose.yaml exec -T redis cat /sys/fs/cgroup/cpu.stat
+usage_usec 52784
+user_usec 30014
+system_usec 22769
+nice_usec 0
+nr_periods 15
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+[exit 0]
+
+$ ./run.sh status
+ Container lab-redis-client-run-46021153ba6c Creating 
+ Container lab-redis-client-run-46021153ba6c Created 
+{"config": {"appendonly": "no", "io-threads": "1", "io-threads-do-reads": "no", "latency-tracking": "yes", "maxmemory": "0", "maxmemory-policy": "noeviction", "save": "", "slowlog-log-slower-than": "-1"}, "dataset": {"dbsize": 0, "keys": [{"bytes": 0, "name": "lab:redis:01:probe", "ttl_ms": -2}, {"bytes": 0, "name": "lab:redis:01:load:a", "ttl_ms": -2}, {"bytes": 0, "name": "lab:redis:01:load:b", "ttl_ms": -2}]}, "kernel": "6.12.76-linuxkit", "machine": "aarch64", "python": "3.12.12", "record": "status", "server": {"arch_bits": "64", "os": "Linux 6.12.76-linuxkit aarch64", "redis_version": "7.4.7", "run_id": "bcfddec6f994a2400d8b75395f0705e58be361d4"}}
+[exit 0]
+
+$ ./run.sh seed
+ Container lab-redis-client-run-e572c9c8b259 Creating 
+ Container lab-redis-client-run-e572c9c8b259 Created 
+{"dataset": {"dbsize": 3, "keys": [{"bytes": 16, "name": "lab:redis:01:probe", "ttl_ms": -1}, {"bytes": 1024, "name": "lab:redis:01:load:a", "ttl_ms": -1}, {"bytes": 524288, "name": "lab:redis:01:load:b", "ttl_ms": -1}]}, "record": "seed", "server": {"arch_bits": "64", "os": "Linux 6.12.76-linuxkit aarch64", "redis_version": "7.4.7", "run_id": "bcfddec6f994a2400d8b75395f0705e58be361d4"}}
+[exit 0]
+

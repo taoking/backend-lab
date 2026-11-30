@@ -6,9 +6,17 @@
 .idea/
 .vscode/
 
-# 实验服务的本地数据目录
+# 实验服务的本地持久化数据目录（统一挂载至 .lab-data/）
 **/.lab-data/
-**/mysql-data/
+
+# 重型诊断文件与压缩归档（避免撑大仓库，results/ 仅保留精简文本与轻量图表）
+*.hprof
+*.jfr
+*.dump
+*.core
+*.pcap
+*.log.gz
+*.tar.gz
 
 # 构建产物和依赖
 target/

@@ -1,0 +1,42 @@
+$ date -u
+Mon Nov 30 16:18:53 UTC 2026
+exit = 0
+$ git rev-parse HEAD
+70531cedd46fdc66ee9fe28b8011eba8df269128
+exit = 0
+$ uname -sm
+Darwin arm64
+exit = 0
+$ docker version --format "client={{.Client.Version}} server={{.Server.Version}}"
+client=29.4.2 server=29.4.2
+exit = 0
+$ docker compose version
+Docker Compose version v5.1.3
+exit = 0
+$ docker info --format "cpus={{.NCPU}} memory_bytes={{.MemTotal}}"
+cpus=10 memory_bytes=8321712128
+exit = 0
+$ docker ps -a --filter label=com.docker.compose.project=lab-mysql
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+exit = 0
+$ docker network ls --filter label=com.docker.compose.project=lab-mysql
+NETWORK ID   NAME      DRIVER    SCOPE
+exit = 0
+$ docker volume ls --filter label=com.docker.compose.project=lab-mysql
+DRIVER    VOLUME NAME
+exit = 0
+$ make up
+docker compose -p lab-mysql -f ../_env/compose.yaml up -d --wait --wait-timeout 150
+ Network lab-mysql_default Creating 
+ Network lab-mysql_default Created 
+ Container lab-mysql-mysql-1 Creating 
+ Container lab-mysql-mysql-1 Created 
+ Container lab-mysql-mysql-1 Starting 
+ Container lab-mysql-mysql-1 Started 
+ Container lab-mysql-mysql-1 Waiting 
+ Container lab-mysql-mysql-1 Healthy 
+exit = 0
+$ docker compose -p lab-mysql -f ../_env/compose.yaml ps
+NAME                IMAGE                                                                                                    COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+lab-mysql-mysql-1   docker.io/library/mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00   "docker-entrypoint.s…"   mysql     7 seconds ago   Up 6 seconds (healthy)   127.0.0.1:13306->3306/tcp
+exit = 0

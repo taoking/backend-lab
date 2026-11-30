@@ -16,6 +16,7 @@
 01-value-size-latency | DESIGNED | owner | coordinator | 01-value-size-latency/design.md
 01-value-size-latency | IMPLEMENTED | executor | redis-executor-session | 01-value-size-latency/run.sh,01-value-size-latency/bench.py,_env/compose.yaml,01-value-size-latency/README.md
 01-value-size-latency | EXECUTED | executor | redis-executor-session | 01-value-size-latency/results/executor-01/environment.txt,01-value-size-latency/results/executor-01/fresh-setup.txt,01-value-size-latency/results/executor-01/fresh-800.txt,01-value-size-latency/results/executor-01/reset-setup.txt,01-value-size-latency/results/executor-01/reset-800.txt,01-value-size-latency/results/executor-01/end-800.txt,01-value-size-latency/results/executor-01/cleanup.txt,01-value-size-latency/results/executor-02/environment.txt,01-value-size-latency/results/executor-02/fresh-setup.txt,01-value-size-latency/results/executor-02/fresh-400.txt,01-value-size-latency/results/executor-02/reset-setup.txt,01-value-size-latency/results/executor-02/reset-400.txt,01-value-size-latency/results/executor-02/end-400.txt,01-value-size-latency/results/executor-02/cleanup.txt,01-value-size-latency/README.md
+01-value-size-latency | REVIEWED | reviewer | redis-review-session | 01-value-size-latency/results/review-01.md
 ```
 
 ## 待协调

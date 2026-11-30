@@ -1,0 +1,755 @@
+$ make seed
+docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --verbose < seed.sql
+--------------
+CREATE DATABASE IF NOT EXISTS lab_mysql_03
+--------------
+
+--------------
+DROP TABLE IF EXISTS seed_ids
+--------------
+
+--------------
+CREATE TABLE seed_ids (id INT UNSIGNED NOT NULL PRIMARY KEY) ENGINE=InnoDB
+--------------
+
+--------------
+INSERT INTO seed_ids (id)
+WITH digits(n) AS (
+    SELECT 0 UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL
+    SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL
+    SELECT 8 UNION ALL SELECT 9
+), numbers(n) AS (
+    SELECT a.n + 10*b.n + 100*c.n + 1000*d.n + 10000*e.n
+    FROM digits a CROSS JOIN digits b CROSS JOIN digits c CROSS JOIN digits d CROSS JOIN digits e
+)
+SELECT n + 1 FROM numbers ORDER BY n
+--------------
+
+--------------
+SELECT COUNT(*) AS seed_rows, MIN(id) AS first_id, MAX(id) AS last_id FROM seed_ids
+--------------
+
+seed_rows	first_id	last_id
+100000	1	100000
+--------------
+SELECT @@server_uuid AS server_uuid
+--------------
+
+server_uuid
+f6b85f97-ecdd-11f1-94c5-b64d86ca274a
+exit 0
+$ make run
+python3 sample.py
+=== K=100 (0.1%) ===
+$ docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --skip-column-names lab_mysql_03 < 下列 SQL
+SELECT '__mysql_03_section__ settings';
+SELECT VERSION(), @@version_compile_machine, @@server_uuid, @@optimizer_switch, @@eq_range_index_dive_limit, @@innodb_stats_persistent_sample_pages, @@innodb_buffer_pool_size, @@autocommit, @@transaction_isolation;
+SELECT '__mysql_03_section__ drop';
+DROP TABLE IF EXISTS orders;
+SELECT '__mysql_03_section__ create';
+CREATE TABLE orders (
+    id INT UNSIGNED NOT NULL PRIMARY KEY,
+    order_state TINYINT UNSIGNED NOT NULL,
+    payload VARCHAR(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    KEY idx_order_state (order_state)
+) ENGINE=InnoDB STATS_PERSISTENT=1 STATS_AUTO_RECALC=0;
+SELECT '__mysql_03_section__ load';
+INSERT INTO orders (id, order_state, payload)
+SELECT id, MOD(7919 * (id - 1) + 17, 100000) < 100,
+       RPAD(CONCAT('order-', LPAD(id, 6, '0')), 256, 'x')
+FROM seed_ids ORDER BY id;
+SELECT '__mysql_03_section__ analyze';
+ANALYZE TABLE orders;
+SELECT '__mysql_03_section__ ddl';
+SHOW CREATE TABLE orders;
+SELECT '__mysql_03_section__ indexes';
+SHOW INDEX FROM orders;
+SELECT '__mysql_03_section__ input';
+SELECT COUNT(*) AS total, SUM(order_state = 0) AS state_0,
+       SUM(order_state = 1) AS state_1, MIN(OCTET_LENGTH(payload)) AS min_bytes,
+       MAX(OCTET_LENGTH(payload)) AS max_bytes
+FROM orders;
+SELECT '__mysql_03_section__ table_stats';
+SELECT last_update, n_rows, clustered_index_size, sum_of_other_index_sizes
+FROM mysql.innodb_table_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders';
+SELECT '__mysql_03_section__ index_stats';
+SELECT index_name, last_update, stat_name, stat_value, sample_size, stat_description
+FROM mysql.innodb_index_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders'
+ORDER BY index_name, stat_name;
+SELECT '__mysql_03_section__ traditional';
+EXPLAIN FORMAT=TRADITIONAL SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ tree';
+EXPLAIN ANALYZE FORMAT=TREE SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ result';
+SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+[settings]
+8.4.13	aarch64	f6b85f97-ecdd-11f1-94c5-b64d86ca274a	index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on	200	20	67108864	1	REPEATABLE-READ
+[drop]
+
+[create]
+
+[load]
+
+[analyze]
+lab_mysql_03.orders	analyze	status	OK
+[ddl]
+orders	CREATE TABLE `orders` (
+  `id` int unsigned NOT NULL,
+  `order_state` tinyint unsigned NOT NULL,
+  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_order_state` (`order_state`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci STATS_PERSISTENT=1 STATS_AUTO_RECALC=0
+[indexes]
+orders	0	PRIMARY	1	id	A	98209	NULL	NULL		BTREE			YES	NULL
+orders	1	idx_order_state	1	order_state	A	1	NULL	NULL		BTREE			YES	NULL
+[input]
+100000	99900	100	256	256
+[table_stats]
+2026-11-30 16:49:16	98209	1892	97
+[index_stats]
+PRIMARY	2026-11-30 16:49:16	n_diff_pfx01	98209	20	id
+PRIMARY	2026-11-30 16:49:16	n_leaf_pages	1853	NULL	Number of leaf pages in the index
+PRIMARY	2026-11-30 16:49:16	size	1892	NULL	Number of pages in the index
+idx_order_state	2026-11-30 16:49:16	n_diff_pfx01	1	3	order_state
+idx_order_state	2026-11-30 16:49:16	n_diff_pfx02	96372	20	order_state,id
+idx_order_state	2026-11-30 16:49:16	n_leaf_pages	67	NULL	Number of leaf pages in the index
+idx_order_state	2026-11-30 16:49:16	size	97	NULL	Number of pages in the index
+[traditional]
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	orders	NULL	ref	idx_order_state	idx_order_state	1	const	100	100.00	NULL
+[tree]
+-> Index lookup on orders using idx_order_state (order_state=1)  (cost=35 rows=100) (actual time=0.29..0.357 rows=100 loops=1)
+mysql_exit=0
+analyze_match=True input_match=True stats_present=True
+root_actual_rows=100 root_match=True
+[result] actual_rows=100 expected_rows=100
+sha256_actual=2f2e3cc623cefa63a83aae07c7b8eeddc48c46bd53abffd3b34874489a2d17aa
+sha256_expected=2f2e3cc623cefa63a83aae07c7b8eeddc48c46bd53abffd3b34874489a2d17aa
+projection_match=PASS
+=== K=1000 (1%) ===
+$ docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --skip-column-names lab_mysql_03 < 下列 SQL
+SELECT '__mysql_03_section__ settings';
+SELECT VERSION(), @@version_compile_machine, @@server_uuid, @@optimizer_switch, @@eq_range_index_dive_limit, @@innodb_stats_persistent_sample_pages, @@innodb_buffer_pool_size, @@autocommit, @@transaction_isolation;
+SELECT '__mysql_03_section__ drop';
+DROP TABLE IF EXISTS orders;
+SELECT '__mysql_03_section__ create';
+CREATE TABLE orders (
+    id INT UNSIGNED NOT NULL PRIMARY KEY,
+    order_state TINYINT UNSIGNED NOT NULL,
+    payload VARCHAR(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    KEY idx_order_state (order_state)
+) ENGINE=InnoDB STATS_PERSISTENT=1 STATS_AUTO_RECALC=0;
+SELECT '__mysql_03_section__ load';
+INSERT INTO orders (id, order_state, payload)
+SELECT id, MOD(7919 * (id - 1) + 17, 100000) < 1000,
+       RPAD(CONCAT('order-', LPAD(id, 6, '0')), 256, 'x')
+FROM seed_ids ORDER BY id;
+SELECT '__mysql_03_section__ analyze';
+ANALYZE TABLE orders;
+SELECT '__mysql_03_section__ ddl';
+SHOW CREATE TABLE orders;
+SELECT '__mysql_03_section__ indexes';
+SHOW INDEX FROM orders;
+SELECT '__mysql_03_section__ input';
+SELECT COUNT(*) AS total, SUM(order_state = 0) AS state_0,
+       SUM(order_state = 1) AS state_1, MIN(OCTET_LENGTH(payload)) AS min_bytes,
+       MAX(OCTET_LENGTH(payload)) AS max_bytes
+FROM orders;
+SELECT '__mysql_03_section__ table_stats';
+SELECT last_update, n_rows, clustered_index_size, sum_of_other_index_sizes
+FROM mysql.innodb_table_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders';
+SELECT '__mysql_03_section__ index_stats';
+SELECT index_name, last_update, stat_name, stat_value, sample_size, stat_description
+FROM mysql.innodb_index_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders'
+ORDER BY index_name, stat_name;
+SELECT '__mysql_03_section__ traditional';
+EXPLAIN FORMAT=TRADITIONAL SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ tree';
+EXPLAIN ANALYZE FORMAT=TREE SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ result';
+SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+[settings]
+8.4.13	aarch64	f6b85f97-ecdd-11f1-94c5-b64d86ca274a	index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on	200	20	67108864	1	REPEATABLE-READ
+[drop]
+
+[create]
+
+[load]
+
+[analyze]
+lab_mysql_03.orders	analyze	status	OK
+[ddl]
+orders	CREATE TABLE `orders` (
+  `id` int unsigned NOT NULL,
+  `order_state` tinyint unsigned NOT NULL,
+  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_order_state` (`order_state`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci STATS_PERSISTENT=1 STATS_AUTO_RECALC=0
+[indexes]
+orders	0	PRIMARY	1	id	A	98209	NULL	NULL		BTREE			YES	NULL
+orders	1	idx_order_state	1	order_state	A	1	NULL	NULL		BTREE			YES	NULL
+[input]
+100000	99000	1000	256	256
+[table_stats]
+2026-11-30 16:49:17	98209	1892	97
+[index_stats]
+PRIMARY	2026-11-30 16:49:17	n_diff_pfx01	98209	20	id
+PRIMARY	2026-11-30 16:49:17	n_leaf_pages	1853	NULL	Number of leaf pages in the index
+PRIMARY	2026-11-30 16:49:17	size	1892	NULL	Number of pages in the index
+idx_order_state	2026-11-30 16:49:17	n_diff_pfx01	1	3	order_state
+idx_order_state	2026-11-30 16:49:17	n_diff_pfx02	100164	20	order_state,id
+idx_order_state	2026-11-30 16:49:17	n_leaf_pages	66	NULL	Number of leaf pages in the index
+idx_order_state	2026-11-30 16:49:17	size	97	NULL	Number of pages in the index
+[traditional]
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	orders	NULL	ref	idx_order_state	idx_order_state	1	const	1000	100.00	NULL
+[tree]
+-> Index lookup on orders using idx_order_state (order_state=1)  (cost=350 rows=1000) (actual time=0.0842..0.744 rows=1000 loops=1)
+mysql_exit=0
+analyze_match=True input_match=True stats_present=True
+root_actual_rows=1000 root_match=True
+[result] actual_rows=1000 expected_rows=1000
+sha256_actual=f1138a16111d6d42dbd69c98a778aeef0506cf91f2effbfee07c93fcb2571570
+sha256_expected=f1138a16111d6d42dbd69c98a778aeef0506cf91f2effbfee07c93fcb2571570
+projection_match=PASS
+=== K=5000 (5%) ===
+$ docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --skip-column-names lab_mysql_03 < 下列 SQL
+SELECT '__mysql_03_section__ settings';
+SELECT VERSION(), @@version_compile_machine, @@server_uuid, @@optimizer_switch, @@eq_range_index_dive_limit, @@innodb_stats_persistent_sample_pages, @@innodb_buffer_pool_size, @@autocommit, @@transaction_isolation;
+SELECT '__mysql_03_section__ drop';
+DROP TABLE IF EXISTS orders;
+SELECT '__mysql_03_section__ create';
+CREATE TABLE orders (
+    id INT UNSIGNED NOT NULL PRIMARY KEY,
+    order_state TINYINT UNSIGNED NOT NULL,
+    payload VARCHAR(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    KEY idx_order_state (order_state)
+) ENGINE=InnoDB STATS_PERSISTENT=1 STATS_AUTO_RECALC=0;
+SELECT '__mysql_03_section__ load';
+INSERT INTO orders (id, order_state, payload)
+SELECT id, MOD(7919 * (id - 1) + 17, 100000) < 5000,
+       RPAD(CONCAT('order-', LPAD(id, 6, '0')), 256, 'x')
+FROM seed_ids ORDER BY id;
+SELECT '__mysql_03_section__ analyze';
+ANALYZE TABLE orders;
+SELECT '__mysql_03_section__ ddl';
+SHOW CREATE TABLE orders;
+SELECT '__mysql_03_section__ indexes';
+SHOW INDEX FROM orders;
+SELECT '__mysql_03_section__ input';
+SELECT COUNT(*) AS total, SUM(order_state = 0) AS state_0,
+       SUM(order_state = 1) AS state_1, MIN(OCTET_LENGTH(payload)) AS min_bytes,
+       MAX(OCTET_LENGTH(payload)) AS max_bytes
+FROM orders;
+SELECT '__mysql_03_section__ table_stats';
+SELECT last_update, n_rows, clustered_index_size, sum_of_other_index_sizes
+FROM mysql.innodb_table_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders';
+SELECT '__mysql_03_section__ index_stats';
+SELECT index_name, last_update, stat_name, stat_value, sample_size, stat_description
+FROM mysql.innodb_index_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders'
+ORDER BY index_name, stat_name;
+SELECT '__mysql_03_section__ traditional';
+EXPLAIN FORMAT=TRADITIONAL SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ tree';
+EXPLAIN ANALYZE FORMAT=TREE SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ result';
+SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+[settings]
+8.4.13	aarch64	f6b85f97-ecdd-11f1-94c5-b64d86ca274a	index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on	200	20	67108864	1	REPEATABLE-READ
+[drop]
+
+[create]
+
+[load]
+
+[analyze]
+lab_mysql_03.orders	analyze	status	OK
+[ddl]
+orders	CREATE TABLE `orders` (
+  `id` int unsigned NOT NULL,
+  `order_state` tinyint unsigned NOT NULL,
+  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_order_state` (`order_state`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci STATS_PERSISTENT=1 STATS_AUTO_RECALC=0
+[indexes]
+orders	0	PRIMARY	1	id	A	98209	NULL	NULL		BTREE			YES	NULL
+orders	1	idx_order_state	1	order_state	A	1	NULL	NULL		BTREE			YES	NULL
+[input]
+100000	95000	5000	256	256
+[table_stats]
+2026-11-30 16:49:17	98209	1892	97
+[index_stats]
+PRIMARY	2026-11-30 16:49:17	n_diff_pfx01	98209	20	id
+PRIMARY	2026-11-30 16:49:17	n_leaf_pages	1853	NULL	Number of leaf pages in the index
+PRIMARY	2026-11-30 16:49:17	size	1892	NULL	Number of pages in the index
+idx_order_state	2026-11-30 16:49:17	n_diff_pfx01	1	3	order_state
+idx_order_state	2026-11-30 16:49:17	n_diff_pfx02	101818	20	order_state,id
+idx_order_state	2026-11-30 16:49:17	n_leaf_pages	66	NULL	Number of leaf pages in the index
+idx_order_state	2026-11-30 16:49:17	size	97	NULL	Number of pages in the index
+[traditional]
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	orders	NULL	ref	idx_order_state	idx_order_state	1	const	5000	100.00	NULL
+[tree]
+-> Index lookup on orders using idx_order_state (order_state=1)  (cost=1750 rows=5000) (actual time=0.313..3.08 rows=5000 loops=1)
+mysql_exit=0
+analyze_match=True input_match=True stats_present=True
+root_actual_rows=5000 root_match=True
+[result] actual_rows=5000 expected_rows=5000
+sha256_actual=f63070efa8f6c5bb37d7a9591a36f43c0a6d63e2bb3ae82e9fdcf9749842faee
+sha256_expected=f63070efa8f6c5bb37d7a9591a36f43c0a6d63e2bb3ae82e9fdcf9749842faee
+projection_match=PASS
+=== K=10000 (10%) ===
+$ docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --skip-column-names lab_mysql_03 < 下列 SQL
+SELECT '__mysql_03_section__ settings';
+SELECT VERSION(), @@version_compile_machine, @@server_uuid, @@optimizer_switch, @@eq_range_index_dive_limit, @@innodb_stats_persistent_sample_pages, @@innodb_buffer_pool_size, @@autocommit, @@transaction_isolation;
+SELECT '__mysql_03_section__ drop';
+DROP TABLE IF EXISTS orders;
+SELECT '__mysql_03_section__ create';
+CREATE TABLE orders (
+    id INT UNSIGNED NOT NULL PRIMARY KEY,
+    order_state TINYINT UNSIGNED NOT NULL,
+    payload VARCHAR(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    KEY idx_order_state (order_state)
+) ENGINE=InnoDB STATS_PERSISTENT=1 STATS_AUTO_RECALC=0;
+SELECT '__mysql_03_section__ load';
+INSERT INTO orders (id, order_state, payload)
+SELECT id, MOD(7919 * (id - 1) + 17, 100000) < 10000,
+       RPAD(CONCAT('order-', LPAD(id, 6, '0')), 256, 'x')
+FROM seed_ids ORDER BY id;
+SELECT '__mysql_03_section__ analyze';
+ANALYZE TABLE orders;
+SELECT '__mysql_03_section__ ddl';
+SHOW CREATE TABLE orders;
+SELECT '__mysql_03_section__ indexes';
+SHOW INDEX FROM orders;
+SELECT '__mysql_03_section__ input';
+SELECT COUNT(*) AS total, SUM(order_state = 0) AS state_0,
+       SUM(order_state = 1) AS state_1, MIN(OCTET_LENGTH(payload)) AS min_bytes,
+       MAX(OCTET_LENGTH(payload)) AS max_bytes
+FROM orders;
+SELECT '__mysql_03_section__ table_stats';
+SELECT last_update, n_rows, clustered_index_size, sum_of_other_index_sizes
+FROM mysql.innodb_table_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders';
+SELECT '__mysql_03_section__ index_stats';
+SELECT index_name, last_update, stat_name, stat_value, sample_size, stat_description
+FROM mysql.innodb_index_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders'
+ORDER BY index_name, stat_name;
+SELECT '__mysql_03_section__ traditional';
+EXPLAIN FORMAT=TRADITIONAL SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ tree';
+EXPLAIN ANALYZE FORMAT=TREE SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ result';
+SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+[settings]
+8.4.13	aarch64	f6b85f97-ecdd-11f1-94c5-b64d86ca274a	index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on	200	20	67108864	1	REPEATABLE-READ
+[drop]
+
+[create]
+
+[load]
+
+[analyze]
+lab_mysql_03.orders	analyze	status	OK
+[ddl]
+orders	CREATE TABLE `orders` (
+  `id` int unsigned NOT NULL,
+  `order_state` tinyint unsigned NOT NULL,
+  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_order_state` (`order_state`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci STATS_PERSISTENT=1 STATS_AUTO_RECALC=0
+[indexes]
+orders	0	PRIMARY	1	id	A	98209	NULL	NULL		BTREE			YES	NULL
+orders	1	idx_order_state	1	order_state	A	1	NULL	NULL		BTREE			YES	NULL
+[input]
+100000	90000	10000	256	256
+[table_stats]
+2026-11-30 16:49:17	98209	1892	97
+[index_stats]
+PRIMARY	2026-11-30 16:49:17	n_diff_pfx01	98209	20	id
+PRIMARY	2026-11-30 16:49:17	n_leaf_pages	1853	NULL	Number of leaf pages in the index
+PRIMARY	2026-11-30 16:49:17	size	1892	NULL	Number of pages in the index
+idx_order_state	2026-11-30 16:49:17	n_diff_pfx01	1	3	order_state
+idx_order_state	2026-11-30 16:49:17	n_diff_pfx02	99082	20	order_state,id
+idx_order_state	2026-11-30 16:49:17	n_leaf_pages	66	NULL	Number of leaf pages in the index
+idx_order_state	2026-11-30 16:49:17	size	97	NULL	Number of pages in the index
+[traditional]
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	orders	NULL	ref	idx_order_state	idx_order_state	1	const	10000	100.00	NULL
+[tree]
+-> Index lookup on orders using idx_order_state (order_state=1)  (cost=2419 rows=10000) (actual time=0.204..4.43 rows=10000 loops=1)
+mysql_exit=0
+analyze_match=True input_match=True stats_present=True
+root_actual_rows=10000 root_match=True
+[result] actual_rows=10000 expected_rows=10000
+sha256_actual=f679be01568d88e605c0994a48f67f9408b947b8d823cd7f7ab82a140f9d5951
+sha256_expected=f679be01568d88e605c0994a48f67f9408b947b8d823cd7f7ab82a140f9d5951
+projection_match=PASS
+=== K=20000 (20%) ===
+$ docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --skip-column-names lab_mysql_03 < 下列 SQL
+SELECT '__mysql_03_section__ settings';
+SELECT VERSION(), @@version_compile_machine, @@server_uuid, @@optimizer_switch, @@eq_range_index_dive_limit, @@innodb_stats_persistent_sample_pages, @@innodb_buffer_pool_size, @@autocommit, @@transaction_isolation;
+SELECT '__mysql_03_section__ drop';
+DROP TABLE IF EXISTS orders;
+SELECT '__mysql_03_section__ create';
+CREATE TABLE orders (
+    id INT UNSIGNED NOT NULL PRIMARY KEY,
+    order_state TINYINT UNSIGNED NOT NULL,
+    payload VARCHAR(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    KEY idx_order_state (order_state)
+) ENGINE=InnoDB STATS_PERSISTENT=1 STATS_AUTO_RECALC=0;
+SELECT '__mysql_03_section__ load';
+INSERT INTO orders (id, order_state, payload)
+SELECT id, MOD(7919 * (id - 1) + 17, 100000) < 20000,
+       RPAD(CONCAT('order-', LPAD(id, 6, '0')), 256, 'x')
+FROM seed_ids ORDER BY id;
+SELECT '__mysql_03_section__ analyze';
+ANALYZE TABLE orders;
+SELECT '__mysql_03_section__ ddl';
+SHOW CREATE TABLE orders;
+SELECT '__mysql_03_section__ indexes';
+SHOW INDEX FROM orders;
+SELECT '__mysql_03_section__ input';
+SELECT COUNT(*) AS total, SUM(order_state = 0) AS state_0,
+       SUM(order_state = 1) AS state_1, MIN(OCTET_LENGTH(payload)) AS min_bytes,
+       MAX(OCTET_LENGTH(payload)) AS max_bytes
+FROM orders;
+SELECT '__mysql_03_section__ table_stats';
+SELECT last_update, n_rows, clustered_index_size, sum_of_other_index_sizes
+FROM mysql.innodb_table_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders';
+SELECT '__mysql_03_section__ index_stats';
+SELECT index_name, last_update, stat_name, stat_value, sample_size, stat_description
+FROM mysql.innodb_index_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders'
+ORDER BY index_name, stat_name;
+SELECT '__mysql_03_section__ traditional';
+EXPLAIN FORMAT=TRADITIONAL SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ tree';
+EXPLAIN ANALYZE FORMAT=TREE SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ result';
+SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+[settings]
+8.4.13	aarch64	f6b85f97-ecdd-11f1-94c5-b64d86ca274a	index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on	200	20	67108864	1	REPEATABLE-READ
+[drop]
+
+[create]
+
+[load]
+
+[analyze]
+lab_mysql_03.orders	analyze	status	OK
+[ddl]
+orders	CREATE TABLE `orders` (
+  `id` int unsigned NOT NULL,
+  `order_state` tinyint unsigned NOT NULL,
+  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_order_state` (`order_state`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci STATS_PERSISTENT=1 STATS_AUTO_RECALC=0
+[indexes]
+orders	0	PRIMARY	1	id	A	98209	NULL	NULL		BTREE			YES	NULL
+orders	1	idx_order_state	1	order_state	A	1	NULL	NULL		BTREE			YES	NULL
+[input]
+100000	80000	20000	256	256
+[table_stats]
+2026-11-30 16:49:18	98209	1892	97
+[index_stats]
+PRIMARY	2026-11-30 16:49:18	n_diff_pfx01	98209	20	id
+PRIMARY	2026-11-30 16:49:18	n_leaf_pages	1853	NULL	Number of leaf pages in the index
+PRIMARY	2026-11-30 16:49:18	size	1892	NULL	Number of pages in the index
+idx_order_state	2026-11-30 16:49:18	n_diff_pfx01	1	3	order_state
+idx_order_state	2026-11-30 16:49:18	n_diff_pfx02	101458	20	order_state,id
+idx_order_state	2026-11-30 16:49:18	n_leaf_pages	66	NULL	Number of leaf pages in the index
+idx_order_state	2026-11-30 16:49:18	size	97	NULL	Number of pages in the index
+[traditional]
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	orders	NULL	ref	idx_order_state	idx_order_state	1	const	36858	100.00	NULL
+[tree]
+-> Index lookup on orders using idx_order_state (order_state=1)  (cost=5105 rows=36858) (actual time=0.176..7.46 rows=20000 loops=1)
+mysql_exit=0
+analyze_match=True input_match=True stats_present=True
+root_actual_rows=20000 root_match=True
+[result] actual_rows=20000 expected_rows=20000
+sha256_actual=eb196510c6bedefc6711e553b747c122f7f1daeaf064503ace5589c8d0614b74
+sha256_expected=eb196510c6bedefc6711e553b747c122f7f1daeaf064503ace5589c8d0614b74
+projection_match=PASS
+=== K=40000 (40%) ===
+$ docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --skip-column-names lab_mysql_03 < 下列 SQL
+SELECT '__mysql_03_section__ settings';
+SELECT VERSION(), @@version_compile_machine, @@server_uuid, @@optimizer_switch, @@eq_range_index_dive_limit, @@innodb_stats_persistent_sample_pages, @@innodb_buffer_pool_size, @@autocommit, @@transaction_isolation;
+SELECT '__mysql_03_section__ drop';
+DROP TABLE IF EXISTS orders;
+SELECT '__mysql_03_section__ create';
+CREATE TABLE orders (
+    id INT UNSIGNED NOT NULL PRIMARY KEY,
+    order_state TINYINT UNSIGNED NOT NULL,
+    payload VARCHAR(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    KEY idx_order_state (order_state)
+) ENGINE=InnoDB STATS_PERSISTENT=1 STATS_AUTO_RECALC=0;
+SELECT '__mysql_03_section__ load';
+INSERT INTO orders (id, order_state, payload)
+SELECT id, MOD(7919 * (id - 1) + 17, 100000) < 40000,
+       RPAD(CONCAT('order-', LPAD(id, 6, '0')), 256, 'x')
+FROM seed_ids ORDER BY id;
+SELECT '__mysql_03_section__ analyze';
+ANALYZE TABLE orders;
+SELECT '__mysql_03_section__ ddl';
+SHOW CREATE TABLE orders;
+SELECT '__mysql_03_section__ indexes';
+SHOW INDEX FROM orders;
+SELECT '__mysql_03_section__ input';
+SELECT COUNT(*) AS total, SUM(order_state = 0) AS state_0,
+       SUM(order_state = 1) AS state_1, MIN(OCTET_LENGTH(payload)) AS min_bytes,
+       MAX(OCTET_LENGTH(payload)) AS max_bytes
+FROM orders;
+SELECT '__mysql_03_section__ table_stats';
+SELECT last_update, n_rows, clustered_index_size, sum_of_other_index_sizes
+FROM mysql.innodb_table_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders';
+SELECT '__mysql_03_section__ index_stats';
+SELECT index_name, last_update, stat_name, stat_value, sample_size, stat_description
+FROM mysql.innodb_index_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders'
+ORDER BY index_name, stat_name;
+SELECT '__mysql_03_section__ traditional';
+EXPLAIN FORMAT=TRADITIONAL SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ tree';
+EXPLAIN ANALYZE FORMAT=TREE SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ result';
+SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+[settings]
+8.4.13	aarch64	f6b85f97-ecdd-11f1-94c5-b64d86ca274a	index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on	200	20	67108864	1	REPEATABLE-READ
+[drop]
+
+[create]
+
+[load]
+
+[analyze]
+lab_mysql_03.orders	analyze	status	OK
+[ddl]
+orders	CREATE TABLE `orders` (
+  `id` int unsigned NOT NULL,
+  `order_state` tinyint unsigned NOT NULL,
+  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_order_state` (`order_state`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci STATS_PERSISTENT=1 STATS_AUTO_RECALC=0
+[indexes]
+orders	0	PRIMARY	1	id	A	98209	NULL	NULL		BTREE			YES	NULL
+orders	1	idx_order_state	1	order_state	A	1	NULL	NULL		BTREE			YES	NULL
+[input]
+100000	60000	40000	256	256
+[table_stats]
+2026-11-30 16:49:18	98209	1892	97
+[index_stats]
+PRIMARY	2026-11-30 16:49:18	n_diff_pfx01	98209	20	id
+PRIMARY	2026-11-30 16:49:18	n_leaf_pages	1853	NULL	Number of leaf pages in the index
+PRIMARY	2026-11-30 16:49:18	size	1892	NULL	Number of pages in the index
+idx_order_state	2026-11-30 16:49:18	n_diff_pfx01	1	3	order_state
+idx_order_state	2026-11-30 16:49:18	n_diff_pfx02	99445	20	order_state,id
+idx_order_state	2026-11-30 16:49:18	n_leaf_pages	66	NULL	Number of leaf pages in the index
+idx_order_state	2026-11-30 16:49:18	size	97	NULL	Number of pages in the index
+[traditional]
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	orders	NULL	ref	idx_order_state	idx_order_state	1	const	49104	100.00	NULL
+[tree]
+-> Index lookup on orders using idx_order_state (order_state=1)  (cost=6329 rows=49104) (actual time=0.191..14.8 rows=40000 loops=1)
+mysql_exit=0
+analyze_match=True input_match=True stats_present=True
+root_actual_rows=40000 root_match=True
+[result] actual_rows=40000 expected_rows=40000
+sha256_actual=b2011fcbd8548eeb596b249dd2fa3990115d90c4e57aa44371f368bd9cc0fae0
+sha256_expected=b2011fcbd8548eeb596b249dd2fa3990115d90c4e57aa44371f368bd9cc0fae0
+projection_match=PASS
+=== K=80000 (80%) ===
+$ docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --skip-column-names lab_mysql_03 < 下列 SQL
+SELECT '__mysql_03_section__ settings';
+SELECT VERSION(), @@version_compile_machine, @@server_uuid, @@optimizer_switch, @@eq_range_index_dive_limit, @@innodb_stats_persistent_sample_pages, @@innodb_buffer_pool_size, @@autocommit, @@transaction_isolation;
+SELECT '__mysql_03_section__ drop';
+DROP TABLE IF EXISTS orders;
+SELECT '__mysql_03_section__ create';
+CREATE TABLE orders (
+    id INT UNSIGNED NOT NULL PRIMARY KEY,
+    order_state TINYINT UNSIGNED NOT NULL,
+    payload VARCHAR(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    KEY idx_order_state (order_state)
+) ENGINE=InnoDB STATS_PERSISTENT=1 STATS_AUTO_RECALC=0;
+SELECT '__mysql_03_section__ load';
+INSERT INTO orders (id, order_state, payload)
+SELECT id, MOD(7919 * (id - 1) + 17, 100000) < 80000,
+       RPAD(CONCAT('order-', LPAD(id, 6, '0')), 256, 'x')
+FROM seed_ids ORDER BY id;
+SELECT '__mysql_03_section__ analyze';
+ANALYZE TABLE orders;
+SELECT '__mysql_03_section__ ddl';
+SHOW CREATE TABLE orders;
+SELECT '__mysql_03_section__ indexes';
+SHOW INDEX FROM orders;
+SELECT '__mysql_03_section__ input';
+SELECT COUNT(*) AS total, SUM(order_state = 0) AS state_0,
+       SUM(order_state = 1) AS state_1, MIN(OCTET_LENGTH(payload)) AS min_bytes,
+       MAX(OCTET_LENGTH(payload)) AS max_bytes
+FROM orders;
+SELECT '__mysql_03_section__ table_stats';
+SELECT last_update, n_rows, clustered_index_size, sum_of_other_index_sizes
+FROM mysql.innodb_table_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders';
+SELECT '__mysql_03_section__ index_stats';
+SELECT index_name, last_update, stat_name, stat_value, sample_size, stat_description
+FROM mysql.innodb_index_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders'
+ORDER BY index_name, stat_name;
+SELECT '__mysql_03_section__ traditional';
+EXPLAIN FORMAT=TRADITIONAL SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ tree';
+EXPLAIN ANALYZE FORMAT=TREE SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ result';
+SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+[settings]
+8.4.13	aarch64	f6b85f97-ecdd-11f1-94c5-b64d86ca274a	index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on	200	20	67108864	1	REPEATABLE-READ
+[drop]
+
+[create]
+
+[load]
+
+[analyze]
+lab_mysql_03.orders	analyze	status	OK
+[ddl]
+orders	CREATE TABLE `orders` (
+  `id` int unsigned NOT NULL,
+  `order_state` tinyint unsigned NOT NULL,
+  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_order_state` (`order_state`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci STATS_PERSISTENT=1 STATS_AUTO_RECALC=0
+[indexes]
+orders	0	PRIMARY	1	id	A	98209	NULL	NULL		BTREE			YES	NULL
+orders	1	idx_order_state	1	order_state	A	1	NULL	NULL		BTREE			YES	NULL
+[input]
+100000	20000	80000	256	256
+[table_stats]
+2026-11-30 16:49:18	98209	1892	97
+[index_stats]
+PRIMARY	2026-11-30 16:49:18	n_diff_pfx01	98209	20	id
+PRIMARY	2026-11-30 16:49:18	n_leaf_pages	1853	NULL	Number of leaf pages in the index
+PRIMARY	2026-11-30 16:49:18	size	1892	NULL	Number of pages in the index
+idx_order_state	2026-11-30 16:49:18	n_diff_pfx01	1	3	order_state
+idx_order_state	2026-11-30 16:49:18	n_diff_pfx02	99016	20	order_state,id
+idx_order_state	2026-11-30 16:49:18	n_leaf_pages	66	NULL	Number of leaf pages in the index
+idx_order_state	2026-11-30 16:49:18	size	97	NULL	Number of pages in the index
+[traditional]
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	orders	NULL	ref	idx_order_state	idx_order_state	1	const	49104	100.00	NULL
+[tree]
+-> Index lookup on orders using idx_order_state (order_state=1)  (cost=6329 rows=49104) (actual time=0.149..32.8 rows=80000 loops=1)
+mysql_exit=0
+analyze_match=True input_match=True stats_present=True
+root_actual_rows=80000 root_match=True
+[result] actual_rows=80000 expected_rows=80000
+sha256_actual=0dea3445eccc1003cd48faa90ce64fd727f0421b7257281942e5889831ef9579
+sha256_expected=0dea3445eccc1003cd48faa90ce64fd727f0421b7257281942e5889831ef9579
+projection_match=PASS
+=== K=99900 (99.9%) ===
+$ docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --skip-column-names lab_mysql_03 < 下列 SQL
+SELECT '__mysql_03_section__ settings';
+SELECT VERSION(), @@version_compile_machine, @@server_uuid, @@optimizer_switch, @@eq_range_index_dive_limit, @@innodb_stats_persistent_sample_pages, @@innodb_buffer_pool_size, @@autocommit, @@transaction_isolation;
+SELECT '__mysql_03_section__ drop';
+DROP TABLE IF EXISTS orders;
+SELECT '__mysql_03_section__ create';
+CREATE TABLE orders (
+    id INT UNSIGNED NOT NULL PRIMARY KEY,
+    order_state TINYINT UNSIGNED NOT NULL,
+    payload VARCHAR(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    KEY idx_order_state (order_state)
+) ENGINE=InnoDB STATS_PERSISTENT=1 STATS_AUTO_RECALC=0;
+SELECT '__mysql_03_section__ load';
+INSERT INTO orders (id, order_state, payload)
+SELECT id, MOD(7919 * (id - 1) + 17, 100000) < 99900,
+       RPAD(CONCAT('order-', LPAD(id, 6, '0')), 256, 'x')
+FROM seed_ids ORDER BY id;
+SELECT '__mysql_03_section__ analyze';
+ANALYZE TABLE orders;
+SELECT '__mysql_03_section__ ddl';
+SHOW CREATE TABLE orders;
+SELECT '__mysql_03_section__ indexes';
+SHOW INDEX FROM orders;
+SELECT '__mysql_03_section__ input';
+SELECT COUNT(*) AS total, SUM(order_state = 0) AS state_0,
+       SUM(order_state = 1) AS state_1, MIN(OCTET_LENGTH(payload)) AS min_bytes,
+       MAX(OCTET_LENGTH(payload)) AS max_bytes
+FROM orders;
+SELECT '__mysql_03_section__ table_stats';
+SELECT last_update, n_rows, clustered_index_size, sum_of_other_index_sizes
+FROM mysql.innodb_table_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders';
+SELECT '__mysql_03_section__ index_stats';
+SELECT index_name, last_update, stat_name, stat_value, sample_size, stat_description
+FROM mysql.innodb_index_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders'
+ORDER BY index_name, stat_name;
+SELECT '__mysql_03_section__ traditional';
+EXPLAIN FORMAT=TRADITIONAL SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ tree';
+EXPLAIN ANALYZE FORMAT=TREE SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT '__mysql_03_section__ result';
+SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+[settings]
+8.4.13	aarch64	f6b85f97-ecdd-11f1-94c5-b64d86ca274a	index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on	200	20	67108864	1	REPEATABLE-READ
+[drop]
+
+[create]
+
+[load]
+
+[analyze]
+lab_mysql_03.orders	analyze	status	OK
+[ddl]
+orders	CREATE TABLE `orders` (
+  `id` int unsigned NOT NULL,
+  `order_state` tinyint unsigned NOT NULL,
+  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_order_state` (`order_state`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci STATS_PERSISTENT=1 STATS_AUTO_RECALC=0
+[indexes]
+orders	0	PRIMARY	1	id	A	98209	NULL	NULL		BTREE			YES	NULL
+orders	1	idx_order_state	1	order_state	A	1	NULL	NULL		BTREE			YES	NULL
+[input]
+100000	100	99900	256	256
+[table_stats]
+2026-11-30 16:49:19	98209	1892	97
+[index_stats]
+PRIMARY	2026-11-30 16:49:19	n_diff_pfx01	98209	20	id
+PRIMARY	2026-11-30 16:49:19	n_leaf_pages	1853	NULL	Number of leaf pages in the index
+PRIMARY	2026-11-30 16:49:19	size	1892	NULL	Number of pages in the index
+idx_order_state	2026-11-30 16:49:19	n_diff_pfx01	1	2	order_state
+idx_order_state	2026-11-30 16:49:19	n_diff_pfx02	99811	20	order_state,id
+idx_order_state	2026-11-30 16:49:19	n_leaf_pages	66	NULL	Number of leaf pages in the index
+idx_order_state	2026-11-30 16:49:19	size	97	NULL	Number of pages in the index
+[traditional]
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	orders	NULL	ref	idx_order_state	idx_order_state	1	const	49104	100.00	NULL
+[tree]
+-> Index lookup on orders using idx_order_state (order_state=1)  (cost=6329 rows=49104) (actual time=0.186..40.4 rows=99900 loops=1)
+mysql_exit=0
+analyze_match=True input_match=True stats_present=True
+root_actual_rows=99900 root_match=True
+[result] actual_rows=99900 expected_rows=99900
+sha256_actual=1862a4531f37857e9bfeb8a509707b8a35fd5ef3263b45ac3f5e56316e288707
+sha256_expected=1862a4531f37857e9bfeb8a509707b8a35fd5ef3263b45ac3f5e56316e288707
+projection_match=PASS
+exit 0

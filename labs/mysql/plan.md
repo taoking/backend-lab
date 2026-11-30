@@ -7,7 +7,7 @@
 - 固定 SQL、投影、索引定义、总行数和采样流程，观察优化器能否随命中比例改变访问路径。[01 的已验收基线](01-composite-index/results/acceptance.md)
 - 八档各 100,000 行，逐档核对实际命中行及投影指纹，保留统计和完整计划。作者完成空实例首跑、同实例复位重跑和清理，之后交独立技术审查与隔离复跑。若八档均未观察到切换，也保留证据。[预注册设计](03-selectivity/design.md)
 - MySQL Owner `mysql-owner-session` 在 `3f5bd52` 冻结设计。独立执行者 `mysql-03-executor-session` 从此基线在 `lab/mysql-03-selectivity-executor` 实现了[五个入口](03-selectivity/README.md#预期与命令)。
-- 下一步在 Director 分配的窗口采集空实例首轮与同实例复位证据。完成后归还写权及运行资源。
+- 作者已完成空实例首轮与同实例复位重跑，八档均为非覆盖索引查找。99.9% 档全表扫描预期落空，已单独采集优化器跟踪。下一步交独立技术审查及通过后的隔离复跑。[实测与诊断](03-selectivity/README.md#实测记录)
 
 ## 已验收基线
 
@@ -15,7 +15,7 @@
 
 ## 待协调
 
-- 执行者已领用 `lab-mysql`、`127.0.0.1:13306` 的作者实跑窗口，每轮窗口预算 30 分钟。作者归还、技术审查通过后，请 Director 另排独立验证窗口。
+- 作者实跑和诊断的容器、网络、卷均已清理，端口已无监听。执行者归还方向写权及 `lab-mysql`、`127.0.0.1:13306` 的窗口。技术审查通过后，请 Director 另排独立验证窗口。
 
 ## 实验事件
 
@@ -35,4 +35,5 @@
 01-composite-index | ACCEPTED | director | coordinator | 01-composite-index/results/acceptance.md
 03-selectivity | DESIGNED | owner | mysql-owner-session | 03-selectivity/design.md
 03-selectivity | IMPLEMENTED | executor | mysql-03-executor-session | 03-selectivity/Makefile,03-selectivity/seed.sql,03-selectivity/sample.py,03-selectivity/README.md
+03-selectivity | EXECUTED | executor | mysql-03-executor-session | 03-selectivity/results/executor-01/environment.txt,03-selectivity/results/executor-01/fresh.txt,03-selectivity/results/executor-01/after-reset.txt,03-selectivity/results/executor-01/diagnostic-99900.txt,03-selectivity/results/executor-01/cleanup.txt,03-selectivity/README.md
 ```

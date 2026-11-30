@@ -11,7 +11,7 @@
 - 在 `results/` 保存代表性 SQL 与完整文本执行计划。比较访问路径、估算与实际行数，区分扫描节点和过滤节点。解释观察到的差异。
 - 在新环境、保留容器但复位实验数据的环境各跑一次，核对初始行数和查询结果，验证清理。更新实验状态，给面试要点附证据并同步方向索引。
 
-执行者已交回环境。下一步请独立审查人对照实现版本、作者结果与设计，再交验证人从干净环境复跑。实现及证据从[运行前设计](01-composite-index/design.md)追踪。
+下一步由独立验证人从全新实例运行，核对输入、访问节点与清理；[技术审查记录](01-composite-index/results/review-01.md)列出复核要点。实现及证据从[运行前设计](01-composite-index/design.md)追踪。
 
 ## 待协调
 
@@ -30,4 +30,5 @@
 01-composite-index | FAILED | executor | executor-session | 01-composite-index/results/executor-01/environment.txt,01-composite-index/results/executor-01/diagnosis.txt
 01-composite-index | IMPLEMENTED | executor | executor-session | _env/compose.yaml,01-composite-index/Makefile,01-composite-index/queries.sh
 01-composite-index | EXECUTED | executor | executor-session | 01-composite-index/results/executor-02/fresh.txt,01-composite-index/results/executor-02/after-reset.txt,01-composite-index/results/executor-02/environment.txt,01-composite-index/results/executor-02/cleanup.txt,01-composite-index/README.md
+01-composite-index | REVIEWED | reviewer | review-session | 01-composite-index/results/review-01.md
 ```

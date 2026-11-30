@@ -1,0 +1,18 @@
+# 本地环境
+.DS_Store
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+
+# 实验服务的本地数据目录
+**/.lab-data/
+**/mysql-data/
+
+# 构建产物和依赖
+target/
+build/
+vendor/
+node_modules/
+__pycache__/

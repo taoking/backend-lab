@@ -23,3 +23,4 @@
 | MySQL 隔离验证 | verify-session 已归还 lab/mysql-03-independent-replay（18188b9）、13306 及临时实例；Director 的签署见方向计划 |
 | Redis 01 作者采样 | Director 兼任 Redis Owner，冻结设计 69532e1。分派给 redis-executor-session，在 Redis 独立工作树仅写 `labs/redis/`，交五个入口、空实例与复位实测、清理和交接证据。资源窗口从分派起至归还。 |
 | Redis 01 技术审查 | redis-executor-session 已归还 `39b336b`，Compose 项目与 13479 已释放。分派 redis-review-session 审查 `39b336b`，仅写本题审查记录和对应事件，使用静态检查窗口。 |
+| Redis 01 隔离复跑 | redis-review-session 已归还静态审查 `bf3f684`。分派 redis-verifier-session 从审查后的基线在新工作树复跑，写入本题新一批原始日志、验证报告和事件。独占 `lab-redis` 与 13479 至归还。 |

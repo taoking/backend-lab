@@ -13,7 +13,9 @@ services:
     tmpfs:
       - /var/lib/mysql:size=640m
     healthcheck:
-      test: ["CMD", "mysql", "--protocol=tcp", "-h127.0.0.1", "-uroot", "-e", "SELECT 1"]
+      test:
+        - CMD-SHELL
+        - 'test "$$(cat /proc/1/comm)" = mysqld && mysql --protocol=socket -uroot -e "SELECT 1"'
       interval: 2s
       timeout: 3s
       retries: 60

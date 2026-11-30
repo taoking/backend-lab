@@ -28,4 +28,5 @@
 01-composite-index | DESIGNED | owner | coordinator | 01-composite-index/design.md
 01-composite-index | IMPLEMENTED | executor | executor-session | 01-composite-index/Makefile,01-composite-index/seed.sql,01-composite-index/queries.sh,_env/compose.yaml,01-composite-index/README.md
 01-composite-index | FAILED | executor | executor-session | 01-composite-index/results/executor-01/environment.txt,01-composite-index/results/executor-01/diagnosis.txt
+01-composite-index | IMPLEMENTED | executor | executor-session | _env/compose.yaml,01-composite-index/Makefile,01-composite-index/queries.sh
 ```

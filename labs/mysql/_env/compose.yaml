@@ -1,0 +1,21 @@
+name: lab-mysql
+services:
+  mysql:
+    image: docker.io/library/mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_ROOT_HOST: localhost
+    ports:
+      - "127.0.0.1:13306:3306"
+    command: ["--skip-log-bin", "--innodb-buffer-pool-size=64M", "--performance-schema=OFF"]
+    cpus: 1.0
+    mem_limit: 1280m
+    tmpfs:
+      - /var/lib/mysql:size=640m
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'test "$$(cat /proc/1/comm)" = mysqld && mysql --protocol=socket -uroot -e "SELECT 1"'
+      interval: 2s
+      timeout: 3s
+      retries: 60

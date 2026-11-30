@@ -1,0 +1,15 @@
++zsh:2> docker inspect lab-mysql-mysql-1 --format '{{json .State.Health}}'
+{"Status":"starting","FailingStreak":15,"Log":[{"Start":"2026-11-30T16:18:02.539889467Z","End":"2026-11-30T16:18:02.577593384Z","ExitCode":1,"Output":"ERROR 1130 (HY000): Host '127.0.0.1' is not allowed to connect to this MySQL server\n"},{"Start":"2026-11-30T16:18:04.582274593Z","End":"2026-11-30T16:18:04.611476635Z","ExitCode":1,"Output":"ERROR 1130 (HY000): Host '127.0.0.1' is not allowed to connect to this MySQL server\n"},{"Start":"2026-11-30T16:18:06.611874677Z","End":"2026-11-30T16:18:06.651388386Z","ExitCode":1,"Output":"ERROR 1130 (HY000): Host '127.0.0.1' is not allowed to connect to this MySQL server\n"},{"Start":"2026-11-30T16:18:08.65640772Z","End":"2026-11-30T16:18:08.695132178Z","ExitCode":1,"Output":"ERROR 1130 (HY000): Host '127.0.0.1' is not allowed to connect to this MySQL server\n"},{"Start":"2026-11-30T16:18:10.698035221Z","End":"2026-11-30T16:18:10.741488138Z","ExitCode":1,"Output":"ERROR 1130 (HY000): Host '127.0.0.1' is not allowed to connect to this MySQL server\n"}]}
++zsh:3> docker exec lab-mysql-mysql-1 mysql '--protocol=socket' -uroot -e 'SELECT VERSION()'
+VERSION()
+8.4.13
++zsh:4> make down
+docker compose -p lab-mysql -f ../_env/compose.yaml down
+ Container lab-mysql-mysql-1 Stopping 
+ Container lab-mysql-mysql-1 Stopped 
+ Container lab-mysql-mysql-1 Removing 
+ Container lab-mysql-mysql-1 Removed 
+ Network lab-mysql_default Removing 
+ Network lab-mysql_default Removed 
++zsh:5> docker ps -a --filter 'label=com.docker.compose.project=lab-mysql'
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES

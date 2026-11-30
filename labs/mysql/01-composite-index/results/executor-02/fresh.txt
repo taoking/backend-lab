@@ -1,0 +1,172 @@
+$ make seed
+docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --verbose < seed.sql
+--------------
+CREATE DATABASE IF NOT EXISTS lab_mysql_01
+--------------
+
+--------------
+DROP TABLE IF EXISTS orders
+--------------
+
+--------------
+CREATE TABLE orders (
+    id INT UNSIGNED NOT NULL PRIMARY KEY,
+    tenant_id INT UNSIGNED NOT NULL,
+    order_state TINYINT UNSIGNED NOT NULL,
+    payload VARCHAR(100) CHARACTER SET ascii NOT NULL,
+    KEY idx_tenant_state (tenant_id, order_state)
+) ENGINE=InnoDB
+--------------
+
+--------------
+INSERT INTO orders (id, tenant_id, order_state, payload)
+WITH digits(n) AS (
+    SELECT 0 UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL
+    SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL
+    SELECT 8 UNION ALL SELECT 9
+), numbers(n) AS (
+    SELECT a.n + 10*b.n + 100*c.n + 1000*d.n
+    FROM digits a CROSS JOIN digits b CROSS JOIN digits c CROSS JOIN digits d
+)
+SELECT n + 1, MOD(n,1000), MOD(n DIV 1000,5), RPAD(CONCAT('order-',n+1),96,'x')
+FROM numbers ORDER BY n
+--------------
+
+--------------
+ANALYZE TABLE orders
+--------------
+
+Table	Op	Msg_type	Msg_text
+lab_mysql_01.orders	analyze	status	OK
+exit = 0
+$ make run
+./queries.sh
+--------------
+SELECT VERSION() AS version, @@version_compile_machine AS arch, @@server_uuid AS server_uuid, @@optimizer_switch AS optimizer_switch
+--------------
+
+version	arch	server_uuid	optimizer_switch
+8.4.13	aarch64	bce05fa8-ecd9-11f1-be51-12160d2e6ddb	index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on
+--------------
+SHOW CREATE TABLE orders
+--------------
+
+Table	Create Table
+orders	CREATE TABLE `orders` (
+  `id` int unsigned NOT NULL,
+  `tenant_id` int unsigned NOT NULL,
+  `order_state` tinyint unsigned NOT NULL,
+  `payload` varchar(100) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_tenant_state` (`tenant_id`,`order_state`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+--------------
+SELECT COUNT(*) AS total, COUNT(DISTINCT tenant_id) AS tenants, COUNT(DISTINCT order_state) AS states,
+       COUNT(DISTINCT tenant_id,order_state) AS pairs, SUM(id) AS sum_id, SUM(LENGTH(payload)) AS payload_bytes
+FROM orders
+--------------
+
+total	tenants	states	pairs	sum_id	payload_bytes
+10000	1000	5	5000	50005000	960000
+--------------
+SELECT 'A_prefix' AS test_case
+--------------
+
+test_case
+A_prefix
+--------------
+EXPLAIN FORMAT=TRADITIONAL SELECT id, tenant_id, order_state FROM orders WHERE tenant_id=42
+--------------
+
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	orders	NULL	ref	idx_tenant_state	idx_tenant_state	4	const	10	100.00	Using index
+--------------
+EXPLAIN ANALYZE SELECT id, tenant_id, order_state FROM orders WHERE tenant_id=42
+--------------
+
+EXPLAIN
+-> Covering index lookup on orders using idx_tenant_state (tenant_id=42)  (cost=1.25 rows=10) (actual time=0.535..0.536 rows=10 loops=1)
+
+--------------
+SELECT COUNT(*) AS matched, SUM(id) AS sum_id, BIT_XOR(CRC32(CONCAT_WS(CHAR(31), id, tenant_id, order_state))) AS projection_crc_xor FROM (SELECT id, tenant_id, order_state FROM orders WHERE tenant_id=42) AS selected_rows
+--------------
+
+matched	sum_id	projection_crc_xor
+10	45430	3353496636
+--------------
+SELECT 'B_suffix' AS test_case
+--------------
+
+test_case
+B_suffix
+--------------
+EXPLAIN FORMAT=TRADITIONAL SELECT id, tenant_id, order_state FROM orders WHERE order_state=3
+--------------
+
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	orders	NULL	index	idx_tenant_state	idx_tenant_state	5	NULL	10043	10.00	Using where; Using index
+--------------
+EXPLAIN ANALYZE SELECT id, tenant_id, order_state FROM orders WHERE order_state=3
+--------------
+
+EXPLAIN
+-> Filter: (orders.order_state = 3)  (cost=1029 rows=1004) (actual time=0.692..1.97 rows=2000 loops=1)
+    -> Covering index scan on orders using idx_tenant_state  (cost=1029 rows=10043) (actual time=0.0583..0.918 rows=10000 loops=1)
+
+--------------
+SELECT COUNT(*) AS matched, SUM(id) AS sum_id, BIT_XOR(CRC32(CONCAT_WS(CHAR(31), id, tenant_id, order_state))) AS projection_crc_xor FROM (SELECT id, tenant_id, order_state FROM orders WHERE order_state=3) AS selected_rows
+--------------
+
+matched	sum_id	projection_crc_xor
+2000	12001000	220098631
+--------------
+SELECT 'C_pair_covering' AS test_case
+--------------
+
+test_case
+C_pair_covering
+--------------
+EXPLAIN FORMAT=TRADITIONAL SELECT id, tenant_id, order_state FROM orders WHERE tenant_id=42 AND order_state=3
+--------------
+
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	orders	NULL	ref	idx_tenant_state	idx_tenant_state	5	const,const	2	100.00	Using index
+--------------
+EXPLAIN ANALYZE SELECT id, tenant_id, order_state FROM orders WHERE tenant_id=42 AND order_state=3
+--------------
+
+EXPLAIN
+-> Covering index lookup on orders using idx_tenant_state (tenant_id=42, order_state=3)  (cost=0.45 rows=2) (actual time=0.00171..0.00221 rows=2 loops=1)
+
+--------------
+SELECT COUNT(*) AS matched, SUM(id) AS sum_id, BIT_XOR(CRC32(CONCAT_WS(CHAR(31), id, tenant_id, order_state))) AS projection_crc_xor FROM (SELECT id, tenant_id, order_state FROM orders WHERE tenant_id=42 AND order_state=3) AS selected_rows
+--------------
+
+matched	sum_id	projection_crc_xor
+2	11086	2186649309
+--------------
+SELECT 'D_pair_payload' AS test_case
+--------------
+
+test_case
+D_pair_payload
+--------------
+EXPLAIN FORMAT=TRADITIONAL SELECT id, tenant_id, order_state, payload FROM orders WHERE tenant_id=42 AND order_state=3
+--------------
+
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	orders	NULL	ref	idx_tenant_state	idx_tenant_state	5	const,const	2	100.00	NULL
+--------------
+EXPLAIN ANALYZE SELECT id, tenant_id, order_state, payload FROM orders WHERE tenant_id=42 AND order_state=3
+--------------
+
+EXPLAIN
+-> Index lookup on orders using idx_tenant_state (tenant_id=42, order_state=3)  (cost=0.7 rows=2) (actual time=0.00617..0.00662 rows=2 loops=1)
+
+--------------
+SELECT COUNT(*) AS matched, SUM(id) AS sum_id, BIT_XOR(CRC32(CONCAT_WS(CHAR(31), id, tenant_id, order_state, payload))) AS projection_crc_xor FROM (SELECT id, tenant_id, order_state, payload FROM orders WHERE tenant_id=42 AND order_state=3) AS selected_rows
+--------------
+
+matched	sum_id	projection_crc_xor
+2	11086	689514551
+exit = 0

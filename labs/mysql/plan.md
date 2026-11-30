@@ -1,6 +1,6 @@
 # MySQL 任务计划
 
-当前任务为 **01 复合索引与执行计划**。分派后从本目录接手，在 `01-composite-index/` 实现。路线与选题见[方向首页](README.md)，待验证的问题见[面试索引](interview.md)。
+当前任务为 **01 复合索引与执行计划**。实验入口见 [01 README](01-composite-index/README.md)。路线与选题见[方向首页](README.md)，待验证的问题见[面试索引](interview.md)。
 
 ## 实施与验收
 
@@ -11,7 +11,7 @@
 - 在 `results/` 保存代表性 SQL 与完整文本执行计划。比较访问路径、估算与实际行数，区分扫描节点和过滤节点。解释观察到的差异。
 - 在新环境、保留容器但复位实验数据的环境各跑一次，核对初始行数和查询结果，验证清理。更新实验状态，给面试要点附证据并同步方向索引。
 
-按事件交接执行、审查、复跑和签收。实现及证据从[运行前设计](01-composite-index/design.md)追踪。
+执行者已交回环境。下一步请独立审查人对照实现版本、作者结果与设计，再交验证人从干净环境复跑。实现及证据从[运行前设计](01-composite-index/design.md)追踪。
 
 ## 待协调
 
@@ -26,4 +26,8 @@
 04-mvcc | PROPOSED | owner | coordinator | README.md
 05-locks | PROPOSED | owner | coordinator | README.md
 01-composite-index | DESIGNED | owner | coordinator | 01-composite-index/design.md
+01-composite-index | IMPLEMENTED | executor | executor-session | 01-composite-index/Makefile,01-composite-index/seed.sql,01-composite-index/queries.sh,_env/compose.yaml,01-composite-index/README.md
+01-composite-index | FAILED | executor | executor-session | 01-composite-index/results/executor-01/environment.txt,01-composite-index/results/executor-01/diagnosis.txt
+01-composite-index | IMPLEMENTED | executor | executor-session | _env/compose.yaml,01-composite-index/Makefile,01-composite-index/queries.sh
+01-composite-index | EXECUTED | executor | executor-session | 01-composite-index/results/executor-02/fresh.txt,01-composite-index/results/executor-02/after-reset.txt,01-composite-index/results/executor-02/environment.txt,01-composite-index/results/executor-02/cleanup.txt,01-composite-index/README.md
 ```

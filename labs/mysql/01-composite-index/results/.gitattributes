@@ -1,0 +1,2 @@
+# Compose 原始终端输出保留行尾空格
+*.txt whitespace=-blank-at-eol

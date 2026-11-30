@@ -66,7 +66,8 @@ scenarios/<场景名>/            跨多个方向的综合实验，如缓存一�
 
 - [角色与权限](governance/roles.md)及[专题知识地图](governance/research.md)明确谁规划、执行、审查、验证和验收。
 - [实验生命周期与质量门禁](governance/workflow.md)规定如何推进、退回及复核。
-- [基线审计](governance/audit.md)说明这套流程解决的问题。
+- [基线审计](governance/audit.md)和[试点交付报告](history.md#治理升级交付)记录改造依据、实测结果和适用边界。
+- 八组专题共用同一套方向模板和校验命令。首次分派时由 Owner 登记一个问题，按 MySQL 01 的[验收记录](labs/mysql/01-composite-index/results/acceptance.md)准备独立证据。
 
 ## 新增综合场景
 

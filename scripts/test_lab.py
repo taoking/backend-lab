@@ -98,6 +98,27 @@ class LabChecks(unittest.TestCase):
         self.write_rows(self.rows[:1] + [blocked, self.rows[2]])
         self.fails("非法流转")
 
+    def test_blocked_recovery_and_terminal_superseded(self):
+        proposal = self.rows[0]
+        blocked = proposal.replace("PROPOSED", "BLOCKED")
+        retired = proposal.replace("PROPOSED | owner | o", "SUPERSEDED | director | d")
+        self.write_rows([proposal, blocked, proposal, self.rows[1], retired])
+        self.assertIn("SUPERSEDED=1", self.cli().stdout)
+        self.write_rows([proposal, retired, proposal])
+        self.fails("非法流转")
+
+    def test_new_topic_and_scenario_from_shared_template(self):
+        template = Path(__file__).resolve().parents[1] / "templates/direction"
+        for scope in ("labs/redis", "scenarios/cache-consistency"):
+            dest = self.root / scope
+            shutil.copytree(template, dest)
+            plan = dest / "plan.md"
+            event = "01-fixture | PROPOSED | owner | topic-session | README.md"
+            plan.write_text(plan.read_text().replace("```lab-events\n", f"```lab-events\n{event}\n"))
+        report = self.cli("--base", "HEAD")
+        self.assertEqual(report.returncode, 0, report.stderr)
+        self.assertIn("合计 3 PROPOSED=2 ACCEPTED=1", report.stdout)
+
     def test_append_only(self):
         self.write_rows(self.rows[:6])
         self.fails("历史事件", "--base", "HEAD")

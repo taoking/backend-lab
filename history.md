@@ -41,3 +41,30 @@
 - **学习入口**。首页展示方向索引，MySQL 的首项验收迁入[方向计划](labs/mysql/plan.md)。跨产品综合场景在首次开工时登记，使用独立的项目名与资源。
 - **面试准备**。每份实验 README 在六个必需章节之后追加面试要点，引用实际输出。方向面试索引汇总题目，区分已验证回答和待验证理论。
 - **复跑约定**。实验元信息记录版本、日期、资源和耗时，运行入口统一提供 `up`、`seed`、`run`、`reset`、`down`。本次交付覆盖文档与模板，MySQL 01 仍为待开始。
+
+## 治理升级交付
+
+2026-12-01，本次升级以 `0d2bed8` 为审计基线。基线只包含文档与模板，五项 MySQL 选题都未实跑；根看板、方向计划、方向与面试索引重复维护进度。审计没有发现虚报成功。改造保留了原有目录、历史、任务验收和环境约束。[基线审计](governance/audit.md)
+
+| 改动位置 | 交付内容 |
+| --- | --- |
+| 根 README、AGENTS、plan | 分别负责导航、Coding Agent 分派约定、资源与写权交接。 |
+| governance/roles.md、research.md、workflow.md | 六类角色含八个长期专题 Owner。Owner 设计，Executor 实跑，Reviewer 审查，Verifier 从空环境复跑，Director 按 11 项门禁签收；Auditor 独立审计。矩阵与阶段条件适用于其他 Coding Agent。 |
+| governance/audit.md、pilot-audit.md | 原始仓库审计、治理反例及修复复测。独立审计发现共享报告、旧证据重复签收、不可归档日志和删除提案四项问题。修复后的两轮正常签收通过，九次负例按预期拒绝。[审计复测](governance/pilot-audit.md) |
+| scripts/lab.py、test_lab.py 及 templates/ | 方向计划事件为实验状态的唯一来源。脚本派生统计、核验角色、证据、指纹及相对基线的追加历史。共享模板已向全部专题与场景开放。回归测试在临时仓内接入另一方向和跨产品场景。 |
+| labs/mysql/ | 方向索引、计划、面试入口、共享编排、01 设计/实现及分批证据。完整变更路径可用 `git diff --name-status 0d2bed8..HEAD` 查看。 |
+
+**试点结论。** 从原路线选取已有题号 01 首次实现。首轮就绪检查连续返回 1130，执行者保留失败、释放资源并修正探针。作者和独立验证者分别在新实例实跑，再各自复位重建。相同的 10,000 笔合成订单，单查复合索引次列时扫描 10,000 条、过滤后 2,000 条；按两列等值查找 2 条。增加 payload 后转为非覆盖查找。两位操作者的四组计数、主键和与结果指纹一致，耗时有波动。运行与清理均可追溯，签收提交为 `939ee1f`。[设计与实测](labs/mysql/01-composite-index/README.md) · [审查](labs/mysql/01-composite-index/results/review-01.md) · [验证](labs/mysql/01-composite-index/results/verifier-01/verification.md) · [验收](labs/mysql/01-composite-index/results/acceptance.md)
+
+**试点后的调整。** 将真实客户端的就绪探针、新实例识别、可漂移指标和释放后检查写入共享实验模板。其他方向按需使用同一套门禁，只有 MySQL 实验开展了引擎实跑。脚本检查结构和证据变更；操作者身份、实验解释和适用范围仍需独立交接核实。
+
+**交付检查。** 以下命令以仓库根目录为起点。
+
+| 命令 | 实际结果 |
+| --- | --- |
+| `python3 scripts/lab.py --base 18188b9` | 退出 0，试点签收，原路线另外四题保持提案。 |
+| `python3 -m unittest discover -s scripts -p 'test_*.py' -v` | 9 个回归测试通过，含异常恢复、签收后变更、证据重用和跨方向模板接入。 |
+| 在 MySQL 01 目录依次运行 `make up`、`make seed`、`make run`、`make reset`、`make seed`、`make run`、`make down` | 修复后，作者和验证者的两套流程均退出 0；按项目标签检查容器、网络、卷无残留。原始退出码见各自批次。 |
+| `git diff --check 0d2bed8..HEAD` | 通过。 |
+
+**下一阶段。** 优先用已有 MySQL 03 的固定查询研究选择性，补足本次谓词与命中率同时变化的边界。其他七组现有研究地图和优先问题，首题领取时补充目标版本、源码位置或工程案例，再申请资源。跨架构、其他小版本与生产负载仍待实证。

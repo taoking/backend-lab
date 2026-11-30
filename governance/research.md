@@ -14,3 +14,18 @@
 | Linux / Docker / Kubernetes / Observability | 调度、cgroup、namespace、探针、指标与追踪 | throttling、OOM、重启、观测盲点 | 限额、副本、监控开销 | 固定负载对照 CPU 限额与尾延迟、节流计数 |
 
 每次领取任务、版本升级、验证失败或季度复盘，Owner 用六个维度（基础、原理、性能、生产故障、架构、选型）核对覆盖，在方向计划记下最重要缺口和推迟理由。先找版本化官方文档、相关源码位置及可追溯工程案例，分别记录已核对的来源、尚缺的证据、版本差异与待证假设。按生产影响、现有证据缺口、依赖和本机资源综合排优先级。交给 Director 的任务包含判定可证伪的最小对照与退出条件。Reviewer 抽查资料是否支持结论，Auditor 在里程碑复查重复和过时题。
+
+## 开题时要固定的版本与第一手资料
+
+以下入口供各 Owner 从具体版本追溯行为。领取时把所用小版本、配置、源码 tag 与案例的运行条件写入本题设计；滚动文档的当前内容只作检索入口。
+
+| 方向 | 版本与对照的切入点 |
+| --- | --- |
+| MySQL | 记录小版本、索引、统计信息和优化器开关。联合索引规则与本次访问路径分别查证。[多列索引](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html) · [执行计划](https://dev.mysql.com/doc/refman/8.4/en/explain.html) |
+| Redis | 记录服务端版本、持久化配置、客户端与服务端各自的延迟观测；先做同机基线，再测数据大小。[延迟诊断](https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/) |
+| Java / JVM | 记录 JDK 构建、GC 参数、并发上限与外部连接池；虚拟线程的行为按 JDK 版本核对。[Java 21 虚拟线程](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html) |
+| Spring / Spring Cloud | 分别固定 Framework、Boot 与 Cloud BOM；区分事务代理边界和下游重试策略，给每层记录调用次数。[Spring 声明式事务](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html) |
+| RabbitMQ / Kafka | 分别记录 broker、客户端与确认/位点配置，再以同一业务键比对重复副作用。[RabbitMQ 确认机制](https://www.rabbitmq.com/docs/confirms) · [Kafka 分版本文档](https://kafka.apache.org/documentation/) |
+| StarRocks / Doris | 固定产品版本、数据模型、分桶和并行度，在各自的 profile 中定位交换量和最慢实例后再跨产品比较。[StarRocks Profile](https://docs.starrocks.io/docs/best_practices/query_tuning/query_profile_overview/) · [Doris Profile](https://doris.apache.org/docs/dev/query-acceleration/query-profile/) |
+| PHP / Laravel / Hyperf | 分别固定 PHP、扩展、框架和 worker 生命周期。复用进程与重建进程使用相同请求序列。[Laravel 12 队列](https://laravel.com/docs/12.x/queues) · [Hyperf 协程文档](https://github.com/hyperf/hyperf/blob/master/docs/zh-cn/coroutine.md) |
+| Linux / Docker / Kubernetes / Observability | 固定宿主内核、cgroup 版本、容器运行时、Pod 请求/限额和采样间隔，对齐节点与应用时间窗。[内核 cgroup v2](https://docs.kernel.org/admin-guide/cgroup-v2.html) · [Kubernetes 资源管理](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) |

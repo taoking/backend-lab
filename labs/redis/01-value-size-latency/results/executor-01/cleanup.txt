@@ -1,0 +1,23 @@
+
+$ ./run.sh down
+ Container lab-redis-redis-1 Stopping 
+ Container lab-redis-redis-1 Stopped 
+ Container lab-redis-redis-1 Removing 
+ Container lab-redis-redis-1 Removed 
+ Network lab-redis_default Removing 
+ Network lab-redis_default Removed 
+[exit 0]
+
+$ docker ps -a --filter label=com.docker.compose.project=lab-redis --format {{.ID}} {{.Names}} {{.Status}} {{.Ports}}
+[exit 0]
+
+$ docker network ls --filter label=com.docker.compose.project=lab-redis --format {{.ID}} {{.Name}}
+[exit 0]
+
+$ docker volume ls --filter label=com.docker.compose.project=lab-redis --format {{.Name}}
+[exit 0]
+
+$ lsof -nP -iTCP:13479 -sTCP:LISTEN
+[exit 1]
+
+[down=0 release-check=0]

@@ -1,0 +1,17 @@
+$ docker pull python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0
+docker.io/library/python@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0: Pulling from library/python
+be1bf212c5ab: Pulling fs layer
+c746ec0a997c: Pulling fs layer
+c87aa1e804eb: Pulling fs layer
+ac5db06997d8: Download complete
+be1bf212c5ab: Download complete
+c746ec0a997c: Download complete
+c746ec0a997c: Pull complete
+d5bf1d3b9f2d: Download complete
+c87aa1e804eb: Download complete
+be1bf212c5ab: Pull complete
+c87aa1e804eb: Pull complete
+Digest: sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0
+Status: Downloaded newer image for python@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0
+docker.io/library/python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0
+[exit 0]

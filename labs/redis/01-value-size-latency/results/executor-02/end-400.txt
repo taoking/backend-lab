@@ -1,0 +1,13 @@
+$ compose exec -T redis cat /sys/fs/cgroup/cpu.stat
+usage_usec 3750811
+user_usec 1560380
+system_usec 2190431
+nice_usec 0
+nr_periods 1024
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+[exit 0]
+
+[fresh=2 reset=0]

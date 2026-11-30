@@ -1,0 +1,42 @@
+$ ./run.sh up
+ Network lab-redis_default Creating 
+ Network lab-redis_default Created 
+ Container lab-redis-redis-1 Creating 
+ Container lab-redis-redis-1 Created 
+ Container lab-redis-redis-1 Starting 
+ Container lab-redis-redis-1 Started 
+ Container lab-redis-redis-1 Waiting 
+ Container lab-redis-redis-1 Healthy 
+ Container lab-redis-client-run-ed6fa45477f5 Creating 
+ Container lab-redis-client-run-ed6fa45477f5 Created 
+{"python": "3.12.12", "record": "ping", "reply": "PONG", "server": {"arch_bits": "64", "os": "Linux 6.12.76-linuxkit aarch64", "redis_version": "7.4.7", "run_id": "9f74fe961bb137cd0febe17ab6bf0e3ec717b6c4"}}
+[exit 0]
+
+$ docker inspect --format container=\{\{.Id\}\}\ image=\{\{.Image\}\}\ nano_cpus=\{\{.HostConfig.NanoCpus\}\}\ memory=\{\{.HostConfig.Memory\}\} lab-redis-redis-1
+container=ad085ec2ce356a7f4dd1289d44a64712b276b3beb0dd6f2e52ee6900b1656594 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf nano_cpus=1000000000 memory=268435456
+[exit 0]
+
+$ ./run.sh status
+ Container lab-redis-client-run-fedf10e84641 Creating 
+ Container lab-redis-client-run-fedf10e84641 Created 
+{"config": {"appendonly": "no", "io-threads": "1", "io-threads-do-reads": "no", "latency-tracking": "yes", "maxmemory": "0", "maxmemory-policy": "noeviction", "save": "", "slowlog-log-slower-than": "-1"}, "dataset": {"dbsize": 0, "keys": [{"bytes": 0, "name": "lab:redis:01:probe", "ttl_ms": -2}, {"bytes": 0, "name": "lab:redis:01:load:a", "ttl_ms": -2}, {"bytes": 0, "name": "lab:redis:01:load:b", "ttl_ms": -2}]}, "kernel": "6.12.76-linuxkit", "machine": "aarch64", "python": "3.12.12", "record": "status", "server": {"arch_bits": "64", "os": "Linux 6.12.76-linuxkit aarch64", "redis_version": "7.4.7", "run_id": "9f74fe961bb137cd0febe17ab6bf0e3ec717b6c4"}}
+[exit 0]
+
+$ ./run.sh seed
+ Container lab-redis-client-run-000382d5ffa1 Creating 
+ Container lab-redis-client-run-000382d5ffa1 Created 
+{"dataset": {"dbsize": 3, "keys": [{"bytes": 16, "name": "lab:redis:01:probe", "ttl_ms": -1}, {"bytes": 1024, "name": "lab:redis:01:load:a", "ttl_ms": -1}, {"bytes": 524288, "name": "lab:redis:01:load:b", "ttl_ms": -1}]}, "record": "seed", "server": {"arch_bits": "64", "os": "Linux 6.12.76-linuxkit aarch64", "redis_version": "7.4.7", "run_id": "9f74fe961bb137cd0febe17ab6bf0e3ec717b6c4"}}
+[exit 0]
+
+$ compose exec -T redis cat /sys/fs/cgroup/cpu.stat
+usage_usec 41855
+user_usec 21602
+system_usec 20252
+nice_usec 0
+nr_periods 22
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+[exit 0]
+

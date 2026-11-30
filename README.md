@@ -17,7 +17,7 @@ cd backend-lab
 | --- | --- | --- | --- |
 | MySQL | 复合索引、索引失效、执行计划、MVCC、锁竞争 | 13300–13399 | [路线](labs/mysql/README.md) · [面试题](labs/mysql/interview.md) |
 
-各方向的进度见[任务看板](plan.md)。以下方向已规划但尚未建目录，开工时按[新增方向](#新增方向)的步骤加入上表：
+调度与资源见[任务看板](plan.md)，全部实验进度用 `python3 scripts/lab.py` 查看（Python 3.9+、Git）。以下方向按需启用，开工时按[新增方向](#新增方向)登记。
 
 - Redis：大 Key、热 Key、内存淘汰、集群故障
 - Java：线程池、虚拟线程、JVM、GC
@@ -25,7 +25,7 @@ cd backend-lab
 - RabbitMQ、Kafka：消息丢失、重复消费、积压、吞吐量
 - StarRocks、Doris：查询性能、物化视图、数据建模
 - PHP：Laravel 队列、Hyperf 协程、PHP 8.x
-- Kubernetes：服务故障、资源限制、扩缩容
+- Linux、Docker、Kubernetes 与可观测性：服务故障、资源限制、扩缩容与诊断
 
 列表只是示例，可以随时增加其他方向。
 
@@ -33,7 +33,7 @@ cd backend-lab
 
 ```
 labs/<方向>/                  一个具体产品一个目录，如 rabbitmq、kafka 分开建
-├── README.md                 路线、实验索引和状态
+├── README.md                 知识地图、路线和实验索引
 ├── plan.md                   本方向任务进度
 ├── interview.md              面试题与实验证据的对照
 ├── AGENTS.md                 可选，本方向专属约定
@@ -53,14 +53,20 @@ scenarios/<场景名>/            跨多个方向的综合实验，如缓存一�
 ## 新增方向
 
 1. 由协调者在根目录登记：在方向索引中加一行，分配一段未占用的宿主机端口（每个方向 100 个），在[任务看板](plan.md)追加一行。
-2. 将[方向模板](templates/direction/README.md)复制为 `labs/<方向>/README.md`，同时建立并链接该方向的 `plan.md` 和 `interview.md`。协调者与方向负责人在分派任务时登记分支，合并时同步总看板。日常进度直接更新在方向目录。
+2. 将[方向模板](templates/direction/README.md)复制为 `labs/<方向>/README.md`，复制[方向计划模板](templates/direction/plan.md)，并链接该方向的 `plan.md` 和 `interview.md`。协调者与方向负责人在分派任务时登记分支，合并时同步总看板。日常进度直接更新在方向目录。
 
 ## 新增实验
 
 1. 在方向的 `plan.md` 写下本次要回答的问题和验收条件。按两位序号建目录，例如 `labs/mysql/01-composite-index/`。
 2. 将[实验模板](templates/experiment/README.md)复制为实验目录的 README，补充环境配置、测试代码和统一入口命令。
 3. 先写预期，再运行基线组和对照组。把精简的关键输出存入 `results/`，在 README 中引用并解释差异。
-4. 从干净环境复跑并验证清理步骤。更新方向 README 的实验索引和 `interview.md`。状态依次为**待开始、进行中、已实跑**。
+4. 将已实跑的版本和原始输出交独立技术审查，再由验证者从干净环境复跑。协调者逐项签收后，将证据链接到方向与面试索引。
+
+## 治理入口
+
+- [角色与权限](governance/roles.md)及[专题知识地图](governance/research.md)明确谁规划、执行、审查、验证和验收。
+- [实验生命周期与质量门禁](governance/workflow.md)规定如何推进、退回及复核。
+- [基线审计](governance/audit.md)说明这套流程解决的问题。
 
 ## 新增综合场景
 

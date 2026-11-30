@@ -19,6 +19,6 @@
 | MySQL 作者采样 | executor-session 归还 lab/mysql-01-composite-index（be2c767）和 13306；首轮就绪失败与修正存入独立批次 |
 | MySQL 技术审查 | review-session 已归还 lab/mysql-02-technical-review（1c3f76a） |
 | MySQL 隔离验证 | verify-session 已归还 lab/mysql-03-independent-replay（18188b9）、13306 及临时实例；Director 的签署见方向计划 |
-| MySQL 03 实现与作者采样 | Director 分派 `mysql-03-executor-session`，冻结基线 `3f5bd52`，独立分支 `lab/mysql-03-selectivity-executor`、工作树 `../backend-lab-mysql-03-executor`，写入限 `labs/mysql/`。执行者已归还写权，作者提交 `b47fcef` 已并入任务分支 `lab/mysql-03-selectivity`（`8dc68a4`）。交付见[两轮实测与诊断](labs/mysql/03-selectivity/README.md#实测记录)。下一阶段为独立技术审查。 |
-| MySQL 03 运行窗口 | 2026-12-01 00:46（新加坡时间）确认 Redis 本轮容器已释放，向执行者独占交付 `lab-mysql` 与 `127.0.0.1:13306`，预计 30 分钟。00:52 核对归还，项目容器、网络、卷均为空，13306 无监听。技术审查通过后再为独立验证者安排串行窗口。 |
-| MySQL 03 独立技术审查 | Director 分派 `mysql-03-reviewer-session`，交接基线 `80903b9`，受审实现 `56b692d`、作者证据 `b47fcef`，独立分支 `lab/mysql-03-selectivity-review`、工作树 `../backend-lab-mysql-03-review`。写入限本题独立审查记录和方向计划中的审查事件。离线复核原始证据与设计，交付审查结论和隔离复跑判据；本阶段无运行窗口。 |
+| MySQL 03 实现与作者采样 | Director 分派 `mysql-03-executor-session`，冻结基线 `3f5bd52`，独立分支 `lab/mysql-03-selectivity-executor`、工作树 `../backend-lab-mysql-03-executor`，写入限 `labs/mysql/`。执行者已归还写权，作者提交 `b47fcef` 已并入任务分支 `lab/mysql-03-selectivity`（`8dc68a4`）。交付见[两轮实测与诊断](labs/mysql/03-selectivity/README.md#实测记录)。 |
+| MySQL 03 运行窗口 | 2026-12-01 00:46（新加坡时间）确认 Redis 本轮容器已释放，向执行者独占交付 `lab-mysql` 与 `127.0.0.1:13306`，预计 30 分钟。00:52 核对归还，项目容器、网络、卷均为空，13306 无监听。审查交回时再次确认资源空闲。下一次窗口交独立验证者，预计 30 分钟，开跑前再核对资源。 |
+| MySQL 03 独立技术审查 | Director 分派 `mysql-03-reviewer-session`，交接基线 `80903b9`，受审实现 `56b692d`、作者证据 `b47fcef`，独立分支 `lab/mysql-03-selectivity-review`、工作树 `../backend-lab-mysql-03-review`。审查者已归还写权，审查提交 `f38e6b6` 已并入任务分支（`ad68f09`）。本阶段离线完成，详见[审查结果与隔离复跑判据](labs/mysql/03-selectivity/results/review-01.md)。下一阶段为独立隔离复跑。 |

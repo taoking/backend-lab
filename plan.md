@@ -5,11 +5,13 @@
 | 已开工方向 | 负责人及任务入口 |
 | --- | --- |
 | MySQL | MySQL Owner · [研究路线](labs/mysql/README.md) · [任务计划](labs/mysql/plan.md) |
+| Redis | Redis Owner · [研究路线](labs/redis/README.md) · [任务计划](labs/redis/plan.md) |
 
 ## 跨方向任务
 
 - 治理升级 · Lab Director · `lab/governance-01-lifecycle`。交付记录见[治理升级报告](history.md#治理升级交付)。下一次跨方向任务由协调者按[专题路线](governance/research.md)分派。
 - MySQL 01 方向交接分支 `lab/mysql-01-composite-index`；分派与归还见下表。重型环境无占用。
+- Redis 01 分支 `lab/redis-01-value-size-latency`。作者采样与独立复跑串行使用 `lab-redis` 和 `127.0.0.1:13479`，开跑前检查同机活跃压测。
 
 ## 本轮交接
 
@@ -19,3 +21,4 @@
 | MySQL 作者采样 | executor-session 归还 lab/mysql-01-composite-index（be2c767）和 13306；首轮就绪失败与修正存入独立批次 |
 | MySQL 技术审查 | review-session 已归还 lab/mysql-02-technical-review（1c3f76a） |
 | MySQL 隔离验证 | verify-session 已归还 lab/mysql-03-independent-replay（18188b9）、13306 及临时实例；Director 的签署见方向计划 |
+| Redis 01 作者采样 | Director 兼任 Redis Owner，冻结设计 69532e1。分派给 redis-executor-session，在 Redis 独立工作树仅写 `labs/redis/`，交五个入口、空实例与复位实测、清理和交接证据。资源窗口从分派起至归还。 |

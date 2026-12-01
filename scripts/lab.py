@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""校验方向计划中的追加事件，派生当前状态和统计。只读取工作树。"""
+"""校验方向计划中的追加事件，派生当前状态和统计。支持四角色五步标准流转并兼容历史七步记录。"""
 import argparse
 from collections import Counter
 import hashlib
@@ -9,10 +9,50 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-STEPS = ("PROPOSED", "DESIGNED", "IMPLEMENTED", "EXECUTED", "REVIEWED", "VERIFIED", "ACCEPTED")
-SIGNER = dict(zip(STEPS, ("owner", "owner", "executor", "executor", "reviewer", "verifier", "director")))
+
+# 标准五步：PROPOSED -> CONFIRMED -> EXECUTED -> AUDITED -> ACCEPTED
+# 同时保留 DESIGNED / IMPLEMENTED / REVIEWED / VERIFIED 与 director 以兼容历史存量记录
+STAGE_SIGNERS = {
+    "PROPOSED": {"owner"},
+    "CONFIRMED": {"owner"},
+    "DESIGNED": {"owner"},
+    "IMPLEMENTED": {"executor"},
+    "EXECUTED": {"executor"},
+    "REVIEWED": {"reviewer"},
+    "AUDITED": {"auditor"},
+    "VERIFIED": {"verifier"},
+    "ACCEPTED": {"coordinator", "director"},
+}
+NEXT_STAGES = {
+    None: {"PROPOSED"},
+    "PROPOSED": {"CONFIRMED", "DESIGNED"},
+    "CONFIRMED": {"IMPLEMENTED", "EXECUTED"},
+    "DESIGNED": {"IMPLEMENTED", "EXECUTED"},
+    "IMPLEMENTED": {"EXECUTED"},
+    "EXECUTED": {"AUDITED", "REVIEWED"},
+    "REVIEWED": {"AUDITED", "VERIFIED"},
+    "AUDITED": {"ACCEPTED"},
+    "VERIFIED": {"ACCEPTED"},
+    "ACCEPTED": set(),
+}
+ALL_ROLES = set().union(*STAGE_SIGNERS.values())
+COORD_ROLES = {"coordinator", "director"}
+AUDIT_ROLES = {"auditor", "reviewer", "verifier"}
 EXCEPTIONS = {"BLOCKED", "FAILED"}
-INDEPENDENT = {"executor", "reviewer", "verifier", "director"}
+DISPLAY_ORDER = (
+    "PROPOSED",
+    "CONFIRMED",
+    "DESIGNED",
+    "IMPLEMENTED",
+    "EXECUTED",
+    "REVIEWED",
+    "AUDITED",
+    "VERIFIED",
+    "ACCEPTED",
+    "BLOCKED",
+    "FAILED",
+    "SUPERSEDED",
+)
 ACCEPTANCE = re.compile(r"acceptance(?:-[0-9]+)?\.md")
 SLUG = re.compile(r"[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*")
 
@@ -70,27 +110,45 @@ def read_events(plan, contents=None):
 
 def transition(history, stage, role):
     previous = history[-1][0] if history else None
-    if role not in SIGNER.values() or previous == "SUPERSEDED":
+    if role not in ALL_ROLES or previous == "SUPERSEDED":
         return False
     if stage == "SUPERSEDED":
-        return previous is not None and role == "director"
+        return previous is not None and role in COORD_ROLES
     if stage in EXCEPTIONS:
         if previous == "ACCEPTED":
-            return stage == "FAILED" and role == "director"
-        return previous in STEPS
-    if role != SIGNER.get(stage):
+            return stage == "FAILED" and role in COORD_ROLES
+        return previous in STAGE_SIGNERS
+    if role not in STAGE_SIGNERS.get(stage, set()):
         return False
     if previous in EXCEPTIONS:
-        last_ok = next(s for s, _, _ in reversed(history) if s in STEPS)
-        return stage in STEPS[:3] and STEPS.index(stage) <= STEPS.index(last_ok)
-    expected = 0 if previous is None else STEPS.index(previous) + 1
-    return expected < len(STEPS) and stage == STEPS[expected]
+        last_ok = next(s for s, _, _ in reversed(history) if s in STAGE_SIGNERS)
+        if last_ok == "PROPOSED":
+            return stage == "PROPOSED"
+        return stage in {"PROPOSED", "CONFIRMED", "DESIGNED", "IMPLEMENTED", "EXECUTED"}
+    return stage in NEXT_STAGES.get(previous, set())
+
+
+def check_independence(slug, role, actor, history):
+    """核验实施者、独立审核员与统筹验收人的身份隔离。"""
+    if role in AUDIT_ROLES:
+        if any(other == "owner" and person == actor for _, other, person in history):
+            raise ValueError("设计者不能独立审查或验证自己的设计")
+        if any((other == "executor" or other in COORD_ROLES or (other in AUDIT_ROLES and other != role))
+               and person == actor for _, other, person in history):
+            raise ValueError(f"{slug} 独立角色冲突：{actor}")
+    elif role == "executor":
+        if any((other in AUDIT_ROLES or other in COORD_ROLES) and person == actor for _, other, person in history):
+            raise ValueError(f"{slug} 独立角色冲突：{actor}")
+    elif role in COORD_ROLES:
+        if any((other == "executor" or other in AUDIT_ROLES) and person == actor for _, other, person in history):
+            raise ValueError(f"{slug} 独立角色冲突：{actor}")
 
 
 def validate(plan):
     histories = {}
     signed_files = {}
     acceptances = {}
+    has_entry = set()
     for n, (slug, stage, role, actor, refs) in read_events(plan):
         try:
             if not SLUG.fullmatch(slug):
@@ -98,29 +156,30 @@ def validate(plan):
             history = histories.setdefault(slug, [])
             if not transition(history, stage, role):
                 raise ValueError(f"非法流转或签署角色：{slug} → {stage} ({role})")
-            if role in INDEPENDENT and any(
-                other in INDEPENDENT and other != role and person == actor for _, other, person in history
-            ):
-                raise ValueError(f"{slug} 独立角色冲突：{actor}")
-            if role in {"reviewer", "verifier"} and any(
-                other == "owner" and person == actor for _, other, person in history
-            ):
-                raise ValueError("设计者不能独立审查或验证自己的设计")
+            check_independence(slug, role, actor, history)
+
             paths = references(plan, refs)
             experiment = plan.parent / slug
             results = [p for p in paths if p.is_relative_to(experiment / "results")]
-            if stage in STEPS[1:] and not any(p.is_relative_to(experiment) for p in paths):
+            entries = {experiment / "Makefile", experiment / "run.sh"}
+
+            if stage in STAGE_SIGNERS and stage != "PROPOSED" and not any(p.is_relative_to(experiment) for p in paths):
                 raise ValueError("需要引用本题材料")
-            if stage == "IMPLEMENTED" and not {experiment / "Makefile", experiment / "run.sh"}.intersection(paths):
+            if entries.intersection(paths):
+                has_entry.add(slug)
+            if stage == "IMPLEMENTED" and not entries.intersection(paths):
                 raise ValueError("需要引用本实验的运行入口 Makefile 或 run.sh")
-            if stage in STEPS[3:] and not results:
+            if stage == "EXECUTED" and slug not in has_entry:
+                raise ValueError("需要引用本实验的运行入口 Makefile 或 run.sh")
+            if stage in {"EXECUTED", "REVIEWED", "AUDITED", "VERIFIED", "ACCEPTED"} and not results:
                 raise ValueError("需要引用本题 results 下的证据")
+
             prior = signed_files.setdefault(slug, set())
-            if stage in ("EXECUTED", "VERIFIED") and not any(
+            if stage in {"EXECUTED", "AUDITED", "VERIFIED"} and not any(
                 p.suffix != ".md" and p not in prior for p in results
             ):
                 raise ValueError("需要本轮独立原始输出")
-            if stage in ("REVIEWED", "VERIFIED") and not any(
+            if stage in {"REVIEWED", "AUDITED", "VERIFIED"} and not any(
                 p.suffix == ".md" and p not in prior and "decision PASS" in p.read_text().splitlines()
                 for p in results
             ):
@@ -198,7 +257,7 @@ def main():
             for slug, stage in validate(directory / "plan.md").items():
                 print(f"{parent}/{directory.name}/{slug}\t{stage}")
                 counts[stage] += 1
-    print("合计", sum(counts.values()), " ".join(f"{s}={counts[s]}" for s in (*STEPS, "BLOCKED", "FAILED", "SUPERSEDED") if counts[s]))
+    print("合计", sum(counts.values()), " ".join(f"{s}={counts[s]}" for s in DISPLAY_ORDER if counts[s]))
 
 
 if __name__ == "__main__":

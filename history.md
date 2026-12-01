@@ -68,3 +68,26 @@
 | `git diff --check 0d2bed8..HEAD` | 通过。 |
 
 **下一阶段。** 优先用已有 MySQL 03 的固定查询研究选择性，补足本次谓词与命中率同时变化的边界。其他七组现有研究地图和优先问题，首题领取时补充目标版本、源码位置或工程案例，再申请资源。跨架构、其他小版本与生产负载仍待实证。
+
+## 2026-12-01 · 四角色协同精简与可执行提示词（Skills）落地
+
+### 独立审计发现的问题
+
+对仓库首轮多角色治理试运行（`MySQL 01`、`Redis 01` 及在途的 `MySQL 03`）开展独立审计后，识别出四项结构痛点：
+
+1. **缺少“用户确认选题”闭环**：原 `PROPOSED → DESIGNED` 在 AI 内部自动流转，未要求技术负责人在开题前向用户提供候选题目清单（如验证消息积压、队列类型还是死信重试）及客户端语言栈选项，偏离了辅助用户按需推进学习的初衷。
+2. **角色与分支切分过碎导致调度阻塞**：原 6 角色 7 状态将审核拆分为静态 `Reviewer` 与动态 `Verifier`，并为单题派生多条子分支与 worktree；在 `MySQL 03` 中因第四阶段跨会话交接连续超时而阻塞，同时根 `plan.md` 记录分钟级交接流水账引发跨分支合并冲突风险。
+3. **缺少独立可执行的角色提示词**：全仓仅有压缩的治理规则条文，未按角色拆分可按需加载的标准操作规程（SOP / Skills）。
+4. **防伪复杂度挤压学习可读性**：部分校验逻辑过于繁琐，需重新强调测试代码以直观展示技术机制、方便人类工程师阅读和改参体验为先。
+
+### 本次调整内容
+
+1. **收敛为“用户 + 四角色”五步模型**：
+   - 将角色精简为 **统筹者（`Coordinator`）**、**技术实验负责人（`Topic Owner`）**、**实验实施者（`Executor`）**、**独立审核员（`Auditor`，合并静态代码原理审查与干净环境独立复跑）**。
+   - 标准事件流转简化为 `PROPOSED → CONFIRMED（经用户确认选题与方案）→ EXECUTED → AUDITED → ACCEPTED`。
+2. **新增四套按需加载的可执行规程（`.agents/skills/`）**：
+   - 建立 [lab-coordinator](.agents/skills/lab-coordinator/SKILL.md)、[lab-topic-owner](.agents/skills/lab-topic-owner/SKILL.md)、[lab-executor](.agents/skills/lab-executor/SKILL.md)、[lab-auditor](.agents/skills/lab-auditor/SKILL.md)。其中 `lab-topic-owner` 强制要求在立项时向用户提交包含“候选题目清单、客户端语言栈、最小对照设计”的《立项确认单》，获用户明确确认后方可进入实施。
+3. **简化分支与根看板**：
+   - 确立“单实验单分支”串行交接（不再为单题内部拆分子分支与子 worktree），根 [plan.md](plan.md) 移除分钟级会话流水账，仅保留方向入口、活跃分支与重型资源状态。
+4. **升级校验器并保持历史完全兼容**：
+   - [scripts/lab.py](scripts/lab.py) 原生支持 `CONFIRMED`、`AUDITED` 与 `coordinator` 签署，强制校验 `AUDITED` 阶段同时具备独立复跑原始输出与通过报告及三方身份隔离，同时 100% 兼容已验收实验（`MySQL 01`、`Redis 01`）的存量七步记录与材料指纹。

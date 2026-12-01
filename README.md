@@ -52,22 +52,23 @@ scenarios/<场景名>/            跨多个方向的综合实验，如缓存一�
 
 ## 新增方向
 
-1. 由协调者在根目录登记：在方向索引中加一行，分配一段未占用的宿主机端口（每个方向 100 个），在[任务看板](plan.md)追加一行。
-2. 将[方向模板](templates/direction/README.md)复制为 `labs/<方向>/README.md`，复制[方向计划模板](templates/direction/plan.md)，并链接该方向的 `plan.md` 和 `interview.md`。协调者与方向负责人在分派任务时登记分支，合并时同步总看板。日常进度直接更新在方向目录。
+1. 用户选定某项技术后，主会话激活[技术实验负责人规程](.agents/skills/lab-topic-owner/SKILL.md)，参考[选题地图](governance/research.md)拆解 3～5 个候选实验，**与用户确认本次验证哪些题目、先后顺序及客户端技术栈**。
+2. 由[统筹者](.agents/skills/lab-coordinator/SKILL.md)在方向索引登记端口段（每个具体产品分配 100 个未占用端口），并在[任务看板](plan.md)追加入口。
+3. 将[方向模板](templates/direction/README.md)复制为 `labs/<方向>/README.md`，复制[方向计划模板](templates/direction/plan.md)，登记已确认的候选提案（`PROPOSED`），日常进度直接维护在方向目录。
 
 ## 新增实验
 
-1. 在方向的 `plan.md` 写下本次要回答的问题和验收条件。按两位序号建目录，例如 `labs/mysql/01-composite-index/`。
-2. 将[实验模板](templates/experiment/README.md)复制为实验目录的 README，补充环境配置、测试代码和统一入口命令。
-3. 先写预期，再运行基线组和对照组。把精简的关键输出存入 `results/`，在 README 中引用并解释差异。
-4. 将已实跑的版本和原始输出交独立技术审查，再由验证者从干净环境复跑。协调者逐项签收后，将证据链接到方向与面试索引。
+1. **选题确认（`CONFIRMED`）**：技术负责人按用户确认的范围与对照方案落盘 `design.md`（写明假设、固定/改变变量与预期判据），切出单题分支 `lab/<产品>-<序号>-<英文短名>`。
+2. **独立实施（`EXECUTED`）**：派发独立的[实验实施者](.agents/skills/lab-executor/SKILL.md)子会话，将[实验模板](templates/experiment/README.md)复制为实验 README，实现直观易读的测试代码与五步入口（`up / seed / run / reset / down`），真实运行基线组和对照组，将原始输出存入 `results/executor-XX/`。
+3. **独立审核（`AUDITED`）**：派发全新的[独立审核员](.agents/skills/lab-auditor/SKILL.md)子会话，动静合一审查代码控制变量与原理解析，并亲自从干净环境复跑留存 `results/auditor-XX/` 日志与 `results/audit-XX.md` 报告。
+4. **统筹验收（`ACCEPTED`）**：统筹者核验质量门禁与材料指纹，写入 `results/acceptance.md` 签收后合并回 `main`，同步方向与面试索引并向用户复盘关键结论。
 
 ## 治理入口
 
-- [角色与权限](governance/roles.md)及[专题知识地图](governance/research.md)明确谁规划、执行、审查、验证和验收。
-- [实验生命周期与质量门禁](governance/workflow.md)规定如何推进、退回及复核。
-- [基线审计](governance/audit.md)和[试点交付报告](history.md#治理升级交付)记录改造依据、实测结果和适用边界。
-- 八组专题共用同一套方向模板和校验命令。首次分派时由 Owner 登记一个问题，按 MySQL 01 的[验收记录](labs/mysql/01-composite-index/results/acceptance.md)准备独立证据。
+- [角色与权限矩阵](governance/roles.md)及四套可执行规程（[统筹者](.agents/skills/lab-coordinator/SKILL.md) · [技术负责人](.agents/skills/lab-topic-owner/SKILL.md) · [实施者](.agents/skills/lab-executor/SKILL.md) · [独立审核员](.agents/skills/lab-auditor/SKILL.md)）明确各阶段如何协同。
+- [专题知识地图与候选选题库](governance/research.md)提供各方向的选题启发参考。
+- [实验流转与验收门禁](governance/workflow.md)规定五步标准生命周期（`PROPOSED → CONFIRMED → EXECUTED → AUDITED → ACCEPTED`）及退回机制。
+- [基线审计](governance/audit.md)、[试点验收书](labs/mysql/01-composite-index/results/acceptance.md)与[演进记录](history.md)保留历次治理决策与实测依据。
 
 ## 新增综合场景
 

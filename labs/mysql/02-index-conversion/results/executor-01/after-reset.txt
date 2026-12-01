@@ -1,0 +1,256 @@
+$ make reset
+docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw -e "DROP DATABASE IF EXISTS lab_mysql_02; SELECT COUNT(*) AS remaining_schema FROM information_schema.schemata WHERE schema_name = 'lab_mysql_02'; SELECT @@server_uuid AS server_uuid;"
+remaining_schema
+0
+server_uuid
+23100b1e-ed74-11f1-9a70-d2fafc07c57c
+[exit 0]
+$ make seed
+docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --verbose < seed.sql
+--------------
+CREATE DATABASE IF NOT EXISTS lab_mysql_02
+--------------
+
+--------------
+DROP TABLE IF EXISTS orders
+--------------
+
+--------------
+CREATE TABLE orders (
+    id INT UNSIGNED NOT NULL PRIMARY KEY,
+    order_no VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    payload VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    KEY idx_order_no (order_no)
+) ENGINE=InnoDB
+--------------
+
+--------------
+INSERT INTO orders (id, order_no, payload)
+WITH digits(n) AS (
+    SELECT 0 UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL
+    SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL
+    SELECT 8 UNION ALL SELECT 9
+), ids(id) AS (
+    SELECT 1 + a.n + 10 * b.n + 100 * c.n + 1000 * d.n
+    FROM digits a CROSS JOIN digits b CROSS JOIN digits c CROSS JOIN digits d
+)
+SELECT id, CAST(id AS CHAR CHARACTER SET ascii), RPAD(CONCAT('order-', id), 96, 'x')
+FROM ids ORDER BY id
+--------------
+
+--------------
+ANALYZE TABLE orders
+--------------
+
+Table	Op	Msg_type	Msg_text
+lab_mysql_02.orders	analyze	status	OK
+[exit 0]
+$ make run
+docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw -vvv lab_mysql_02 < queries.sql
+--------------
+SELECT VERSION() AS mysql_version, @@version_compile_machine AS architecture,
+       @@server_uuid AS server_uuid, @@sql_mode AS sql_mode,
+       @@character_set_connection AS connection_character_set,
+       @@collation_connection AS connection_collation,
+       @@optimizer_switch AS optimizer_switch
+--------------
+
+*************************** 1. row ***************************
+           mysql_version: 8.4.13
+            architecture: aarch64
+             server_uuid: 23100b1e-ed74-11f1-9a70-d2fafc07c57c
+                sql_mode: ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+connection_character_set: latin1
+    connection_collation: latin1_swedish_ci
+        optimizer_switch: index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on
+1 row in set (0.00 sec)
+
+--------------
+SHOW CREATE TABLE orders
+--------------
+
+*************************** 1. row ***************************
+       Table: orders
+Create Table: CREATE TABLE `orders` (
+  `id` int unsigned NOT NULL,
+  `order_no` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `payload` varchar(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_order_no` (`order_no`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+1 row in set (0.00 sec)
+
+--------------
+SHOW INDEX FROM orders
+--------------
+
++--------+------------+--------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table  | Non_unique | Key_name     | Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++--------+------------+--------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| orders |          0 | PRIMARY      |            1 | id          | A         |       10051 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| orders |          1 | idx_order_no |            1 | order_no    | A         |       10000 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
++--------+------------+--------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+2 rows in set (0.00 sec)
+
+--------------
+SELECT COUNT(*) AS total, COUNT(DISTINCT order_no) AS distinct_order_numbers,
+       MIN(id) AS min_id, MAX(id) AS max_id,
+       SUM(HEX(order_no) <> HEX(CAST(id AS CHAR CHARACTER SET ascii))) AS noncanonical_order_numbers,
+       SUM(OCTET_LENGTH(payload)) AS payload_bytes
+FROM orders
+--------------
+
++-------+------------------------+--------+--------+----------------------------+---------------+
+| total | distinct_order_numbers | min_id | max_id | noncanonical_order_numbers | payload_bytes |
++-------+------------------------+--------+--------+----------------------------+---------------+
+| 10000 |                  10000 |      1 |  10000 |                          0 |        960000 |
++-------+------------------------+--------+--------+----------------------------+---------------+
+1 row in set (0.01 sec)
+
+--------------
+SELECT 'string_literal' AS comparison
+--------------
+
++----------------+
+| comparison     |
++----------------+
+| string_literal |
++----------------+
+1 row in set (0.00 sec)
+
+--------------
+EXPLAIN FORMAT=TRADITIONAL SELECT id, order_no FROM orders WHERE order_no = '4200'
+--------------
+
++----+-------------+--------+------------+------+---------------+--------------+---------+-------+------+----------+-------------+
+| id | select_type | table  | partitions | type | possible_keys | key          | key_len | ref   | rows | filtered | Extra       |
++----+-------------+--------+------------+------+---------------+--------------+---------+-------+------+----------+-------------+
+|  1 | SIMPLE      | orders | NULL       | ref  | idx_order_no  | idx_order_no | 18      | const |    1 |   100.00 | Using index |
++----+-------------+--------+------------+------+---------------+--------------+---------+-------+------+----------+-------------+
+1 row in set, 1 warning (0.00 sec)
+
+--------------
+SHOW WARNINGS
+--------------
+
++-------+------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Level | Code | Message                                                                                                                                                                                      |
++-------+------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Note  | 1003 | /* select#1 */ select `lab_mysql_02`.`orders`.`id` AS `id`,`lab_mysql_02`.`orders`.`order_no` AS `order_no` from `lab_mysql_02`.`orders` where (`lab_mysql_02`.`orders`.`order_no` = '4200') |
++-------+------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+--------------
+EXPLAIN ANALYZE FORMAT=TREE SELECT id, order_no FROM orders WHERE order_no = '4200'
+--------------
+
++--------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                    |
++--------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Covering index lookup on orders using idx_order_no (order_no='4200')  (cost=0.35 rows=1) (actual time=0.00463..0.00513 rows=1 loops=1)
+ |
++--------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+--------------
+SHOW WARNINGS
+--------------
+
+Empty set (0.00 sec)
+
+--------------
+SELECT id, order_no FROM orders WHERE order_no = '4200'
+--------------
+
++------+----------+
+| id   | order_no |
++------+----------+
+| 4200 | 4200     |
++------+----------+
+1 row in set (0.00 sec)
+
+--------------
+SHOW WARNINGS
+--------------
+
+Empty set (0.00 sec)
+
+--------------
+SELECT 'integer_literal' AS comparison
+--------------
+
++-----------------+
+| comparison      |
++-----------------+
+| integer_literal |
++-----------------+
+1 row in set (0.00 sec)
+
+--------------
+EXPLAIN FORMAT=TRADITIONAL SELECT id, order_no FROM orders WHERE order_no = 4200
+--------------
+
++----+-------------+--------+------------+-------+---------------+--------------+---------+------+-------+----------+--------------------------+
+| id | select_type | table  | partitions | type  | possible_keys | key          | key_len | ref  | rows  | filtered | Extra                    |
++----+-------------+--------+------------+-------+---------------+--------------+---------+------+-------+----------+--------------------------+
+|  1 | SIMPLE      | orders | NULL       | index | idx_order_no  | idx_order_no | 18      | NULL | 10051 |    10.00 | Using where; Using index |
++----+-------------+--------+------------+-------+---------------+--------------+---------+------+-------+----------+--------------------------+
+1 row in set, 3 warnings (0.00 sec)
+
+--------------
+SHOW WARNINGS
+--------------
+
++---------+------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Level   | Code | Message                                                                                                                                                                                    |
++---------+------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Warning | 1739 | Cannot use ref access on index 'idx_order_no' due to type or collation conversion on field 'order_no'                                                                                      |
+| Warning | 1739 | Cannot use range access on index 'idx_order_no' due to type or collation conversion on field 'order_no'                                                                                    |
+| Note    | 1003 | /* select#1 */ select `lab_mysql_02`.`orders`.`id` AS `id`,`lab_mysql_02`.`orders`.`order_no` AS `order_no` from `lab_mysql_02`.`orders` where (`lab_mysql_02`.`orders`.`order_no` = 4200) |
++---------+------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+3 rows in set (0.00 sec)
+
+--------------
+EXPLAIN ANALYZE FORMAT=TREE SELECT id, order_no FROM orders WHERE order_no = 4200
+--------------
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                              |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Filter: (orders.order_no = 4200)  (cost=1029 rows=1005) (actual time=0.317..0.815 rows=1 loops=1)
+    -> Covering index scan on orders using idx_order_no  (cost=1029 rows=10051) (actual time=0.0266..0.527 rows=10000 loops=1)
+ |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set, 2 warnings (0.00 sec)
+
+--------------
+SHOW WARNINGS
+--------------
+
++---------+------+---------------------------------------------------------------------------------------------------------+
+| Level   | Code | Message                                                                                                 |
++---------+------+---------------------------------------------------------------------------------------------------------+
+| Warning | 1739 | Cannot use ref access on index 'idx_order_no' due to type or collation conversion on field 'order_no'   |
+| Warning | 1739 | Cannot use range access on index 'idx_order_no' due to type or collation conversion on field 'order_no' |
++---------+------+---------------------------------------------------------------------------------------------------------+
+2 rows in set (0.00 sec)
+
+--------------
+SELECT id, order_no FROM orders WHERE order_no = 4200
+--------------
+
++------+----------+
+| id   | order_no |
++------+----------+
+| 4200 | 4200     |
++------+----------+
+1 row in set (0.00 sec)
+
+--------------
+SHOW WARNINGS
+--------------
+
+Empty set (0.00 sec)
+
+Bye
+[exit 0]

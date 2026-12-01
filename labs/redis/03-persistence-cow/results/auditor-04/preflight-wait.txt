@@ -1,0 +1,195 @@
+2026-12-01T16:35:07.295421+00:00
+postgres:18.7||Up 3 seconds
+postgres:18.7||Up 12 seconds
+postgres:18.7||Up 14 seconds
+postgres:18.7||Up 15 seconds
+postgres:18.7||Up 22 seconds
+postgres:18.7||Up 24 seconds
+postgres:18.7||Up 27 seconds
+postgres:18.7||Up 43 seconds
+postgres:18.7||Up 45 seconds
+postgres:18.7||Up 47 seconds
+testcontainers/ryuk:0.14.0||Up 47 seconds
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:35:10.371282+00:00
+postgres:18.7||Up 6 seconds
+postgres:18.7||Up 16 seconds
+postgres:18.7||Up 17 seconds
+postgres:18.7||Up 18 seconds
+postgres:18.7||Up 25 seconds
+postgres:18.7||Up 27 seconds
+postgres:18.7||Up 30 seconds
+postgres:18.7||Up 46 seconds
+postgres:18.7||Up 48 seconds
+postgres:18.7||Up 50 seconds
+testcontainers/ryuk:0.14.0||Up 50 seconds
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:35:13.430852+00:00
+postgres:18.7||Up 9 seconds
+postgres:18.7||Up 19 seconds
+postgres:18.7||Up 20 seconds
+postgres:18.7||Up 21 seconds
+postgres:18.7||Up 28 seconds
+postgres:18.7||Up 30 seconds
+postgres:18.7||Up 33 seconds
+postgres:18.7||Up 49 seconds
+postgres:18.7||Up 51 seconds
+postgres:18.7||Up 53 seconds
+testcontainers/ryuk:0.14.0||Up 53 seconds
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:35:16.510750+00:00
+postgres:18.7||Up Less than a second
+postgres:18.7||Up 12 seconds
+postgres:18.7||Up 22 seconds
+postgres:18.7||Up 23 seconds
+postgres:18.7||Up 24 seconds
+postgres:18.7||Up 31 seconds
+postgres:18.7||Up 33 seconds
+postgres:18.7||Up 36 seconds
+postgres:18.7||Up 52 seconds
+postgres:18.7||Up 54 seconds
+postgres:18.7||Up 56 seconds
+testcontainers/ryuk:0.14.0||Up 56 seconds
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:35:19.562275+00:00
+postgres:18.7||Up Less than a second
+postgres:18.7||Up 15 seconds
+postgres:18.7||Up 25 seconds
+postgres:18.7||Up 26 seconds
+postgres:18.7||Up 27 seconds
+postgres:18.7||Up 35 seconds
+postgres:18.7||Up 36 seconds
+postgres:18.7||Up 39 seconds
+postgres:18.7||Up 55 seconds
+postgres:18.7||Up 57 seconds
+postgres:18.7||Up 59 seconds
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:35:22.639982+00:00
+postgres:18.7||Up 2 seconds
+postgres:18.7||Up 3 seconds
+postgres:18.7||Up 18 seconds
+postgres:18.7||Up 28 seconds
+postgres:18.7||Up 29 seconds
+postgres:18.7||Up 30 seconds
+postgres:18.7||Up 38 seconds
+postgres:18.7||Up 39 seconds
+postgres:18.7||Up 42 seconds
+postgres:18.7||Up 58 seconds
+postgres:18.7||Up About a minute
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:35:25.716079+00:00
+postgres:18.7||Up 5 seconds
+postgres:18.7||Up 6 seconds
+postgres:18.7||Up 21 seconds
+postgres:18.7||Up 31 seconds
+postgres:18.7||Up 32 seconds
+postgres:18.7||Up 33 seconds
+postgres:18.7||Up 41 seconds
+postgres:18.7||Up 42 seconds
+postgres:18.7||Up 45 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:35:28.799328+00:00
+postgres:18.7||Up 8 seconds
+postgres:18.7||Up 9 seconds
+postgres:18.7||Up 24 seconds
+postgres:18.7||Up 34 seconds
+postgres:18.7||Up 35 seconds
+postgres:18.7||Up 36 seconds
+postgres:18.7||Up 44 seconds
+postgres:18.7||Up 45 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:35:31.876340+00:00
+postgres:18.7||Up 11 seconds
+postgres:18.7||Up 12 seconds
+postgres:18.7||Up 28 seconds
+postgres:18.7||Up 37 seconds
+postgres:18.7||Up 38 seconds
+postgres:18.7||Up 39 seconds
+postgres:18.7||Up 47 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:35:34.920569+00:00
+postgres:18.7||Up 14 seconds
+postgres:18.7||Up 15 seconds
+postgres:18.7||Up 31 seconds
+postgres:18.7||Up 40 seconds
+postgres:18.7||Up 41 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:35:37.971116+00:00
+postgres:18.7||Up 17 seconds
+postgres:18.7||Up 18 seconds
+postgres:18.7||Up 34 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:35:41.010062+00:00
+postgres:18.7||Up 20 seconds
+postgres:18.7||Up 21 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:35:44.061130+00:00
+postgres:18.7||Up 23 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:35:47.111344+00:00
+postgres:18.7||Up 27 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:35:50.166745+00:00
+postgres:18.7||Up 30 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:35:53.196789+00:00
+ps_exit=0 quiet_seconds=3.0
+2026-12-01T16:35:56.239618+00:00
+ps_exit=0 quiet_seconds=6.1
+2026-12-01T16:35:59.283301+00:00
+ps_exit=0 quiet_seconds=9.1
+2026-12-01T16:36:02.327531+00:00
+ps_exit=0 quiet_seconds=12.2
+2026-12-01T16:36:05.371463+00:00
+ps_exit=0 quiet_seconds=15.2
+2026-12-01T16:36:08.413601+00:00
+ps_exit=0 quiet_seconds=18.2
+2026-12-01T16:36:11.458655+00:00
+ps_exit=0 quiet_seconds=21.3
+2026-12-01T16:36:14.492873+00:00
+ps_exit=0 quiet_seconds=24.3
+2026-12-01T16:36:17.528981+00:00
+ps_exit=0 quiet_seconds=27.4
+2026-12-01T16:36:20.569657+00:00
+ps_exit=0 quiet_seconds=30.4
+2026-12-01T16:36:23.613198+00:00
+ps_exit=0 quiet_seconds=33.4
+2026-12-01T16:36:26.651331+00:00
+ps_exit=0 quiet_seconds=36.5
+2026-12-01T16:36:29.686120+00:00
+ps_exit=0 quiet_seconds=39.5
+2026-12-01T16:36:32.730072+00:00
+ps_exit=0 quiet_seconds=42.6
+2026-12-01T16:36:35.767088+00:00
+ps_exit=0 quiet_seconds=45.6
+2026-12-01T16:36:38.799951+00:00
+ps_exit=0 quiet_seconds=48.6
+2026-12-01T16:36:41.845975+00:00
+ps_exit=0 quiet_seconds=51.7
+2026-12-01T16:36:44.895363+00:00
+ps_exit=0 quiet_seconds=54.7
+2026-12-01T16:36:47.939427+00:00
+ps_exit=0 quiet_seconds=57.8
+2026-12-01T16:36:50.974013+00:00
+ps_exit=0 quiet_seconds=60.8

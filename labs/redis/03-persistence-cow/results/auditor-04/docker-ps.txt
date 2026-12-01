@@ -1,0 +1,576 @@
+2026-12-01T16:36:51.789870+00:00
+2026-12-01T16:36:53.806260+00:00
+lab-redis-aof-1|lab-redis|Up 1 second (healthy)
+lab-redis-rdb-1|lab-redis|Up 1 second (healthy)
+2026-12-01T16:36:55.833409+00:00
+lab-redis-client-run-ce37f477e794|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up 3 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 3 seconds (healthy)
+2026-12-01T16:36:57.872989+00:00
+lab-redis-client-run-4bf9f828e728|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up 5 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 5 seconds (healthy)
+2026-12-01T16:36:59.911393+00:00
+lab-redis-client-run-4bf9f828e728|lab-redis|Up 2 seconds
+lab-redis-aof-1|lab-redis|Up 7 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 7 seconds (healthy)
+2026-12-01T16:37:01.969960+00:00
+lab-redis-client-run-4bf9f828e728|lab-redis|Up 4 seconds
+lab-redis-aof-1|lab-redis|Up 9 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 9 seconds (healthy)
+2026-12-01T16:37:04.022230+00:00
+lab-redis-client-run-4bf9f828e728|lab-redis|Up 6 seconds
+lab-redis-aof-1|lab-redis|Up 11 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 11 seconds (healthy)
+2026-12-01T16:37:06.096685+00:00
+lab-redis-client-run-4bf9f828e728|lab-redis|Up 8 seconds
+lab-redis-aof-1|lab-redis|Up 14 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 14 seconds (healthy)
+2026-12-01T16:37:08.155440+00:00
+lab-redis-client-run-4bf9f828e728|lab-redis|Up 10 seconds
+lab-redis-aof-1|lab-redis|Up 16 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 16 seconds (healthy)
+2026-12-01T16:37:10.211694+00:00
+lab-redis-client-run-4bf9f828e728|lab-redis|Up 12 seconds
+lab-redis-aof-1|lab-redis|Up 18 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 18 seconds (healthy)
+2026-12-01T16:37:12.255898+00:00
+lab-redis-client-run-4bf9f828e728|lab-redis|Up 14 seconds
+lab-redis-aof-1|lab-redis|Up 20 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 20 seconds (healthy)
+2026-12-01T16:37:14.297662+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 1 second
+lab-redis-aof-1|lab-redis|Up 22 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 22 seconds (healthy)
+2026-12-01T16:37:16.360892+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 3 seconds
+lab-redis-aof-1|lab-redis|Up 24 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 24 seconds (healthy)
+2026-12-01T16:37:18.420183+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 5 seconds
+lab-redis-aof-1|lab-redis|Up 26 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 26 seconds (healthy)
+2026-12-01T16:37:20.476613+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 7 seconds
+lab-redis-aof-1|lab-redis|Up 28 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 28 seconds (healthy)
+2026-12-01T16:37:22.535212+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 9 seconds
+lab-redis-aof-1|lab-redis|Up 30 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 30 seconds (healthy)
+2026-12-01T16:37:24.581757+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 11 seconds
+lab-redis-aof-1|lab-redis|Up 32 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 32 seconds (healthy)
+2026-12-01T16:37:26.624466+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 13 seconds
+lab-redis-aof-1|lab-redis|Up 34 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 34 seconds (healthy)
+2026-12-01T16:37:28.680466+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 15 seconds
+lab-redis-aof-1|lab-redis|Up 36 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 36 seconds (healthy)
+2026-12-01T16:37:30.736004+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 17 seconds
+lab-redis-aof-1|lab-redis|Up 38 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 38 seconds (healthy)
+2026-12-01T16:37:32.795411+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 19 seconds
+lab-redis-aof-1|lab-redis|Up 40 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 40 seconds (healthy)
+2026-12-01T16:37:34.848452+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 21 seconds
+lab-redis-aof-1|lab-redis|Up 42 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 42 seconds (healthy)
+2026-12-01T16:37:36.906355+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 23 seconds
+lab-redis-aof-1|lab-redis|Up 44 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 44 seconds (healthy)
+2026-12-01T16:37:38.958503+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 25 seconds
+lab-redis-aof-1|lab-redis|Up 46 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 46 seconds (healthy)
+2026-12-01T16:37:41.016263+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 27 seconds
+lab-redis-aof-1|lab-redis|Up 48 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 48 seconds (healthy)
+2026-12-01T16:37:43.069505+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 29 seconds
+lab-redis-aof-1|lab-redis|Up 50 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 50 seconds (healthy)
+2026-12-01T16:37:45.124792+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 31 seconds
+lab-redis-aof-1|lab-redis|Up 53 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 53 seconds (healthy)
+2026-12-01T16:37:47.178825+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 33 seconds
+lab-redis-aof-1|lab-redis|Up 55 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 55 seconds (healthy)
+2026-12-01T16:37:49.255490+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 36 seconds
+lab-redis-aof-1|lab-redis|Up 57 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 57 seconds (healthy)
+2026-12-01T16:37:51.309585+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 38 seconds
+lab-redis-aof-1|lab-redis|Up 59 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 59 seconds (healthy)
+2026-12-01T16:37:53.365280+00:00
+epic_torvalds||Up Less than a second
+testcontainers-ryuk-d4b54cbc-ae21-4b51-9fad-6d4406c94271||Up Less than a second
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 40 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:37:55.405860+00:00
+romantic_tu||Up Less than a second
+epic_torvalds||Up 2 seconds
+testcontainers-ryuk-d4b54cbc-ae21-4b51-9fad-6d4406c94271||Up 2 seconds
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 42 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:37:57.451527+00:00
+romantic_tu||Up 2 seconds
+epic_torvalds||Up 4 seconds
+testcontainers-ryuk-d4b54cbc-ae21-4b51-9fad-6d4406c94271||Up 4 seconds
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 44 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:37:59.528672+00:00
+romantic_tu||Up 4 seconds
+testcontainers-ryuk-d4b54cbc-ae21-4b51-9fad-6d4406c94271||Up 6 seconds
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 46 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:38:01.586381+00:00
+romantic_tu||Up 6 seconds
+testcontainers-ryuk-d4b54cbc-ae21-4b51-9fad-6d4406c94271||Up 8 seconds
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 48 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:38:03.643456+00:00
+romantic_tu||Up 8 seconds
+testcontainers-ryuk-d4b54cbc-ae21-4b51-9fad-6d4406c94271||Up 10 seconds
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 50 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:38:05.694539+00:00
+romantic_tu||Up 10 seconds
+testcontainers-ryuk-d4b54cbc-ae21-4b51-9fad-6d4406c94271||Up 12 seconds
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 52 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:38:07.740366+00:00
+romantic_tu||Up 12 seconds
+testcontainers-ryuk-d4b54cbc-ae21-4b51-9fad-6d4406c94271||Up 14 seconds
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 54 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:38:09.806400+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 56 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:38:11.866751+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up 58 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:38:13.929484+00:00
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:38:15.987398+00:00
+quizzical_hellman||Up 1 second
+testcontainers-ryuk-29cc01b1-9eeb-490e-a77d-aa17e5efe9fe||Up 1 second
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:38:18.044061+00:00
+quizzical_hellman||Up 3 seconds
+testcontainers-ryuk-29cc01b1-9eeb-490e-a77d-aa17e5efe9fe||Up 3 seconds
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:38:20.107657+00:00
+testcontainers-ryuk-29cc01b1-9eeb-490e-a77d-aa17e5efe9fe||Up 5 seconds
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:38:22.166434+00:00
+testcontainers-ryuk-29cc01b1-9eeb-490e-a77d-aa17e5efe9fe||Up 7 seconds
+lab-redis-client-run-ad4ab61bc487|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:38:24.220685+00:00
+lab-redis-client-run-1e615e67ee78|lab-redis|Up Less than a second
+elated_ardinghelli||Up 1 second
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 2 seconds
+testcontainers-ryuk-29cc01b1-9eeb-490e-a77d-aa17e5efe9fe||Up 9 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:38:26.274940+00:00
+goofy_babbage||Up 1 second
+elated_ardinghelli||Up 3 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 4 seconds
+testcontainers-ryuk-29cc01b1-9eeb-490e-a77d-aa17e5efe9fe||Up 11 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:38:28.310821+00:00
+lab-redis-client-run-8436570961d0|lab-redis|Up Less than a second
+upbeat_buck||Up Less than a second
+goofy_babbage||Up 3 seconds
+elated_ardinghelli||Up 5 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 6 seconds
+testcontainers-ryuk-29cc01b1-9eeb-490e-a77d-aa17e5efe9fe||Up 13 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 1 second (healthy)
+2026-12-01T16:38:30.362386+00:00
+lab-redis-client-run-8436570961d0|lab-redis|Up 2 seconds
+upbeat_buck||Up 3 seconds
+goofy_babbage||Up 5 seconds
+elated_ardinghelli||Up 7 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 8 seconds
+testcontainers-ryuk-29cc01b1-9eeb-490e-a77d-aa17e5efe9fe||Up 16 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 3 seconds (healthy)
+2026-12-01T16:38:32.401521+00:00
+lab-redis-client-run-8436570961d0|lab-redis|Up 4 seconds
+upbeat_buck||Up 5 seconds
+goofy_babbage||Up 7 seconds
+elated_ardinghelli||Up 9 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 10 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 5 seconds (healthy)
+2026-12-01T16:38:34.462256+00:00
+lab-redis-client-run-8436570961d0|lab-redis|Up 6 seconds
+upbeat_buck||Up 7 seconds
+goofy_babbage||Up 9 seconds
+elated_ardinghelli||Up 11 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 12 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 7 seconds (healthy)
+2026-12-01T16:38:36.516449+00:00
+lab-redis-client-run-8436570961d0|lab-redis|Up 8 seconds
+upbeat_buck||Up 9 seconds
+goofy_babbage||Up 11 seconds
+elated_ardinghelli||Up 14 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 14 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 9 seconds (healthy)
+2026-12-01T16:38:38.564521+00:00
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 1 second (health: starting)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 1 second (health: starting)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 1 second (health: starting)
+lab-redis-client-run-8436570961d0|lab-redis|Up 10 seconds
+upbeat_buck||Up 11 seconds
+goofy_babbage||Up 13 seconds
+elated_ardinghelli||Up 16 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 16 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 12 seconds (healthy)
+2026-12-01T16:38:40.654526+00:00
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 3 seconds (health: starting)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 3 seconds (health: starting)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 3 seconds (health: starting)
+lab-redis-client-run-8436570961d0|lab-redis|Up 12 seconds
+upbeat_buck||Up 13 seconds
+goofy_babbage||Up 15 seconds
+elated_ardinghelli||Up 18 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 18 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 14 seconds (healthy)
+2026-12-01T16:38:42.702523+00:00
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 5 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 5 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 5 seconds (health: starting)
+lab-redis-client-run-8436570961d0|lab-redis|Up 15 seconds
+upbeat_buck||Up 15 seconds
+goofy_babbage||Up 17 seconds
+elated_ardinghelli||Up 20 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 20 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 16 seconds (healthy)
+2026-12-01T16:38:44.793932+00:00
+compassionate_shirley||Up 1 second
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 2 seconds (health: starting)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 2 seconds (health: starting)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 7 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 7 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 7 seconds (health: starting)
+lab-redis-client-run-8436570961d0|lab-redis|Up 17 seconds
+upbeat_buck||Up 17 seconds
+goofy_babbage||Up 19 seconds
+elated_ardinghelli||Up 22 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 22 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 18 seconds (healthy)
+2026-12-01T16:38:46.879426+00:00
+compassionate_shirley||Up 3 seconds
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 4 seconds (health: starting)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 4 seconds (health: starting)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 9 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 9 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 9 seconds (health: starting)
+upbeat_buck||Up 19 seconds
+goofy_babbage||Up 22 seconds
+elated_ardinghelli||Up 24 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 24 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 20 seconds (healthy)
+2026-12-01T16:38:48.973580+00:00
+dreamy_hugle||Up Less than a second
+lab-redis-client-run-5ee5dd45bd74|lab-redis|Up 1 second
+agitated_buck||Up 1 second
+compassionate_shirley||Up 5 seconds
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 6 seconds (health: starting)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 6 seconds (healthy)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 11 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 11 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 11 seconds (healthy)
+upbeat_buck||Up 21 seconds
+goofy_babbage||Up 24 seconds
+elated_ardinghelli||Up 26 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 26 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 22 seconds (healthy)
+2026-12-01T16:38:51.063788+00:00
+dreamy_hugle||Up 2 seconds
+lab-redis-client-run-5ee5dd45bd74|lab-redis|Up 3 seconds
+agitated_buck||Up 3 seconds
+compassionate_shirley||Up 7 seconds
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 8 seconds (health: starting)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 8 seconds (healthy)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 14 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 14 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 14 seconds (healthy)
+upbeat_buck||Up 23 seconds
+goofy_babbage||Up 26 seconds
+elated_ardinghelli||Up 28 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 28 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 24 seconds (healthy)
+2026-12-01T16:38:53.155420+00:00
+dreamy_hugle||Up 4 seconds
+lab-redis-client-run-5ee5dd45bd74|lab-redis|Up 5 seconds
+agitated_buck||Up 5 seconds
+compassionate_shirley||Up 9 seconds
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 10 seconds (healthy)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 10 seconds (healthy)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 16 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 16 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 16 seconds (healthy)
+upbeat_buck||Up 25 seconds
+goofy_babbage||Up 28 seconds
+elated_ardinghelli||Up 30 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 31 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 26 seconds (healthy)
+2026-12-01T16:38:55.212723+00:00
+dreamy_hugle||Up 6 seconds
+lab-redis-client-run-5ee5dd45bd74|lab-redis|Up 7 seconds
+agitated_buck||Up 7 seconds
+compassionate_shirley||Up 11 seconds
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 12 seconds (healthy)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 12 seconds (healthy)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 18 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 18 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 18 seconds (healthy)
+upbeat_buck||Up 27 seconds
+goofy_babbage||Up 30 seconds
+elated_ardinghelli||Up 32 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 33 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 28 seconds (healthy)
+2026-12-01T16:38:57.281253+00:00
+intelligent_hoover||Up Less than a second
+dreamy_hugle||Up 8 seconds
+lab-redis-client-run-5ee5dd45bd74|lab-redis|Up 9 seconds
+agitated_buck||Up 10 seconds
+compassionate_shirley||Up 13 seconds
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 14 seconds (healthy)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 14 seconds (healthy)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 20 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 20 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 20 seconds (healthy)
+upbeat_buck||Up 29 seconds
+goofy_babbage||Up 32 seconds
+elated_ardinghelli||Up 34 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 35 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 30 seconds (healthy)
+2026-12-01T16:38:59.353503+00:00
+laughing_noether||Up Less than a second
+ecstatic_jennings||Up 1 second
+intelligent_hoover||Up 2 seconds
+dreamy_hugle||Up 10 seconds
+lab-redis-client-run-5ee5dd45bd74|lab-redis|Up 11 seconds
+agitated_buck||Up 12 seconds
+compassionate_shirley||Up 15 seconds
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 16 seconds (healthy)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 16 seconds (healthy)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 22 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 22 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 22 seconds (healthy)
+upbeat_buck||Up 32 seconds
+goofy_babbage||Up 34 seconds
+elated_ardinghelli||Up 36 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 37 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 32 seconds (healthy)
+2026-12-01T16:39:01.445596+00:00
+friendly_black||Up 1 second
+laughing_noether||Up 2 seconds
+ecstatic_jennings||Up 3 seconds
+intelligent_hoover||Up 5 seconds
+dreamy_hugle||Up 12 seconds
+lab-redis-client-run-5ee5dd45bd74|lab-redis|Up 14 seconds
+agitated_buck||Up 14 seconds
+compassionate_shirley||Up 18 seconds
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 18 seconds (healthy)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 18 seconds (healthy)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 24 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 24 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 24 seconds (healthy)
+upbeat_buck||Up 34 seconds
+goofy_babbage||Up 36 seconds
+elated_ardinghelli||Up 38 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 39 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 34 seconds (healthy)
+2026-12-01T16:39:03.522740+00:00
+friendly_black||Up 3 seconds
+laughing_noether||Up 4 seconds
+ecstatic_jennings||Up 5 seconds
+intelligent_hoover||Up 7 seconds
+dreamy_hugle||Up 14 seconds
+lab-redis-client-run-5ee5dd45bd74|lab-redis|Up 16 seconds
+agitated_buck||Up 16 seconds
+compassionate_shirley||Up 20 seconds
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 20 seconds (healthy)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 20 seconds (healthy)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 26 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 26 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 26 seconds (healthy)
+upbeat_buck||Up 36 seconds
+goofy_babbage||Up 38 seconds
+elated_ardinghelli||Up 41 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 41 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 36 seconds (healthy)
+2026-12-01T16:39:05.631900+00:00
+friendly_black||Up 5 seconds
+laughing_noether||Up 6 seconds
+ecstatic_jennings||Up 7 seconds
+intelligent_hoover||Up 9 seconds
+dreamy_hugle||Up 16 seconds
+lab-redis-client-run-5ee5dd45bd74|lab-redis|Up 18 seconds
+agitated_buck||Up 18 seconds
+compassionate_shirley||Up 22 seconds
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 22 seconds (healthy)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 22 seconds (healthy)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 28 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 28 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 28 seconds (healthy)
+upbeat_buck||Up 38 seconds
+goofy_babbage||Up 40 seconds
+elated_ardinghelli||Up 43 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 43 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 39 seconds (healthy)
+2026-12-01T16:39:07.713742+00:00
+friendly_black||Up 7 seconds
+laughing_noether||Up 8 seconds
+ecstatic_jennings||Up 9 seconds
+intelligent_hoover||Up 11 seconds
+dreamy_hugle||Up 18 seconds
+lab-redis-client-run-5ee5dd45bd74|lab-redis|Up 20 seconds
+agitated_buck||Up 20 seconds
+compassionate_shirley||Up 24 seconds
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 24 seconds (healthy)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 25 seconds (healthy)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 30 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 30 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 30 seconds (healthy)
+upbeat_buck||Up 40 seconds
+goofy_babbage||Up 42 seconds
+elated_ardinghelli||Up 45 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 45 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 41 seconds (healthy)
+2026-12-01T16:39:09.797417+00:00
+clever_moore||Up Less than a second
+laughing_noether||Up 10 seconds
+ecstatic_jennings||Up 11 seconds
+intelligent_hoover||Up 13 seconds
+dreamy_hugle||Up 20 seconds
+lab-redis-client-run-5ee5dd45bd74|lab-redis|Up 22 seconds
+agitated_buck||Up 22 seconds
+compassionate_shirley||Up 26 seconds
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 27 seconds (healthy)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 27 seconds (healthy)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 32 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 32 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 32 seconds (healthy)
+upbeat_buck||Up 42 seconds
+goofy_babbage||Up 44 seconds
+elated_ardinghelli||Up 47 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 47 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 43 seconds (healthy)
+2026-12-01T16:39:11.872127+00:00
+clever_moore||Up 2 seconds
+laughing_noether||Up 12 seconds
+ecstatic_jennings||Up 14 seconds
+intelligent_hoover||Up 15 seconds
+dreamy_hugle||Up 22 seconds
+lab-redis-client-run-5ee5dd45bd74|lab-redis|Up 24 seconds
+agitated_buck||Up 24 seconds
+compassionate_shirley||Up 28 seconds
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 29 seconds (healthy)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 29 seconds (healthy)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 34 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 34 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 34 seconds (healthy)
+upbeat_buck||Up 44 seconds
+goofy_babbage||Up 47 seconds
+elated_ardinghelli||Up 49 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 49 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 45 seconds (healthy)
+2026-12-01T16:39:13.949003+00:00
+clever_moore||Up 4 seconds
+laughing_noether||Up 14 seconds
+ecstatic_jennings||Up 16 seconds
+intelligent_hoover||Up 17 seconds
+dreamy_hugle||Up 25 seconds
+lab-redis-client-run-5ee5dd45bd74|lab-redis|Up 26 seconds
+agitated_buck||Up 26 seconds
+compassionate_shirley||Up 30 seconds
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 31 seconds (healthy)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 31 seconds (healthy)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 36 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 36 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 36 seconds (healthy)
+upbeat_buck||Up 46 seconds
+goofy_babbage||Up 49 seconds
+elated_ardinghelli||Up 51 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 51 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 47 seconds (healthy)
+2026-12-01T16:39:16.014507+00:00
+clever_moore||Up 6 seconds
+laughing_noether||Up 16 seconds
+ecstatic_jennings||Up 18 seconds
+intelligent_hoover||Up 19 seconds
+dreamy_hugle||Up 27 seconds
+lab-redis-client-run-5ee5dd45bd74|lab-redis|Up 28 seconds
+agitated_buck||Up 28 seconds
+compassionate_shirley||Up 32 seconds
+aibi-e2e-review81-frontend-1|aibi-e2e-review81|Up 33 seconds (healthy)
+aibi-e2e-review81-backend-1|aibi-e2e-review81|Up 33 seconds (healthy)
+aibi-e2e-review81-metadb-1|aibi-e2e-review81|Up 38 seconds (healthy)
+aibi-e2e-review81-sample-pg-1|aibi-e2e-review81|Up 38 seconds (healthy)
+aibi-e2e-review81-sample-mysql-1|aibi-e2e-review81|Up 38 seconds (healthy)
+upbeat_buck||Up 48 seconds
+goofy_babbage||Up 51 seconds
+elated_ardinghelli||Up 53 seconds
+testcontainers-ryuk-69634b12-4f9d-4fe4-9fa0-14a686adf25a||Up 53 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 49 seconds (healthy)

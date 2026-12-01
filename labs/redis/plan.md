@@ -40,4 +40,4 @@
 
 Redis 02 第一批的复位轮有 MySQL 容器重叠，第二批只归档首轮。两批历史证据均保留。正式结果采用第三批和独立审核批次，项目及端口已释放。
 
-Redis 03 已释放两端口、Compose 资源与本批数据目录。前三批只作排查留档，正式结果由第四批提供。独立审核开跑前需检查同机采样窗口。[第四批清理](03-persistence-cow/results/executor-04/cleanup.txt)
+Redis 03 的正式作者结果保留为 `EXECUTED`。四次独立审核尝试已归档，包含外部 Docker 任务重叠和一次 3,920/4,000 的窗内写入，低于预注册的 99% 门槛。审核资源、两端口和专用数据目录均已释放。继续审核需约七分钟无其他 Docker 测试干扰的窗口，再从空实例跑首轮与复位。 [作者核验](03-persistence-cow/results/executor-04/verification.txt) · [窗内漏发](03-persistence-cow/results/auditor-02/diagnosis.md) · [最近一次重叠和清理](03-persistence-cow/results/auditor-04/diagnosis.md)

@@ -10,6 +10,7 @@
 - Redis 02 已确认用 Python 与模拟回源比较 LRU 和 LFU。三种访问模式、固定资源预算、有效性判据与复跑口径见[预注册设计](02-eviction-policy/design.md)。
 - Redis 02 已验收。完整作者补跑和独立复跑共 12 组策略配对、24 个实验臂，全部有效。[验收](02-eviction-policy/results/acceptance.md)
 - Redis 03 已确认以 Python 验证 Fork 数据规模、COW 写入范围和 RDB/AOF 重启恢复。[预注册设计](03-persistence-cow/design.md)
+- Redis 03 第四批完整完成空实例首跑和复位重跑，确认无其他项目容器启动。两轮共 24 次自然 Fork、8 个 COW 臂和 4 次恢复断言通过，待独立复跑审核。[实验结果](03-persistence-cow/README.md#真实运行结果)
 - 热键分片倾斜、TTL 和故障切换保留为后续候选。
 
 ## 实验事件
@@ -32,8 +33,11 @@
 03-persistence-cow | PROPOSED | owner | redis-03-owner | README.md
 03-persistence-cow | CONFIRMED | owner | redis-03-owner | 03-persistence-cow/design.md
 03-persistence-cow | FAILED | executor | redis-03-executor | 03-persistence-cow/results/executor-01/diagnosis.md,03-persistence-cow/results/executor-01/fresh.txt,03-persistence-cow/results/executor-01/environment.txt,03-persistence-cow/results/executor-01/cleanup.txt
+03-persistence-cow | EXECUTED | executor | redis-03-executor | 03-persistence-cow/run.sh,03-persistence-cow/bench.py,03-persistence-cow/compose.yaml,03-persistence-cow/sample-memory.sh,03-persistence-cow/README.md,03-persistence-cow/results/executor-04/environment.txt,03-persistence-cow/results/executor-04/fresh.txt,03-persistence-cow/results/executor-04/after-reset.txt,03-persistence-cow/results/executor-04/verification.txt,03-persistence-cow/results/executor-04/redis-server.txt,03-persistence-cow/results/executor-04/docker-events.txt,03-persistence-cow/results/executor-04/docker-ps.txt,03-persistence-cow/results/executor-04/docker-event-replay.txt,03-persistence-cow/results/executor-04/cleanup.txt
 ```
 
 ## 待协调
 
 Redis 02 第一批的复位轮有 MySQL 容器重叠，第二批只归档首轮。两批历史证据均保留。正式结果采用第三批和独立审核批次，项目及端口已释放。
+
+Redis 03 已释放两端口、Compose 资源与本批数据目录。前三批只作排查留档，正式结果由第四批提供。独立审核开跑前需检查同机采样窗口。[第四批清理](03-persistence-cow/results/executor-04/cleanup.txt)

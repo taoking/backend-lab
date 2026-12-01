@@ -1,0 +1,117 @@
+operator=redis-02-auditor
+
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-01T08:13:44Z
+exit=0
+
+$ git rev-parse HEAD
+84a90be508acb591d6ab0d799d316a9ef98663db
+exit=0
+
+$ shasum -a 256 bench.py run.sh compose.yaml
+ed430ea551a829bf946ecb83fbc7324ed79001df3ec637e2677da42692a92394  bench.py
+80f39d4194ffc9e4005a671a3f1b07a8c42b5a8d9bd42d04267d017bf2cab593  run.sh
+cf63445b3c83e0a34c8ef923171cf2082c8b8e0890faf9a1f4508efcc669d9b5  compose.yaml
+exit=0
+
+$ docker version --format client={{.Client.Version}} server={{.Server.Version}}
+client=29.4.2 server=29.4.2
+exit=0
+
+$ docker compose version
+Docker Compose version v5.1.3
+exit=0
+
+$ docker info --format architecture={{.Architecture}} os={{.OSType}} cpus={{.NCPU}} memory_bytes={{.MemTotal}}
+architecture=aarch64 os=linux cpus=10 memory_bytes=8321712128
+exit=0
+
+$ docker compose -p lab-redis config
+name: lab-redis
+services:
+  client:
+    cpus: 2
+    entrypoint:
+      - python3
+      - -u
+      - /lab/bench.py
+    image: python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0
+    labels:
+      org.backend-lab.experiment: redis-02-eviction-policy
+    mem_limit: "268435456"
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: /Users/tao/workspace/backend-lab-redis-01/labs/redis/02-eviction-policy
+        target: /lab
+        read_only: true
+        bind: {}
+    working_dir: /lab
+  redis:
+    cpus: 1
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - "0"
+      - --io-threads
+      - "1"
+      - --latency-tracking
+      - "yes"
+      - --slowlog-log-slower-than
+      - "-1"
+      - --protected-mode
+      - "no"
+      - --dir
+      - /data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - test "$$(redis-cli -h 127.0.0.1 --raw PING)" = PONG
+      timeout: 2s
+      interval: 1h0m0s
+      retries: 12
+      start_period: 30s
+      start_interval: 1s
+    image: redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+    labels:
+      org.backend-lab.experiment: redis-02-eviction-policy
+    mem_limit: "268435456"
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 6379
+        published: "13479"
+        protocol: tcp
+    tmpfs:
+      - /data
+networks:
+  default:
+    name: lab-redis_default
+    labels:
+      org.backend-lab.experiment: redis-02-eviction-policy
+exit=0
+
+$ docker ps --format {{.Names}} {{.Status}}
+output=
+
+$ docker compose -p lab-redis ps -a --format json
+output=
+
+$ docker ps -a --filter label=com.docker.compose.project=lab-redis --format {{.Names}}
+output=
+
+$ docker network ls --filter label=com.docker.compose.project=lab-redis --format {{.Name}}
+output=
+
+$ docker volume ls --filter label=com.docker.compose.project=lab-redis --format {{.Name}}
+output=
+
+$ lsof -nP -iTCP:13479 -sTCP:LISTEN
+exit=1

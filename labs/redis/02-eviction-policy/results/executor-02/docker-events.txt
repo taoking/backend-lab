@@ -1,0 +1,12 @@
+monitor_start_utc=2026-12-01T09:49:11Z
+watch=docker events --filter type=container --filter event=start --filter event=die
+1796118553137295091|start|lab-redis|lab-redis-redis-1
+1796118554889416841|start|lab-redis|lab-redis-client-run-6794719ea959
+1796118555274773092|die|lab-redis|lab-redis-client-run-6794719ea959
+1796118555584200133|start|lab-redis|lab-redis-client-run-b363a5ef8dc0
+1796118555891367217|die|lab-redis|lab-redis-client-run-b363a5ef8dc0
+1796118556143951300|start|lab-redis|lab-redis-client-run-3057e500668d
+1796118556543893925|die|lab-redis|lab-redis-client-run-3057e500668d
+1796118556801044717|start|lab-redis|lab-redis-client-run-f2790e1c8b89
+1796118717466164166|die|lab-redis|lab-redis-client-run-f2790e1c8b89
+1796118717897872375|die|lab-redis|lab-redis-redis-1

@@ -1,0 +1,24 @@
+operator=redis-02-executor
+launch_utc=2026-12-01T09:53:14Z
+baseline_commit=e6fc288
+e201f684a6c3e43083bc93ce6cd6c5a4d42a1271f1ba65f52cbc11dc24086191  design.md
+ed430ea551a829bf946ecb83fbc7324ed79001df3ec637e2677da42692a92394  bench.py
+80f39d4194ffc9e4005a671a3f1b07a8c42b5a8d9bd42d04267d017bf2cab593  run.sh
+cf63445b3c83e0a34c8ef923171cf2082c8b8e0890faf9a1f4508efcc669d9b5  compose.yaml
+Docker 29.4.2 linux/arm64
+Docker Compose version v5.1.3
+redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0
+
+$ docker compose ps -a --format json [lab-redis]
+
+
+$ docker network/volume ls [lab-redis]
+
+
+
+$ docker ps [all projects]
+
+
+$ lsof -nP -iTCP:13479 -sTCP:LISTEN
+lsof_exit=1

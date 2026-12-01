@@ -1,0 +1,28 @@
+cleanup_begin_utc=2026-12-01T09:51:57Z
+$ ./run.sh down
+ Container lab-redis-redis-1 Stopping
+ Container lab-redis-redis-1 Stopped
+ Container lab-redis-redis-1 Removing
+ Container lab-redis-redis-1 Removed
+ Network lab-redis_default Removing
+ Network lab-redis_default Removed
+down_exit=0
+
+$ docker compose ps -a --format json
+
+
+$ docker ps -a [lab-redis]
+
+
+$ docker network ls [lab-redis]
+
+
+$ docker volume ls [lab-redis]
+
+
+$ lsof -nP -iTCP:13479 -sTCP:LISTEN
+lsof_exit=1
+
+$ docker ps [all projects]
+cleanup_end_utc=2026-12-01T09:51:58Z
+cleanup_exit=0

@@ -1,21 +1,22 @@
 # MySQL 任务计划
 
-本轮任务与判据对应 [01 复合索引与执行计划](01-composite-index/README.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
+本轮已验收 [03 选择性与索引选择](03-selectivity/README.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
 
-## 实施与验收
+## 03 设计与验收
 
-- 在 `_env/` 固定 MySQL 镜像版本，配置就绪检查，使用项目名 `lab-mysql` 和本方向登记的端口段。
-- 为实验使用独立数据库和可重复生成的数据，记录索引定义、数据量和分布。提供实验目录内的 `make up/seed/run/reset/down` 五个目标，复位范围限于本实验的数据库。
-- 对照一：固定数据和返回列，仅改变查询条件，分别测试复合索引的首列、非首列和两列。
-- 对照二：固定查询条件，仅改变返回列，对照覆盖投影与需要读取索引外列的投影。
-- 在 `results/` 保存代表性 SQL 与完整文本执行计划。比较访问路径、估算与实际行数，区分扫描节点和过滤节点。解释观察到的差异。
-- 在新环境、保留容器但复位实验数据的环境各跑一次，核对初始行数和查询结果，验证清理。更新实验状态，给面试要点附证据并同步方向索引。
+- 固定 SQL、投影、索引定义、总行数和采样流程，观察优化器能否随命中比例改变访问路径。[01 的已验收基线](01-composite-index/results/acceptance.md)
+- 八档各 100,000 行，逐档核对实际命中行及投影指纹，保留统计和完整计划。[预注册设计](03-selectivity/design.md)
+- MySQL Owner `mysql-owner-session` 在 `3f5bd52` 冻结设计。独立执行者 `mysql-03-executor-session` 从此基线在 `lab/mysql-03-selectivity-executor` 实现了[五个入口](03-selectivity/README.md#预期与命令)。
+- 作者和独立审核员各完成空实例首跑及同实例复位重跑，四轮八档均为非覆盖索引查找。99.9% 档全表扫描预期落空，双方各采集了优化器跟踪。[实测与诊断](03-selectivity/README.md#实测记录) · [独立审核](03-selectivity/results/audit-01.md)
+- 统筹者核对十一项门禁、证据指纹和资源释放，签收为 `ACCEPTED`。[验收书](03-selectivity/results/acceptance.md)
 
-下一步由 Owner 在既有 03 选题中设计固定查询、仅改变命中比例的对照，以分离 01 中谓词与选择性同时变化的影响。排期由 Director 决定。
+## 已验收基线
+
+- [01 复合索引与执行计划](01-composite-index/README.md) 已完成作者采样、独立技术审查与隔离复跑。首列、次列、覆盖与回表对照及其适用范围见[验收书](01-composite-index/results/acceptance.md)。
 
 ## 待协调
 
-暂无。需要修改公共文件或调整端口时在此记录。
+暂无。MySQL 03 已归还方向写权及 `lab-mysql`、`127.0.0.1:13306` 的窗口。
 
 ## 实验事件
 
@@ -33,4 +34,10 @@
 01-composite-index | REVIEWED | reviewer | review-session | 01-composite-index/results/review-01.md
 01-composite-index | VERIFIED | verifier | verify-session | 01-composite-index/results/verifier-01/verification.md,01-composite-index/results/verifier-01/replay.txt
 01-composite-index | ACCEPTED | director | coordinator | 01-composite-index/results/acceptance.md
+03-selectivity | DESIGNED | owner | mysql-owner-session | 03-selectivity/design.md
+03-selectivity | IMPLEMENTED | executor | mysql-03-executor-session | 03-selectivity/Makefile,03-selectivity/seed.sql,03-selectivity/sample.py,03-selectivity/README.md
+03-selectivity | EXECUTED | executor | mysql-03-executor-session | 03-selectivity/results/executor-01/environment.txt,03-selectivity/results/executor-01/fresh.txt,03-selectivity/results/executor-01/after-reset.txt,03-selectivity/results/executor-01/diagnostic-99900.txt,03-selectivity/results/executor-01/cleanup.txt,03-selectivity/README.md
+03-selectivity | REVIEWED | reviewer | mysql-03-reviewer-session | 03-selectivity/results/review-01.md
+03-selectivity | AUDITED | auditor | mysql-03-auditor | 03-selectivity/results/audit-01.md,03-selectivity/results/auditor-01/environment.txt,03-selectivity/results/auditor-01/fresh.txt,03-selectivity/results/auditor-01/after-reset.txt,03-selectivity/results/auditor-01/cleanup.txt,03-selectivity/results/auditor-01/diagnostic-99900.txt,03-selectivity/results/auditor-01/verification.txt
+03-selectivity | ACCEPTED | coordinator | coordinator | 03-selectivity/results/acceptance.md
 ```

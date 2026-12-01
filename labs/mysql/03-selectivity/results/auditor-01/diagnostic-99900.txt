@@ -1,0 +1,468 @@
+$ date -Iseconds
+2026-12-01T15:33:56+08:00
+exit=0
+$ docker compose -p lab-mysql -f ../_env/compose.yaml ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+exit=0
+$ docker ps -aq --filter label=com.docker.compose.project=lab-mysql
+exit=0
+stdout=''
+$ docker network ls -q --filter label=com.docker.compose.project=lab-mysql
+exit=0
+stdout=''
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-mysql
+exit=0
+stdout=''
+$ lsof -nP -iTCP:13306 -sTCP:LISTEN
+exit=1
+stdout=''
+$ make up
+docker compose -p lab-mysql -f ../_env/compose.yaml up -d --wait --wait-timeout 150
+ Network lab-mysql_default Creating
+ Network lab-mysql_default Created
+ Container lab-mysql-mysql-1 Creating
+ Container lab-mysql-mysql-1 Created
+ Container lab-mysql-mysql-1 Starting
+ Container lab-mysql-mysql-1 Started
+ Container lab-mysql-mysql-1 Waiting
+ Container lab-mysql-mysql-1 Healthy
+exit=0
+$ docker compose -p lab-mysql -f ../_env/compose.yaml ps -q mysql
+exit=0
+container_id=157d27dab0e9be9b1df027739eba1475bb2e800ad1e24e09fac39231ee1e797b
+$ docker inspect --format 'container={{.Id}} image={{.Config.Image}} platform_image_id={{.Image}} memory_bytes={{.HostConfig.Memory}} nano_cpus={{.HostConfig.NanoCpus}} tmpfs={{json .HostConfig.Tmpfs}} status={{.State.Health.Status}}' 157d27dab0e9be9b1df027739eba1475bb2e800ad1e24e09fac39231ee1e797b
+container=157d27dab0e9be9b1df027739eba1475bb2e800ad1e24e09fac39231ee1e797b image=docker.io/library/mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 platform_image_id=sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 memory_bytes=1342177280 nano_cpus=1000000000 tmpfs={"/var/lib/mysql":"size=640m"} status=healthy
+exit=0
+$ docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw -e 'SELECT VERSION(), @@version_compile_machine, @@server_uuid; SELECT COUNT(*) AS existing_lab_03_schema FROM information_schema.schemata WHERE schema_name = '"'"'lab_mysql_03'"'"';'
+VERSION()	@@version_compile_machine	@@server_uuid
+8.4.13	aarch64	917831a1-ed59-11f1-9fc6-6eb7dec32181
+existing_lab_03_schema
+0
+exit=0
+$ make seed
+docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --verbose < seed.sql
+--------------
+CREATE DATABASE IF NOT EXISTS lab_mysql_03
+--------------
+
+--------------
+DROP TABLE IF EXISTS seed_ids
+--------------
+
+--------------
+CREATE TABLE seed_ids (id INT UNSIGNED NOT NULL PRIMARY KEY) ENGINE=InnoDB
+--------------
+
+--------------
+INSERT INTO seed_ids (id)
+WITH digits(n) AS (
+    SELECT 0 UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL
+    SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL
+    SELECT 8 UNION ALL SELECT 9
+), numbers(n) AS (
+    SELECT a.n + 10*b.n + 100*c.n + 1000*d.n + 10000*e.n
+    FROM digits a CROSS JOIN digits b CROSS JOIN digits c CROSS JOIN digits d CROSS JOIN digits e
+)
+SELECT n + 1 FROM numbers ORDER BY n
+--------------
+
+--------------
+SELECT COUNT(*) AS seed_rows, MIN(id) AS first_id, MAX(id) AS last_id FROM seed_ids
+--------------
+
+seed_rows	first_id	last_id
+100000	1	100000
+--------------
+SELECT @@server_uuid AS server_uuid
+--------------
+
+server_uuid
+917831a1-ed59-11f1-9fc6-6eb7dec32181
+exit=0
+$ docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --verbose lab_mysql_03
+SELECT VERSION(), @@version_compile_machine, @@server_uuid, @@optimizer_switch, @@eq_range_index_dive_limit, @@innodb_stats_persistent_sample_pages, @@innodb_buffer_pool_size, @@autocommit, @@transaction_isolation;
+DROP TABLE IF EXISTS orders;
+CREATE TABLE orders (
+    id INT UNSIGNED NOT NULL PRIMARY KEY,
+    order_state TINYINT UNSIGNED NOT NULL,
+    payload VARCHAR(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    KEY idx_order_state (order_state)
+) ENGINE=InnoDB STATS_PERSISTENT=1 STATS_AUTO_RECALC=0;
+INSERT INTO orders (id, order_state, payload)
+SELECT id, MOD(7919 * (id - 1) + 17, 100000) < 99900,
+       RPAD(CONCAT('order-', LPAD(id, 6, '0')), 256, 'x')
+FROM seed_ids ORDER BY id;
+ANALYZE TABLE orders;
+SHOW CREATE TABLE orders;
+SHOW INDEX FROM orders;
+SELECT COUNT(*) AS total, SUM(order_state = 0) AS state_0,
+       SUM(order_state = 1) AS state_1, MIN(OCTET_LENGTH(payload)) AS min_bytes,
+       MAX(OCTET_LENGTH(payload)) AS max_bytes
+FROM orders;
+SELECT last_update, n_rows, clustered_index_size, sum_of_other_index_sizes
+FROM mysql.innodb_table_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders';
+SELECT index_name, last_update, stat_name, stat_value, sample_size, stat_description
+FROM mysql.innodb_index_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders'
+ORDER BY index_name, stat_name;
+EXPLAIN FORMAT=TRADITIONAL SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+EXPLAIN ANALYZE FORMAT=TREE SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SET optimizer_trace='enabled=on', optimizer_trace_max_mem_size=1048576;
+EXPLAIN FORMAT=TRADITIONAL SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1;
+SELECT QUERY, TRACE, MISSING_BYTES_BEYOND_MAX_MEM_SIZE, INSUFFICIENT_PRIVILEGES
+FROM INFORMATION_SCHEMA.OPTIMIZER_TRACE;
+SET optimizer_trace='enabled=off';
+--------------
+SELECT VERSION(), @@version_compile_machine, @@server_uuid, @@optimizer_switch, @@eq_range_index_dive_limit, @@innodb_stats_persistent_sample_pages, @@innodb_buffer_pool_size, @@autocommit, @@transaction_isolation
+--------------
+
+VERSION()	@@version_compile_machine	@@server_uuid	@@optimizer_switch	@@eq_range_index_dive_limit	@@innodb_stats_persistent_sample_pages	@@innodb_buffer_pool_size	@@autocommit	@@transaction_isolation
+8.4.13	aarch64	917831a1-ed59-11f1-9fc6-6eb7dec32181	index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on	200	20	67108864	1	REPEATABLE-READ
+--------------
+DROP TABLE IF EXISTS orders
+--------------
+
+--------------
+CREATE TABLE orders (
+    id INT UNSIGNED NOT NULL PRIMARY KEY,
+    order_state TINYINT UNSIGNED NOT NULL,
+    payload VARCHAR(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    KEY idx_order_state (order_state)
+) ENGINE=InnoDB STATS_PERSISTENT=1 STATS_AUTO_RECALC=0
+--------------
+
+--------------
+INSERT INTO orders (id, order_state, payload)
+SELECT id, MOD(7919 * (id - 1) + 17, 100000) < 99900,
+       RPAD(CONCAT('order-', LPAD(id, 6, '0')), 256, 'x')
+FROM seed_ids ORDER BY id
+--------------
+
+--------------
+ANALYZE TABLE orders
+--------------
+
+Table	Op	Msg_type	Msg_text
+lab_mysql_03.orders	analyze	status	OK
+--------------
+SHOW CREATE TABLE orders
+--------------
+
+Table	Create Table
+orders	CREATE TABLE `orders` (
+  `id` int unsigned NOT NULL,
+  `order_state` tinyint unsigned NOT NULL,
+  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_order_state` (`order_state`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci STATS_PERSISTENT=1 STATS_AUTO_RECALC=0
+--------------
+SHOW INDEX FROM orders
+--------------
+
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+orders	0	PRIMARY	1	id	A	98209	NULL	NULL		BTREE			YES	NULL
+orders	1	idx_order_state	1	order_state	A	1	NULL	NULL		BTREE			YES	NULL
+--------------
+SELECT COUNT(*) AS total, SUM(order_state = 0) AS state_0,
+       SUM(order_state = 1) AS state_1, MIN(OCTET_LENGTH(payload)) AS min_bytes,
+       MAX(OCTET_LENGTH(payload)) AS max_bytes
+FROM orders
+--------------
+
+total	state_0	state_1	min_bytes	max_bytes
+100000	100	99900	256	256
+--------------
+SELECT last_update, n_rows, clustered_index_size, sum_of_other_index_sizes
+FROM mysql.innodb_table_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders'
+--------------
+
+last_update	n_rows	clustered_index_size	sum_of_other_index_sizes
+2026-12-01 07:34:04	98209	1892	97
+--------------
+SELECT index_name, last_update, stat_name, stat_value, sample_size, stat_description
+FROM mysql.innodb_index_stats
+WHERE database_name = 'lab_mysql_03' AND table_name = 'orders'
+ORDER BY index_name, stat_name
+--------------
+
+index_name	last_update	stat_name	stat_value	sample_size	stat_description
+PRIMARY	2026-12-01 07:34:04	n_diff_pfx01	98209	20	id
+PRIMARY	2026-12-01 07:34:04	n_leaf_pages	1853	NULL	Number of leaf pages in the index
+PRIMARY	2026-12-01 07:34:04	size	1892	NULL	Number of pages in the index
+idx_order_state	2026-12-01 07:34:04	n_diff_pfx01	1	2	order_state
+idx_order_state	2026-12-01 07:34:04	n_diff_pfx02	102036	20	order_state,id
+idx_order_state	2026-12-01 07:34:04	n_leaf_pages	66	NULL	Number of leaf pages in the index
+idx_order_state	2026-12-01 07:34:04	size	97	NULL	Number of pages in the index
+--------------
+EXPLAIN FORMAT=TRADITIONAL SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1
+--------------
+
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	orders	NULL	ref	idx_order_state	idx_order_state	1	const	49104	100.00	NULL
+--------------
+EXPLAIN ANALYZE FORMAT=TREE SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1
+--------------
+
+EXPLAIN
+-> Index lookup on orders using idx_order_state (order_state=1)  (cost=6329 rows=49104) (actual time=0.16..32.6 rows=99900 loops=1)
+
+--------------
+SET optimizer_trace='enabled=on', optimizer_trace_max_mem_size=1048576
+--------------
+
+--------------
+EXPLAIN FORMAT=TRADITIONAL SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1
+--------------
+
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	orders	NULL	ref	idx_order_state	idx_order_state	1	const	49104	100.00	NULL
+--------------
+SELECT QUERY, TRACE, MISSING_BYTES_BEYOND_MAX_MEM_SIZE, INSUFFICIENT_PRIVILEGES
+FROM INFORMATION_SCHEMA.OPTIMIZER_TRACE
+--------------
+
+QUERY	TRACE	MISSING_BYTES_BEYOND_MAX_MEM_SIZE	INSUFFICIENT_PRIVILEGES
+EXPLAIN FORMAT=TRADITIONAL SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1	{
+  "steps": [
+    {
+      "join_preparation": {
+        "select#": 1,
+        "steps": [
+          {
+            "expanded_query": "/* select#1 */ select `orders`.`id` AS `id`,`orders`.`payload` AS `payload` from `orders` where (`orders`.`order_state` = 1)"
+          }
+        ]
+      }
+    },
+    {
+      "join_optimization": {
+        "select#": 1,
+        "steps": [
+          {
+            "condition_processing": {
+              "condition": "WHERE",
+              "original_condition": "(`orders`.`order_state` = 1)",
+              "steps": [
+                {
+                  "transformation": "equality_propagation",
+                  "resulting_condition": "multiple equal(1, `orders`.`order_state`)"
+                },
+                {
+                  "transformation": "constant_propagation",
+                  "resulting_condition": "multiple equal(1, `orders`.`order_state`)"
+                },
+                {
+                  "transformation": "trivial_condition_removal",
+                  "resulting_condition": "multiple equal(1, `orders`.`order_state`)"
+                }
+              ]
+            }
+          },
+          {
+            "substitute_generated_columns": {
+            }
+          },
+          {
+            "table_dependencies": [
+              {
+                "table": "`orders`",
+                "row_may_be_null": false,
+                "map_bit": 0,
+                "depends_on_map_bits": [
+                ]
+              }
+            ]
+          },
+          {
+            "ref_optimizer_key_uses": [
+              {
+                "table": "`orders`",
+                "field": "order_state",
+                "equals": "1",
+                "null_rejecting": true
+              }
+            ]
+          },
+          {
+            "rows_estimation": [
+              {
+                "table": "`orders`",
+                "range_analysis": {
+                  "table_scan": {
+                    "rows": 98209,
+                    "cost": 10296
+                  },
+                  "potential_range_indexes": [
+                    {
+                      "index": "PRIMARY",
+                      "usable": false,
+                      "cause": "not_applicable"
+                    },
+                    {
+                      "index": "idx_order_state",
+                      "usable": true,
+                      "key_parts": [
+                        "order_state",
+                        "id"
+                      ]
+                    }
+                  ],
+                  "setup_range_conditions": [
+                  ],
+                  "group_index_skip_scan": {
+                    "chosen": false,
+                    "cause": "not_group_by_or_distinct"
+                  },
+                  "skip_scan_range": {
+                    "potential_skip_scan_indexes": [
+                      {
+                        "index": "idx_order_state",
+                        "usable": false,
+                        "cause": "query_references_nonkey_column"
+                      }
+                    ]
+                  },
+                  "analyzing_range_alternatives": {
+                    "range_scan_alternatives": [
+                      {
+                        "index": "idx_order_state",
+                        "ranges": [
+                          "order_state = 1"
+                        ],
+                        "index_dives_for_eq_ranges": true,
+                        "rowid_ordered": true,
+                        "using_mrr": false,
+                        "index_only": false,
+                        "in_memory": 1,
+                        "rows": 49104,
+                        "cost": 17186.7,
+                        "chosen": false,
+                        "cause": "cost"
+                      }
+                    ],
+                    "analyzing_roworder_intersect": {
+                      "usable": false,
+                      "cause": "too_few_roworder_scans"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "considered_execution_plans": [
+              {
+                "plan_prefix": [
+                ],
+                "table": "`orders`",
+                "best_access_path": {
+                  "considered_access_paths": [
+                    {
+                      "access_type": "ref",
+                      "index": "idx_order_state",
+                      "rows": 49104,
+                      "cost": 6329.4,
+                      "chosen": true
+                    },
+                    {
+                      "rows_to_scan": 98209,
+                      "filtering_effect": [
+                      ],
+                      "final_filtering_effect": 0.499995,
+                      "access_type": "scan",
+                      "resulting_rows": 49104,
+                      "cost": 10293.9,
+                      "chosen": false
+                    }
+                  ]
+                },
+                "condition_filtering_pct": 100,
+                "rows_for_plan": 49104,
+                "cost_for_plan": 6329.4,
+                "chosen": true
+              }
+            ]
+          },
+          {
+            "attaching_conditions_to_tables": {
+              "original_condition": "(`orders`.`order_state` = 1)",
+              "attached_conditions_computation": [
+              ],
+              "attached_conditions_summary": [
+                {
+                  "table": "`orders`",
+                  "attached": "(`orders`.`order_state` = 1)"
+                }
+              ]
+            }
+          },
+          {
+            "finalizing_table_conditions": [
+              {
+                "table": "`orders`",
+                "original_table_condition": "(`orders`.`order_state` = 1)",
+                "final_table_condition   ": null
+              }
+            ]
+          },
+          {
+            "refine_plan": [
+              {
+                "table": "`orders`"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "join_explain": {
+        "select#": 1,
+        "steps": [
+        ]
+      }
+    }
+  ]
+}	0	0
+--------------
+SET optimizer_trace='enabled=off'
+--------------
+
+exit=0
+$ docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --skip-column-names lab_mysql_03 -e 'SELECT id, payload FROM lab_mysql_03.orders WHERE order_state = 1'
+exit=0
+diagnostic_projection_rows=99900
+diagnostic_projection_sha256_actual=1862a4531f37857e9bfeb8a509707b8a35fd5ef3263b45ac3f5e56316e288707
+diagnostic_projection_sha256_expected=1862a4531f37857e9bfeb8a509707b8a35fd5ef3263b45ac3f5e56316e288707
+diagnostic_projection_match=PASS
+$ make down
+docker compose -p lab-mysql -f ../_env/compose.yaml down -v
+ Container lab-mysql-mysql-1 Stopping
+ Container lab-mysql-mysql-1 Stopped
+ Container lab-mysql-mysql-1 Removing
+ Container lab-mysql-mysql-1 Removed
+ Network lab-mysql_default Removing
+ Network lab-mysql_default Removed
+exit=0
+$ docker compose -p lab-mysql -f ../_env/compose.yaml ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+exit=0
+$ docker ps -aq --filter label=com.docker.compose.project=lab-mysql
+exit=0
+stdout=''
+$ docker network ls -q --filter label=com.docker.compose.project=lab-mysql
+exit=0
+stdout=''
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-mysql
+exit=0
+stdout=''
+$ lsof -nP -iTCP:13306 -sTCP:LISTEN
+exit=1
+stdout=''
+$ date -Iseconds
+2026-12-01T15:34:06+08:00
+exit=0
+diagnostic_exit=0

@@ -82,4 +82,5 @@
 06-gap-locks | PROPOSED | owner | mysql-06-owner | README.md
 06-gap-locks | CONFIRMED | owner | mysql-06-owner | 06-gap-locks/design.md
 06-gap-locks | IMPLEMENTED | executor | mysql-06-executor | 06-gap-locks/Makefile,06-gap-locks/compose.yaml,06-gap-locks/seed.sql,06-gap-locks/gap_locks.py,06-gap-locks/README.md
+06-gap-locks | FAILED | executor | mysql-06-executor | 06-gap-locks/results/executor-01/diagnosis.md,06-gap-locks/results/executor-01/environment.txt,06-gap-locks/results/executor-01/fresh.txt,06-gap-locks/results/executor-01/cleanup.txt
 ```

@@ -8,6 +8,7 @@
 - 验收按[预注册设计](01-value-size-latency/design.md)。空实例与同实例复位后记录输入、有效负载、分位数、Redis 命令统计、实例标识及清理；同速率配对判定完成后，以证据解释是否观察到尾延迟变化。技术审查和新工作树空实例复跑需要独立操作者。
 - Redis 01 已验收。400 档在独立环境的空实例和复位两批共四个有效配对全部达到门槛。800 档独立复跑有三组有效配对达标，复位批有一组因探针完成率不足无效。作者两档的初始批各有一个无效窗口，结论范围见[验收记录](01-value-size-latency/results/acceptance.md)。
 - Redis 02 已确认用 Python 与模拟回源比较 LRU 和 LFU。三种访问模式、固定资源预算、有效性判据与复跑口径见[预注册设计](02-eviction-policy/design.md)。
+- Redis 02 已完成首跑和反序复位重跑，三种轨迹各有两组有效对照，已清理环境。待独立审核从空实例复跑并复核尾延迟漂移。[实验结果](02-eviction-policy/README.md#真实运行结果)
 - 热键分片倾斜、持久化和故障切换保留为后续候选。
 
 ## 实验事件
@@ -22,8 +23,9 @@
 01-value-size-latency | ACCEPTED | director | coordinator | 01-value-size-latency/results/acceptance.md
 02-eviction-policy | PROPOSED | owner | redis-02-owner | README.md
 02-eviction-policy | CONFIRMED | owner | redis-02-owner | 02-eviction-policy/design.md
+02-eviction-policy | EXECUTED | executor | redis-02-executor | 02-eviction-policy/run.sh,02-eviction-policy/bench.py,02-eviction-policy/compose.yaml,02-eviction-policy/README.md,02-eviction-policy/results/executor-01/environment.txt,02-eviction-policy/results/executor-01/fresh.txt,02-eviction-policy/results/executor-01/after-reset.txt,02-eviction-policy/results/executor-01/cleanup.txt
 ```
 
 ## 待协调
 
-Redis 01 的作者采样及独立复跑均已释放 `lab-redis` 和 13479。下一题若复用该项目，在根看板登记窗口，开跑前检查同机活跃压测。
+Redis 02 作者已释放 `lab-redis` 和 13479。独立复跑开跑前检查项目、端口和同机活跃压测。

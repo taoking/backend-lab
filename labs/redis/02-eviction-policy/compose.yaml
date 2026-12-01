@@ -1,0 +1,24 @@
+name: lab-redis
+
+services:
+  redis:
+    extends:
+      file: ../_env/compose.yaml
+      service: redis
+    labels:
+      org.backend-lab.experiment: redis-02-eviction-policy
+  client:
+    image: python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0
+    working_dir: /lab
+    volumes:
+      - .:/lab:ro
+    entrypoint: [python3, -u, /lab/bench.py]
+    cpus: 2.0
+    mem_limit: 256m
+    labels:
+      org.backend-lab.experiment: redis-02-eviction-policy
+
+networks:
+  default:
+    labels:
+      org.backend-lab.experiment: redis-02-eviction-policy

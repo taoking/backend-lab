@@ -6,6 +6,7 @@
 
 - 用户已确认沿用 SQL、`mysql` CLI 和 Shell/Make，只改变 `VARCHAR` 订单号比较值的字符串或整数类型。实验分支为 `lab/mysql-02-index-conversion`。[预注册设计](02-index-conversion/design.md)
 - 实施者和独立审核员依次使用 `lab-mysql` 和 `127.0.0.1:13306`，各自执行空实例首跑、同实例复位重跑和资源清理。
+- 实施者两轮均观察到字符串比较覆盖索引查找 1 行，整数比较覆盖索引扫描 10,000 行后过滤至 1 行。两组返回同一订单，项目资源已释放。[实验说明](02-index-conversion/README.md) · [清理记录](02-index-conversion/results/executor-01/cleanup.txt)
 
 ## 04 设计与验收
 
@@ -33,7 +34,7 @@
 
 ## 待协调
 
-MySQL 02 已确认，进入实施窗口。
+MySQL 02 实施完毕，待独立审核。
 
 ## 实验事件
 
@@ -71,4 +72,5 @@ MySQL 02 已确认，进入实施窗口。
 04-mvcc | ACCEPTED | coordinator | coordinator | 04-mvcc/results/acceptance.md
 02-index-conversion | CONFIRMED | owner | mysql-02-owner | 02-index-conversion/design.md
 02-index-conversion | IMPLEMENTED | executor | mysql-02-executor | 02-index-conversion/Makefile,02-index-conversion/seed.sql,02-index-conversion/queries.sql,02-index-conversion/README.md
+02-index-conversion | EXECUTED | executor | mysql-02-executor | 02-index-conversion/Makefile,02-index-conversion/README.md,02-index-conversion/results/executor-01/environment.txt,02-index-conversion/results/executor-01/fresh.txt,02-index-conversion/results/executor-01/after-reset.txt,02-index-conversion/results/executor-01/cleanup.txt
 ```

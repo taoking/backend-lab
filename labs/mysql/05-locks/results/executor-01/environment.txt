@@ -1,0 +1,31 @@
+operator=mysql-05-executor
+$ date +%Y-%m-%d\ %T\ %z
+2026-12-01 16:06:52 +0800
+[exit 0]
+$ git rev-parse HEAD
+a2b30f4b9dc548d89148ab52afcc7710178e53f9
+[exit 0]
+$ uname -m
+arm64
+[exit 0]
+$ python3 --version
+Python 3.14.6
+[exit 0]
+$ docker version --format \{\{.Client.Version\}\}\ /\ \{\{.Server.Version\}\}
+29.4.2 / 29.4.2
+[exit 0]
+$ docker compose version
+Docker Compose version v5.1.3
+[exit 0]
+$ docker compose -p lab-mysql -f ../_env/compose.yaml -f compose.yaml ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+[exit 0]
+$ docker ps -aq --filter label=com.docker.compose.project=lab-mysql
+[exit 0]
+$ docker network ls -q --filter label=com.docker.compose.project=lab-mysql
+[exit 0]
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-mysql
+[exit 0]
+$ python3 -c $'import socket; s = socket.socket(); s.bind(("127.0.0.1", 13306)); print("127.0.0.1:13306 \345\217\257\347\273\221\345\256\232")'
+127.0.0.1:13306 可绑定
+[exit 0]

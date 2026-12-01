@@ -85,4 +85,5 @@
 06-gap-locks | IMPLEMENTED | executor | mysql-06-executor | 06-gap-locks/Makefile,06-gap-locks/compose.yaml,06-gap-locks/seed.sql,06-gap-locks/gap_locks.py,06-gap-locks/README.md
 06-gap-locks | FAILED | executor | mysql-06-executor | 06-gap-locks/results/executor-01/diagnosis.md,06-gap-locks/results/executor-01/environment.txt,06-gap-locks/results/executor-01/fresh.txt,06-gap-locks/results/executor-01/cleanup.txt
 06-gap-locks | EXECUTED | executor | mysql-06-executor | 06-gap-locks/Makefile,06-gap-locks/README.md,06-gap-locks/results/executor-02/environment.txt,06-gap-locks/results/executor-02/fresh.txt,06-gap-locks/results/executor-02/after-reset.txt,06-gap-locks/results/executor-02/docker-window.txt,06-gap-locks/results/executor-02/cleanup.txt
+06-gap-locks | AUDITED | auditor | mysql-06-auditor | 06-gap-locks/results/audit-01.md,06-gap-locks/results/auditor-01/environment.txt,06-gap-locks/results/auditor-01/fresh.txt,06-gap-locks/results/auditor-01/after-reset.txt,06-gap-locks/results/auditor-01/cleanup.txt,06-gap-locks/results/auditor-01/verification.txt
 ```

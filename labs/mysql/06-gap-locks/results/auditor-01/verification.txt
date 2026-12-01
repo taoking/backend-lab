@@ -1,0 +1,12 @@
+executor-02/fresh REPEATABLE READ：B(13)→A(14)，等待索引记录 120 之前的间隙，A COMMIT → B INSERT 回执 → B COMMIT，最终 (115, 1)，总计 1001 行
+executor-02/fresh READ COMMITTED：A(18)持有三条记录锁，B INSERT 回执 → B COMMIT → 观察者读到目标 → A COMMIT，最终 (115, 1)，总计 1001 行
+executor-02/after-reset REPEATABLE READ：B(24)→A(22)，等待索引记录 120 之前的间隙，A COMMIT → B INSERT 回执 → B COMMIT，最终 (115, 1)，总计 1001 行
+executor-02/after-reset READ COMMITTED：A(25)持有三条记录锁，B INSERT 回执 → B COMMIT → 观察者读到目标 → A COMMIT，最终 (115, 1)，总计 1001 行
+auditor-01/fresh REPEATABLE READ：B(13)→A(15)，等待索引记录 120 之前的间隙，A COMMIT → B INSERT 回执 → B COMMIT，最终 (115, 1)，总计 1001 行
+auditor-01/fresh READ COMMITTED：A(18)持有三条记录锁，B INSERT 回执 → B COMMIT → 观察者读到目标 → A COMMIT，最终 (115, 1)，总计 1001 行
+auditor-01/after-reset REPEATABLE READ：B(22)→A(24)，等待索引记录 120 之前的间隙，A COMMIT → B INSERT 回执 → B COMMIT，最终 (115, 1)，总计 1001 行
+auditor-01/after-reset READ COMMITTED：A(27)持有三条记录锁，B INSERT 回执 → B COMMIT → 观察者读到目标 → A COMMIT，最终 (115, 1)，总计 1001 行
+实施与审核均运行 MySQL 8.4.13 / aarch64，镜像摘要相同，实例 UUID 不同
+executor-02 cc649006-eda1-11f1-b6b9-e6b2aa4788e1：空库首跑、复位空库、两轮 UUID 一致
+auditor-01 539fc11f-eda2-11f1-aba1-227df99bd823：空库首跑、复位空库、两轮 UUID 一致
+四轮控制变量、等待方向、锁类型、提交回执与最终行核对通过

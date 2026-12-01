@@ -70,4 +70,5 @@ MySQL 02 已确认，进入实施窗口。
 04-mvcc | AUDITED | auditor | mysql-04-auditor | 04-mvcc/results/audit-01.md,04-mvcc/results/auditor-01/environment.txt,04-mvcc/results/auditor-01/fresh.txt,04-mvcc/results/auditor-01/after-reset.txt,04-mvcc/results/auditor-01/cleanup.txt,04-mvcc/results/auditor-01/verification.txt
 04-mvcc | ACCEPTED | coordinator | coordinator | 04-mvcc/results/acceptance.md
 02-index-conversion | CONFIRMED | owner | mysql-02-owner | 02-index-conversion/design.md
+02-index-conversion | IMPLEMENTED | executor | mysql-02-executor | 02-index-conversion/Makefile,02-index-conversion/seed.sql,02-index-conversion/queries.sql,02-index-conversion/README.md
 ```

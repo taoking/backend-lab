@@ -5,6 +5,7 @@
 ## 06 设计与验收
 
 - 用户已确认沿用 Python 标准库编排 `mysql` CLI，只改变主键范围锁定读事务的隔离级别，比较新主键插入是等待该事务提交，还是能够先提交。实验分支为 `lab/mysql-06-gap-locks`。[预注册设计](06-gap-locks/design.md)
+- 实施者完成空实例首跑和同实例复位重跑。两轮均观察到 RR 下 B 插入 115 时等待 A 提交，RC 下 B 先提交，最终均新增 `(115, 1)`。实测环境已释放，待独立审核。[实测说明](06-gap-locks/README.md#真实运行结果)
 
 ## 02 设计与验收
 
@@ -83,4 +84,5 @@
 06-gap-locks | CONFIRMED | owner | mysql-06-owner | 06-gap-locks/design.md
 06-gap-locks | IMPLEMENTED | executor | mysql-06-executor | 06-gap-locks/Makefile,06-gap-locks/compose.yaml,06-gap-locks/seed.sql,06-gap-locks/gap_locks.py,06-gap-locks/README.md
 06-gap-locks | FAILED | executor | mysql-06-executor | 06-gap-locks/results/executor-01/diagnosis.md,06-gap-locks/results/executor-01/environment.txt,06-gap-locks/results/executor-01/fresh.txt,06-gap-locks/results/executor-01/cleanup.txt
+06-gap-locks | EXECUTED | executor | mysql-06-executor | 06-gap-locks/Makefile,06-gap-locks/README.md,06-gap-locks/results/executor-02/environment.txt,06-gap-locks/results/executor-02/fresh.txt,06-gap-locks/results/executor-02/after-reset.txt,06-gap-locks/results/executor-02/docker-window.txt,06-gap-locks/results/executor-02/cleanup.txt
 ```

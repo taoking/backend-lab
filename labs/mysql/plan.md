@@ -1,12 +1,12 @@
 # MySQL 任务计划
 
-本轮推进 [02 隐式类型转换与索引访问](02-index-conversion/design.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
+本轮已验收 [02 隐式类型转换与索引访问](02-index-conversion/README.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
 
-## 02 实施与复跑安排
+## 02 设计与验收
 
 - 用户已确认沿用 SQL、`mysql` CLI 和 Shell/Make，只改变 `VARCHAR` 订单号比较值的字符串或整数类型。实验分支为 `lab/mysql-02-index-conversion`。[预注册设计](02-index-conversion/design.md)
-- 实施者和独立审核员依次使用 `lab-mysql` 和 `127.0.0.1:13306`，各自执行空实例首跑、同实例复位重跑和资源清理。
-- 实施者两轮均观察到字符串比较覆盖索引查找 1 行，整数比较覆盖索引扫描 10,000 行后过滤至 1 行。两组返回同一订单，项目资源已释放。[实验说明](02-index-conversion/README.md) · [清理记录](02-index-conversion/results/executor-01/cleanup.txt)
+- 实施者和独立审核员各完成空实例首跑与同实例复位重跑。四轮的两组都返回订单 4200。字符串比较覆盖查找 1 行，整数比较覆盖扫描 10,000 行再过滤至 1 行。[实测结果](02-index-conversion/README.md#真实运行结果) · [独立审核](02-index-conversion/results/audit-01.md)
+- 统筹者核对十一项门禁、材料指纹与资源释放，签收为 `ACCEPTED`。[验收书](02-index-conversion/results/acceptance.md)
 
 ## 04 设计与验收
 
@@ -34,7 +34,7 @@
 
 ## 待协调
 
-MySQL 02 实施完毕，待独立审核。
+当前路线 01–05 均已签收。MySQL 02 已归还方向写权及 `lab-mysql`、`127.0.0.1:13306` 的窗口。
 
 ## 实验事件
 
@@ -74,4 +74,5 @@ MySQL 02 实施完毕，待独立审核。
 02-index-conversion | IMPLEMENTED | executor | mysql-02-executor | 02-index-conversion/Makefile,02-index-conversion/seed.sql,02-index-conversion/queries.sql,02-index-conversion/README.md
 02-index-conversion | EXECUTED | executor | mysql-02-executor | 02-index-conversion/Makefile,02-index-conversion/README.md,02-index-conversion/results/executor-01/environment.txt,02-index-conversion/results/executor-01/fresh.txt,02-index-conversion/results/executor-01/after-reset.txt,02-index-conversion/results/executor-01/cleanup.txt
 02-index-conversion | AUDITED | auditor | mysql-02-auditor | 02-index-conversion/results/audit-01.md,02-index-conversion/results/auditor-01/environment.txt,02-index-conversion/results/auditor-01/fresh.txt,02-index-conversion/results/auditor-01/after-reset.txt,02-index-conversion/results/auditor-01/cleanup.txt,02-index-conversion/results/auditor-01/verification.txt
+02-index-conversion | ACCEPTED | coordinator | coordinator | 02-index-conversion/results/acceptance.md
 ```

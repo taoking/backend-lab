@@ -1,0 +1,1256 @@
+2026-12-01T16:20:40.911837+00:00
+2026-12-01T16:20:42.936025+00:00
+lab-redis-aof-1|lab-redis|Up 1 second (healthy)
+lab-redis-rdb-1|lab-redis|Up 1 second (healthy)
+2026-12-01T16:20:44.984128+00:00
+lab-redis-client-run-e607e6169693|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up 3 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 3 seconds (healthy)
+2026-12-01T16:20:47.016641+00:00
+lab-redis-client-run-7730c78ab001|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up 5 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 5 seconds (healthy)
+2026-12-01T16:20:49.069525+00:00
+lab-redis-client-run-7730c78ab001|lab-redis|Up 2 seconds
+lab-redis-aof-1|lab-redis|Up 7 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 7 seconds (healthy)
+2026-12-01T16:20:51.134615+00:00
+lab-redis-client-run-7730c78ab001|lab-redis|Up 4 seconds
+lab-redis-aof-1|lab-redis|Up 9 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 9 seconds (healthy)
+2026-12-01T16:20:53.193355+00:00
+lab-redis-client-run-7730c78ab001|lab-redis|Up 6 seconds
+lab-redis-aof-1|lab-redis|Up 11 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 11 seconds (healthy)
+2026-12-01T16:20:55.229658+00:00
+lab-redis-client-run-7730c78ab001|lab-redis|Up 8 seconds
+lab-redis-aof-1|lab-redis|Up 13 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 13 seconds (healthy)
+2026-12-01T16:20:57.288830+00:00
+lab-redis-client-run-7730c78ab001|lab-redis|Up 10 seconds
+lab-redis-aof-1|lab-redis|Up 16 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 16 seconds (healthy)
+2026-12-01T16:20:59.345263+00:00
+lab-redis-client-run-7730c78ab001|lab-redis|Up 12 seconds
+lab-redis-aof-1|lab-redis|Up 18 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 18 seconds (healthy)
+2026-12-01T16:21:01.388776+00:00
+lab-redis-client-run-7730c78ab001|lab-redis|Up 14 seconds
+lab-redis-aof-1|lab-redis|Up 20 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 20 seconds (healthy)
+2026-12-01T16:21:03.424185+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up 22 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 22 seconds (healthy)
+2026-12-01T16:21:05.472886+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 2 seconds
+lab-redis-aof-1|lab-redis|Up 24 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 24 seconds (healthy)
+2026-12-01T16:21:07.534086+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 4 seconds
+lab-redis-aof-1|lab-redis|Up 26 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 26 seconds (healthy)
+2026-12-01T16:21:09.585985+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 6 seconds
+lab-redis-aof-1|lab-redis|Up 28 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 28 seconds (healthy)
+2026-12-01T16:21:11.645568+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 9 seconds
+lab-redis-aof-1|lab-redis|Up 30 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 30 seconds (healthy)
+2026-12-01T16:21:13.690830+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 11 seconds
+lab-redis-aof-1|lab-redis|Up 32 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 32 seconds (healthy)
+2026-12-01T16:21:15.737045+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 13 seconds
+lab-redis-aof-1|lab-redis|Up 34 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 34 seconds (healthy)
+2026-12-01T16:21:17.792633+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 15 seconds
+lab-redis-aof-1|lab-redis|Up 36 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 36 seconds (healthy)
+2026-12-01T16:21:19.852960+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 17 seconds
+lab-redis-aof-1|lab-redis|Up 38 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 38 seconds (healthy)
+2026-12-01T16:21:21.910235+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 19 seconds
+lab-redis-aof-1|lab-redis|Up 40 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 40 seconds (healthy)
+2026-12-01T16:21:23.964972+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 21 seconds
+lab-redis-aof-1|lab-redis|Up 42 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 42 seconds (healthy)
+2026-12-01T16:21:26.020356+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 23 seconds
+lab-redis-aof-1|lab-redis|Up 44 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 44 seconds (healthy)
+2026-12-01T16:21:28.073054+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 25 seconds
+lab-redis-aof-1|lab-redis|Up 46 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 46 seconds (healthy)
+2026-12-01T16:21:30.140047+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 27 seconds
+lab-redis-aof-1|lab-redis|Up 48 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 48 seconds (healthy)
+2026-12-01T16:21:32.199973+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 29 seconds
+lab-redis-aof-1|lab-redis|Up 50 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 50 seconds (healthy)
+2026-12-01T16:21:34.261044+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 31 seconds
+lab-redis-aof-1|lab-redis|Up 53 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 52 seconds (healthy)
+2026-12-01T16:21:36.312213+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 33 seconds
+lab-redis-aof-1|lab-redis|Up 55 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 55 seconds (healthy)
+2026-12-01T16:21:38.366158+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 35 seconds
+lab-redis-aof-1|lab-redis|Up 57 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 57 seconds (healthy)
+2026-12-01T16:21:40.427003+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 37 seconds
+lab-redis-aof-1|lab-redis|Up 59 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 59 seconds (healthy)
+2026-12-01T16:21:42.502635+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 39 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:21:44.563538+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 41 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:21:46.622166+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 43 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:21:48.684139+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 46 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:21:50.746016+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 48 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:21:52.810988+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 50 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:21:54.871897+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 52 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:21:56.937041+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 54 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:21:58.981129+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 56 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:22:01.028717+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up 58 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:22:03.094743+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:22:05.151744+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:22:07.209057+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:22:09.270343+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:22:11.328524+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:22:13.386144+00:00
+lab-redis-client-run-a2dc5276d123|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:22:15.438061+00:00
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:22:17.488755+00:00
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:22:19.538038+00:00
+lab-redis-client-run-2da6b406af2d|lab-redis|Up 1 second
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 1 second (healthy)
+2026-12-01T16:22:21.595109+00:00
+lab-redis-client-run-2da6b406af2d|lab-redis|Up 3 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 4 seconds (healthy)
+2026-12-01T16:22:23.646675+00:00
+lab-redis-client-run-2da6b406af2d|lab-redis|Up 5 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 6 seconds (healthy)
+2026-12-01T16:22:25.698608+00:00
+lab-redis-client-run-2da6b406af2d|lab-redis|Up 7 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 8 seconds (healthy)
+2026-12-01T16:22:27.735428+00:00
+lab-redis-client-run-2da6b406af2d|lab-redis|Up 9 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 10 seconds (healthy)
+2026-12-01T16:22:29.782331+00:00
+lab-redis-client-run-2da6b406af2d|lab-redis|Up 11 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 12 seconds (healthy)
+2026-12-01T16:22:31.847843+00:00
+lab-redis-client-run-2da6b406af2d|lab-redis|Up 13 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 14 seconds (healthy)
+2026-12-01T16:22:33.905379+00:00
+lab-redis-client-run-2da6b406af2d|lab-redis|Up 15 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 16 seconds (healthy)
+2026-12-01T16:22:35.949325+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 1 second
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 18 seconds (healthy)
+2026-12-01T16:22:38.006294+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 3 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 20 seconds (healthy)
+2026-12-01T16:22:40.063456+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 5 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 22 seconds (healthy)
+2026-12-01T16:22:42.120805+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 7 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 24 seconds (healthy)
+2026-12-01T16:22:44.181680+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 9 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 26 seconds (healthy)
+2026-12-01T16:22:46.238431+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 11 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 28 seconds (healthy)
+2026-12-01T16:22:48.296479+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 13 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 30 seconds (healthy)
+2026-12-01T16:22:50.359934+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 16 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 32 seconds (healthy)
+2026-12-01T16:22:52.423181+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 18 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 34 seconds (healthy)
+2026-12-01T16:22:54.484766+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 20 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 36 seconds (healthy)
+2026-12-01T16:22:56.534257+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 22 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 38 seconds (healthy)
+2026-12-01T16:22:58.586776+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 24 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 41 seconds (healthy)
+2026-12-01T16:23:00.646675+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 26 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 43 seconds (healthy)
+2026-12-01T16:23:02.706226+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 28 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 45 seconds (healthy)
+2026-12-01T16:23:04.763171+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 30 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 47 seconds (healthy)
+2026-12-01T16:23:06.830829+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 32 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 49 seconds (healthy)
+2026-12-01T16:23:08.883209+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 34 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 51 seconds (healthy)
+2026-12-01T16:23:10.936219+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 36 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 53 seconds (healthy)
+2026-12-01T16:23:12.993147+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 38 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 55 seconds (healthy)
+2026-12-01T16:23:15.047211+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 40 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 57 seconds (healthy)
+2026-12-01T16:23:17.107732+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 42 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 59 seconds (healthy)
+2026-12-01T16:23:19.170245+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 44 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:21.247163+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 46 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:23.306795+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 48 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:25.363935+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 51 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:27.422185+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 53 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:29.473755+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 55 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:31.520954+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 57 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:33.578146+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up 59 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:35.624961+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:37.683766+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:39.748685+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:41.802953+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 3 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:43.849987+00:00
+lab-redis-client-run-0228d2b1927b|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 3 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:45.899704+00:00
+lab-redis-aof-1|lab-redis|Up 3 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:47.937655+00:00
+lab-redis-client-run-b37b3c7044ca|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up 3 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:49.982102+00:00
+lab-redis-aof-1|lab-redis|Up Less than a second (health: starting)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:52.007024+00:00
+lab-redis-client-run-786c6ed01fb7|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up 2 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:54.042758+00:00
+lab-redis-client-run-daaff0e2945c|lab-redis|Up 1 second
+lab-redis-aof-1|lab-redis|Up 4 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:56.088353+00:00
+lab-redis-client-run-daaff0e2945c|lab-redis|Up 3 seconds
+lab-redis-aof-1|lab-redis|Up 6 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:23:58.128579+00:00
+lab-redis-client-run-daaff0e2945c|lab-redis|Up 5 seconds
+lab-redis-aof-1|lab-redis|Up 8 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:24:00.183938+00:00
+lab-redis-client-run-daaff0e2945c|lab-redis|Up 7 seconds
+lab-redis-aof-1|lab-redis|Up 10 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:24:02.273698+00:00
+lab-redis-client-run-daaff0e2945c|lab-redis|Up 9 seconds
+lab-redis-aof-1|lab-redis|Up 13 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:24:04.315824+00:00
+lab-redis-client-run-daaff0e2945c|lab-redis|Up 11 seconds
+lab-redis-aof-1|lab-redis|Up 15 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:24:06.367825+00:00
+lab-redis-client-run-daaff0e2945c|lab-redis|Up 13 seconds
+lab-redis-aof-1|lab-redis|Up 17 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:24:08.425063+00:00
+lab-redis-client-run-daaff0e2945c|lab-redis|Up 15 seconds
+lab-redis-aof-1|lab-redis|Up 19 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:24:10.459592+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 1 second
+lab-redis-aof-1|lab-redis|Up 21 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:24:12.526552+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 3 seconds
+lab-redis-aof-1|lab-redis|Up 23 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:24:14.580843+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 5 seconds
+lab-redis-aof-1|lab-redis|Up 25 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:24:16.658604+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 7 seconds
+lab-redis-aof-1|lab-redis|Up 27 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:24:18.725408+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 9 seconds
+lab-redis-aof-1|lab-redis|Up 29 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:20.780536+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 11 seconds
+lab-redis-aof-1|lab-redis|Up 31 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:22.836595+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 14 seconds
+lab-redis-aof-1|lab-redis|Up 33 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:24.899935+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 16 seconds
+lab-redis-aof-1|lab-redis|Up 35 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:26.956396+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 18 seconds
+lab-redis-aof-1|lab-redis|Up 37 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:29.014352+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 20 seconds
+lab-redis-aof-1|lab-redis|Up 39 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:31.074266+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 22 seconds
+lab-redis-aof-1|lab-redis|Up 41 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:33.135714+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 24 seconds
+lab-redis-aof-1|lab-redis|Up 43 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:35.195499+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 26 seconds
+lab-redis-aof-1|lab-redis|Up 45 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:37.262446+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 28 seconds
+lab-redis-aof-1|lab-redis|Up 48 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:39.331016+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 30 seconds
+lab-redis-aof-1|lab-redis|Up 50 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:41.379551+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 32 seconds
+lab-redis-aof-1|lab-redis|Up 52 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:43.439526+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 34 seconds
+lab-redis-aof-1|lab-redis|Up 54 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:45.500690+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 36 seconds
+lab-redis-aof-1|lab-redis|Up 56 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:47.542112+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 38 seconds
+lab-redis-aof-1|lab-redis|Up 58 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:49.596585+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 40 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:51.661536+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 42 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:53.704406+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 44 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:55.762945+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 46 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:57.827088+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 49 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:24:59.870383+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 51 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:25:01.930765+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 53 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:25:03.982432+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 55 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:25:06.022488+00:00
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 57 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:25:08.117565+00:00
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 1 second (health: starting)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 1 second (health: starting)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 1 second (health: starting)
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up 59 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:25:10.216013+00:00
+aibi-fe68-sample-pg-1|aibi-fe68|Up 2 seconds (health: starting)
+aibi-fe68-metadb-1|aibi-fe68|Up 2 seconds (health: starting)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 2 seconds (health: starting)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 3 seconds (health: starting)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 3 seconds (health: starting)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 3 seconds (health: starting)
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:25:12.270665+00:00
+aibi-fe68-sample-pg-1|aibi-fe68|Up 4 seconds (health: starting)
+aibi-fe68-metadb-1|aibi-fe68|Up 4 seconds (health: starting)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 4 seconds (health: starting)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up Less than a second (health: starting)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up Less than a second (health: starting)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 5 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 5 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 5 seconds (health: starting)
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:25:14.339623+00:00
+aibi-fe68-frontend-1|aibi-fe68|Up Less than a second (health: starting)
+aibi-fe68-backend-1|aibi-fe68|Up Less than a second (health: starting)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 6 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 6 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 6 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 2 seconds (health: starting)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 2 seconds (health: starting)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 8 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 8 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 8 seconds (health: starting)
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:25:16.398656+00:00
+aibi-fe68-frontend-1|aibi-fe68|Up 2 seconds (health: starting)
+aibi-fe68-backend-1|aibi-fe68|Up 2 seconds (health: starting)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 8 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 8 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 8 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 4 seconds (health: starting)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 4 seconds (health: starting)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 10 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 10 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 10 seconds (health: starting)
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T16:25:18.497406+00:00
+aibi-fe68-frontend-1|aibi-fe68|Up 4 seconds (health: starting)
+aibi-fe68-backend-1|aibi-fe68|Up 4 seconds (health: starting)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 10 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 10 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 10 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 6 seconds (health: starting)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 6 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 12 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 12 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 12 seconds (healthy)
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 3 minutes (healthy)
+2026-12-01T16:25:20.566282+00:00
+aibi-fe68-frontend-1|aibi-fe68|Up 6 seconds (health: starting)
+aibi-fe68-backend-1|aibi-fe68|Up 6 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 12 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 12 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 12 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 8 seconds (health: starting)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 8 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 14 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 14 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 14 seconds (healthy)
+lab-redis-client-run-27a6b40d5d5a|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 3 minutes (healthy)
+2026-12-01T16:25:22.642270+00:00
+lab-redis-client-run-648d0bb26551|lab-redis|Up Less than a second
+aibi-fe68-frontend-1|aibi-fe68|Up 8 seconds (health: starting)
+aibi-fe68-backend-1|aibi-fe68|Up 8 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 14 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 14 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 14 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 10 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 10 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 16 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 16 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 16 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 3 minutes (healthy)
+2026-12-01T16:25:24.727499+00:00
+aibi-fe68-frontend-1|aibi-fe68|Up 10 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 10 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 16 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 16 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 16 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 12 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 12 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 18 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 18 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 18 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 3 minutes (healthy)
+2026-12-01T16:25:26.813263+00:00
+lab-redis-client-run-f47ae15a37ca|lab-redis|Up Less than a second
+aibi-fe68-frontend-1|aibi-fe68|Up 12 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 12 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 18 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 18 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 18 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 14 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 14 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 20 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 20 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 20 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 1 second (healthy)
+2026-12-01T16:25:28.877112+00:00
+lab-redis-client-run-f47ae15a37ca|lab-redis|Up 2 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 14 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 15 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 20 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 20 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 20 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 16 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 16 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 22 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 22 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 22 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 3 seconds (healthy)
+2026-12-01T16:25:30.940742+00:00
+lab-redis-client-run-f47ae15a37ca|lab-redis|Up 4 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 16 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 17 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 22 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 22 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 22 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 18 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 19 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 24 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 24 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 24 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 5 seconds (healthy)
+2026-12-01T16:25:33.017210+00:00
+lab-redis-client-run-f47ae15a37ca|lab-redis|Up 6 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 18 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 19 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 24 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 24 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 24 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 20 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 21 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 26 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 26 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 26 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 7 seconds (healthy)
+2026-12-01T16:25:35.094075+00:00
+lab-redis-client-run-f47ae15a37ca|lab-redis|Up 9 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 21 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 21 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 26 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 26 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 26 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 23 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 23 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 28 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 28 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 28 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 9 seconds (healthy)
+2026-12-01T16:25:37.162633+00:00
+lab-redis-client-run-f47ae15a37ca|lab-redis|Up 11 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 23 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 23 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 28 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 28 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 28 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 25 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 25 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 30 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 30 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 30 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 11 seconds (healthy)
+2026-12-01T16:25:39.231663+00:00
+lab-redis-client-run-f47ae15a37ca|lab-redis|Up 13 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 25 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 25 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 31 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 31 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 31 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 27 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 27 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 32 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 32 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 32 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 14 seconds (healthy)
+2026-12-01T16:25:41.293734+00:00
+lab-redis-client-run-f47ae15a37ca|lab-redis|Up 15 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 27 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 27 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 33 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 33 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 33 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 29 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 29 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 34 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 34 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 34 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 16 seconds (healthy)
+2026-12-01T16:25:43.354201+00:00
+lab-redis-client-run-f47ae15a37ca|lab-redis|Up 17 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 29 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 29 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 35 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 35 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 35 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 31 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 31 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 37 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 37 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 37 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 18 seconds (healthy)
+2026-12-01T16:25:45.448690+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 1 second
+aibi-fe68-frontend-1|aibi-fe68|Up 31 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 31 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 37 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 37 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 37 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 33 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 33 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 39 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 39 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 39 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 20 seconds (healthy)
+2026-12-01T16:25:47.526743+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 3 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 33 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 33 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 39 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 39 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 39 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 35 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 35 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 41 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 41 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 41 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 22 seconds (healthy)
+2026-12-01T16:25:49.601828+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 5 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 35 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 35 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 41 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 41 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 41 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 37 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 37 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 43 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 43 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 43 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 24 seconds (healthy)
+2026-12-01T16:25:51.656437+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 7 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 37 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 37 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 43 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 43 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 43 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 39 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 1 second (health: starting)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 45 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 45 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 45 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 26 seconds (healthy)
+2026-12-01T16:25:53.820307+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 10 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 39 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 39 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 45 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 45 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 45 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 41 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 3 seconds (health: starting)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 47 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 47 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 47 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 28 seconds (healthy)
+2026-12-01T16:25:55.874707+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 12 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 41 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 42 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 47 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 47 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 47 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 43 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 1 second (health: starting)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 49 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 49 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 49 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 30 seconds (healthy)
+2026-12-01T16:25:57.940752+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 14 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 43 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 44 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 49 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 49 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 49 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 45 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 3 seconds (health: starting)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 51 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 51 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 51 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 32 seconds (healthy)
+2026-12-01T16:26:00.003719+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 16 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 45 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 46 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 51 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 51 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 51 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 47 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 5 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 53 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 53 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 53 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 34 seconds (healthy)
+2026-12-01T16:26:02.068130+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 18 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 48 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 48 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 53 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 53 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 53 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 50 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 7 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 55 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 55 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 55 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 36 seconds (healthy)
+2026-12-01T16:26:04.123654+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 20 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 50 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 50 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 55 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 55 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 55 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 52 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 9 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 57 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 57 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 57 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 38 seconds (healthy)
+2026-12-01T16:26:06.183745+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 22 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 52 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 52 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up 57 seconds (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up 57 seconds (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up 57 seconds (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 54 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 11 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 59 seconds (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 59 seconds (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 59 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 41 seconds (healthy)
+2026-12-01T16:26:08.250966+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 24 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 54 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 54 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 56 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 13 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 43 seconds (healthy)
+2026-12-01T16:26:10.352820+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 26 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 56 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 56 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up 58 seconds (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 15 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 45 seconds (healthy)
+2026-12-01T16:26:12.434961+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 28 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up 58 seconds (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up 58 seconds (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 17 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 47 seconds (healthy)
+2026-12-01T16:26:14.516092+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 30 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 19 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 49 seconds (healthy)
+2026-12-01T16:26:16.590500+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 32 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 21 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 51 seconds (healthy)
+2026-12-01T16:26:18.669556+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 34 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 23 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 53 seconds (healthy)
+2026-12-01T16:26:20.749520+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 36 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 26 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 55 seconds (healthy)
+2026-12-01T16:26:22.814032+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 39 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 28 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 57 seconds (healthy)
+2026-12-01T16:26:24.876530+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 41 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 30 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 59 seconds (healthy)
+2026-12-01T16:26:26.962483+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 43 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 32 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:26:29.042508+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 45 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 34 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:26:31.134387+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 47 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 36 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:26:33.209649+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 49 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 38 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:26:35.295776+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 51 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 40 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:26:37.371608+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 53 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 42 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:26:39.433518+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 55 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 44 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:26:41.497964+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 57 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 46 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:26:43.593464+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up 59 seconds
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 48 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:26:45.644516+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up About a minute
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 50 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:26:47.730751+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up About a minute
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 53 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:26:49.813847+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up About a minute
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 55 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 3 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:26:51.895598+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up About a minute
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-frontend-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 57 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 3 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:26:53.949323+00:00
+lab-redis-client-run-6523d16ff74e|lab-redis|Up About a minute
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+aibi-e2e-local-backend-1|aibi-e2e-local|Up 59 seconds (healthy)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up About a minute (healthy)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 3 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:26:56.057265+00:00
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 3 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:26:58.148446+00:00
+lab-redis-client-run-4c86a2941a21|lab-redis|Up Less than a second
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 1 second (health: starting)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 1 second (health: starting)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 1 second (health: starting)
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up 3 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T16:27:00.209749+00:00
+lab-redis-client-run-e6ff8e40efd3|lab-redis|Up Less than a second
+aibi-e2e-local-sample-pg-1|aibi-e2e-local|Up 3 seconds (health: starting)
+aibi-e2e-local-metadb-1|aibi-e2e-local|Up 3 seconds (health: starting)
+aibi-e2e-local-sample-mysql-1|aibi-e2e-local|Up 3 seconds (health: starting)
+aibi-fe68-frontend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-backend-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-pg-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-metadb-1|aibi-fe68|Up About a minute (healthy)
+aibi-fe68-sample-mysql-1|aibi-fe68|Up About a minute (healthy)
+lab-redis-aof-1|lab-redis|Up Less than a second (health: starting)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)

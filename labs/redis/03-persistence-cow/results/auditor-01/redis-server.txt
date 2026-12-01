@@ -1,0 +1,324 @@
+$ docker compose -f compose.yaml -p lab-redis logs --no-color rdb aof
+aof-1  | 1:C 01 Dec 2026 11:06:30.661 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+aof-1  | 1:C 01 Dec 2026 11:06:30.661 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+aof-1  | 1:C 01 Dec 2026 11:06:30.661 * Configuration loaded
+aof-1  | 1:M 01 Dec 2026 11:06:30.661 * monotonic clock: POSIX clock_gettime
+aof-1  | 1:M 01 Dec 2026 11:06:30.662 * Running mode=standalone, port=6379.
+aof-1  | 1:M 01 Dec 2026 11:06:30.662 * Server initialized
+aof-1  | 1:M 01 Dec 2026 11:06:30.664 * Creating AOF base file appendonly.aof.1.base.rdb on server start
+aof-1  | 1:M 01 Dec 2026 11:06:30.665 * Creating AOF incr file appendonly.aof.1.incr.aof on server start
+aof-1  | 1:M 01 Dec 2026 11:06:30.665 * Ready to accept connections tcp
+aof-1  | 1:M 01 Dec 2026 11:08:05.375 * Creating AOF incr file appendonly.aof.2.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:08:05.376 * Background append only file rewriting started by pid 44
+aof-1  | 44:C 01 Dec 2026 11:08:05.596 * Successfully created the temporary AOF base file temp-rewriteaof-bg-44.aof
+aof-1  | 44:C 01 Dec 2026 11:08:05.597 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+aof-1  | 1:M 01 Dec 2026 11:08:05.686 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:08:05.686 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-44.aof into appendonly.aof.2.base.rdb
+aof-1  | 1:M 01 Dec 2026 11:08:05.687 * Removing the history file appendonly.aof.1.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:08:05.687 * Removing the history file appendonly.aof.1.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:08:05.688 * Background AOF rewrite finished successfully
+aof-1  | 1:M 01 Dec 2026 11:08:07.675 * Creating AOF incr file appendonly.aof.3.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:08:07.676 * Background append only file rewriting started by pid 46
+aof-1  | 46:C 01 Dec 2026 11:08:07.886 * Successfully created the temporary AOF base file temp-rewriteaof-bg-46.aof
+aof-1  | 46:C 01 Dec 2026 11:08:07.887 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+aof-1  | 1:M 01 Dec 2026 11:08:07.919 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:08:07.919 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-46.aof into appendonly.aof.3.base.rdb
+aof-1  | 1:M 01 Dec 2026 11:08:07.919 * Removing the history file appendonly.aof.2.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:08:07.920 * Removing the history file appendonly.aof.2.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:08:07.920 * Background AOF rewrite finished successfully
+aof-1  | 1:M 01 Dec 2026 11:08:09.980 * Creating AOF incr file appendonly.aof.4.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:08:09.982 * Background append only file rewriting started by pid 47
+aof-1  | 47:C 01 Dec 2026 11:08:10.189 * Successfully created the temporary AOF base file temp-rewriteaof-bg-47.aof
+aof-1  | 47:C 01 Dec 2026 11:08:10.190 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+aof-1  | 1:M 01 Dec 2026 11:08:10.255 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:08:10.255 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-47.aof into appendonly.aof.4.base.rdb
+aof-1  | 1:M 01 Dec 2026 11:08:10.256 * Removing the history file appendonly.aof.3.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:08:10.256 * Removing the history file appendonly.aof.3.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:08:10.256 * Background AOF rewrite finished successfully
+aof-1  | 1:M 01 Dec 2026 11:08:12.969 * Creating AOF incr file appendonly.aof.5.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:08:12.974 * Background append only file rewriting started by pid 48
+aof-1  | 48:C 01 Dec 2026 11:08:14.375 * Successfully created the temporary AOF base file temp-rewriteaof-bg-48.aof
+aof-1  | 48:C 01 Dec 2026 11:08:14.376 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+aof-1  | 1:M 01 Dec 2026 11:08:14.412 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:08:14.412 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-48.aof into appendonly.aof.5.base.rdb
+aof-1  | 1:M 01 Dec 2026 11:08:14.413 * Removing the history file appendonly.aof.4.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:08:14.413 * Removing the history file appendonly.aof.4.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:08:14.414 * Background AOF rewrite finished successfully
+aof-1  | 1:M 01 Dec 2026 11:08:15.622 * Creating AOF incr file appendonly.aof.6.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:08:15.626 * Background append only file rewriting started by pid 49
+aof-1  | 49:C 01 Dec 2026 11:08:16.922 * Successfully created the temporary AOF base file temp-rewriteaof-bg-49.aof
+aof-1  | 49:C 01 Dec 2026 11:08:16.923 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+aof-1  | 1:M 01 Dec 2026 11:08:16.948 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:08:16.948 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-49.aof into appendonly.aof.6.base.rdb
+aof-1  | 1:M 01 Dec 2026 11:08:16.949 * Removing the history file appendonly.aof.5.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:08:16.949 * Removing the history file appendonly.aof.5.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:08:16.949 * Background AOF rewrite finished successfully
+aof-1  | 1:M 01 Dec 2026 11:08:18.159 * Creating AOF incr file appendonly.aof.7.incr.aof on background rewrite
+rdb-1  | 1:C 01 Dec 2026 11:06:30.670 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+rdb-1  | 1:C 01 Dec 2026 11:06:30.670 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+rdb-1  | 1:C 01 Dec 2026 11:06:30.670 * Configuration loaded
+rdb-1  | 1:M 01 Dec 2026 11:06:30.670 * monotonic clock: POSIX clock_gettime
+aof-1  | 1:M 01 Dec 2026 11:08:18.163 * Background append only file rewriting started by pid 50
+aof-1  | 50:C 01 Dec 2026 11:08:19.448 * Successfully created the temporary AOF base file temp-rewriteaof-bg-50.aof
+aof-1  | 50:C 01 Dec 2026 11:08:19.449 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+aof-1  | 1:M 01 Dec 2026 11:08:19.484 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:08:19.485 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-50.aof into appendonly.aof.7.base.rdb
+rdb-1  | 1:M 01 Dec 2026 11:06:30.670 * Running mode=standalone, port=6379.
+rdb-1  | 1:M 01 Dec 2026 11:06:30.671 * Server initialized
+rdb-1  | 1:M 01 Dec 2026 11:06:30.671 * Ready to accept connections tcp
+rdb-1  | 1:M 01 Dec 2026 11:06:37.516 * Background saving started by pid 43
+rdb-1  | 43:C 01 Dec 2026 11:06:37.730 * DB saved on disk
+rdb-1  | 43:C 01 Dec 2026 11:06:37.730 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+aof-1  | 1:M 01 Dec 2026 11:08:19.485 * Removing the history file appendonly.aof.6.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:08:19.485 * Removing the history file appendonly.aof.6.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:08:19.486 * Background AOF rewrite finished successfully
+aof-1  | 1:M 01 Dec 2026 11:08:21.065 * Creating AOF incr file appendonly.aof.8.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:08:21.067 * Background append only file rewriting started by pid 83
+aof-1  | 83:C 01 Dec 2026 11:08:54.508 * Successfully created the temporary AOF base file temp-rewriteaof-bg-83.aof
+aof-1  | 83:C 01 Dec 2026 11:08:54.511 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+aof-1  | 1:M 01 Dec 2026 11:08:54.536 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:08:54.537 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-83.aof into appendonly.aof.8.base.rdb
+aof-1  | 1:M 01 Dec 2026 11:08:54.538 * Removing the history file appendonly.aof.7.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:08:54.539 * Removing the history file appendonly.aof.7.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:08:54.540 * Background AOF rewrite finished successfully
+aof-1  | 1:M 01 Dec 2026 11:08:55.715 * Creating AOF incr file appendonly.aof.9.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:08:55.719 * Background append only file rewriting started by pid 734
+aof-1  | 734:C 01 Dec 2026 11:09:29.122 * Successfully created the temporary AOF base file temp-rewriteaof-bg-734.aof
+aof-1  | 734:C 01 Dec 2026 11:09:29.124 * Fork CoW for AOF rewrite: current 13 MB, peak 17 MB, average 15 MB
+aof-1  | 1:M 01 Dec 2026 11:09:29.169 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:09:29.169 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-734.aof into appendonly.aof.9.base.rdb
+aof-1  | 1:M 01 Dec 2026 11:09:29.170 * Removing the history file appendonly.aof.8.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:09:29.170 * Removing the history file appendonly.aof.8.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:09:29.171 * Background AOF rewrite finished successfully
+rdb-1  | 1:M 01 Dec 2026 11:06:37.784 * Background saving terminated with success
+rdb-1  | 1:M 01 Dec 2026 11:06:39.819 * Background saving started by pid 44
+rdb-1  | 44:C 01 Dec 2026 11:06:40.037 * DB saved on disk
+rdb-1  | 44:C 01 Dec 2026 11:06:40.038 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:06:40.122 * Background saving terminated with success
+aof-1  | 1:M 01 Dec 2026 11:09:30.866 * Creating AOF incr file appendonly.aof.10.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:09:30.866 * Background append only file rewriting started by pid 1362
+aof-1  | 1362:C 01 Dec 2026 11:09:31.111 * Successfully created the temporary AOF base file temp-rewriteaof-bg-1362.aof
+aof-1  | 1362:C 01 Dec 2026 11:09:31.112 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+aof-1  | 1:M 01 Dec 2026 11:09:31.195 * Background AOF rewrite terminated with success
+rdb-1  | 1:M 01 Dec 2026 11:06:42.123 * Background saving started by pid 45
+aof-1  | 1:M 01 Dec 2026 11:09:31.195 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-1362.aof into appendonly.aof.10.base.rdb
+aof-1  | 1:M 01 Dec 2026 11:09:31.196 * Removing the history file appendonly.aof.9.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:09:31.196 * Removing the history file appendonly.aof.9.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:09:31.197 * Background AOF rewrite finished successfully
+aof-1  | 1:signal-handler (1796123372) Received SIGTERM scheduling shutdown...
+aof-1  | 1:M 01 Dec 2026 11:09:32.433 * User requested shutdown...
+aof-1  | 1:M 01 Dec 2026 11:09:32.433 * Calling fsync() on the AOF file.
+aof-1  | 1:M 01 Dec 2026 11:09:32.433 # Redis is now ready to exit, bye bye...
+aof-1  | 1:C 01 Dec 2026 11:09:32.683 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+rdb-1  | 45:C 01 Dec 2026 11:06:42.335 * DB saved on disk
+aof-1  | 1:C 01 Dec 2026 11:09:32.683 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+aof-1  | 1:C 01 Dec 2026 11:09:32.683 * Configuration loaded
+aof-1  | 1:M 01 Dec 2026 11:09:32.683 * monotonic clock: POSIX clock_gettime
+aof-1  | 1:M 01 Dec 2026 11:09:32.684 * Running mode=standalone, port=6379.
+aof-1  | 1:M 01 Dec 2026 11:09:32.684 * Server initialized
+rdb-1  | 45:C 01 Dec 2026 11:06:42.335 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:06:42.354 * Background saving terminated with success
+rdb-1  | 1:M 01 Dec 2026 11:06:44.661 * Background saving started by pid 46
+rdb-1  | 46:C 01 Dec 2026 11:06:46.062 * DB saved on disk
+rdb-1  | 46:C 01 Dec 2026 11:06:46.062 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:06:46.108 * Background saving terminated with success
+rdb-1  | 1:M 01 Dec 2026 11:06:47.328 * Background saving started by pid 47
+rdb-1  | 47:C 01 Dec 2026 11:06:48.749 * DB saved on disk
+rdb-1  | 47:C 01 Dec 2026 11:06:48.749 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:06:48.848 * Background saving terminated with success
+rdb-1  | 1:M 01 Dec 2026 11:06:50.067 * Background saving started by pid 48
+aof-1  | 1:M 01 Dec 2026 11:09:32.685 * Reading RDB base file on AOF loading...
+rdb-1  | 48:C 01 Dec 2026 11:06:51.616 * DB saved on disk
+rdb-1  | 48:C 01 Dec 2026 11:06:51.617 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:06:51.694 * Background saving terminated with success
+rdb-1  | 1:M 01 Dec 2026 11:06:52.818 * Background saving started by pid 72
+rdb-1  | 72:C 01 Dec 2026 11:07:26.204 * DB saved on disk
+rdb-1  | 72:C 01 Dec 2026 11:07:26.207 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:07:26.282 * Background saving terminated with success
+rdb-1  | 1:M 01 Dec 2026 11:07:26.886 * Background saving started by pid 704
+rdb-1  | 704:C 01 Dec 2026 11:08:00.433 * DB saved on disk
+rdb-1  | 704:C 01 Dec 2026 11:08:00.436 * Fork CoW for RDB: current 13 MB, peak 17 MB, average 14 MB
+rdb-1  | 1:M 01 Dec 2026 11:08:00.503 * Background saving terminated with success
+rdb-1  | 1:M 01 Dec 2026 11:08:02.316 * Background saving started by pid 1331
+rdb-1  | 1331:C 01 Dec 2026 11:08:02.505 * DB saved on disk
+rdb-1  | 1331:C 01 Dec 2026 11:08:02.505 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:08:02.533 * Background saving terminated with success
+aof-1  | 1:M 01 Dec 2026 11:09:32.685 * Loading RDB produced by version 7.4.7
+aof-1  | 1:M 01 Dec 2026 11:09:32.685 * RDB age 2 seconds
+aof-1  | 1:M 01 Dec 2026 11:09:32.685 * RDB memory usage when created 21.60 Mb
+aof-1  | 1:M 01 Dec 2026 11:09:32.685 * RDB is base AOF
+aof-1  | 1:M 01 Dec 2026 11:09:32.702 * Done loading RDB, keys loaded: 4097, keys expired: 0.
+aof-1  | 1:M 01 Dec 2026 11:09:32.702 * DB loaded from base file appendonly.aof.10.base.rdb: 0.017 seconds
+aof-1  | 1:M 01 Dec 2026 11:09:32.702 * DB loaded from incr file appendonly.aof.10.incr.aof: 0.000 seconds
+aof-1  | 1:M 01 Dec 2026 11:09:32.702 * DB loaded from append only file: 0.018 seconds
+aof-1  | 1:M 01 Dec 2026 11:09:32.702 * Opening AOF incr file appendonly.aof.10.incr.aof on server start
+rdb-1  | 1:signal-handler (1796123282) Received SIGTERM scheduling shutdown...
+aof-1  | 1:M 01 Dec 2026 11:09:32.702 * Ready to accept connections tcp
+rdb-1  | 1:M 01 Dec 2026 11:08:02.941 * User requested shutdown...
+aof-1  | 1:M 01 Dec 2026 11:11:04.751 * Creating AOF incr file appendonly.aof.11.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:11:04.752 * Background append only file rewriting started by pid 41
+aof-1  | 41:C 01 Dec 2026 11:11:04.963 * Successfully created the temporary AOF base file temp-rewriteaof-bg-41.aof
+aof-1  | 41:C 01 Dec 2026 11:11:04.963 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:08:02.941 # Redis is now ready to exit, bye bye...
+aof-1  | 1:M 01 Dec 2026 11:11:05.034 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:11:05.034 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-41.aof into appendonly.aof.11.base.rdb
+rdb-1  | 1:C 01 Dec 2026 11:08:03.188 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+rdb-1  | 1:C 01 Dec 2026 11:08:03.188 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+rdb-1  | 1:C 01 Dec 2026 11:08:03.188 * Configuration loaded
+rdb-1  | 1:M 01 Dec 2026 11:08:03.188 * monotonic clock: POSIX clock_gettime
+rdb-1  | 1:M 01 Dec 2026 11:08:03.189 * Running mode=standalone, port=6379.
+rdb-1  | 1:M 01 Dec 2026 11:08:03.189 * Server initialized
+rdb-1  | 1:M 01 Dec 2026 11:08:03.189 * Loading RDB produced by version 7.4.7
+rdb-1  | 1:M 01 Dec 2026 11:08:03.189 * RDB age 1 seconds
+rdb-1  | 1:M 01 Dec 2026 11:08:03.189 * RDB memory usage when created 21.60 Mb
+rdb-1  | 1:M 01 Dec 2026 11:08:03.206 * Done loading RDB, keys loaded: 4097, keys expired: 0.
+rdb-1  | 1:M 01 Dec 2026 11:08:03.207 * DB loaded from disk: 0.018 seconds
+aof-1  | 1:M 01 Dec 2026 11:11:05.035 * Removing the history file appendonly.aof.10.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:11:05.035 * Removing the history file appendonly.aof.10.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:11:05.036 * Background AOF rewrite finished successfully
+aof-1  | 1:M 01 Dec 2026 11:11:07.056 * Creating AOF incr file appendonly.aof.12.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:11:07.057 * Background append only file rewriting started by pid 43
+aof-1  | 43:C 01 Dec 2026 11:11:07.252 * Successfully created the temporary AOF base file temp-rewriteaof-bg-43.aof
+aof-1  | 43:C 01 Dec 2026 11:11:07.252 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:08:03.207 * Ready to accept connections tcp
+rdb-1  | 1:M 01 Dec 2026 11:09:37.032 * Background saving started by pid 39
+rdb-1  | 39:C 01 Dec 2026 11:09:37.242 * DB saved on disk
+rdb-1  | 39:C 01 Dec 2026 11:09:37.242 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:09:37.251 * Background saving terminated with success
+aof-1  | 1:M 01 Dec 2026 11:11:07.268 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:11:07.269 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-43.aof into appendonly.aof.12.base.rdb
+aof-1  | 1:M 01 Dec 2026 11:11:07.269 * Removing the history file appendonly.aof.11.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:11:07.269 * Removing the history file appendonly.aof.11.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:11:07.270 * Background AOF rewrite finished successfully
+aof-1  | 1:M 01 Dec 2026 11:11:09.356 * Creating AOF incr file appendonly.aof.13.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:11:09.357 * Background append only file rewriting started by pid 44
+aof-1  | 44:C 01 Dec 2026 11:11:09.557 * Successfully created the temporary AOF base file temp-rewriteaof-bg-44.aof
+aof-1  | 44:C 01 Dec 2026 11:11:09.558 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+aof-1  | 1:M 01 Dec 2026 11:11:09.603 * Background AOF rewrite terminated with success
+rdb-1  | 1:M 01 Dec 2026 11:09:39.339 * Background saving started by pid 40
+rdb-1  | 40:C 01 Dec 2026 11:09:39.555 * DB saved on disk
+rdb-1  | 40:C 01 Dec 2026 11:09:39.556 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:09:39.590 * Background saving terminated with success
+rdb-1  | 1:M 01 Dec 2026 11:09:41.640 * Background saving started by pid 41
+rdb-1  | 41:C 01 Dec 2026 11:09:41.850 * DB saved on disk
+rdb-1  | 41:C 01 Dec 2026 11:09:41.851 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:09:41.933 * Background saving terminated with success
+rdb-1  | 1:M 01 Dec 2026 11:09:44.188 * Background saving started by pid 42
+rdb-1  | 42:C 01 Dec 2026 11:09:45.551 * DB saved on disk
+rdb-1  | 42:C 01 Dec 2026 11:09:45.551 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:09:45.590 * Background saving terminated with success
+rdb-1  | 1:M 01 Dec 2026 11:09:46.805 * Background saving started by pid 43
+aof-1  | 1:M 01 Dec 2026 11:11:09.603 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-44.aof into appendonly.aof.13.base.rdb
+rdb-1  | 43:C 01 Dec 2026 11:09:48.216 * DB saved on disk
+rdb-1  | 43:C 01 Dec 2026 11:09:48.217 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:09:48.236 * Background saving terminated with success
+rdb-1  | 1:M 01 Dec 2026 11:09:49.444 * Background saving started by pid 44
+aof-1  | 1:M 01 Dec 2026 11:11:09.603 * Removing the history file appendonly.aof.12.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:11:09.603 * Removing the history file appendonly.aof.12.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:11:09.604 * Background AOF rewrite finished successfully
+rdb-1  | 44:C 01 Dec 2026 11:09:50.935 * DB saved on disk
+aof-1  | 1:M 01 Dec 2026 11:11:12.404 * Creating AOF incr file appendonly.aof.14.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:11:12.407 * Background append only file rewriting started by pid 45
+rdb-1  | 44:C 01 Dec 2026 11:09:50.935 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:09:50.982 * Background saving terminated with success
+rdb-1  | 1:M 01 Dec 2026 11:09:52.102 * Background saving started by pid 68
+rdb-1  | 68:C 01 Dec 2026 11:10:25.570 * DB saved on disk
+rdb-1  | 68:C 01 Dec 2026 11:10:25.572 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:10:25.586 * Background saving terminated with success
+rdb-1  | 1:M 01 Dec 2026 11:10:26.213 * Background saving started by pid 701
+rdb-1  | 701:C 01 Dec 2026 11:10:59.837 * DB saved on disk
+rdb-1  | 701:C 01 Dec 2026 11:10:59.841 * Fork CoW for RDB: current 13 MB, peak 17 MB, average 15 MB
+aof-1  | 45:C 01 Dec 2026 11:11:13.767 * Successfully created the temporary AOF base file temp-rewriteaof-bg-45.aof
+aof-1  | 45:C 01 Dec 2026 11:11:13.768 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+aof-1  | 1:M 01 Dec 2026 11:11:13.853 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:11:13.853 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-45.aof into appendonly.aof.14.base.rdb
+aof-1  | 1:M 01 Dec 2026 11:11:13.854 * Removing the history file appendonly.aof.13.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:11:13.854 * Removing the history file appendonly.aof.13.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:11:13.855 * Background AOF rewrite finished successfully
+aof-1  | 1:M 01 Dec 2026 11:11:15.065 * Creating AOF incr file appendonly.aof.15.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:11:15.069 * Background append only file rewriting started by pid 46
+aof-1  | 46:C 01 Dec 2026 11:11:16.479 * Successfully created the temporary AOF base file temp-rewriteaof-bg-46.aof
+aof-1  | 46:C 01 Dec 2026 11:11:16.480 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+aof-1  | 1:M 01 Dec 2026 11:11:16.489 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:11:16.489 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-46.aof into appendonly.aof.15.base.rdb
+aof-1  | 1:M 01 Dec 2026 11:11:16.489 * Removing the history file appendonly.aof.14.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:11:16.490 * Removing the history file appendonly.aof.14.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:11:16.490 * Background AOF rewrite finished successfully
+aof-1  | 1:M 01 Dec 2026 11:11:17.700 * Creating AOF incr file appendonly.aof.16.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:11:17.703 * Background append only file rewriting started by pid 47
+aof-1  | 47:C 01 Dec 2026 11:11:19.063 * Successfully created the temporary AOF base file temp-rewriteaof-bg-47.aof
+aof-1  | 47:C 01 Dec 2026 11:11:19.064 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+aof-1  | 1:M 01 Dec 2026 11:11:19.126 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:11:19.126 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-47.aof into appendonly.aof.16.base.rdb
+aof-1  | 1:M 01 Dec 2026 11:11:19.126 * Removing the history file appendonly.aof.15.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:11:19.127 * Removing the history file appendonly.aof.15.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:11:19.127 * Background AOF rewrite finished successfully
+aof-1  | 1:M 01 Dec 2026 11:11:20.684 * Creating AOF incr file appendonly.aof.17.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:11:20.687 * Background append only file rewriting started by pid 79
+aof-1  | 79:C 01 Dec 2026 11:11:54.187 * Successfully created the temporary AOF base file temp-rewriteaof-bg-79.aof
+aof-1  | 79:C 01 Dec 2026 11:11:54.188 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+aof-1  | 1:M 01 Dec 2026 11:11:54.283 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:11:54.283 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-79.aof into appendonly.aof.17.base.rdb
+aof-1  | 1:M 01 Dec 2026 11:11:54.285 * Removing the history file appendonly.aof.16.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:11:54.285 * Removing the history file appendonly.aof.16.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:11:54.286 * Background AOF rewrite finished successfully
+aof-1  | 1:M 01 Dec 2026 11:11:55.530 * Creating AOF incr file appendonly.aof.18.incr.aof on background rewrite
+aof-1  | 1:M 01 Dec 2026 11:11:55.534 * Background append only file rewriting started by pid 733
+aof-1  | 733:C 01 Dec 2026 11:12:29.182 * Successfully created the temporary AOF base file temp-rewriteaof-bg-733.aof
+aof-1  | 733:C 01 Dec 2026 11:12:29.186 * Fork CoW for AOF rewrite: current 13 MB, peak 17 MB, average 15 MB
+aof-1  | 1:M 01 Dec 2026 11:12:29.239 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:12:29.240 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-733.aof into appendonly.aof.18.base.rdb
+aof-1  | 1:M 01 Dec 2026 11:12:29.241 * Removing the history file appendonly.aof.17.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:12:29.241 * Removing the history file appendonly.aof.17.base.rdb in the background
+aof-1  | 1:M 01 Dec 2026 11:12:29.242 * Background AOF rewrite finished successfully
+aof-1  | 1:M 01 Dec 2026 11:12:30.946 * Creating AOF incr file appendonly.aof.19.incr.aof on background rewrite
+rdb-1  | 1:M 01 Dec 2026 11:10:59.911 * Background saving terminated with success
+aof-1  | 1:M 01 Dec 2026 11:12:30.946 * Background append only file rewriting started by pid 1370
+aof-1  | 1370:C 01 Dec 2026 11:12:31.197 * Successfully created the temporary AOF base file temp-rewriteaof-bg-1370.aof
+aof-1  | 1370:C 01 Dec 2026 11:12:31.198 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+aof-1  | 1:M 01 Dec 2026 11:12:31.267 * Background AOF rewrite terminated with success
+aof-1  | 1:M 01 Dec 2026 11:12:31.268 * Successfully renamed the temporary AOF base file temp-rewriteaof-bg-1370.aof into appendonly.aof.19.base.rdb
+aof-1  | 1:M 01 Dec 2026 11:12:31.268 * Removing the history file appendonly.aof.18.incr.aof in the background
+aof-1  | 1:M 01 Dec 2026 11:12:31.268 * Removing the history file appendonly.aof.18.base.rdb in the background
+rdb-1  | 1:M 01 Dec 2026 11:11:01.681 * Background saving started by pid 1329
+rdb-1  | 1329:C 01 Dec 2026 11:11:01.861 * DB saved on disk
+rdb-1  | 1329:C 01 Dec 2026 11:11:01.862 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB
+rdb-1  | 1:M 01 Dec 2026 11:11:01.940 * Background saving terminated with success
+rdb-1  | 1:signal-handler (1796123462) Received SIGTERM scheduling shutdown...
+rdb-1  | 1:M 01 Dec 2026 11:11:02.346 * User requested shutdown...
+rdb-1  | 1:M 01 Dec 2026 11:11:02.346 # Redis is now ready to exit, bye bye...
+rdb-1  | 1:C 01 Dec 2026 11:11:02.585 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+rdb-1  | 1:C 01 Dec 2026 11:11:02.585 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+rdb-1  | 1:C 01 Dec 2026 11:11:02.585 * Configuration loaded
+rdb-1  | 1:M 01 Dec 2026 11:11:02.585 * monotonic clock: POSIX clock_gettime
+rdb-1  | 1:M 01 Dec 2026 11:11:02.586 * Running mode=standalone, port=6379.
+rdb-1  | 1:M 01 Dec 2026 11:11:02.586 * Server initialized
+rdb-1  | 1:M 01 Dec 2026 11:11:02.586 * Loading RDB produced by version 7.4.7
+rdb-1  | 1:M 01 Dec 2026 11:11:02.586 * RDB age 1 seconds
+rdb-1  | 1:M 01 Dec 2026 11:11:02.586 * RDB memory usage when created 21.62 Mb
+rdb-1  | 1:M 01 Dec 2026 11:11:02.605 * Done loading RDB, keys loaded: 4097, keys expired: 0.
+rdb-1  | 1:M 01 Dec 2026 11:11:02.606 * DB loaded from disk: 0.019 seconds
+rdb-1  | 1:M 01 Dec 2026 11:11:02.606 * Ready to accept connections tcp
+aof-1  | 1:M 01 Dec 2026 11:12:31.269 * Background AOF rewrite finished successfully
+aof-1  | 1:signal-handler (1796123552) Received SIGTERM scheduling shutdown...
+aof-1  | 1:M 01 Dec 2026 11:12:32.502 * User requested shutdown...
+aof-1  | 1:M 01 Dec 2026 11:12:32.502 * Calling fsync() on the AOF file.
+aof-1  | 1:M 01 Dec 2026 11:12:32.502 # Redis is now ready to exit, bye bye...
+aof-1  | 1:C 01 Dec 2026 11:12:32.721 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+aof-1  | 1:C 01 Dec 2026 11:12:32.721 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+aof-1  | 1:C 01 Dec 2026 11:12:32.721 * Configuration loaded
+aof-1  | 1:M 01 Dec 2026 11:12:32.721 * monotonic clock: POSIX clock_gettime
+aof-1  | 1:M 01 Dec 2026 11:12:32.722 * Running mode=standalone, port=6379.
+aof-1  | 1:M 01 Dec 2026 11:12:32.722 * Server initialized
+aof-1  | 1:M 01 Dec 2026 11:12:32.723 * Reading RDB base file on AOF loading...
+aof-1  | 1:M 01 Dec 2026 11:12:32.723 * Loading RDB produced by version 7.4.7
+aof-1  | 1:M 01 Dec 2026 11:12:32.724 * RDB age 2 seconds
+aof-1  | 1:M 01 Dec 2026 11:12:32.724 * RDB memory usage when created 21.62 Mb
+aof-1  | 1:M 01 Dec 2026 11:12:32.724 * RDB is base AOF
+aof-1  | 1:M 01 Dec 2026 11:12:32.742 * Done loading RDB, keys loaded: 4097, keys expired: 0.
+aof-1  | 1:M 01 Dec 2026 11:12:32.742 * DB loaded from base file appendonly.aof.19.base.rdb: 0.019 seconds
+aof-1  | 1:M 01 Dec 2026 11:12:32.742 * DB loaded from incr file appendonly.aof.19.incr.aof: 0.000 seconds
+aof-1  | 1:M 01 Dec 2026 11:12:32.742 * DB loaded from append only file: 0.020 seconds
+aof-1  | 1:M 01 Dec 2026 11:12:32.743 * Opening AOF incr file appendonly.aof.19.incr.aof on server start
+aof-1  | 1:M 01 Dec 2026 11:12:32.743 * Ready to accept connections tcp
+exit=0

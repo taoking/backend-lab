@@ -1,0 +1,26 @@
+monitor_start_utc=2026-12-01T16:20:40.910450+00:00
+monitor_end_utc=2026-12-01T16:27:01.334063+00:00
+
+$ docker events --filter type=container --filter event=start --filter event=die --filter event=oom --format '{{.TimeNano}}|{{.Action}}|{{index .Actor.Attributes "com.docker.compose.project"}}|{{index .Actor.Attributes "name"}}' --since 2026-12-01T16:20:40.910450+00:00 --until 2026-12-01T16:27:01.334063+00:00
+1796142413893855262|die|aibi-e2e-local|aibi-e2e-local-sample-pg-1
+1796142413963464179|die|aibi-e2e-local|aibi-e2e-local-frontend-1
+1796142414575483221|die|aibi-e2e-local|aibi-e2e-local-backend-1
+1796142414700726054|die|aibi-e2e-local|aibi-e2e-local-metadb-1
+1796142414886946971|die|aibi-e2e-local|aibi-e2e-local-sample-mysql-1
+1796142415301440513|die|lab-redis|lab-redis-client-run-6523d16ff74e
+1796142415622610013|start|lab-redis|lab-redis-client-run-70f1e2d0457f
+1796142415991649221|die|lab-redis|lab-redis-client-run-70f1e2d0457f
+1796142416385903472|start|aibi-e2e-local|aibi-e2e-local-sample-pg-1
+1796142416400586555|start|aibi-e2e-local|aibi-e2e-local-metadb-1
+1796142416411738597|start|aibi-e2e-local|aibi-e2e-local-sample-mysql-1
+1796142416616003555|start|lab-redis|lab-redis-client-run-311770c4ede6
+1796142417065194097|die|lab-redis|lab-redis-client-run-311770c4ede6
+1796142417486228222|start|lab-redis|lab-redis-client-run-4c86a2941a21
+1796142419120155584|die|lab-redis|lab-redis-client-run-4c86a2941a21
+1796142419576612292|die|lab-redis|lab-redis-aof-1
+1796142419650559417|start|lab-redis|lab-redis-aof-1
+1796142419932087209|start|lab-redis|lab-redis-client-run-e6ff8e40efd3
+1796142420249975501|die|lab-redis|lab-redis-client-run-e6ff8e40efd3
+1796142421018960918|die|lab-redis|lab-redis-rdb-1
+1796142421042453334|die|lab-redis|lab-redis-aof-1
+exit=0

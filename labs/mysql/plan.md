@@ -62,4 +62,5 @@ MySQL 04 实施完毕，待独立审核。
 04-mvcc | CONFIRMED | owner | mysql-04-owner | 04-mvcc/design.md
 04-mvcc | IMPLEMENTED | executor | mysql-04-executor | 04-mvcc/Makefile,04-mvcc/mvcc.py,04-mvcc/seed.sql,04-mvcc/README.md
 04-mvcc | EXECUTED | executor | mysql-04-executor | 04-mvcc/Makefile,04-mvcc/README.md,04-mvcc/results/executor-01/environment.txt,04-mvcc/results/executor-01/fresh.txt,04-mvcc/results/executor-01/after-reset.txt,04-mvcc/results/executor-01/cleanup.txt
+04-mvcc | AUDITED | auditor | mysql-04-auditor | 04-mvcc/results/audit-01.md,04-mvcc/results/auditor-01/environment.txt,04-mvcc/results/auditor-01/fresh.txt,04-mvcc/results/auditor-01/after-reset.txt,04-mvcc/results/auditor-01/cleanup.txt,04-mvcc/results/auditor-01/verification.txt
 ```

@@ -1,0 +1,11 @@
+实例独立性通过。实施 613c3d5e4591 / ac6dbb93-ed6f-11f1-84a7-dee145a5e01f，审核 79823347103b / 3bdea2f1-ed70-11f1-a915-7ed070e03bc9。镜像摘要一致 sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00。
+executor-01/fresh.txt REPEATABLE READ。A=13，B=12。初始 (1, 0)，A 读 0 后 B 更新 1 行并提交，A 在原连接再读 0，A 提交后读 1。
+executor-01/fresh.txt READ COMMITTED。A=15，B=14。初始 (1, 0)，A 读 0 后 B 更新 1 行并提交，A 在原连接再读 1，A 提交后读 1。
+executor-01/after-reset.txt REPEATABLE READ。A=18，B=19。初始 (1, 0)，A 读 0 后 B 更新 1 行并提交，A 在原连接再读 0，A 提交后读 1。
+executor-01/after-reset.txt READ COMMITTED。A=20，B=21。初始 (1, 0)，A 读 0 后 B 更新 1 行并提交，A 在原连接再读 1，A 提交后读 1。
+executor-01 复位前后服务器 UUID 不变；down 后容器、网络、卷无残留，端口可绑定。
+auditor-01/fresh.txt REPEATABLE READ。A=13，B=14。初始 (1, 0)，A 读 0 后 B 更新 1 行并提交，A 在原连接再读 0，A 提交后读 1。
+auditor-01/fresh.txt READ COMMITTED。A=15，B=16。初始 (1, 0)，A 读 0 后 B 更新 1 行并提交，A 在原连接再读 1，A 提交后读 1。
+auditor-01/after-reset.txt REPEATABLE READ。A=19，B=20。初始 (1, 0)，A 读 0 后 B 更新 1 行并提交，A 在原连接再读 0，A 提交后读 1。
+auditor-01/after-reset.txt READ COMMITTED。A=21，B=22。初始 (1, 0)，A 读 0 后 B 更新 1 行并提交，A 在原连接再读 1，A 提交后读 1。
+auditor-01 复位前后服务器 UUID 不变；down 后容器、网络、卷无残留，端口可绑定。

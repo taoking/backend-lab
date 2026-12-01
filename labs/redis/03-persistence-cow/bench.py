@@ -22,6 +22,7 @@ WRITE_BATCHES, WRITE_BATCH_SIZE = 200, 20
 WRITE_INTERVAL_NS = 10_000_000
 WRITE_COUNT = WRITE_BATCHES * WRITE_BATCH_SIZE
 COW_SAVE_DELAY_US = 200
+COW_WATCH_TIMEOUT_S = 120
 WRITE_OFFSET = 32
 WRITE_BYTES = 16
 DISTRIBUTED = random.Random(SEED + 1).sample(range(LARGE), WRITE_COUNT)
@@ -188,7 +189,7 @@ def start_job(redis, mode):
     return int(state["total_forks"]), start_ns, ack_ns
 
 
-def watch_job(redis, mode, forks_before, ack_ns, interval, keep_samples=False):
+def watch_job(redis, mode, forks_before, ack_ns, interval, keep_samples=False, timeout_s=30):
     samples = []
     while True:
         state = info(redis, "persistence", "stats")
@@ -201,7 +202,10 @@ def watch_job(redis, mode, forks_before, ack_ns, interval, keep_samples=False):
             ])
         if not active:
             break
-        require(observed - ack_ns < 30_000_000_000, f"{mode} background job timed out")
+        if observed - ack_ns >= timeout_s * 1_000_000_000:
+            emit("watch_timeout", mode=mode, timeout_s=timeout_s, progress=state.get("current_fork_perc"),
+                 saved_keys=state.get("current_save_keys_processed"), cow_timeline=samples)
+            raise RedisError(f"{mode} background job timed out")
         time.sleep(interval)
     require(int(state["total_forks"]) == forks_before + 1, f"{mode} did not fork exactly once")
     require(state[LAST_STATUS[mode]] == "ok", f"{mode} background job failed")
@@ -328,13 +332,17 @@ def cow_trial(redis, mode, pattern, indices):
     with Redis(mode) as writer, Redis(mode) as monitor, ThreadPoolExecutor(max_workers=1) as pool:
         before_boot = boot_time_ns()
         prior, called, ack = start_job(redis, mode)
-        future = pool.submit(watch_job, monitor, mode, prior, ack, 0.05, True)
+        future = pool.submit(watch_job, monitor, mode, prior, ack, 0.05, True, COW_WATCH_TIMEOUT_S)
         start_state = info(redis, "persistence", "stats")
         start = time.monotonic_ns() + 10_000_000
         completed, batches = writes(writer, indices, start)
         deadline = start + WRITE_BATCHES * WRITE_INTERVAL_NS
         sleep_until(deadline)
         end_state = info(redis, "persistence", "stats")
+        emit("cow_overlap", mode=mode, pattern=pattern, writes=len(completed), unique_keys=len(set(completed)),
+             window_start_after_ack_us=micros(start - ack), window_end_after_ack_us=micros(deadline - ack),
+             active_before=int(start_state[ACTIVE[mode]]), active_after=int(end_state[ACTIVE[mode]]),
+             batches_due_sent_ack_us_count=batches)
         observation = future.result()
         observed_idle_boot = boot_time_ns()
     time.sleep(0.12)
@@ -349,7 +357,7 @@ def cow_trial(redis, mode, pattern, indices):
          window_start_after_ack_us=micros(start - ack), window_end_after_ack_us=micros(deadline - ack),
          active_before=int(start_state[ACTIVE[mode]]), active_after=int(end_state[ACTIVE[mode]]),
          forks_at_start=int(start_state["total_forks"]), forks_at_end=int(end_state["total_forks"]), overlap=overlap,
-         batches_due_sent_ack_us_count=batches, **memory,
+         **memory,
          **{**observation, "trigger_to_observed_idle_us": round(
              micros(ack - called) + observation["observed_idle_after_ack_us"], 1
          )})

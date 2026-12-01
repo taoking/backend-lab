@@ -1,6 +1,11 @@
 # MySQL 任务计划
 
-本轮已验收 [04 MVCC 与事务可见性](04-mvcc/README.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
+本轮推进 [02 隐式类型转换与索引访问](02-index-conversion/design.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
+
+## 02 实施与复跑安排
+
+- 用户已确认沿用 SQL、`mysql` CLI 和 Shell/Make，只改变 `VARCHAR` 订单号比较值的字符串或整数类型。实验分支为 `lab/mysql-02-index-conversion`。[预注册设计](02-index-conversion/design.md)
+- 实施者和独立审核员依次使用 `lab-mysql` 和 `127.0.0.1:13306`，各自执行空实例首跑、同实例复位重跑和资源清理。
 
 ## 04 设计与验收
 
@@ -28,7 +33,7 @@
 
 ## 待协调
 
-MySQL 04 已归还方向写权及 `lab-mysql`、`127.0.0.1:13306` 的窗口。
+MySQL 02 已确认，进入实施窗口。
 
 ## 实验事件
 
@@ -64,4 +69,5 @@ MySQL 04 已归还方向写权及 `lab-mysql`、`127.0.0.1:13306` 的窗口。
 04-mvcc | EXECUTED | executor | mysql-04-executor | 04-mvcc/Makefile,04-mvcc/README.md,04-mvcc/results/executor-01/environment.txt,04-mvcc/results/executor-01/fresh.txt,04-mvcc/results/executor-01/after-reset.txt,04-mvcc/results/executor-01/cleanup.txt
 04-mvcc | AUDITED | auditor | mysql-04-auditor | 04-mvcc/results/audit-01.md,04-mvcc/results/auditor-01/environment.txt,04-mvcc/results/auditor-01/fresh.txt,04-mvcc/results/auditor-01/after-reset.txt,04-mvcc/results/auditor-01/cleanup.txt,04-mvcc/results/auditor-01/verification.txt
 04-mvcc | ACCEPTED | coordinator | coordinator | 04-mvcc/results/acceptance.md
+02-index-conversion | CONFIRMED | owner | mysql-02-owner | 02-index-conversion/design.md
 ```

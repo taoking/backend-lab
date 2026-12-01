@@ -1,6 +1,12 @@
 # MySQL 任务计划
 
-本轮已验收 [02 隐式类型转换与索引访问](02-index-conversion/README.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
+本轮已验收 [06 间隙锁与范围插入阻塞](06-gap-locks/README.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
+
+## 06 设计与验收
+
+- 用户已确认沿用 Python 标准库编排 `mysql` CLI，只改变主键范围锁定读事务的隔离级别，比较新主键插入是等待该事务提交，还是能够先提交。实验分支为 `lab/mysql-06-gap-locks`。[预注册设计](06-gap-locks/design.md)
+- 实施者和独立审核员各完成空实例首跑与同实例复位重跑。四轮均观察到 RR 下 B 插入 115 时等待 A 提交，RC 下 B 先提交，最终均新增 `(115, 1)`。[实测说明](06-gap-locks/README.md#真实运行结果) · [独立审核](06-gap-locks/results/audit-01.md)
+- 统筹者核对十一项门禁、材料指纹与资源释放，签收为 `ACCEPTED`。[验收书](06-gap-locks/results/acceptance.md)
 
 ## 02 设计与验收
 
@@ -34,7 +40,7 @@
 
 ## 待协调
 
-当前路线 01–05 均已签收。MySQL 02 已归还方向写权及 `lab-mysql`、`127.0.0.1:13306` 的窗口。
+01–06 均已签收。`lab-mysql` 与 `127.0.0.1:13306` 已释放。
 
 ## 实验事件
 
@@ -75,4 +81,11 @@
 02-index-conversion | EXECUTED | executor | mysql-02-executor | 02-index-conversion/Makefile,02-index-conversion/README.md,02-index-conversion/results/executor-01/environment.txt,02-index-conversion/results/executor-01/fresh.txt,02-index-conversion/results/executor-01/after-reset.txt,02-index-conversion/results/executor-01/cleanup.txt
 02-index-conversion | AUDITED | auditor | mysql-02-auditor | 02-index-conversion/results/audit-01.md,02-index-conversion/results/auditor-01/environment.txt,02-index-conversion/results/auditor-01/fresh.txt,02-index-conversion/results/auditor-01/after-reset.txt,02-index-conversion/results/auditor-01/cleanup.txt,02-index-conversion/results/auditor-01/verification.txt
 02-index-conversion | ACCEPTED | coordinator | coordinator | 02-index-conversion/results/acceptance.md
+06-gap-locks | PROPOSED | owner | mysql-06-owner | README.md
+06-gap-locks | CONFIRMED | owner | mysql-06-owner | 06-gap-locks/design.md
+06-gap-locks | IMPLEMENTED | executor | mysql-06-executor | 06-gap-locks/Makefile,06-gap-locks/compose.yaml,06-gap-locks/seed.sql,06-gap-locks/gap_locks.py,06-gap-locks/README.md
+06-gap-locks | FAILED | executor | mysql-06-executor | 06-gap-locks/results/executor-01/diagnosis.md,06-gap-locks/results/executor-01/environment.txt,06-gap-locks/results/executor-01/fresh.txt,06-gap-locks/results/executor-01/cleanup.txt
+06-gap-locks | EXECUTED | executor | mysql-06-executor | 06-gap-locks/Makefile,06-gap-locks/README.md,06-gap-locks/results/executor-02/environment.txt,06-gap-locks/results/executor-02/fresh.txt,06-gap-locks/results/executor-02/after-reset.txt,06-gap-locks/results/executor-02/docker-window.txt,06-gap-locks/results/executor-02/cleanup.txt
+06-gap-locks | AUDITED | auditor | mysql-06-auditor | 06-gap-locks/results/audit-01.md,06-gap-locks/results/auditor-01/environment.txt,06-gap-locks/results/auditor-01/fresh.txt,06-gap-locks/results/auditor-01/after-reset.txt,06-gap-locks/results/auditor-01/cleanup.txt,06-gap-locks/results/auditor-01/verification.txt
+06-gap-locks | ACCEPTED | coordinator | coordinator | 06-gap-locks/results/acceptance.md
 ```

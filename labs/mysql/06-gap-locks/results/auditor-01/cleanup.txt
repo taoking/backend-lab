@@ -1,0 +1,23 @@
+
+$ make down
+docker compose -p lab-mysql -f ../_env/compose.yaml -f compose.yaml down -v
+ Container lab-mysql-mysql-1 Stopping
+ Container lab-mysql-mysql-1 Stopped
+ Container lab-mysql-mysql-1 Removing
+ Container lab-mysql-mysql-1 Removed
+ Network lab-mysql_default Removing
+ Network lab-mysql_default Removed
+
+$ docker compose -p lab-mysql -f ../_env/compose.yaml -f compose.yaml ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+lab-mysql containers=
+lab-mysql networks=
+lab-mysql volumes=
+lab-redis containers=
+
+$ python3 -c import\ socket\;\ s=socket.socket\(\)\;\ s.bind\(\(\"127.0.0.1\"\,\ 13306\)\)\;\ s.close\(\)\;\ print\(\"127.0.0.1:13306\ 可绑定\"\)
+127.0.0.1:13306 可绑定
+
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-01T16:14:55Z
+make_down_exit=0 cleanup_checks_exit=0 sampling_exit=0

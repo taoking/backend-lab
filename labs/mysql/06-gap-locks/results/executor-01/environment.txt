@@ -1,0 +1,42 @@
+operator=mysql-06-executor
+$ date +%Y-%m-%d\ %T\ %z
+2026-12-02 00:09:25 +0800
+[exit 0]
+$ git rev-parse HEAD
+70a4107a6098c5c826476aeedb043455cbe888e5
+[exit 0]
+$ uname -m
+arm64
+[exit 0]
+$ python3 --version
+Python 3.14.6
+[exit 0]
+$ docker version --format \{\{.Client.Version\}\}\ /\ \{\{.Server.Version\}\}
+29.4.2 / 29.4.2
+[exit 0]
+$ docker compose version
+Docker Compose version v5.1.3
+[exit 0]
+$ docker compose -p lab-mysql -f ../_env/compose.yaml -f compose.yaml ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+[exit 0]
+$ docker ps -aq --filter label=com.docker.compose.project=lab-mysql
+[exit 0]
+$ docker network ls -q --filter label=com.docker.compose.project=lab-mysql
+[exit 0]
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-mysql
+[exit 0]
+$ python3 -c import\ socket\;\ s\ =\ socket.socket\(\)\;\ s.bind\(\(\"127.0.0.1\"\,\ 13306\)\)\;\ print\(\"127.0.0.1:13306\ 可绑定\"\)
+127.0.0.1:13306 可绑定
+[exit 0]
+$ docker ps --format \{\{.Names\}\}\ \{\{.Label\ \"com.docker.compose.project\"\}\}
+heuristic_leavitt
+thirsty_shaw
+testcontainers-ryuk-da852a83-3ab0-46bd-81c2-a3a69d7c4dbb
+testcontainers-ryuk-bf877742-5cb2-43d1-b94c-d9f3646b5dd5
+aibi-e2e-local-frontend-1 aibi-e2e-local
+aibi-e2e-local-backend-1 aibi-e2e-local
+aibi-e2e-local-sample-pg-1 aibi-e2e-local
+aibi-e2e-local-metadb-1 aibi-e2e-local
+aibi-e2e-local-sample-mysql-1 aibi-e2e-local
+[exit 0]

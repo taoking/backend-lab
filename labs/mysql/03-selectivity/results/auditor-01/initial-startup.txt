@@ -1,0 +1,171 @@
+$ date -Iseconds
+2026-12-01T15:31:13+08:00
+exit=0
+
+$ git branch --show-current
+lab/mysql-03-selectivity
+exit=0
+
+$ git rev-parse HEAD
+bed4de5ea35149ddb6661f3543aa9e10758236b8
+exit=0
+
+$ uname -ms
+Darwin arm64
+exit=0
+
+$ sysctl hw.memsize
+hw.memsize: 17179869184
+exit=0
+
+$ vm_stat
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     8570.
+Pages active:                                 244952.
+Pages inactive:                               243907.
+Pages speculative:                               188.
+Pages throttled:                                   0.
+Pages wired down:                             199112.
+Pages purgeable:                                1075.
+"Translation faults":                     3542422877.
+Pages copy-on-write:                       152466554.
+Pages zero filled:                        2487377849.
+Pages reactivated:                         902752140.
+Pages purged:                              165314202.
+File-backed pages:                            165426.
+Anonymous pages:                              323621.
+Pages stored in compressor:                   700318.
+Pages occupied by compressor:                 312271.
+Decompressions:                            730591516.
+Compressions:                              866654142.
+Pageins:                                   190443834.
+Pageouts:                                    1224951.
+Swapins:                                     3569252.
+Swapouts:                                    5107583.
+Pages tagged:                                 122222.
+Pages tagged resident:                         90770.
+Pages tagged compressed:                       31452.
+Pages tag-storage:                             32768.
+Pages tag-storage holding tags:                 4442.
+Pages tag-storage free:                           81.
+Pages tag-storage non-tag pageable:            28101.
+Pages tag-storage non-tag wired:                  90.
+Bytes of compressed tags:                    4911680.
+Tagged compressions:                        32283790.
+Tagged decompressions:                      31261181.
+exit=0
+
+$ docker context show
+desktop-linux
+exit=0
+
+$ docker version
+Client:
+ Version:           29.4.2
+ API version:       1.54
+ Go version:        go1.26.2
+ Git commit:        055a478
+ Built:             Fri May  1 01:23:38 2026
+ OS/Arch:           darwin/arm64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.72.0 (225998)
+ Engine:
+  Version:          29.4.2
+  API version:      1.54 (minimum version 1.40)
+  Go version:       go1.26.2
+  Git commit:       d329809
+  Built:            Fri May  1 01:25:57 2026
+  OS/Arch:          linux/arm64
+  Experimental:     false
+ containerd:
+  Version:          v2.2.3
+  GitCommit:        77c84241c7cbdd9b4eca2591793e3d4f4317c590
+ runc:
+  Version:          1.3.5
+  GitCommit:        v1.3.5-0-g488fc13e
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+exit=0
+
+$ docker compose version
+Docker Compose version v5.1.3
+exit=0
+
+$ docker info --format server={{.ServerVersion}} os={{.OSType}} arch={{.Architecture}} cpus={{.NCPU}} memory_bytes={{.MemTotal}}
+server=29.4.2 os=linux arch=aarch64 cpus=10 memory_bytes=8321712128
+exit=0
+
+$ make --version
+GNU Make 3.81
+Copyright (C) 2006  Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.
+There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE.
+
+This program built for i386-apple-darwin11.3.0
+exit=0
+
+$ python3 --version
+Python 3.14.6
+exit=0
+
+$ docker compose -p lab-mysql -f labs/mysql/_env/compose.yaml ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+exit=0
+
+$ docker ps -aq --filter label=com.docker.compose.project=lab-mysql
+
+exit=0
+
+$ docker network ls -q --filter label=com.docker.compose.project=lab-mysql
+
+exit=0
+
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-mysql
+
+exit=0
+
+$ lsof -nP -iTCP:13306 -sTCP:LISTEN
+exit=1
+
+$ docker image inspect --format image_id={{.Id}} repo_digests={{json .RepoDigests}} architecture={{.Architecture}} os={{.Os}} docker.io/library/mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
+image_id=sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 repo_digests=["mysql@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00"] architecture=arm64 os=linux
+exit=0
+
+$ memory_pressure -Q
+The system has 17179869184 (1048576 pages with a page size of 16384).
+System-wide memory free percentage: 48%
+exit=0
+$ docker ps --format \{\{.Names\}\}\ \{\{.Ports\}\}
+exit=0
+$ date -Iseconds
+2026-12-01T15:31:47+08:00
+exit=0
+$ make up
+docker compose -p lab-mysql -f ../_env/compose.yaml up -d --wait --wait-timeout 150
+ Network lab-mysql_default Creating
+ Network lab-mysql_default Created
+ Container lab-mysql-mysql-1 Creating
+ Container lab-mysql-mysql-1 Created
+ Container lab-mysql-mysql-1 Starting
+ Container lab-mysql-mysql-1 Started
+ Container lab-mysql-mysql-1 Waiting
+ Container lab-mysql-mysql-1 Healthy
+exit=0
+$ docker compose -p lab-mysql -f ../_env/compose.yaml ps -q mysql
+3360d49e31acdc1431ce4db16a401a70d83827e78e33ba139b19e77724f5243f
+exit=0
+$ docker inspect --format container=\{\{.Id\}\}\ created=\{\{.Created\}\}\ image=\{\{.Config.Image\}\}\ platform_image_id=\{\{.Image\}\}\ memory_bytes=\{\{.HostConfig.Memory\}\}\ nano_cpus=\{\{.HostConfig.NanoCpus\}\}\ tmpfs=\{\{json\ .HostConfig.Tmpfs\}\}\ status=\{\{.State.Health.Status\}\} 3360d49e31acdc1431ce4db16a401a70d83827e78e33ba139b19e77724f5243f
+container=3360d49e31acdc1431ce4db16a401a70d83827e78e33ba139b19e77724f5243f created=2026-12-01T07:31:47.697444838Z image=docker.io/library/mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 platform_image_id=sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 memory_bytes=1342177280 nano_cpus=1000000000 tmpfs={"/var/lib/mysql":"size=640m"} status=healthy
+exit=0
+$ docker compose -p lab-mysql -f ../_env/compose.yaml port mysql 3306
+127.0.0.1:13306
+exit=0
+$ docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw -e SELECT\ VERSION\(\)\ AS\ version\,\ @@version_compile_machine\ AS\ arch\,\ @@server_uuid\ AS\ server_uuid\;\ SELECT\ COUNT\(\*\)\ AS\ existing_lab_03_schema\ FROM\ information_schema.schemata\ WHERE\ schema_name\ =\ \'lab_mysql_03\'\;
+version	arch	server_uuid
+8.4.13	aarch64	44667d21-ed59-11f1-ba55-c213435725cb
+existing_lab_03_schema
+0
+exit=0

@@ -1,0 +1,28 @@
+$ date -Iseconds
+2026-12-01T15:33:17+08:00
+exit=0
+$ make down
+docker compose -p lab-mysql -f ../_env/compose.yaml down -v
+ Container lab-mysql-mysql-1 Stopping
+ Container lab-mysql-mysql-1 Stopped
+ Container lab-mysql-mysql-1 Removing
+ Container lab-mysql-mysql-1 Removed
+ Network lab-mysql_default Removing
+ Network lab-mysql_default Removed
+exit=0
+$ docker compose -p lab-mysql -f ../_env/compose.yaml ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+exit=0
+$ docker ps -aq --filter label=com.docker.compose.project=lab-mysql
+
+exit=0
+$ docker network ls -q --filter label=com.docker.compose.project=lab-mysql
+
+exit=0
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-mysql
+
+exit=0
+$ lsof -nP -iTCP:13306 -sTCP:LISTEN
+
+exit=1
+suite_complete=1 suite_exit=0 down_exit=0 cleanup_check_exit=0

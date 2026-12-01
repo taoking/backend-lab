@@ -1,0 +1,20 @@
+$ python3 -  # 独立逐档比对与跟踪解析
+author_uuid=f6b85f97-ecdd-11f1-94c5-b64d86ca274a auditor_uuid=712cdd10-ed59-11f1-a19e-1e767be5588c diagnostic_uuid=917831a1-ed59-11f1-9fc6-6eb7dec32181
+author_container=f9f13e327a4adb1c010c36af48e9c4c7391a0aa3f0964ba9b2b8136d58abef7d auditor_container=12eab6b60f309f7e31b711a95d217f53860745acc1ca44a2cd72b720989e70c1 diagnostic_container=157d27dab0e9be9b1df027739eba1475bb2e800ad1e24e09fac39231ee1e797b
+fresh_schemas=0 reset_schemas=0 seed_ids=100000:1..100000 container_and_uuid_stable=PASS
+modular_inverse=17679
+fixed_sql_ddl_session=PASS verified_groups=32
+K	auditor_fresh_estimate	auditor_reset_estimate	author_fresh_estimate	author_reset_estimate	actual_rows	loops	sha256
+100	100	100	100	100	100	1	2f2e3cc623cefa63a83aae07c7b8eeddc48c46bd53abffd3b34874489a2d17aa
+1000	1000	1000	1000	1000	1000	1	f1138a16111d6d42dbd69c98a778aeef0506cf91f2effbfee07c93fcb2571570
+5000	5000	5000	5000	5000	5000	1	f63070efa8f6c5bb37d7a9591a36f43c0a6d63e2bb3ae82e9fdcf9749842faee
+10000	10000	10000	10000	10000	10000	1	f679be01568d88e605c0994a48f67f9408b947b8d823cd7f7ab82a140f9d5951
+20000	36858	36858	36858	36858	20000	1	eb196510c6bedefc6711e553b747c122f7f1daeaf064503ace5589c8d0614b74
+40000	49104	49104	49104	49104	40000	1	b2011fcbd8548eeb596b249dd2fa3990115d90c4e57aa44371f368bd9cc0fae0
+80000	49104	49104	49104	49104	80000	1	0dea3445eccc1003cd48faa90ce64fd727f0421b7257281942e5889831ef9579
+99900	49104	49104	49104	49104	99900	1	1862a4531f37857e9bfeb8a509707b8a35fd5ef3263b45ac3f5e56316e288707
+secondary_n_diff_pfx02_k99900=102036,99811,99811,102036
+auditor_trace ref_rows=49104 ref_cost=6329.4 scan_rows=98209 scan_cost=10293.9 range_rows=49104 range_cost=17186.7 missing_trace_bytes=0 insufficient_privileges=0
+author_trace ref_rows=49104 ref_cost=6329.4 scan_rows=98209 scan_cost=10293.9 range_rows=49104 range_cost=17186.7 missing_trace_bytes=0 insufficient_privileges=0
+independent_projection_and_trace_verification=PASS
+exit=0

@@ -1,0 +1,65 @@
+$ date -Iseconds
+2026-12-01T15:33:02+08:00
+exit=0
+$ git branch --show-current
+lab/mysql-03-selectivity
+exit=0
+$ git rev-parse HEAD
+bed4de5ea35149ddb6661f3543aa9e10758236b8
+exit=0
+$ memory_pressure -Q
+The system has 17179869184 (1048576 pages with a page size of 16384).
+System-wide memory free percentage: 46%
+exit=0
+$ docker version --format \{\{.Client.Version\}\}\ client\;\ \{\{.Server.Version\}\}\ server
+29.4.2 client; 29.4.2 server
+exit=0
+$ docker compose version
+Docker Compose version v5.1.3
+exit=0
+$ docker info --format server=\{\{.ServerVersion\}\}\ os=\{\{.OSType\}\}\ arch=\{\{.Architecture\}\}\ cpus=\{\{.NCPU\}\}\ memory_bytes=\{\{.MemTotal\}\}
+server=29.4.2 os=linux arch=aarch64 cpus=10 memory_bytes=8321712128
+exit=0
+$ docker ps --format \{\{.Names\}\}\ \{\{.Ports\}\}
+exit=0
+$ docker compose -p lab-mysql -f ../_env/compose.yaml ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+exit=0
+$ docker ps -aq --filter label=com.docker.compose.project=lab-mysql
+
+exit=0
+$ docker network ls -q --filter label=com.docker.compose.project=lab-mysql
+
+exit=0
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-mysql
+
+exit=0
+$ lsof -nP -iTCP:13306 -sTCP:LISTEN
+
+exit=1
+$ make up
+docker compose -p lab-mysql -f ../_env/compose.yaml up -d --wait --wait-timeout 150
+ Network lab-mysql_default Creating
+ Network lab-mysql_default Created
+ Container lab-mysql-mysql-1 Creating
+ Container lab-mysql-mysql-1 Created
+ Container lab-mysql-mysql-1 Starting
+ Container lab-mysql-mysql-1 Started
+ Container lab-mysql-mysql-1 Waiting
+ Container lab-mysql-mysql-1 Healthy
+exit=0
+$ docker compose -p lab-mysql -f ../_env/compose.yaml ps -q mysql
+12eab6b60f309f7e31b711a95d217f53860745acc1ca44a2cd72b720989e70c1
+exit=0
+$ docker inspect --format container=\{\{.Id\}\}\ created=\{\{.Created\}\}\ image=\{\{.Config.Image\}\}\ platform_image_id=\{\{.Image\}\}\ memory_bytes=\{\{.HostConfig.Memory\}\}\ nano_cpus=\{\{.HostConfig.NanoCpus\}\}\ tmpfs=\{\{json\ .HostConfig.Tmpfs\}\}\ status=\{\{.State.Health.Status\}\} 12eab6b60f309f7e31b711a95d217f53860745acc1ca44a2cd72b720989e70c1
+container=12eab6b60f309f7e31b711a95d217f53860745acc1ca44a2cd72b720989e70c1 created=2026-12-01T07:33:02.911614012Z image=docker.io/library/mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 platform_image_id=sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 memory_bytes=1342177280 nano_cpus=1000000000 tmpfs={"/var/lib/mysql":"size=640m"} status=healthy
+exit=0
+$ docker compose -p lab-mysql -f ../_env/compose.yaml port mysql 3306
+127.0.0.1:13306
+exit=0
+$ docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw -e SELECT\ VERSION\(\)\ AS\ version\,\ @@version_compile_machine\ AS\ arch\,\ @@server_uuid\ AS\ server_uuid\;\ SELECT\ COUNT\(\*\)\ AS\ existing_lab_03_schema\ FROM\ information_schema.schemata\ WHERE\ schema_name\ =\ \'lab_mysql_03\'\;
+version	arch	server_uuid
+8.4.13	aarch64	712cdd10-ed59-11f1-a19e-1e767be5588c
+existing_lab_03_schema
+0
+exit=0

@@ -37,4 +37,5 @@
 03-selectivity | IMPLEMENTED | executor | mysql-03-executor-session | 03-selectivity/Makefile,03-selectivity/seed.sql,03-selectivity/sample.py,03-selectivity/README.md
 03-selectivity | EXECUTED | executor | mysql-03-executor-session | 03-selectivity/results/executor-01/environment.txt,03-selectivity/results/executor-01/fresh.txt,03-selectivity/results/executor-01/after-reset.txt,03-selectivity/results/executor-01/diagnostic-99900.txt,03-selectivity/results/executor-01/cleanup.txt,03-selectivity/README.md
 03-selectivity | REVIEWED | reviewer | mysql-03-reviewer-session | 03-selectivity/results/review-01.md
+03-selectivity | AUDITED | auditor | mysql-03-auditor | 03-selectivity/results/audit-01.md,03-selectivity/results/auditor-01/environment.txt,03-selectivity/results/auditor-01/fresh.txt,03-selectivity/results/auditor-01/after-reset.txt,03-selectivity/results/auditor-01/cleanup.txt,03-selectivity/results/auditor-01/diagnostic-99900.txt,03-selectivity/results/auditor-01/verification.txt
 ```

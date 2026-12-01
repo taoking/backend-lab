@@ -1,12 +1,12 @@
 # MySQL 任务计划
 
-本轮推进 [05 锁等待与死锁](05-locks/design.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
+本轮已验收 [05 锁等待与死锁](05-locks/README.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
 
-## 05 实施与复跑安排
+## 05 设计与验收
 
 - 用户已确认 Python 标准库编排 `mysql` CLI，以及同序等待与逆序死锁对照。实验分支为 `lab/mysql-05-locks`。[预注册设计](05-locks/design.md)
-- `lab-mysql` 与 `127.0.0.1:13306` 由实施者、独立审核员依次使用。实施者完成空实例首跑、同实例复位重跑与清理后交回资源，再开始独立审核。
-- 实施者已交回 `lab-mysql` 和端口。第二批完成空实例首跑及同实例复位重跑，两轮确认同序双提交、逆序 B 回滚。第一批中断已单独归档。[实施说明](05-locks/README.md) · [首批诊断](05-locks/results/executor-01/diagnosis.md)
+- 实施者和独立审核员各完成空实例首跑与同实例复位重跑。四轮均观察到同序等待后双提交、逆序时 B 整笔回滚并由 A 提交。首次实施取证中断单独归档。[实施说明](05-locks/README.md) · [独立审核](05-locks/results/audit-01.md) · [首批诊断](05-locks/results/executor-01/diagnosis.md)
+- 统筹者核对十一项门禁、材料指纹与资源释放，签收为 `ACCEPTED`。[验收书](05-locks/results/acceptance.md)
 
 ## 03 设计与验收
 
@@ -22,7 +22,7 @@
 
 ## 待协调
 
-MySQL 05 已完成两轮实施采样，待独立审核。
+MySQL 05 已归还方向写权及 `lab-mysql`、`127.0.0.1:13306` 的窗口。
 
 ## 实验事件
 
@@ -52,4 +52,5 @@ MySQL 05 已完成两轮实施采样，待独立审核。
 05-locks | IMPLEMENTED | executor | mysql-05-executor | 05-locks/Makefile,05-locks/lock_lab.py
 05-locks | EXECUTED | executor | mysql-05-executor | 05-locks/Makefile,05-locks/README.md,05-locks/results/executor-02/environment.txt,05-locks/results/executor-02/fresh.txt,05-locks/results/executor-02/after-reset.txt,05-locks/results/executor-02/cleanup.txt
 05-locks | AUDITED | auditor | mysql-05-auditor | 05-locks/results/audit-01.md,05-locks/results/auditor-01/environment.txt,05-locks/results/auditor-01/fresh.txt,05-locks/results/auditor-01/after-reset.txt,05-locks/results/auditor-01/cleanup.txt,05-locks/results/auditor-01/verification.txt
+05-locks | ACCEPTED | coordinator | coordinator | 05-locks/results/acceptance.md
 ```

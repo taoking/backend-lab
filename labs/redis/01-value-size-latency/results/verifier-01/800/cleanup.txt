@@ -1,0 +1,38 @@
+$ ./run.sh down
+ Container lab-redis-redis-1 Stopping 
+ Container lab-redis-redis-1 Stopped 
+ Container lab-redis-redis-1 Removing 
+ Container lab-redis-redis-1 Removed 
+ Network lab-redis_default Removing 
+ Network lab-redis_default Removed 
+[exit 0]
+
+$ docker ps -a --filter label=com.docker.compose.project=lab-redis --format \{\{.ID\}\}\ \{\{.Names\}\}\ \{\{.Status\}\}\ \{\{.Ports\}\}
+[exit 0]
+
+$ docker network ls --filter label=com.docker.compose.project=lab-redis --format \{\{.ID\}\}\ \{\{.Name\}\}
+[exit 0]
+
+$ docker volume ls --filter label=com.docker.compose.project=lab-redis --format \{\{.Name\}\}
+[exit 0]
+
+$ lsof -nP -iTCP:13479 -sTCP:LISTEN
+[exit 1]
+
+$ docker compose ls
+NAME                STATUS              CONFIG FILES
+[exit 0]
+
+$ docker events --since 2026-11-30T16:53:52Z --until 2026-11-30T16:55:40Z --filter type=container --filter event=start --format \{\{.Actor.Attributes.name\}\}\ \{\{index\ .Actor.Attributes\ \"com.docker.compose.project\"\}\}\ \{\{.Time\}\}
+lab-redis-redis-1 lab-redis 1796057635
+lab-redis-client-run-65dcd19c5a8d lab-redis 1796057636
+lab-redis-client-run-46021153ba6c lab-redis 1796057637
+lab-redis-client-run-e572c9c8b259 lab-redis 1796057638
+lab-redis-client-run-cb863a3287d5 lab-redis 1796057638
+lab-redis-client-run-1fd2de5b38c1 lab-redis 1796057688
+lab-redis-client-run-7289b3f588d1 lab-redis 1796057689
+lab-redis-client-run-8ae5cb2069af lab-redis 1796057689
+lab-redis-client-run-bb5ecf1301d1 lab-redis 1796057690
+[exit 0]
+
+清理检查通过。

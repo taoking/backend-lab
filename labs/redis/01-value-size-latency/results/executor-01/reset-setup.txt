@@ -1,0 +1,30 @@
+
+$ compose exec -T redis cat /sys/fs/cgroup/cpu.stat
+usage_usec 2594643
+user_usec 1099156
+system_usec 1495486
+nice_usec 0
+nr_periods 717
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+[exit 0]
+
+$ ./run.sh reset
+ Container lab-redis-client-run-af66fe95e3b1 Creating 
+ Container lab-redis-client-run-af66fe95e3b1 Created 
+{"dataset": {"dbsize": 0, "keys": [{"bytes": 0, "name": "lab:redis:01:probe", "ttl_ms": -2}, {"bytes": 0, "name": "lab:redis:01:load:a", "ttl_ms": -2}, {"bytes": 0, "name": "lab:redis:01:load:b", "ttl_ms": -2}]}, "record": "reset", "removed": 3, "server": {"arch_bits": "64", "os": "Linux 6.12.76-linuxkit aarch64", "redis_version": "7.4.7", "run_id": "b7b04be602308c0c5b6588269ca9ee617093e20d"}}
+[exit 0]
+
+$ ./run.sh status
+ Container lab-redis-client-run-d95e4b4f4c41 Creating 
+ Container lab-redis-client-run-d95e4b4f4c41 Created 
+{"config": {"appendonly": "no", "io-threads": "1", "io-threads-do-reads": "no", "latency-tracking": "yes", "maxmemory": "0", "maxmemory-policy": "noeviction", "save": "", "slowlog-log-slower-than": "-1"}, "dataset": {"dbsize": 0, "keys": [{"bytes": 0, "name": "lab:redis:01:probe", "ttl_ms": -2}, {"bytes": 0, "name": "lab:redis:01:load:a", "ttl_ms": -2}, {"bytes": 0, "name": "lab:redis:01:load:b", "ttl_ms": -2}]}, "kernel": "6.12.76-linuxkit", "machine": "aarch64", "python": "3.12.12", "record": "status", "server": {"arch_bits": "64", "os": "Linux 6.12.76-linuxkit aarch64", "redis_version": "7.4.7", "run_id": "b7b04be602308c0c5b6588269ca9ee617093e20d"}}
+[exit 0]
+
+$ ./run.sh seed
+ Container lab-redis-client-run-316b88b72e5c Creating 
+ Container lab-redis-client-run-316b88b72e5c Created 
+{"dataset": {"dbsize": 3, "keys": [{"bytes": 16, "name": "lab:redis:01:probe", "ttl_ms": -1}, {"bytes": 1024, "name": "lab:redis:01:load:a", "ttl_ms": -1}, {"bytes": 524288, "name": "lab:redis:01:load:b", "ttl_ms": -1}]}, "record": "seed", "server": {"arch_bits": "64", "os": "Linux 6.12.76-linuxkit aarch64", "redis_version": "7.4.7", "run_id": "b7b04be602308c0c5b6588269ca9ee617093e20d"}}
+[exit 0]

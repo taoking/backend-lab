@@ -1,0 +1,53 @@
+操作者 redis-executor-session
+
+$ git rev-parse HEAD
+f8d6f3f2a96c25b482af2f429436032b8830adce
+[exit 0]
+
+$ git status --short --branch
+## lab/redis-01-value-size-latency
+?? results/
+[exit 0]
+
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-11-30T16:39:22Z
+[exit 0]
+
+$ docker context show
+desktop-linux
+[exit 0]
+
+$ docker version --format {{.Server.Version}}
+29.4.2
+[exit 0]
+
+$ docker compose version
+Docker Compose version v5.1.3
+[exit 0]
+
+$ docker info --format cpus={{.NCPU}} memory_bytes={{.MemTotal}} arch={{.Architecture}} kernel={{.KernelVersion}}
+cpus=10 memory_bytes=8321712128 arch=aarch64 kernel=6.12.76-linuxkit
+[exit 0]
+
+$ sysctl -n vm.loadavg
+{ 2.09 2.70 2.81 }
+[exit 0]
+
+$ docker ps --format {{.Names}} {{.Image}} {{.Ports}}
+[exit 0]
+
+$ docker compose ls
+NAME                STATUS              CONFIG FILES
+[exit 0]
+
+$ docker ps -a --filter label=com.docker.compose.project=lab-redis --format {{.ID}} {{.Names}} {{.Status}} {{.Ports}}
+[exit 0]
+
+$ docker network ls --filter label=com.docker.compose.project=lab-redis --format {{.ID}} {{.Name}}
+[exit 0]
+
+$ docker volume ls --filter label=com.docker.compose.project=lab-redis --format {{.Name}}
+[exit 0]
+
+$ lsof -nP -iTCP:13479 -sTCP:LISTEN
+[exit 1]

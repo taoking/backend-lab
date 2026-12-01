@@ -1,0 +1,45 @@
+name: lab-redis
+
+services:
+  redis:
+    image: redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - "0"
+      - --io-threads
+      - "1"
+      - --latency-tracking
+      - "yes"
+      - --slowlog-log-slower-than
+      - "-1"
+      - --protected-mode
+      - "no"
+      - --dir
+      - /data
+    ports:
+      - "127.0.0.1:13479:6379"
+    tmpfs:
+      - /data
+    cpus: 1.0
+    mem_limit: 256m
+    healthcheck:
+      test: [CMD-SHELL, 'test "$(redis-cli -h 127.0.0.1 --raw PING)" = PONG']
+      interval: 1h
+      timeout: 2s
+      retries: 12
+      start_period: 30s
+      start_interval: 1s
+
+  client:
+    image: python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0
+    working_dir: /lab
+    volumes:
+      - ../01-value-size-latency:/lab:ro
+    entrypoint: [python3, -u, /lab/bench.py]
+    cpus: 2.0
+    mem_limit: 256m

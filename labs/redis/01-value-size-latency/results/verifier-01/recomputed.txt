@@ -1,0 +1,48 @@
+$ python3 <独立复算脚本> 800 400
+run_id=bcfddec6f994a2400d8b75395f0705e58be361d4 independent=True
+results/verifier-01/800/fresh-run.txt
+窗 1 idle valid=True probe=1195/1200 load=0/0 GET=1195 probe_RTT=553.959 probe_dispatch=2906.459 load_RTT=- cmd_P99=8 net_B=30290 cpu_user_s=0.047440 cpu_sys_s=0.024481 client_cgroup_throttled=0
+窗 2 small valid=True probe=1197/1200 load=4793/4800 GET=5990 probe_RTT=489.042 probe_dispatch=2237.417 load_RTT=477.708 cmd_P99=4 net_B=4981633 cpu_user_s=0.076921 cpu_sys_s=0.080925 client_cgroup_throttled=0
+窗 3 large valid=True probe=1199/1200 load=4792/4800 GET=5991 probe_RTT=1847.291 probe_dispatch=2653.043 load_RTT=1877.5 cmd_P99=66 net_B=2512471378 cpu_user_s=0.150151 cpu_sys_s=0.433028 client_cgroup_throttled=0
+窗 4 large valid=True probe=1189/1200 load=4776/4800 GET=5965 probe_RTT=2720.334 probe_dispatch=3971.544 load_RTT=2607.625 cmd_P99=132 net_B=2504082374 cpu_user_s=0.227792 cpu_sys_s=0.413752 client_cgroup_throttled=0
+窗 5 small valid=True probe=1197/1200 load=4787/4800 GET=5984 probe_RTT=657.500 probe_dispatch=3035.128 load_RTT=632.875 cmd_P99=4 net_B=4975516 cpu_user_s=0.086631 cpu_sys_s=0.065758 client_cgroup_throttled=0
+窗 6 idle valid=True probe=1197/1200 load=0/0 GET=1197 probe_RTT=576.375 probe_dispatch=3845.252 load_RTT=- cmd_P99=8 net_B=30544 cpu_user_s=0.058664 cpu_sys_s=0.015018 client_cgroup_throttled=0
+A→B valid=True threshold=True 489.042 → 1847.291 µs ratio=3.777 delta=1358.249 µs
+B→A valid=True threshold=True 657.500 → 2720.334 µs ratio=4.137 delta=2062.834 µs
+run exit=0
+results/verifier-01/800/reset-run.txt
+窗 1 idle valid=True probe=1193/1200 load=0/0 GET=1193 probe_RTT=473.292 probe_dispatch=4199.376 load_RTT=- cmd_P99=8 net_B=30535 cpu_user_s=0.042535 cpu_sys_s=0.018435 client_cgroup_throttled=0
+窗 2 small valid=True probe=1193/1200 load=4770/4800 GET=5963 probe_RTT=613.708 probe_dispatch=3047.250 load_RTT=517.541 cmd_P99=4 net_B=4957948 cpu_user_s=0.083364 cpu_sys_s=0.069577 client_cgroup_throttled=0
+窗 3 large valid=False probe=1183/1200 load=4775/4800 GET=5958 probe_RTT=2621.292 probe_dispatch=3491.086 load_RTT=2541.542 cmd_P99=132 net_B=2503558036 cpu_user_s=0.196858 cpu_sys_s=0.470166 client_cgroup_throttled=0
+窗 4 large valid=True probe=1189/1200 load=4784/4800 GET=5973 probe_RTT=2526.000 probe_dispatch=3503.709 load_RTT=2498.125 cmd_P99=66 net_B=2508276867 cpu_user_s=0.153671 cpu_sys_s=0.455676 client_cgroup_throttled=0
+窗 5 small valid=True probe=1198/1200 load=4792/4800 GET=5990 probe_RTT=492.041 probe_dispatch=2866.709 load_RTT=456.833 cmd_P99=4 net_B=4980805 cpu_user_s=0.057834 cpu_sys_s=0.077171 client_cgroup_throttled=0
+窗 6 idle valid=True probe=1199/1200 load=0/0 GET=1199 probe_RTT=654.042 probe_dispatch=4199.626 load_RTT=- cmd_P99=8 net_B=30689 cpu_user_s=0.040599 cpu_sys_s=0.025973 client_cgroup_throttled=0
+A→B valid=False threshold=False 613.708 → 2621.292 µs ratio=4.271 delta=2007.584 µs
+B→A valid=True threshold=True 492.041 → 2526.000 µs ratio=5.134 delta=2033.959 µs
+run exit=2
+同档复现=True 独立批两顺序稳定=False 门槛反例=0
+容器启动事件均属 lab-redis，清理检查通过
+run_id=ba5e65fe82c435f1401243fd519013e5bda95f8d independent=True
+results/verifier-01/400/fresh-run.txt
+窗 1 idle valid=True probe=1193/1200 load=0/0 GET=1193 probe_RTT=502.791 probe_dispatch=3943.750 load_RTT=- cmd_P99=8 net_B=30226 cpu_user_s=0.037324 cpu_sys_s=0.024806 client_cgroup_throttled=0
+窗 2 small valid=True probe=1199/1200 load=2400/2400 GET=3599 probe_RTT=479.041 probe_dispatch=3274.709 load_RTT=464.5 cmd_P99=4 net_B=2509691 cpu_user_s=0.040489 cpu_sys_s=0.066287 client_cgroup_throttled=0
+窗 3 large valid=True probe=1199/1200 load=2400/2400 GET=3599 probe_RTT=1441.000 probe_dispatch=2614.084 load_RTT=1439.583 cmd_P99=132 net_B=1258348151 cpu_user_s=0.124158 cpu_sys_s=0.266493 client_cgroup_throttled=0
+窗 4 large valid=True probe=1200/1200 load=2400/2400 GET=3600 probe_RTT=1387.125 probe_dispatch=3251.669 load_RTT=1452.167 cmd_P99=132 net_B=1258348191 cpu_user_s=0.135802 cpu_sys_s=0.245897 client_cgroup_throttled=0
+窗 5 small valid=True probe=1199/1200 load=2400/2400 GET=3599 probe_RTT=465.125 probe_dispatch=3291.709 load_RTT=469.25 cmd_P99=4 net_B=2509770 cpu_user_s=0.056263 cpu_sys_s=0.051042 client_cgroup_throttled=0
+窗 6 idle valid=True probe=1197/1200 load=0/0 GET=1197 probe_RTT=466.458 probe_dispatch=4019.667 load_RTT=- cmd_P99=4 net_B=30524 cpu_user_s=0.036706 cpu_sys_s=0.022655 client_cgroup_throttled=0
+A→B valid=True threshold=True 479.041 → 1441.000 µs ratio=3.008 delta=961.959 µs
+B→A valid=True threshold=True 465.125 → 1387.125 µs ratio=2.982 delta=922.000 µs
+run exit=0
+results/verifier-01/400/reset-run.txt
+窗 1 idle valid=True probe=1196/1200 load=0/0 GET=1196 probe_RTT=500.125 probe_dispatch=3706.251 load_RTT=- cmd_P99=8 net_B=30585 cpu_user_s=0.032313 cpu_sys_s=0.029507 client_cgroup_throttled=0
+窗 2 small valid=True probe=1200/1200 load=2400/2400 GET=3600 probe_RTT=482.333 probe_dispatch=2898.918 load_RTT=441.333 cmd_P99=4 net_B=2509879 cpu_user_s=0.037598 cpu_sys_s=0.067603 client_cgroup_throttled=0
+窗 3 large valid=True probe=1195/1200 load=2397/2400 GET=3592 probe_RTT=1473.417 probe_dispatch=3187.417 load_RTT=1595.958 cmd_P99=132 net_B=1256775271 cpu_user_s=0.152195 cpu_sys_s=0.265974 client_cgroup_throttled=0
+窗 4 large valid=True probe=1199/1200 load=2400/2400 GET=3599 probe_RTT=1432.583 probe_dispatch=3256.294 load_RTT=1534.792 cmd_P99=132 net_B=1258348275 cpu_user_s=0.160545 cpu_sys_s=0.239304 client_cgroup_throttled=0
+窗 5 small valid=True probe=1199/1200 load=2399/2400 GET=3598 probe_RTT=470.833 probe_dispatch=2830.043 load_RTT=427.416 cmd_P99=4 net_B=2508838 cpu_user_s=0.039024 cpu_sys_s=0.064606 client_cgroup_throttled=0
+窗 6 idle valid=True probe=1199/1200 load=0/0 GET=1199 probe_RTT=471.708 probe_dispatch=3618.001 load_RTT=- cmd_P99=8 net_B=30668 cpu_user_s=0.033105 cpu_sys_s=0.028107 client_cgroup_throttled=0
+A→B valid=True threshold=True 482.333 → 1473.417 µs ratio=3.055 delta=991.084 µs
+B→A valid=True threshold=True 470.833 → 1432.583 µs ratio=3.043 delta=961.750 µs
+run exit=0
+同档复现=True 独立批两顺序稳定=True 门槛反例=0
+容器启动事件均属 lab-redis，清理检查通过
+[exit 0]

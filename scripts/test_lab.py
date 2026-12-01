@@ -1,4 +1,4 @@
-"""在临时 Git 仓里检验会影响真实验收判断的反例。"""
+"""在临时 Git 仓里检验四角色五步新流转、历史七步兼容及真实验收反例。"""
 import shutil
 import subprocess
 import sys
@@ -125,6 +125,61 @@ class LabChecks(unittest.TestCase):
         self.write_rows(self.rows)
         (self.results / "review.md").write_text("changed")
         self.fails("记录被修改", "--base", "HEAD")
+
+    def test_four_role_streamlined_workflow(self):
+        """检验新的四角色五步流转（PROPOSED -> CONFIRMED -> EXECUTED -> AUDITED -> ACCEPTED）及门禁。"""
+        slug = "02-rabbitmq-dlx"
+        exp = self.directory / slug
+        res = exp / "results"
+        res.mkdir(parents=True)
+        (exp / "design.md").write_text("confirmed scope\n")
+        (exp / "Makefile").write_text("up:\n\ttrue\n")
+        (res / "exec.txt").write_text("baseline vs dlx\n")
+        (res / "audit.md").write_text("decision PASS\n")
+        (res / "audit-replay.txt").write_text("replayed output\n")
+        (res / "acceptance.md").write_text("placeholder\n")
+
+        # 1. 直接 EXECUTED 若未引用 Makefile/run.sh 必须拒绝
+        bad_exec = [
+            f"{slug} | PROPOSED | owner | main-coord | {slug}/design.md",
+            f"{slug} | CONFIRMED | owner | main-coord | {slug}/design.md",
+            f"{slug} | EXECUTED | executor | exec-subagent | {slug}/results/exec.txt",
+        ]
+        self.write_rows(self.rows + bad_exec)
+        self.fails("运行入口")
+
+        # 2. AUDITED 缺少复跑原始输出或与 owner/executor 身份冲突必须拒绝
+        valid_prefix = [
+            f"{slug} | PROPOSED | owner | main-coord | {slug}/design.md",
+            f"{slug} | CONFIRMED | owner | main-coord | {slug}/design.md",
+            f"{slug} | EXECUTED | executor | exec-subagent | {slug}/Makefile,{slug}/results/exec.txt",
+        ]
+        self.write_rows(self.rows + valid_prefix + [
+            f"{slug} | AUDITED | auditor | audit-subagent | {slug}/results/audit.md"
+        ])
+        self.fails("原始输出")
+
+        self.write_rows(self.rows + valid_prefix + [
+            f"{slug} | AUDITED | auditor | exec-subagent | {slug}/results/audit.md,{slug}/results/audit-replay.txt"
+        ])
+        self.fails("独立角色")
+
+        self.write_rows(self.rows + valid_prefix + [
+            f"{slug} | AUDITED | auditor | main-coord | {slug}/results/audit.md,{slug}/results/audit-replay.txt"
+        ])
+        self.fails("设计者")
+
+        # 3. 完整合规四角色闭环（主会话兼任 owner 与 coordinator，两个独立子会话分别担任 executor 与 auditor）
+        full_flow = valid_prefix + [
+            f"{slug} | AUDITED | auditor | audit-subagent | {slug}/results/audit.md,{slug}/results/audit-replay.txt",
+            f"{slug} | ACCEPTED | coordinator | main-coord | {slug}/results/acceptance.md",
+        ]
+        self.write_rows(self.rows + full_flow)
+        digest = self.cli("--fingerprint", str(exp)).stdout
+        (res / "acceptance.md").write_text(f"decision PASS\n{digest}")
+        report = self.cli("--base", "HEAD")
+        self.assertEqual(report.returncode, 0, report.stderr)
+        self.assertIn("合计 2 ACCEPTED=2", report.stdout)
 
 
 if __name__ == "__main__":

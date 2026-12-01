@@ -8,7 +8,7 @@
 - 验收按[预注册设计](01-value-size-latency/design.md)。空实例与同实例复位后记录输入、有效负载、分位数、Redis 命令统计、实例标识及清理；同速率配对判定完成后，以证据解释是否观察到尾延迟变化。技术审查和新工作树空实例复跑需要独立操作者。
 - Redis 01 已验收。400 档在独立环境的空实例和复位两批共四个有效配对全部达到门槛。800 档独立复跑有三组有效配对达标，复位批有一组因探针完成率不足无效。作者两档的初始批各有一个无效窗口，结论范围见[验收记录](01-value-size-latency/results/acceptance.md)。
 - Redis 02 已确认用 Python 与模拟回源比较 LRU 和 LFU。三种访问模式、固定资源预算、有效性判据与复跑口径见[预注册设计](02-eviction-policy/design.md)。
-- Redis 02 第三批完成专用 Docker 时段的空实例首跑和反序复位，三种轨迹共六组有效对照，环境已清理。待独立审核从空实例复跑，并复核尾延迟与采样时段。[实验结果](02-eviction-policy/README.md#真实运行结果)
+- Redis 02 已验收。完整作者补跑和独立复跑共 12 组策略配对、24 个实验臂，全部有效。[验收](02-eviction-policy/results/acceptance.md)
 - 热键分片倾斜、持久化和故障切换保留为后续候选。
 
 ## 实验事件
@@ -27,8 +27,9 @@
 02-eviction-policy | FAILED | coordinator | redis-02-coordinator | 02-eviction-policy/results/coordination-01.md
 02-eviction-policy | EXECUTED | executor | redis-02-executor | 02-eviction-policy/run.sh,02-eviction-policy/bench.py,02-eviction-policy/compose.yaml,02-eviction-policy/README.md,02-eviction-policy/results/executor-03/environment.txt,02-eviction-policy/results/executor-03/fresh.txt,02-eviction-policy/results/executor-03/after-reset.txt,02-eviction-policy/results/executor-03/docker-events.txt,02-eviction-policy/results/executor-03/docker-event-replay.txt,02-eviction-policy/results/executor-03/docker-ps.txt,02-eviction-policy/results/executor-03/cleanup.txt
 02-eviction-policy | AUDITED | auditor | redis-02-auditor | 02-eviction-policy/results/audit-01.md,02-eviction-policy/results/auditor-01/environment.txt,02-eviction-policy/results/auditor-01/fresh.txt,02-eviction-policy/results/auditor-01/after-reset.txt,02-eviction-policy/results/auditor-01/cleanup.txt,02-eviction-policy/results/auditor-01/host-load.txt,02-eviction-policy/results/auditor-01/verification.txt
+02-eviction-policy | ACCEPTED | coordinator | redis-02-coordinator | 02-eviction-policy/results/acceptance.md
 ```
 
 ## 待协调
 
-Redis 02 第一批的复位轮有 MySQL 容器重叠，第二批只归档首轮。两批历史证据均保留。第三批已完成隔离核验并释放项目及端口，独立审核签署前核对实际采样窗口与回归数据。
+Redis 02 第一批的复位轮有 MySQL 容器重叠，第二批只归档首轮。两批历史证据均保留。正式结果采用第三批和独立审核批次，项目及端口已释放。

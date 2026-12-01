@@ -24,8 +24,9 @@
 02-eviction-policy | PROPOSED | owner | redis-02-owner | README.md
 02-eviction-policy | CONFIRMED | owner | redis-02-owner | 02-eviction-policy/design.md
 02-eviction-policy | EXECUTED | executor | redis-02-executor | 02-eviction-policy/run.sh,02-eviction-policy/bench.py,02-eviction-policy/compose.yaml,02-eviction-policy/README.md,02-eviction-policy/results/executor-01/environment.txt,02-eviction-policy/results/executor-01/fresh.txt,02-eviction-policy/results/executor-01/after-reset.txt,02-eviction-policy/results/executor-01/cleanup.txt
+02-eviction-policy | FAILED | coordinator | redis-02-coordinator | 02-eviction-policy/results/coordination-01.md
 ```
 
 ## 待协调
 
-Redis 02 作者已释放 `lab-redis` 和 13479。独立复跑开跑前检查项目、端口和同机活跃压测。
+Redis 02 原实施和原始证据已保留。作者复位轮检测到其他实验容器重叠，待实施者补做干净批次。独立审核签署前核对实际采样窗口与回归数据。

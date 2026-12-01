@@ -1,0 +1,18 @@
+monitor_start_utc=2026-12-01T09:53:13Z
+watch=docker events --filter type=container --filter event=start --filter event=die
+1796118795159183841|start|lab-redis|lab-redis-redis-1
+1796118796891176967|start|lab-redis|lab-redis-client-run-64f8c39d2760
+1796118797201492801|die|lab-redis|lab-redis-client-run-64f8c39d2760
+1796118797543587843|start|lab-redis|lab-redis-client-run-ff9bf5c12c01
+1796118797889914593|die|lab-redis|lab-redis-client-run-ff9bf5c12c01
+1796118798173828385|start|lab-redis|lab-redis-client-run-7b5592330976
+1796118798568668218|die|lab-redis|lab-redis-client-run-7b5592330976
+1796118798829867843|start|lab-redis|lab-redis-client-run-055234b06ed9
+1796118959494669709|die|lab-redis|lab-redis-client-run-055234b06ed9
+1796118959785336376|start|lab-redis|lab-redis-client-run-32137d1aa2ce
+1796118960103911501|die|lab-redis|lab-redis-client-run-32137d1aa2ce
+1796118960368006418|start|lab-redis|lab-redis-client-run-f00e86ba3714
+1796118960774396918|die|lab-redis|lab-redis-client-run-f00e86ba3714
+1796118961037165501|start|lab-redis|lab-redis-client-run-aff4afab9fd9
+1796119121705217715|die|lab-redis|lab-redis-client-run-aff4afab9fd9
+1796119122164958840|die|lab-redis|lab-redis-redis-1

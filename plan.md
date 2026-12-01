@@ -10,5 +10,4 @@
 ## 当前活跃分支与资源状态
 
 - **重型环境占用**：当前空闲（无活跃容器或集群占用）。
-- **MySQL 分支 `lab/mysql-06-gap-locks`**：[06 间隙锁与范围插入阻塞](labs/mysql/06-gap-locks/design.md)使用单实例，实施与独立审核串行使用 `lab-mysql`、`127.0.0.1:13306`。
 - **治理分支 `lab/governance-03-role-prompts`**：收敛为“用户拍板选题 + 四角色分工（统筹者 / 技术实验负责人 / 实施者 / 独立审核员）”与单题单分支模型，落地 `.agents/skills/` 可执行规程并升级 `scripts/lab.py`。详见[演进记录](history.md#2026-12-01--四角色协同精简与可执行提示词skills落地)。

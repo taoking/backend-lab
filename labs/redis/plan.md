@@ -9,7 +9,8 @@
 - Redis 01 已验收。400 档在独立环境的空实例和复位两批共四个有效配对全部达到门槛。800 档独立复跑有三组有效配对达标，复位批有一组因探针完成率不足无效。作者两档的初始批各有一个无效窗口，结论范围见[验收记录](01-value-size-latency/results/acceptance.md)。
 - Redis 02 已确认用 Python 与模拟回源比较 LRU 和 LFU。三种访问模式、固定资源预算、有效性判据与复跑口径见[预注册设计](02-eviction-policy/design.md)。
 - Redis 02 已验收。完整作者补跑和独立复跑共 12 组策略配对、24 个实验臂，全部有效。[验收](02-eviction-policy/results/acceptance.md)
-- 热键分片倾斜、持久化和故障切换保留为后续候选。
+- Redis 03 已确认以 Python 验证 Fork 数据规模、COW 写入范围和 RDB/AOF 重启恢复。[预注册设计](03-persistence-cow/design.md)
+- 热键分片倾斜、TTL 和故障切换保留为后续候选。
 
 ## 实验事件
 
@@ -28,6 +29,8 @@
 02-eviction-policy | EXECUTED | executor | redis-02-executor | 02-eviction-policy/run.sh,02-eviction-policy/bench.py,02-eviction-policy/compose.yaml,02-eviction-policy/README.md,02-eviction-policy/results/executor-03/environment.txt,02-eviction-policy/results/executor-03/fresh.txt,02-eviction-policy/results/executor-03/after-reset.txt,02-eviction-policy/results/executor-03/docker-events.txt,02-eviction-policy/results/executor-03/docker-event-replay.txt,02-eviction-policy/results/executor-03/docker-ps.txt,02-eviction-policy/results/executor-03/cleanup.txt
 02-eviction-policy | AUDITED | auditor | redis-02-auditor | 02-eviction-policy/results/audit-01.md,02-eviction-policy/results/auditor-01/environment.txt,02-eviction-policy/results/auditor-01/fresh.txt,02-eviction-policy/results/auditor-01/after-reset.txt,02-eviction-policy/results/auditor-01/cleanup.txt,02-eviction-policy/results/auditor-01/host-load.txt,02-eviction-policy/results/auditor-01/verification.txt
 02-eviction-policy | ACCEPTED | coordinator | redis-02-coordinator | 02-eviction-policy/results/acceptance.md
+03-persistence-cow | PROPOSED | owner | redis-03-owner | README.md
+03-persistence-cow | CONFIRMED | owner | redis-03-owner | 03-persistence-cow/design.md
 ```
 
 ## 待协调

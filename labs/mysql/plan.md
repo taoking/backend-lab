@@ -1,6 +1,11 @@
 # MySQL 任务计划
 
-本轮已验收 [05 锁等待与死锁](05-locks/README.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
+本轮推进 [04 MVCC 与事务可见性](04-mvcc/design.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
+
+## 04 实施与复跑安排
+
+- 用户已确认用 Python 标准库编排 `mysql` CLI，固定两个会话的读写和提交顺序，只切换读取事务的隔离级别。实验分支为 `lab/mysql-04-mvcc`。[预注册设计](04-mvcc/design.md)
+- 实施和独立审核依次使用 `lab-mysql`、`127.0.0.1:13306`。两者各从空实例首跑，再用同实例复位重跑，归档原始输出并清理环境。
 
 ## 05 设计与验收
 
@@ -22,7 +27,7 @@
 
 ## 待协调
 
-MySQL 05 已归还方向写权及 `lab-mysql`、`127.0.0.1:13306` 的窗口。
+MySQL 04 已确认，进入实施窗口。
 
 ## 实验事件
 
@@ -53,4 +58,5 @@ MySQL 05 已归还方向写权及 `lab-mysql`、`127.0.0.1:13306` 的窗口。
 05-locks | EXECUTED | executor | mysql-05-executor | 05-locks/Makefile,05-locks/README.md,05-locks/results/executor-02/environment.txt,05-locks/results/executor-02/fresh.txt,05-locks/results/executor-02/after-reset.txt,05-locks/results/executor-02/cleanup.txt
 05-locks | AUDITED | auditor | mysql-05-auditor | 05-locks/results/audit-01.md,05-locks/results/auditor-01/environment.txt,05-locks/results/auditor-01/fresh.txt,05-locks/results/auditor-01/after-reset.txt,05-locks/results/auditor-01/cleanup.txt,05-locks/results/auditor-01/verification.txt
 05-locks | ACCEPTED | coordinator | coordinator | 05-locks/results/acceptance.md
+04-mvcc | CONFIRMED | owner | mysql-04-owner | 04-mvcc/design.md
 ```

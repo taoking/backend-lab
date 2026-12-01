@@ -1,13 +1,14 @@
 # MySQL 任务计划
 
-本轮任务为 [03 选择性与索引选择](03-selectivity/design.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
+本轮已验收 [03 选择性与索引选择](03-selectivity/README.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
 
 ## 03 设计与验收
 
 - 固定 SQL、投影、索引定义、总行数和采样流程，观察优化器能否随命中比例改变访问路径。[01 的已验收基线](01-composite-index/results/acceptance.md)
-- 八档各 100,000 行，逐档核对实际命中行及投影指纹，保留统计和完整计划。作者完成空实例首跑、同实例复位重跑和清理，之后交独立技术审查与隔离复跑。若八档均未观察到切换，也保留证据。[预注册设计](03-selectivity/design.md)
+- 八档各 100,000 行，逐档核对实际命中行及投影指纹，保留统计和完整计划。[预注册设计](03-selectivity/design.md)
 - MySQL Owner `mysql-owner-session` 在 `3f5bd52` 冻结设计。独立执行者 `mysql-03-executor-session` 从此基线在 `lab/mysql-03-selectivity-executor` 实现了[五个入口](03-selectivity/README.md#预期与命令)。
-- 作者已完成空实例首轮与同实例复位重跑，八档均为非覆盖索引查找。99.9% 档全表扫描预期落空，已单独采集优化器跟踪。下一步交独立技术审查及通过后的隔离复跑。[实测与诊断](03-selectivity/README.md#实测记录)
+- 作者和独立审核员各完成空实例首跑及同实例复位重跑，四轮八档均为非覆盖索引查找。99.9% 档全表扫描预期落空，双方各采集了优化器跟踪。[实测与诊断](03-selectivity/README.md#实测记录) · [独立审核](03-selectivity/results/audit-01.md)
+- 统筹者核对十一项门禁、证据指纹和资源释放，签收为 `ACCEPTED`。[验收书](03-selectivity/results/acceptance.md)
 
 ## 已验收基线
 
@@ -15,7 +16,7 @@
 
 ## 待协调
 
-- 作者实跑和诊断的容器、网络、卷均已清理，端口已无监听。执行者归还方向写权及 `lab-mysql`、`127.0.0.1:13306` 的窗口。技术审查通过后，请 Director 另排独立验证窗口。
+暂无。MySQL 03 已归还方向写权及 `lab-mysql`、`127.0.0.1:13306` 的窗口。
 
 ## 实验事件
 
@@ -38,4 +39,5 @@
 03-selectivity | EXECUTED | executor | mysql-03-executor-session | 03-selectivity/results/executor-01/environment.txt,03-selectivity/results/executor-01/fresh.txt,03-selectivity/results/executor-01/after-reset.txt,03-selectivity/results/executor-01/diagnostic-99900.txt,03-selectivity/results/executor-01/cleanup.txt,03-selectivity/README.md
 03-selectivity | REVIEWED | reviewer | mysql-03-reviewer-session | 03-selectivity/results/review-01.md
 03-selectivity | AUDITED | auditor | mysql-03-auditor | 03-selectivity/results/audit-01.md,03-selectivity/results/auditor-01/environment.txt,03-selectivity/results/auditor-01/fresh.txt,03-selectivity/results/auditor-01/after-reset.txt,03-selectivity/results/auditor-01/cleanup.txt,03-selectivity/results/auditor-01/diagnostic-99900.txt,03-selectivity/results/auditor-01/verification.txt
+03-selectivity | ACCEPTED | coordinator | coordinator | 03-selectivity/results/acceptance.md
 ```

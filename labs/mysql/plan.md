@@ -6,6 +6,7 @@
 
 - 用户已确认用 Python 标准库编排 `mysql` CLI，固定两个会话的读写和提交顺序，只切换读取事务的隔离级别。实验分支为 `lab/mysql-04-mvcc`。[预注册设计](04-mvcc/design.md)
 - 实施和独立审核依次使用 `lab-mysql`、`127.0.0.1:13306`。两者各从空实例首跑，再用同实例复位重跑，归档原始输出并清理环境。
+- 实施者的空实例首跑和同实例复位重跑均观察到 RR `0 → 0`、RC `0 → 1`，A 提交后两组均读到 `1`。实施资源已释放。[实验说明](04-mvcc/README.md) · [清理记录](04-mvcc/results/executor-01/cleanup.txt)
 
 ## 05 设计与验收
 
@@ -27,7 +28,7 @@
 
 ## 待协调
 
-MySQL 04 已确认，进入实施窗口。
+MySQL 04 实施完毕，待独立审核。
 
 ## 实验事件
 
@@ -60,4 +61,5 @@ MySQL 04 已确认，进入实施窗口。
 05-locks | ACCEPTED | coordinator | coordinator | 05-locks/results/acceptance.md
 04-mvcc | CONFIRMED | owner | mysql-04-owner | 04-mvcc/design.md
 04-mvcc | IMPLEMENTED | executor | mysql-04-executor | 04-mvcc/Makefile,04-mvcc/mvcc.py,04-mvcc/seed.sql,04-mvcc/README.md
+04-mvcc | EXECUTED | executor | mysql-04-executor | 04-mvcc/Makefile,04-mvcc/README.md,04-mvcc/results/executor-01/environment.txt,04-mvcc/results/executor-01/fresh.txt,04-mvcc/results/executor-01/after-reset.txt,04-mvcc/results/executor-01/cleanup.txt
 ```

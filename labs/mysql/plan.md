@@ -1,12 +1,12 @@
 # MySQL 任务计划
 
-本轮推进 [04 MVCC 与事务可见性](04-mvcc/design.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
+本轮已验收 [04 MVCC 与事务可见性](04-mvcc/README.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
 
-## 04 实施与复跑安排
+## 04 设计与验收
 
 - 用户已确认用 Python 标准库编排 `mysql` CLI，固定两个会话的读写和提交顺序，只切换读取事务的隔离级别。实验分支为 `lab/mysql-04-mvcc`。[预注册设计](04-mvcc/design.md)
-- 实施和独立审核依次使用 `lab-mysql`、`127.0.0.1:13306`。两者各从空实例首跑，再用同实例复位重跑，归档原始输出并清理环境。
-- 实施者的空实例首跑和同实例复位重跑均观察到 RR `0 → 0`、RC `0 → 1`，A 提交后两组均读到 `1`。实施资源已释放。[实验说明](04-mvcc/README.md) · [清理记录](04-mvcc/results/executor-01/cleanup.txt)
+- 实施者和独立审核员各完成空实例首跑与同实例复位重跑。四轮均观察到 RR `0 → 0`、RC `0 → 1`，A 提交后两组均读到 `1`。[实验说明](04-mvcc/README.md) · [独立审核](04-mvcc/results/audit-01.md)
+- 统筹者核对十一项门禁、材料指纹与资源释放，签收为 `ACCEPTED`。[验收书](04-mvcc/results/acceptance.md)
 
 ## 05 设计与验收
 
@@ -28,7 +28,7 @@
 
 ## 待协调
 
-MySQL 04 实施完毕，待独立审核。
+MySQL 04 已归还方向写权及 `lab-mysql`、`127.0.0.1:13306` 的窗口。
 
 ## 实验事件
 
@@ -63,4 +63,5 @@ MySQL 04 实施完毕，待独立审核。
 04-mvcc | IMPLEMENTED | executor | mysql-04-executor | 04-mvcc/Makefile,04-mvcc/mvcc.py,04-mvcc/seed.sql,04-mvcc/README.md
 04-mvcc | EXECUTED | executor | mysql-04-executor | 04-mvcc/Makefile,04-mvcc/README.md,04-mvcc/results/executor-01/environment.txt,04-mvcc/results/executor-01/fresh.txt,04-mvcc/results/executor-01/after-reset.txt,04-mvcc/results/executor-01/cleanup.txt
 04-mvcc | AUDITED | auditor | mysql-04-auditor | 04-mvcc/results/audit-01.md,04-mvcc/results/auditor-01/environment.txt,04-mvcc/results/auditor-01/fresh.txt,04-mvcc/results/auditor-01/after-reset.txt,04-mvcc/results/auditor-01/cleanup.txt,04-mvcc/results/auditor-01/verification.txt
+04-mvcc | ACCEPTED | coordinator | coordinator | 04-mvcc/results/acceptance.md
 ```

@@ -1,0 +1,20 @@
+$ ./run.sh down
+ Container lab-redis-aof-1 Stopping
+ Container lab-redis-rdb-1 Stopping
+ Container lab-redis-aof-1 Stopped
+ Container lab-redis-aof-1 Removing
+ Container lab-redis-aof-1 Removed
+ Container lab-redis-rdb-1 Stopped
+ Container lab-redis-rdb-1 Removing
+ Container lab-redis-rdb-1 Removed
+ Network lab-redis_default Removing
+ Network lab-redis_default Removed
+down_exit=0
+
+$ docker compose -p lab-redis ps -a --format json
+$ docker network ls -q --filter label=com.docker.compose.project=lab-redis
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-redis
+$ lsof -nP -iTCP:13479 -iTCP:13480 -sTCP:LISTEN
+lsof_exit=1
+data_directory=absent
+experiment_exit=1

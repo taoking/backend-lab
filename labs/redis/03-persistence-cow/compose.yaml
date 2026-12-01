@@ -1,0 +1,74 @@
+name: lab-redis
+
+x-server: &server
+  image: redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+  cpus: 2.0
+  mem_limit: 768m
+  healthcheck:
+    test: [CMD, redis-cli, PING]
+    interval: 1h
+    timeout: 2s
+    retries: 12
+    start_period: 30s
+    start_interval: 1s
+  labels:
+    org.backend-lab.experiment: redis-03-persistence-cow
+
+services:
+  rdb:
+    <<: *server
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --protected-mode
+      - "no"
+      - --dir
+      - /data
+    ports:
+      - "127.0.0.1:13479:6379"
+    volumes:
+      - ../../../.lab-data/redis-03/rdb:/data
+      - ../../../.lab-data/redis-03/telemetry:/telemetry:ro
+      - .:/lab:ro
+  aof:
+    <<: *server
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "yes"
+      - --appendfsync
+      - everysec
+      - --auto-aof-rewrite-percentage
+      - "0"
+      - --aof-use-rdb-preamble
+      - "yes"
+      - --protected-mode
+      - "no"
+      - --dir
+      - /data
+    ports:
+      - "127.0.0.1:13480:6379"
+    volumes:
+      - ../../../.lab-data/redis-03/aof:/data
+      - ../../../.lab-data/redis-03/telemetry:/telemetry:ro
+      - .:/lab:ro
+  client:
+    image: python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0
+    entrypoint: [python3, -u, /lab/bench.py]
+    cpus: 2.0
+    mem_limit: 256m
+    volumes:
+      - .:/lab:ro
+      - ../../../.lab-data/redis-03/telemetry:/telemetry:ro
+    labels:
+      org.backend-lab.experiment: redis-03-persistence-cow
+
+networks:
+  default:
+    labels:
+      org.backend-lab.experiment: redis-03-persistence-cow

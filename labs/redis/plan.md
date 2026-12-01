@@ -31,6 +31,7 @@
 02-eviction-policy | ACCEPTED | coordinator | redis-02-coordinator | 02-eviction-policy/results/acceptance.md
 03-persistence-cow | PROPOSED | owner | redis-03-owner | README.md
 03-persistence-cow | CONFIRMED | owner | redis-03-owner | 03-persistence-cow/design.md
+03-persistence-cow | FAILED | executor | redis-03-executor | 03-persistence-cow/results/executor-01/diagnosis.md,03-persistence-cow/results/executor-01/fresh.txt,03-persistence-cow/results/executor-01/environment.txt,03-persistence-cow/results/executor-01/cleanup.txt
 ```
 
 ## 待协调

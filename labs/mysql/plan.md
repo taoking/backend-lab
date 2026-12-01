@@ -46,4 +46,5 @@ MySQL 05 已确认，进入实施窗口。
 03-selectivity | AUDITED | auditor | mysql-03-auditor | 03-selectivity/results/audit-01.md,03-selectivity/results/auditor-01/environment.txt,03-selectivity/results/auditor-01/fresh.txt,03-selectivity/results/auditor-01/after-reset.txt,03-selectivity/results/auditor-01/cleanup.txt,03-selectivity/results/auditor-01/diagnostic-99900.txt,03-selectivity/results/auditor-01/verification.txt
 03-selectivity | ACCEPTED | coordinator | coordinator | 03-selectivity/results/acceptance.md
 05-locks | CONFIRMED | owner | mysql-05-owner | 05-locks/design.md
+05-locks | IMPLEMENTED | executor | mysql-05-executor | 05-locks/Makefile,05-locks/compose.yaml,05-locks/seed.sql,05-locks/lock_lab.py,05-locks/README.md
 ```

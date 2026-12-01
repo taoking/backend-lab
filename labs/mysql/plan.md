@@ -1,6 +1,11 @@
 # MySQL 任务计划
 
-本轮已验收 [03 选择性与索引选择](03-selectivity/README.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
+本轮推进 [05 锁等待与死锁](05-locks/design.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
+
+## 05 实施与复跑安排
+
+- 用户已确认 Python 标准库编排 `mysql` CLI，以及同序等待与逆序死锁对照。实验分支为 `lab/mysql-05-locks`。[预注册设计](05-locks/design.md)
+- `lab-mysql` 与 `127.0.0.1:13306` 由实施者、独立审核员依次使用。实施者完成空实例首跑、同实例复位重跑与清理后交回资源，再开始独立审核。
 
 ## 03 设计与验收
 
@@ -16,7 +21,7 @@
 
 ## 待协调
 
-暂无。MySQL 03 已归还方向写权及 `lab-mysql`、`127.0.0.1:13306` 的窗口。
+MySQL 05 已确认，进入实施窗口。
 
 ## 实验事件
 
@@ -40,4 +45,5 @@
 03-selectivity | REVIEWED | reviewer | mysql-03-reviewer-session | 03-selectivity/results/review-01.md
 03-selectivity | AUDITED | auditor | mysql-03-auditor | 03-selectivity/results/audit-01.md,03-selectivity/results/auditor-01/environment.txt,03-selectivity/results/auditor-01/fresh.txt,03-selectivity/results/auditor-01/after-reset.txt,03-selectivity/results/auditor-01/cleanup.txt,03-selectivity/results/auditor-01/diagnostic-99900.txt,03-selectivity/results/auditor-01/verification.txt
 03-selectivity | ACCEPTED | coordinator | coordinator | 03-selectivity/results/acceptance.md
+05-locks | CONFIRMED | owner | mysql-05-owner | 05-locks/design.md
 ```

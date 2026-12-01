@@ -6,6 +6,7 @@
 
 - 用户已确认 Python 标准库编排 `mysql` CLI，以及同序等待与逆序死锁对照。实验分支为 `lab/mysql-05-locks`。[预注册设计](05-locks/design.md)
 - `lab-mysql` 与 `127.0.0.1:13306` 由实施者、独立审核员依次使用。实施者完成空实例首跑、同实例复位重跑与清理后交回资源，再开始独立审核。
+- 实施者已交回 `lab-mysql` 和端口。第二批完成空实例首跑及同实例复位重跑，两轮确认同序双提交、逆序 B 回滚。第一批中断已单独归档。[实施说明](05-locks/README.md) · [首批诊断](05-locks/results/executor-01/diagnosis.md)
 
 ## 03 设计与验收
 
@@ -21,7 +22,7 @@
 
 ## 待协调
 
-MySQL 05 已确认，进入实施窗口。
+MySQL 05 已完成两轮实施采样，待独立审核。
 
 ## 实验事件
 
@@ -49,4 +50,5 @@ MySQL 05 已确认，进入实施窗口。
 05-locks | IMPLEMENTED | executor | mysql-05-executor | 05-locks/Makefile,05-locks/compose.yaml,05-locks/seed.sql,05-locks/lock_lab.py,05-locks/README.md
 05-locks | FAILED | executor | mysql-05-executor | 05-locks/results/executor-01/diagnosis.md,05-locks/results/executor-01/fresh.txt,05-locks/results/executor-01/cleanup.txt
 05-locks | IMPLEMENTED | executor | mysql-05-executor | 05-locks/Makefile,05-locks/lock_lab.py
+05-locks | EXECUTED | executor | mysql-05-executor | 05-locks/Makefile,05-locks/README.md,05-locks/results/executor-02/environment.txt,05-locks/results/executor-02/fresh.txt,05-locks/results/executor-02/after-reset.txt,05-locks/results/executor-02/cleanup.txt
 ```

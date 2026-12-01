@@ -1,0 +1,129 @@
+$ make reset
+docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw -e "DROP DATABASE IF EXISTS lab_mysql_04; SELECT COUNT(*) AS remaining_schema FROM information_schema.schemata WHERE schema_name = 'lab_mysql_04'; SELECT @@server_uuid AS server_uuid;"
+remaining_schema
+0
+server_uuid
+ac6dbb93-ed6f-11f1-84a7-dee145a5e01f
+[exit 0]
+$ make seed
+docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --verbose < seed.sql
+--------------
+CREATE DATABASE IF NOT EXISTS lab_mysql_04
+--------------
+
+--------------
+CREATE TABLE IF NOT EXISTS lab_mysql_04.orders (
+    id INT NOT NULL PRIMARY KEY,
+    version_no INT NOT NULL
+) ENGINE=InnoDB
+--------------
+
+--------------
+INSERT INTO lab_mysql_04.orders (id, version_no) VALUES (1, 0)
+ON DUPLICATE KEY UPDATE version_no = 0
+--------------
+
+--------------
+SHOW CREATE TABLE lab_mysql_04.orders
+--------------
+
+Table	Create Table
+orders	CREATE TABLE `orders` (
+  `id` int NOT NULL,
+  `version_no` int NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+--------------
+SELECT id, version_no FROM lab_mysql_04.orders ORDER BY id
+--------------
+
+id	version_no
+1	0
+[exit 0]
+$ make run
+python3 mvcc.py docker compose -p lab-mysql -f ../_env/compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw
+
+=== A: REPEATABLE READ / B: REPEATABLE READ ===
+[B] > SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+[B] < SQL 已完成
+[B] > SELECT CONNECTION_ID(), @@server_uuid, @@session.transaction_isolation, @@session.autocommit;
+[B] < 19	ac6dbb93-ed6f-11f1-84a7-dee145a5e01f	REPEATABLE-READ	1
+[B] < SQL 已完成
+[B] > UPDATE lab_mysql_04.orders SET version_no = 0 WHERE id = 1;
+[B] < SQL 已完成
+[B] > SELECT id, version_no FROM lab_mysql_04.orders ORDER BY id;
+[B] < 1	0
+[B] < SQL 已完成
+[A] > SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+[A] < SQL 已完成
+[A] > SELECT CONNECTION_ID(), @@server_uuid, @@session.transaction_isolation, @@session.autocommit;
+[A] < 18	ac6dbb93-ed6f-11f1-84a7-dee145a5e01f	REPEATABLE-READ	1
+[A] < SQL 已完成
+[A] > START TRANSACTION;
+[A] < SQL 已完成
+[A] > SELECT version_no FROM lab_mysql_04.orders WHERE id = 1;
+[A] < 0
+[A] < SQL 已完成
+[B] > START TRANSACTION;
+[B] < SQL 已完成
+[B] > UPDATE lab_mysql_04.orders SET version_no = 1 WHERE id = 1;
+[B] > SELECT ROW_COUNT();
+[B] < 1
+[B] < SQL 已完成
+[B] > COMMIT;
+[B] < SQL 已完成
+[A] > SELECT version_no FROM lab_mysql_04.orders WHERE id = 1;
+[A] < 0
+[A] < SQL 已完成
+[A] > SELECT CONNECTION_ID();
+[A] < 18
+[A] < SQL 已完成
+[A] > COMMIT;
+[A] < SQL 已完成
+[A] > SELECT version_no FROM lab_mysql_04.orders WHERE id = 1;
+[A] < 1
+[A] < SQL 已完成
+REPEATABLE READ 的 A 读数。事务内 ['0'] → ['0']，提交后 ['1']
+
+=== A: READ COMMITTED / B: REPEATABLE READ ===
+[B] > SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+[B] < SQL 已完成
+[B] > SELECT CONNECTION_ID(), @@server_uuid, @@session.transaction_isolation, @@session.autocommit;
+[B] < 21	ac6dbb93-ed6f-11f1-84a7-dee145a5e01f	REPEATABLE-READ	1
+[B] < SQL 已完成
+[B] > UPDATE lab_mysql_04.orders SET version_no = 0 WHERE id = 1;
+[B] < SQL 已完成
+[B] > SELECT id, version_no FROM lab_mysql_04.orders ORDER BY id;
+[B] < 1	0
+[B] < SQL 已完成
+[A] > SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+[A] < SQL 已完成
+[A] > SELECT CONNECTION_ID(), @@server_uuid, @@session.transaction_isolation, @@session.autocommit;
+[A] < 20	ac6dbb93-ed6f-11f1-84a7-dee145a5e01f	READ-COMMITTED	1
+[A] < SQL 已完成
+[A] > START TRANSACTION;
+[A] < SQL 已完成
+[A] > SELECT version_no FROM lab_mysql_04.orders WHERE id = 1;
+[A] < 0
+[A] < SQL 已完成
+[B] > START TRANSACTION;
+[B] < SQL 已完成
+[B] > UPDATE lab_mysql_04.orders SET version_no = 1 WHERE id = 1;
+[B] > SELECT ROW_COUNT();
+[B] < 1
+[B] < SQL 已完成
+[B] > COMMIT;
+[B] < SQL 已完成
+[A] > SELECT version_no FROM lab_mysql_04.orders WHERE id = 1;
+[A] < 1
+[A] < SQL 已完成
+[A] > SELECT CONNECTION_ID();
+[A] < 20
+[A] < SQL 已完成
+[A] > COMMIT;
+[A] < SQL 已完成
+[A] > SELECT version_no FROM lab_mysql_04.orders WHERE id = 1;
+[A] < 1
+[A] < SQL 已完成
+READ COMMITTED 的 A 读数。事务内 ['0'] → ['1']，提交后 ['1']
+[exit 0]

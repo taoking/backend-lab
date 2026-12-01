@@ -7,7 +7,8 @@
 - Redis 01 固定背景 GET 请求速率，改变字符串值大小。优先建立客户端 RTT、发压调度延迟、Redis 命令计时的比对口径。已查方向和综合场景，当前仓库无重复题。
 - 验收按[预注册设计](01-value-size-latency/design.md)。空实例与同实例复位后记录输入、有效负载、分位数、Redis 命令统计、实例标识及清理；同速率配对判定完成后，以证据解释是否观察到尾延迟变化。技术审查和新工作树空实例复跑需要独立操作者。
 - Redis 01 已验收。400 档在独立环境的空实例和复位两批共四个有效配对全部达到门槛。800 档独立复跑有三组有效配对达标，复位批有一组因探针完成率不足无效。作者两档的初始批各有一个无效窗口，结论范围见[验收记录](01-value-size-latency/results/acceptance.md)。
-- 后续方向先评估热点的访问倾斜与值大小如何独立控制。淘汰、持久化和故障切换需要新的变量控制和资源安排。
+- Redis 02 已确认用 Python 与模拟回源比较 LRU 和 LFU。三种访问模式、固定资源预算、有效性判据与复跑口径见[预注册设计](02-eviction-policy/design.md)。
+- 热键分片倾斜、持久化和故障切换保留为后续候选。
 
 ## 实验事件
 
@@ -19,6 +20,8 @@
 01-value-size-latency | REVIEWED | reviewer | redis-review-session | 01-value-size-latency/results/review-01.md
 01-value-size-latency | VERIFIED | verifier | redis-verifier-session | 01-value-size-latency/results/verifier-01/verification.md,01-value-size-latency/results/verifier-01/recomputed.txt,01-value-size-latency/results/verifier-01/800/environment.txt,01-value-size-latency/results/verifier-01/800/fresh-setup.txt,01-value-size-latency/results/verifier-01/800/fresh-run.txt,01-value-size-latency/results/verifier-01/800/reset-setup.txt,01-value-size-latency/results/verifier-01/800/reset-run.txt,01-value-size-latency/results/verifier-01/800/end.txt,01-value-size-latency/results/verifier-01/800/cleanup.txt,01-value-size-latency/results/verifier-01/400/environment.txt,01-value-size-latency/results/verifier-01/400/fresh-setup.txt,01-value-size-latency/results/verifier-01/400/fresh-run.txt,01-value-size-latency/results/verifier-01/400/reset-setup.txt,01-value-size-latency/results/verifier-01/400/reset-run.txt,01-value-size-latency/results/verifier-01/400/end.txt,01-value-size-latency/results/verifier-01/400/cleanup.txt
 01-value-size-latency | ACCEPTED | director | coordinator | 01-value-size-latency/results/acceptance.md
+02-eviction-policy | PROPOSED | owner | redis-02-owner | README.md
+02-eviction-policy | CONFIRMED | owner | redis-02-owner | 02-eviction-policy/design.md
 ```
 
 ## 待协调

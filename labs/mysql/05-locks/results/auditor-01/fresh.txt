@@ -1,0 +1,364 @@
+$ make up
+docker compose -p lab-mysql -f ../_env/compose.yaml -f compose.yaml up -d --wait --wait-timeout 150
+ Network lab-mysql_default Creating
+ Network lab-mysql_default Created
+ Container lab-mysql-mysql-1 Creating
+ Container lab-mysql-mysql-1 Created
+ Container lab-mysql-mysql-1 Starting
+ Container lab-mysql-mysql-1 Started
+ Container lab-mysql-mysql-1 Waiting
+ Container lab-mysql-mysql-1 Healthy
+settings="$(docker compose -p lab-mysql -f ../_env/compose.yaml -f compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --skip-column-names -e "SELECT CONCAT(@@performance_schema, ',', @@innodb_deadlock_detect)")" && printf 'performance_schema,innodb_deadlock_detect=%s\n' "$settings" && test "$settings" = 1,1
+performance_schema,innodb_deadlock_detect=1,1
+docker compose -p lab-mysql -f ../_env/compose.yaml -f compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw -e "SELECT @@server_uuid AS server_uuid; SELECT COUNT(*) AS existing_lab_schema FROM information_schema.schemata WHERE schema_name = 'lab_mysql_05';"
+server_uuid
+d2f76162-ed5e-11f1-95e2-760f57b56a5c
+existing_lab_schema
+0
+[exit 0]
+$ make seed
+docker compose -p lab-mysql -f ../_env/compose.yaml -f compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw --verbose < seed.sql
+--------------
+CREATE DATABASE IF NOT EXISTS lab_mysql_05
+--------------
+
+--------------
+CREATE TABLE IF NOT EXISTS orders (
+  id INT NOT NULL PRIMARY KEY,
+  amount INT NOT NULL
+) ENGINE=InnoDB
+--------------
+
+--------------
+INSERT INTO orders (id, amount) VALUES (1, 0), (2, 0)
+ON DUPLICATE KEY UPDATE amount = 0
+--------------
+
+[exit 0]
+$ make run
+python3 lock_lab.py docker compose -p lab-mysql -f ../_env/compose.yaml -f compose.yaml exec -T mysql mysql --protocol=socket -uroot --batch --raw
+
+=== A: 1 → 2；B: 1 → 2 ===
+[观测] > SELECT @@server_uuid, CONNECTION_ID();
+[观测] < d2f76162-ed5e-11f1-95e2-760f57b56a5c	15
+[A] > UPDATE orders SET amount = 0;
+[A] < 语句完成
+[观测] > SELECT id, amount FROM orders ORDER BY id;
+[观测] < 1	0
+[观测] < 2	0
+[A] > SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+[A] < 语句完成
+[A] > SET SESSION innodb_lock_wait_timeout = 30;
+[A] < 语句完成
+[A] > SELECT CONNECTION_ID(), @@transaction_isolation, @@innodb_lock_wait_timeout, @@autocommit;
+[A] < 14	REPEATABLE-READ	30	1
+[A] > START TRANSACTION;
+[A] < 语句完成
+[B] > SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+[B] < 语句完成
+[B] > SET SESSION innodb_lock_wait_timeout = 30;
+[B] < 语句完成
+[B] > SELECT CONNECTION_ID(), @@transaction_isolation, @@innodb_lock_wait_timeout, @@autocommit;
+[B] < 16	REPEATABLE-READ	30	1
+[B] > START TRANSACTION;
+[B] < 语句完成
+[A] > UPDATE orders SET amount = amount + 1 WHERE id = 1;
+[A] < 语句完成
+[B] > UPDATE orders SET amount = amount + 10 WHERE id = 1;
+[观测] > SELECT waiting.PROCESSLIST_ID, blocking.PROCESSLIST_ID,
+       requested.OBJECT_SCHEMA, requested.OBJECT_NAME, requested.INDEX_NAME,
+       requested.LOCK_DATA, requested.LOCK_MODE, held.LOCK_MODE,
+       requested.LOCK_STATUS, held.LOCK_STATUS,
+       requested.ENGINE_LOCK_ID, held.ENGINE_LOCK_ID
+FROM performance_schema.data_lock_waits AS waits
+JOIN performance_schema.data_locks AS requested
+  ON requested.ENGINE = waits.ENGINE AND requested.ENGINE_LOCK_ID = waits.REQUESTING_ENGINE_LOCK_ID
+JOIN performance_schema.data_locks AS held
+  ON held.ENGINE = waits.ENGINE AND held.ENGINE_LOCK_ID = waits.BLOCKING_ENGINE_LOCK_ID
+JOIN performance_schema.threads AS waiting ON waiting.THREAD_ID = waits.REQUESTING_THREAD_ID
+JOIN performance_schema.threads AS blocking ON blocking.THREAD_ID = waits.BLOCKING_THREAD_ID
+WHERE waiting.PROCESSLIST_ID = 16 AND blocking.PROCESSLIST_ID = 14
+  AND requested.OBJECT_SCHEMA = 'lab_mysql_05' AND requested.OBJECT_NAME = 'orders'
+  AND requested.LOCK_TYPE = 'RECORD' AND requested.INDEX_NAME = 'PRIMARY';
+[观测] < 16	14	lab_mysql_05	orders	PRIMARY	1	X,REC_NOT_GAP	X,REC_NOT_GAP	WAITING	GRANTED	281472883663656:2:2:4:2:281472762181840	281472883662040:90:2:4:2:281472762169616
+等待边 B(16) → A(14)，主键 1
+[A] > UPDATE orders SET amount = amount + 1 WHERE id = 2;
+[观测] > SELECT waiting.PROCESSLIST_ID, blocking.PROCESSLIST_ID,
+       requested.OBJECT_SCHEMA, requested.OBJECT_NAME, requested.INDEX_NAME,
+       requested.LOCK_DATA, requested.LOCK_MODE, held.LOCK_MODE,
+       requested.LOCK_STATUS, held.LOCK_STATUS,
+       requested.ENGINE_LOCK_ID, held.ENGINE_LOCK_ID
+FROM performance_schema.data_lock_waits AS waits
+JOIN performance_schema.data_locks AS requested
+  ON requested.ENGINE = waits.ENGINE AND requested.ENGINE_LOCK_ID = waits.REQUESTING_ENGINE_LOCK_ID
+JOIN performance_schema.data_locks AS held
+  ON held.ENGINE = waits.ENGINE AND held.ENGINE_LOCK_ID = waits.BLOCKING_ENGINE_LOCK_ID
+JOIN performance_schema.threads AS waiting ON waiting.THREAD_ID = waits.REQUESTING_THREAD_ID
+JOIN performance_schema.threads AS blocking ON blocking.THREAD_ID = waits.BLOCKING_THREAD_ID
+WHERE waiting.PROCESSLIST_ID = 14 AND blocking.PROCESSLIST_ID = 16
+  AND requested.OBJECT_SCHEMA = 'lab_mysql_05' AND requested.OBJECT_NAME = 'orders'
+  AND requested.LOCK_TYPE = 'RECORD' AND requested.INDEX_NAME = 'PRIMARY';
+[观测] < 语句完成
+[A] < 语句完成
+[A] > COMMIT;
+[A] < 语句完成
+[B] < 语句完成
+[B] > UPDATE orders SET amount = amount + 10 WHERE id = 2;
+[B] < 语句完成
+[B] > COMMIT;
+[B] < 语句完成
+[观测] > SELECT id, amount FROM orders ORDER BY id;
+[观测] < 1	11
+[观测] < 2	11
+本组通过，两行最终值均为 11
+
+=== A: 1 → 2；B: 2 → 1 ===
+[观测] > SELECT @@server_uuid, CONNECTION_ID();
+[观测] < d2f76162-ed5e-11f1-95e2-760f57b56a5c	17
+[A] > UPDATE orders SET amount = 0;
+[A] < 语句完成
+[观测] > SELECT id, amount FROM orders ORDER BY id;
+[观测] < 1	0
+[观测] < 2	0
+[A] > SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+[A] < 语句完成
+[A] > SET SESSION innodb_lock_wait_timeout = 30;
+[A] < 语句完成
+[A] > SELECT CONNECTION_ID(), @@transaction_isolation, @@innodb_lock_wait_timeout, @@autocommit;
+[A] < 18	REPEATABLE-READ	30	1
+[A] > START TRANSACTION;
+[A] < 语句完成
+[B] > SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+[B] < 语句完成
+[B] > SET SESSION innodb_lock_wait_timeout = 30;
+[B] < 语句完成
+[B] > SELECT CONNECTION_ID(), @@transaction_isolation, @@innodb_lock_wait_timeout, @@autocommit;
+[B] < 19	REPEATABLE-READ	30	1
+[B] > START TRANSACTION;
+[B] < 语句完成
+[A] > UPDATE orders SET amount = amount + 1 WHERE id = 1;
+[A] < 语句完成
+[B] > UPDATE orders SET amount = amount + 10 WHERE id = 2;
+[观测] > SELECT waiting.PROCESSLIST_ID, blocking.PROCESSLIST_ID,
+       requested.OBJECT_SCHEMA, requested.OBJECT_NAME, requested.INDEX_NAME,
+       requested.LOCK_DATA, requested.LOCK_MODE, held.LOCK_MODE,
+       requested.LOCK_STATUS, held.LOCK_STATUS,
+       requested.ENGINE_LOCK_ID, held.ENGINE_LOCK_ID
+FROM performance_schema.data_lock_waits AS waits
+JOIN performance_schema.data_locks AS requested
+  ON requested.ENGINE = waits.ENGINE AND requested.ENGINE_LOCK_ID = waits.REQUESTING_ENGINE_LOCK_ID
+JOIN performance_schema.data_locks AS held
+  ON held.ENGINE = waits.ENGINE AND held.ENGINE_LOCK_ID = waits.BLOCKING_ENGINE_LOCK_ID
+JOIN performance_schema.threads AS waiting ON waiting.THREAD_ID = waits.REQUESTING_THREAD_ID
+JOIN performance_schema.threads AS blocking ON blocking.THREAD_ID = waits.BLOCKING_THREAD_ID
+WHERE waiting.PROCESSLIST_ID = 19 AND blocking.PROCESSLIST_ID = 18
+  AND requested.OBJECT_SCHEMA = 'lab_mysql_05' AND requested.OBJECT_NAME = 'orders'
+  AND requested.LOCK_TYPE = 'RECORD' AND requested.INDEX_NAME = 'PRIMARY';
+[观测] < 语句完成
+[B] < 语句完成
+[A] > UPDATE orders SET amount = amount + 1 WHERE id = 2;
+[观测] > SELECT waiting.PROCESSLIST_ID, blocking.PROCESSLIST_ID,
+       requested.OBJECT_SCHEMA, requested.OBJECT_NAME, requested.INDEX_NAME,
+       requested.LOCK_DATA, requested.LOCK_MODE, held.LOCK_MODE,
+       requested.LOCK_STATUS, held.LOCK_STATUS,
+       requested.ENGINE_LOCK_ID, held.ENGINE_LOCK_ID
+FROM performance_schema.data_lock_waits AS waits
+JOIN performance_schema.data_locks AS requested
+  ON requested.ENGINE = waits.ENGINE AND requested.ENGINE_LOCK_ID = waits.REQUESTING_ENGINE_LOCK_ID
+JOIN performance_schema.data_locks AS held
+  ON held.ENGINE = waits.ENGINE AND held.ENGINE_LOCK_ID = waits.BLOCKING_ENGINE_LOCK_ID
+JOIN performance_schema.threads AS waiting ON waiting.THREAD_ID = waits.REQUESTING_THREAD_ID
+JOIN performance_schema.threads AS blocking ON blocking.THREAD_ID = waits.BLOCKING_THREAD_ID
+WHERE waiting.PROCESSLIST_ID = 18 AND blocking.PROCESSLIST_ID = 19
+  AND requested.OBJECT_SCHEMA = 'lab_mysql_05' AND requested.OBJECT_NAME = 'orders'
+  AND requested.LOCK_TYPE = 'RECORD' AND requested.INDEX_NAME = 'PRIMARY';
+[观测] < 18	19	lab_mysql_05	orders	PRIMARY	2	X,REC_NOT_GAP	X,REC_NOT_GAP	WAITING	GRANTED	281472883662040:94:2:4:3:281472762169960	281472883663656:4:2:4:3:281472762181840
+等待边 A(18) → B(19)，主键 2
+[B] > UPDATE orders SET amount = amount + 10 WHERE id = 1;
+[A] < 语句完成
+[B] < ERROR 1213 (40001) at line 11: Deadlock found when trying to get lock; try restarting transaction
+[观测] > SHOW ENGINE INNODB STATUS;
+[观测] < InnoDB
+[观测] < =====================================
+[观测] < 2026-12-01 08:11:41 281472696233728 INNODB MONITOR OUTPUT
+[观测] < =====================================
+[观测] < Per second averages calculated from the last 2 seconds
+[观测] < -----------------
+[观测] < BACKGROUND THREAD
+[观测] < -----------------
+[观测] < srv_master_thread loops: 1 srv_active, 0 srv_shutdown, 1 srv_idle
+[观测] < srv_master_thread log flush and writes: 0
+[观测] < ----------
+[观测] < SEMAPHORES
+[观测] < ----------
+[观测] < OS WAIT ARRAY INFO: reservation count 46
+[观测] < OS WAIT ARRAY INFO: signal count 41
+[观测] < RW-shared spins 0, rounds 0, OS waits 0
+[观测] < RW-excl spins 0, rounds 0, OS waits 0
+[观测] < RW-sx spins 0, rounds 0, OS waits 0
+[观测] < Spin rounds per wait: 0.00 RW-shared, 0.00 RW-excl, 0.00 RW-sx
+[观测] < ------------------------
+[观测] < LATEST DETECTED DEADLOCK
+[观测] < ------------------------
+[观测] < 2026-12-01 08:11:41 281472359460608
+[观测] < *** (1) TRANSACTION:
+[观测] < TRANSACTION 1823, ACTIVE 0 sec starting index read
+[观测] < mysql tables in use 1, locked 1
+[观测] < LOCK WAIT 3 lock struct(s), heap size 1128, 2 row lock(s), undo log entries 1
+[观测] < MySQL thread id 18, OS thread handle 281472697351936, query id 114 localhost root updating
+[观测] < UPDATE orders SET amount = amount + 1 WHERE id = 2
+[观测] <
+[观测] < *** (1) HOLDS THE LOCK(S):
+[观测] < RECORD LOCKS space id 2 page no 4 n bits 72 index PRIMARY of table `lab_mysql_05`.`orders` trx id 1823 lock_mode X locks rec but not gap
+[观测] < Record lock, heap no 2 PHYSICAL RECORD: n_fields 4; compact format; info bits 0
+[观测] <  0: len 4; hex 80000001; asc     ;;
+[观测] <  1: len 6; hex 00000000071f; asc       ;;
+[观测] <  2: len 7; hex 010000010c03f6; asc        ;;
+[观测] <  3: len 4; hex 80000001; asc     ;;
+[观测] <
+[观测] <
+[观测] < *** (1) WAITING FOR THIS LOCK TO BE GRANTED:
+[观测] < RECORD LOCKS space id 2 page no 4 n bits 72 index PRIMARY of table `lab_mysql_05`.`orders` trx id 1823 lock_mode X locks rec but not gap waiting
+[观测] < Record lock, heap no 3 PHYSICAL RECORD: n_fields 4; compact format; info bits 0
+[观测] <  0: len 4; hex 80000002; asc     ;;
+[观测] <  1: len 6; hex 000000000720; asc       ;;
+[观测] <  2: len 7; hex 020000011b08fb; asc        ;;
+[观测] <  3: len 4; hex 8000000a; asc     ;;
+[观测] <
+[观测] <
+[观测] < *** (2) TRANSACTION:
+[观测] < TRANSACTION 1824, ACTIVE 0 sec starting index read
+[观测] < mysql tables in use 1, locked 1
+[观测] < LOCK WAIT 3 lock struct(s), heap size 1128, 2 row lock(s), undo log entries 1
+[观测] < MySQL thread id 19, OS thread handle 281472698470144, query id 117 localhost root updating
+[观测] < UPDATE orders SET amount = amount + 10 WHERE id = 1
+[观测] <
+[观测] < *** (2) HOLDS THE LOCK(S):
+[观测] < RECORD LOCKS space id 2 page no 4 n bits 72 index PRIMARY of table `lab_mysql_05`.`orders` trx id 1824 lock_mode X locks rec but not gap
+[观测] < Record lock, heap no 3 PHYSICAL RECORD: n_fields 4; compact format; info bits 0
+[观测] <  0: len 4; hex 80000002; asc     ;;
+[观测] <  1: len 6; hex 000000000720; asc       ;;
+[观测] <  2: len 7; hex 020000011b08fb; asc        ;;
+[观测] <  3: len 4; hex 8000000a; asc     ;;
+[观测] <
+[观测] <
+[观测] < *** (2) WAITING FOR THIS LOCK TO BE GRANTED:
+[观测] < RECORD LOCKS space id 2 page no 4 n bits 72 index PRIMARY of table `lab_mysql_05`.`orders` trx id 1824 lock_mode X locks rec but not gap waiting
+[观测] < Record lock, heap no 2 PHYSICAL RECORD: n_fields 4; compact format; info bits 0
+[观测] <  0: len 4; hex 80000001; asc     ;;
+[观测] <  1: len 6; hex 00000000071f; asc       ;;
+[观测] <  2: len 7; hex 010000010c03f6; asc        ;;
+[观测] <  3: len 4; hex 80000001; asc     ;;
+[观测] <
+[观测] < *** WE ROLL BACK TRANSACTION (2)
+[观测] < ------------
+[观测] < TRANSACTIONS
+[观测] < ------------
+[观测] < Trx id counter 1826
+[观测] < Purge done for trx's n:o < 1823 undo n:o < 0 state: running but idle
+[观测] < History list length 11
+[观测] < LIST OF TRANSACTIONS FOR EACH SESSION:
+[观测] < ---TRANSACTION 562947860374312, not started
+[观测] < 0 lock struct(s), heap size 1128, 0 row lock(s)
+[观测] < ---TRANSACTION 562947860373504, not started
+[观测] < 0 lock struct(s), heap size 1128, 0 row lock(s)
+[观测] < ---TRANSACTION 562947860371888, not started
+[观测] < 0 lock struct(s), heap size 1128, 0 row lock(s)
+[观测] < ---TRANSACTION 562947860371080, not started
+[观测] < 0 lock struct(s), heap size 1128, 0 row lock(s)
+[观测] < ---TRANSACTION 1823, ACTIVE 0 sec
+[观测] < 3 lock struct(s), heap size 1128, 2 row lock(s), undo log entries 2
+[观测] < MySQL thread id 18, OS thread handle 281472697351936, query id 118 localhost root
+[观测] < --------
+[观测] < FILE I/O
+[观测] < --------
+[观测] < I/O thread 0 state: waiting for completed aio requests (insert buffer thread)
+[观测] < I/O thread 1 state: waiting for completed aio requests (read thread)
+[观测] < I/O thread 2 state: waiting for completed aio requests (read thread)
+[观测] < I/O thread 3 state: waiting for completed aio requests (read thread)
+[观测] < I/O thread 4 state: waiting for completed aio requests (read thread)
+[观测] < I/O thread 5 state: waiting for completed aio requests (read thread)
+[观测] < I/O thread 6 state: waiting for completed aio requests (write thread)
+[观测] < I/O thread 7 state: waiting for completed aio requests (write thread)
+[观测] < I/O thread 8 state: waiting for completed aio requests (write thread)
+[观测] < I/O thread 9 state: waiting for completed aio requests (write thread)
+[观测] < Pending normal aio reads: [0, 0, 0, 0, 0] , aio writes: [0, 0, 0, 0] ,
+[观测] <  ibuf aio reads:
+[观测] < Pending flushes (fsync) log: 0; buffer pool: 0
+[观测] < 1057 OS file reads, 208 OS file writes, 92 OS fsyncs
+[观测] < 421.48 reads/s, 32313 avg bytes/read, 82.94 writes/s, 36.68 fsyncs/s
+[观测] < -------------------------------------
+[观测] < INSERT BUFFER AND ADAPTIVE HASH INDEX
+[观测] < -------------------------------------
+[观测] < Ibuf: size 1, free list len 0, seg size 2, 0 merges
+[观测] < merged operations:
+[观测] <  insert 0, delete mark 0, delete 0
+[观测] < discarded operations:
+[观测] <  insert 0, delete mark 0, delete 0
+[观测] < Hash table size 17393, node heap has 0 buffer(s)
+[观测] < Hash table size 17393, node heap has 0 buffer(s)
+[观测] < Hash table size 17393, node heap has 0 buffer(s)
+[观测] < Hash table size 17393, node heap has 0 buffer(s)
+[观测] < Hash table size 17393, node heap has 0 buffer(s)
+[观测] < Hash table size 17393, node heap has 0 buffer(s)
+[观测] < Hash table size 17393, node heap has 0 buffer(s)
+[观测] < Hash table size 17393, node heap has 0 buffer(s)
+[观测] < 0.00 hash searches/s, 2104.45 non-hash searches/s
+[观测] < ---
+[观测] < LOG
+[观测] < ---
+[观测] < Log capacity                 104857600
+[观测] < Log capacity used            104857600
+[观测] < Log sequence number          29495377
+[观测] < Log buffer assigned up to    29495377
+[观测] < Log buffer completed up to   29495377
+[观测] < Log written up to            29495377
+[观测] < Log flushed up to            29495377
+[观测] < Added dirty pages up to      29495377
+[观测] < Pages flushed up to          29427339
+[观测] < Last checkpoint at           29427339
+[观测] < Log minimum file id is       8
+[观测] < Log maximum file id is       9
+[观测] < 55 log i/o's done, 27.50 log i/o's/second
+[观测] < ----------------------
+[观测] < BUFFER POOL AND MEMORY
+[观测] < ----------------------
+[观测] < Total large memory allocated 0
+[观测] < Dictionary memory allocated 508570
+[观测] < Buffer pool size   4096
+[观测] < Free buffers       2908
+[观测] < Database pages     1188
+[观测] < Old database pages 458
+[观测] < Modified db pages  230
+[观测] < Pending reads      0
+[观测] < Pending writes: LRU 0, flush list 0, single page 0
+[观测] < Pages made young 1, not young 0
+[观测] < 0.40 youngs/s, 0.00 non-youngs/s
+[观测] < Pages read 1032, created 156, written 0
+[观测] < 414.69 reads/s, 62.69 creates/s, 0.00 writes/s
+[观测] < Buffer pool hit rate 938 / 1000, young-making rate 0 / 1000 not 0 / 1000
+[观测] < Pages read ahead 0.00/s, evicted without access 0.00/s, Random read ahead 0.00/s
+[观测] < LRU len: 1188, unzip_LRU len: 0
+[观测] < I/O sum[0]:cur[9], unzip sum[0]:cur[0]
+[观测] < --------------
+[观测] < ROW OPERATIONS
+[观测] < --------------
+[观测] < 0 queries inside InnoDB, 0 queries in queue
+[观测] < 0 read views open inside InnoDB
+[观测] < Process ID=1, Main thread ID=281472325644032 , state=sleeping
+[观测] < Number of rows inserted 2, updated 11, deleted 0, read 17
+[观测] < 1.00 inserts/s, 5.50 updates/s, 0.00 deletes/s, 8.50 reads/s
+[观测] < Number of system rows inserted 23, updated 341, deleted 8, read 4890
+[观测] < 11.49 inserts/s, 170.41 updates/s, 4.00 deletes/s, 2443.78 reads/s
+[观测] < ----------------------------
+[观测] < END OF INNODB MONITOR OUTPUT
+[观测] < ============================
+[观测] <
+死锁受害者 B(19)，错误 1213 (40001)
+[A] > COMMIT;
+[A] < 语句完成
+[观测] > SELECT id, amount FROM orders ORDER BY id;
+[观测] < 1	1
+[观测] < 2	1
+本组通过，两行最终值均为 1
+[exit 0]

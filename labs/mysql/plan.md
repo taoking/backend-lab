@@ -1,6 +1,12 @@
 # MySQL 任务计划
 
-本轮已验收 [03 选择性与索引选择](03-selectivity/README.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
+本轮已验收 [05 锁等待与死锁](05-locks/README.md)。路线与选题见[方向首页](README.md)，排查问题见[面试索引](interview.md)。
+
+## 05 设计与验收
+
+- 用户已确认 Python 标准库编排 `mysql` CLI，以及同序等待与逆序死锁对照。实验分支为 `lab/mysql-05-locks`。[预注册设计](05-locks/design.md)
+- 实施者和独立审核员各完成空实例首跑与同实例复位重跑。四轮均观察到同序等待后双提交、逆序时 B 整笔回滚并由 A 提交。首次实施取证中断单独归档。[实施说明](05-locks/README.md) · [独立审核](05-locks/results/audit-01.md) · [首批诊断](05-locks/results/executor-01/diagnosis.md)
+- 统筹者核对十一项门禁、材料指纹与资源释放，签收为 `ACCEPTED`。[验收书](05-locks/results/acceptance.md)
 
 ## 03 设计与验收
 
@@ -16,7 +22,7 @@
 
 ## 待协调
 
-暂无。MySQL 03 已归还方向写权及 `lab-mysql`、`127.0.0.1:13306` 的窗口。
+MySQL 05 已归还方向写权及 `lab-mysql`、`127.0.0.1:13306` 的窗口。
 
 ## 实验事件
 
@@ -40,4 +46,11 @@
 03-selectivity | REVIEWED | reviewer | mysql-03-reviewer-session | 03-selectivity/results/review-01.md
 03-selectivity | AUDITED | auditor | mysql-03-auditor | 03-selectivity/results/audit-01.md,03-selectivity/results/auditor-01/environment.txt,03-selectivity/results/auditor-01/fresh.txt,03-selectivity/results/auditor-01/after-reset.txt,03-selectivity/results/auditor-01/cleanup.txt,03-selectivity/results/auditor-01/diagnostic-99900.txt,03-selectivity/results/auditor-01/verification.txt
 03-selectivity | ACCEPTED | coordinator | coordinator | 03-selectivity/results/acceptance.md
+05-locks | CONFIRMED | owner | mysql-05-owner | 05-locks/design.md
+05-locks | IMPLEMENTED | executor | mysql-05-executor | 05-locks/Makefile,05-locks/compose.yaml,05-locks/seed.sql,05-locks/lock_lab.py,05-locks/README.md
+05-locks | FAILED | executor | mysql-05-executor | 05-locks/results/executor-01/diagnosis.md,05-locks/results/executor-01/fresh.txt,05-locks/results/executor-01/cleanup.txt
+05-locks | IMPLEMENTED | executor | mysql-05-executor | 05-locks/Makefile,05-locks/lock_lab.py
+05-locks | EXECUTED | executor | mysql-05-executor | 05-locks/Makefile,05-locks/README.md,05-locks/results/executor-02/environment.txt,05-locks/results/executor-02/fresh.txt,05-locks/results/executor-02/after-reset.txt,05-locks/results/executor-02/cleanup.txt
+05-locks | AUDITED | auditor | mysql-05-auditor | 05-locks/results/audit-01.md,05-locks/results/auditor-01/environment.txt,05-locks/results/auditor-01/fresh.txt,05-locks/results/auditor-01/after-reset.txt,05-locks/results/auditor-01/cleanup.txt,05-locks/results/auditor-01/verification.txt
+05-locks | ACCEPTED | coordinator | coordinator | 05-locks/results/acceptance.md
 ```

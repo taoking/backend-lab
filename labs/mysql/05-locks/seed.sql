@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS lab_mysql_05;
+USE lab_mysql_05;
+
+CREATE TABLE IF NOT EXISTS orders (
+  id INT NOT NULL PRIMARY KEY,
+  amount INT NOT NULL
+) ENGINE=InnoDB;
+
+INSERT INTO orders (id, amount) VALUES (1, 0), (2, 0)
+ON DUPLICATE KEY UPDATE amount = 0;

@@ -1,6 +1,8 @@
 #!/bin/sh
 set -eu
 
+exec > "/telemetry/$1.memory"
+
 # /proc/uptime has the same boot-time reference as the client's CLOCK_BOOTTIME.
 while [ -f "/telemetry/$1.active" ]; do
     read -r seconds _ < /proc/uptime

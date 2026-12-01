@@ -313,9 +313,19 @@ def cgroup_memory(mode, start_ns, end_ns):
                        for line in data if line.endswith("\n") and len(fields := line.split()) == 4]
     baseline = [row for row in all_samples if start_ns - 300_000_000 <= row[0] < start_ns]
     during = [row for row in all_samples if start_ns <= row[0] <= end_ns]
-    require(baseline and during, "missing aligned cgroup samples")
+    span = [all_samples[0][0], all_samples[-1][0]] if all_samples else []
+    if not baseline or not during:
+        emit("cgroup_alignment_error", mode=mode, start_boottime_ns=start_ns, end_boottime_ns=end_ns,
+             sample_span_boottime_ns=span, samples=len(all_samples),
+             baseline_samples=len(baseline), during_samples=len(during))
+        raise RedisError("missing aligned cgroup samples")
     return {
         "memory_baseline_bytes": baseline[-1][1], "memory_peak_bytes": max(row[1] for row in during),
+        "source_sample_span_boottime_ns": span, "source_sample_count": len(all_samples),
+        "baseline_sample_count": len(baseline), "during_sample_count": len(during),
+        "max_sample_gap_ms": round(max(end[0] - start[0] for start, end in zip(
+            baseline + during, (baseline + during)[1:]
+        )) / 1_000_000, 1),
         "anon_baseline_bytes": baseline[-1][2], "anon_peak_bytes": max(row[2] for row in during),
         "file_baseline_bytes": baseline[-1][3], "file_peak_bytes": max(row[3] for row in during),
         "memory_timeline_rows_ms_bytes_anon_file": [
@@ -345,8 +355,6 @@ def cow_trial(redis, mode, pattern, indices):
              batches_due_sent_ack_us_count=batches)
         observation = future.result()
         observed_idle_boot = boot_time_ns()
-    time.sleep(0.12)
-    memory = cgroup_memory(mode, before_boot, observed_idle_boot)
     overlap = (start_state[ACTIVE[mode]] == end_state[ACTIVE[mode]] == "1"
                and int(start_state["total_forks"]) == int(end_state["total_forks"]) == prior + 1)
     expected_unique = 32 if pattern == "concentrated" else len(completed)
@@ -357,7 +365,7 @@ def cow_trial(redis, mode, pattern, indices):
          window_start_after_ack_us=micros(start - ack), window_end_after_ack_us=micros(deadline - ack),
          active_before=int(start_state[ACTIVE[mode]]), active_after=int(end_state[ACTIVE[mode]]),
          forks_at_start=int(start_state["total_forks"]), forks_at_end=int(end_state["total_forks"]), overlap=overlap,
-         **memory,
+         start_boottime_ns=before_boot, end_boottime_ns=observed_idle_boot,
          **{**observation, "trigger_to_observed_idle_us": round(
              micros(ack - called) + observation["observed_idle_after_ack_us"], 1
          )})
@@ -375,6 +383,16 @@ def cow_trials(redis, mode):
         require(abs(first - second) <= WRITE_COUNT * .01, f"{mode} COW write throughput differed by more than 1%")
     finally:
         redis.command("CONFIG", "SET", "rdb-key-save-delay", 0)
+
+
+def report_cgroup(mode):
+    path = Path(f"/telemetry/{mode}.cow.jsonl")
+    records = [json.loads(line) for line in path.read_text().splitlines() if line.startswith("{")]
+    trials = [row for row in records if row["record"] == "cow"]
+    require([row["pattern"] for row in trials] == ["concentrated", "distributed"], "missing COW measurements")
+    for row in trials:
+        memory = cgroup_memory(mode, row["start_boottime_ns"], row["end_boottime_ns"])
+        emit("cow_memory", mode=mode, pattern=row["pattern"], **memory)
 
 
 def recovery_prepare(redis, mode):
@@ -418,12 +436,15 @@ def wait_ready(mode):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("action", choices=(
-        "ping", "seed", "status", "reset", "id", "fork", "cow", "recovery_prepare", "recovery_verify",
+        "ping", "seed", "status", "reset", "id", "fork", "cow", "cgroup", "recovery_prepare", "recovery_verify",
     ))
     parser.add_argument("mode", choices=COMMAND)
     parser.add_argument("previous_run_id", nargs="?")
     args = parser.parse_args()
     mode = args.mode
+    if args.action == "cgroup":
+        report_cgroup(mode)
+        return
     wait_ready(mode)
     if args.action == "ping":
         emit("ping", mode=mode, reply="PONG")

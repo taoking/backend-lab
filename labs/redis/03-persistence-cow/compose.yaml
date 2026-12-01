@@ -31,7 +31,7 @@ services:
       - "127.0.0.1:13479:6379"
     volumes:
       - ../../../.lab-data/redis-03/rdb:/data
-      - ../../../.lab-data/redis-03/telemetry:/telemetry:ro
+      - ../../../.lab-data/redis-03/telemetry:/telemetry
       - .:/lab:ro
   aof:
     <<: *server
@@ -55,7 +55,7 @@ services:
       - "127.0.0.1:13480:6379"
     volumes:
       - ../../../.lab-data/redis-03/aof:/data
-      - ../../../.lab-data/redis-03/telemetry:/telemetry:ro
+      - ../../../.lab-data/redis-03/telemetry:/telemetry
       - .:/lab:ro
   client:
     image: python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0

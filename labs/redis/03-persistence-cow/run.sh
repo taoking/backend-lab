@@ -65,7 +65,7 @@ run_cow() {
     sample_path=$telemetry/$sample_mode.memory
     : > "$sample_path"
     : > "$telemetry/$sample_mode.active"
-    compose exec -T "$sample_mode" sh /lab/sample-memory.sh "$sample_mode" > "$sample_path" &
+    compose exec -T "$sample_mode" sh /lab/sample-memory.sh "$sample_mode" &
     sampler_pid=$!
     attempts=0
     while [ ! -s "$sample_path" ]; do
@@ -76,8 +76,16 @@ run_cow() {
         fi
         sleep 0.05
     done
-    client cow "$sample_mode"
+    output=$telemetry/$sample_mode.cow.jsonl
+    # Close both producers before opening the shared files in a new client.
+    if client cow "$sample_mode" > "$output"; then
+        cat "$output"
+    else
+        cat "$output"
+        return 1
+    fi
     stop_sample
+    client cgroup "$sample_mode"
 }
 
 files() {

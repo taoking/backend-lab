@@ -1,0 +1,726 @@
+2026-12-01T10:42:40Z
+2026-12-01T10:42:42Z
+lab-redis-client-run-8f523e86e0c2|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up 1 second (healthy)
+lab-redis-rdb-1|lab-redis|Up 1 second (healthy)
+2026-12-01T10:42:44Z
+lab-redis-client-run-6a01f1d4576c|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up 3 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 3 seconds (healthy)
+2026-12-01T10:42:46Z
+lab-redis-client-run-466d096f278e|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up 5 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 5 seconds (healthy)
+2026-12-01T10:42:48Z
+lab-redis-client-run-466d096f278e|lab-redis|Up 2 seconds
+lab-redis-aof-1|lab-redis|Up 7 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 7 seconds (healthy)
+2026-12-01T10:42:50Z
+lab-redis-client-run-466d096f278e|lab-redis|Up 4 seconds
+lab-redis-aof-1|lab-redis|Up 10 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 10 seconds (healthy)
+2026-12-01T10:42:52Z
+lab-redis-client-run-466d096f278e|lab-redis|Up 6 seconds
+lab-redis-aof-1|lab-redis|Up 12 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 12 seconds (healthy)
+2026-12-01T10:42:54Z
+lab-redis-client-run-466d096f278e|lab-redis|Up 8 seconds
+lab-redis-aof-1|lab-redis|Up 14 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 14 seconds (healthy)
+2026-12-01T10:42:56Z
+lab-redis-client-run-466d096f278e|lab-redis|Up 10 seconds
+lab-redis-aof-1|lab-redis|Up 16 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 16 seconds (healthy)
+2026-12-01T10:42:58Z
+lab-redis-client-run-466d096f278e|lab-redis|Up 12 seconds
+lab-redis-aof-1|lab-redis|Up 18 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 18 seconds (healthy)
+2026-12-01T10:43:00Z
+lab-redis-client-run-466d096f278e|lab-redis|Up 14 seconds
+lab-redis-aof-1|lab-redis|Up 20 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 20 seconds (healthy)
+2026-12-01T10:43:02Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 1 second
+lab-redis-aof-1|lab-redis|Up 22 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 22 seconds (healthy)
+2026-12-01T10:43:04Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 3 seconds
+lab-redis-aof-1|lab-redis|Up 24 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 24 seconds (healthy)
+2026-12-01T10:43:06Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 5 seconds
+lab-redis-aof-1|lab-redis|Up 26 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 26 seconds (healthy)
+2026-12-01T10:43:08Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 7 seconds
+lab-redis-aof-1|lab-redis|Up 28 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 28 seconds (healthy)
+2026-12-01T10:43:11Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 9 seconds
+lab-redis-aof-1|lab-redis|Up 30 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 30 seconds (healthy)
+2026-12-01T10:43:13Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 11 seconds
+lab-redis-aof-1|lab-redis|Up 32 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 32 seconds (healthy)
+2026-12-01T10:43:15Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 13 seconds
+lab-redis-aof-1|lab-redis|Up 34 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 34 seconds (healthy)
+2026-12-01T10:43:17Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 15 seconds
+lab-redis-aof-1|lab-redis|Up 36 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 36 seconds (healthy)
+2026-12-01T10:43:19Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 17 seconds
+lab-redis-aof-1|lab-redis|Up 38 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 38 seconds (healthy)
+2026-12-01T10:43:21Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 19 seconds
+lab-redis-aof-1|lab-redis|Up 40 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 40 seconds (healthy)
+2026-12-01T10:43:23Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 21 seconds
+lab-redis-aof-1|lab-redis|Up 42 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 42 seconds (healthy)
+2026-12-01T10:43:25Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 23 seconds
+lab-redis-aof-1|lab-redis|Up 45 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 45 seconds (healthy)
+2026-12-01T10:43:27Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 25 seconds
+lab-redis-aof-1|lab-redis|Up 47 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 47 seconds (healthy)
+2026-12-01T10:43:29Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 27 seconds
+lab-redis-aof-1|lab-redis|Up 49 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 49 seconds (healthy)
+2026-12-01T10:43:31Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 30 seconds
+lab-redis-aof-1|lab-redis|Up 51 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 51 seconds (healthy)
+2026-12-01T10:43:33Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 32 seconds
+lab-redis-aof-1|lab-redis|Up 53 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 53 seconds (healthy)
+2026-12-01T10:43:35Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 34 seconds
+lab-redis-aof-1|lab-redis|Up 55 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 55 seconds (healthy)
+2026-12-01T10:43:37Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 36 seconds
+lab-redis-aof-1|lab-redis|Up 57 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 57 seconds (healthy)
+2026-12-01T10:43:39Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 38 seconds
+lab-redis-aof-1|lab-redis|Up 59 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 59 seconds (healthy)
+2026-12-01T10:43:41Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 40 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:43:44Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 42 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:43:46Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 44 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:43:48Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 46 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:43:50Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 48 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:43:52Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 50 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:43:54Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 52 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:43:56Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 54 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:43:58Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 56 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:44:00Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up 58 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:44:02Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:44:04Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:44:06Z
+lab-redis-client-run-59b56186ff0c|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:44:08Z
+lab-mysql-mysql-1|lab-mysql|Up Less than a second (health: starting)
+lab-redis-client-run-59b56186ff0c|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:44:10Z
+lab-mysql-mysql-1|lab-mysql|Up 2 seconds (health: starting)
+lab-redis-client-run-59b56186ff0c|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:44:12Z
+lab-mysql-mysql-1|lab-mysql|Up 4 seconds (health: starting)
+lab-redis-client-run-59b56186ff0c|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:44:14Z
+lab-mysql-mysql-1|lab-mysql|Up 6 seconds (healthy)
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:44:16Z
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up Less than a second (health: starting)
+2026-12-01T10:44:19Z
+lab-redis-client-run-78d30203f2b4|lab-redis|Up 2 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 seconds (healthy)
+2026-12-01T10:44:21Z
+lab-redis-client-run-78d30203f2b4|lab-redis|Up 4 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 4 seconds (healthy)
+2026-12-01T10:44:23Z
+lab-redis-client-run-78d30203f2b4|lab-redis|Up 6 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 7 seconds (healthy)
+2026-12-01T10:44:25Z
+lab-redis-client-run-78d30203f2b4|lab-redis|Up 8 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 9 seconds (healthy)
+2026-12-01T10:44:27Z
+lab-redis-client-run-78d30203f2b4|lab-redis|Up 10 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 11 seconds (healthy)
+2026-12-01T10:44:29Z
+lab-redis-client-run-78d30203f2b4|lab-redis|Up 12 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 13 seconds (healthy)
+2026-12-01T10:44:31Z
+lab-redis-client-run-78d30203f2b4|lab-redis|Up 14 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 15 seconds (healthy)
+2026-12-01T10:44:33Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 17 seconds (healthy)
+2026-12-01T10:44:35Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 2 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 19 seconds (healthy)
+2026-12-01T10:44:37Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 4 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 21 seconds (healthy)
+2026-12-01T10:44:39Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 6 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 23 seconds (healthy)
+2026-12-01T10:44:41Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 8 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 25 seconds (healthy)
+2026-12-01T10:44:43Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 10 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 27 seconds (healthy)
+2026-12-01T10:44:45Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 12 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 29 seconds (healthy)
+2026-12-01T10:44:47Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 14 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 31 seconds (healthy)
+2026-12-01T10:44:49Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 16 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 33 seconds (healthy)
+2026-12-01T10:44:51Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 18 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 35 seconds (healthy)
+2026-12-01T10:44:54Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 20 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 37 seconds (healthy)
+2026-12-01T10:44:56Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 23 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 39 seconds (healthy)
+2026-12-01T10:44:58Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 25 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 42 seconds (healthy)
+2026-12-01T10:45:00Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 27 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 44 seconds (healthy)
+2026-12-01T10:45:02Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 29 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 46 seconds (healthy)
+2026-12-01T10:45:04Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 31 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 48 seconds (healthy)
+2026-12-01T10:45:06Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 33 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 50 seconds (healthy)
+2026-12-01T10:45:08Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 35 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 52 seconds (healthy)
+2026-12-01T10:45:10Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 37 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 54 seconds (healthy)
+2026-12-01T10:45:12Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 39 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 56 seconds (healthy)
+2026-12-01T10:45:14Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 41 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 58 seconds (healthy)
+2026-12-01T10:45:16Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 43 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:18Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 45 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:20Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 47 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:22Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 49 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:24Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 51 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:27Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 53 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:29Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 55 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:31Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up 58 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:33Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:35Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:37Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:39Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:41Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 3 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:43Z
+lab-redis-client-run-64f558ff154f|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 3 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:45Z
+lab-redis-client-run-bb3b01b2528c|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up 3 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:47Z
+lab-redis-aof-1|lab-redis|Up Less than a second (health: starting)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:49Z
+lab-redis-client-run-81afdad5a155|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up 2 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:51Z
+lab-redis-client-run-a27a1c52a41e|lab-redis|Up 1 second
+lab-redis-aof-1|lab-redis|Up 4 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:53Z
+lab-redis-client-run-a27a1c52a41e|lab-redis|Up 3 seconds
+lab-redis-aof-1|lab-redis|Up 6 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:55Z
+lab-redis-client-run-a27a1c52a41e|lab-redis|Up 5 seconds
+lab-redis-aof-1|lab-redis|Up 8 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:57Z
+lab-redis-client-run-a27a1c52a41e|lab-redis|Up 7 seconds
+lab-redis-aof-1|lab-redis|Up 10 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:45:59Z
+lab-redis-client-run-a27a1c52a41e|lab-redis|Up 9 seconds
+lab-redis-aof-1|lab-redis|Up 12 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:46:02Z
+lab-redis-client-run-a27a1c52a41e|lab-redis|Up 11 seconds
+lab-redis-aof-1|lab-redis|Up 14 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:46:04Z
+lab-redis-client-run-a27a1c52a41e|lab-redis|Up 13 seconds
+lab-redis-aof-1|lab-redis|Up 16 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:46:06Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up 18 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:46:08Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 2 seconds
+lab-redis-aof-1|lab-redis|Up 20 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:46:10Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 4 seconds
+lab-redis-aof-1|lab-redis|Up 22 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:46:12Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 6 seconds
+lab-redis-aof-1|lab-redis|Up 24 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:46:14Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 8 seconds
+lab-redis-aof-1|lab-redis|Up 26 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:46:16Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 10 seconds
+lab-redis-aof-1|lab-redis|Up 28 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:18Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 12 seconds
+lab-redis-aof-1|lab-redis|Up 30 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:20Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 14 seconds
+lab-redis-aof-1|lab-redis|Up 33 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:22Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 16 seconds
+lab-redis-aof-1|lab-redis|Up 35 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:24Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 18 seconds
+lab-redis-aof-1|lab-redis|Up 37 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:26Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 20 seconds
+lab-redis-aof-1|lab-redis|Up 39 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:28Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 22 seconds
+lab-redis-aof-1|lab-redis|Up 41 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:30Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 24 seconds
+lab-redis-aof-1|lab-redis|Up 43 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:32Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 26 seconds
+lab-redis-aof-1|lab-redis|Up 45 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:34Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 28 seconds
+lab-redis-aof-1|lab-redis|Up 47 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:37Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 31 seconds
+lab-redis-aof-1|lab-redis|Up 49 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:39Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 33 seconds
+lab-redis-aof-1|lab-redis|Up 51 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:41Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 35 seconds
+lab-redis-aof-1|lab-redis|Up 53 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:43Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 37 seconds
+lab-redis-aof-1|lab-redis|Up 55 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:45Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 39 seconds
+lab-redis-aof-1|lab-redis|Up 57 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:47Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 41 seconds
+lab-redis-aof-1|lab-redis|Up 59 seconds (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:49Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 43 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:51Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 45 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:53Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 47 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:55Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 49 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:57Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 51 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:46:59Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 53 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:47:01Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 55 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:47:03Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 57 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:47:05Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up 59 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:47:07Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:47:10Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:47:12Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:47:14Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 2 minutes (healthy)
+2026-12-01T10:47:16Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 3 minutes (healthy)
+2026-12-01T10:47:18Z
+lab-redis-client-run-c30f46b9191c|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 3 minutes (healthy)
+2026-12-01T10:47:20Z
+lab-redis-client-run-3338ec4706de|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 3 minutes (healthy)
+2026-12-01T10:47:22Z
+lab-redis-client-run-c0c864b0ac0b|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 1 second (healthy)
+2026-12-01T10:47:24Z
+lab-redis-client-run-c0c864b0ac0b|lab-redis|Up 2 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 3 seconds (healthy)
+2026-12-01T10:47:26Z
+lab-redis-client-run-c0c864b0ac0b|lab-redis|Up 4 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 5 seconds (healthy)
+2026-12-01T10:47:28Z
+lab-redis-client-run-c0c864b0ac0b|lab-redis|Up 6 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 7 seconds (healthy)
+2026-12-01T10:47:30Z
+lab-redis-client-run-c0c864b0ac0b|lab-redis|Up 8 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 9 seconds (healthy)
+2026-12-01T10:47:32Z
+lab-redis-client-run-c0c864b0ac0b|lab-redis|Up 10 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 11 seconds (healthy)
+2026-12-01T10:47:34Z
+lab-redis-client-run-c0c864b0ac0b|lab-redis|Up 13 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 13 seconds (healthy)
+2026-12-01T10:47:36Z
+lab-redis-client-run-c0c864b0ac0b|lab-redis|Up 15 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 15 seconds (healthy)
+2026-12-01T10:47:38Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 1 second
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 17 seconds (healthy)
+2026-12-01T10:47:40Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 3 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 20 seconds (healthy)
+2026-12-01T10:47:42Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 5 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 22 seconds (healthy)
+2026-12-01T10:47:45Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 7 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 24 seconds (healthy)
+2026-12-01T10:47:47Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 9 seconds
+lab-redis-aof-1|lab-redis|Up About a minute (healthy)
+lab-redis-rdb-1|lab-redis|Up 26 seconds (healthy)
+2026-12-01T10:47:49Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 11 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 28 seconds (healthy)
+2026-12-01T10:47:51Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 13 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 30 seconds (healthy)
+2026-12-01T10:47:53Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 15 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 32 seconds (healthy)
+2026-12-01T10:47:55Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 17 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 34 seconds (healthy)
+2026-12-01T10:47:57Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 19 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 36 seconds (healthy)
+2026-12-01T10:47:59Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 21 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 38 seconds (healthy)
+2026-12-01T10:48:01Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 23 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 40 seconds (healthy)
+2026-12-01T10:48:03Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 25 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 42 seconds (healthy)
+2026-12-01T10:48:05Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 27 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 44 seconds (healthy)
+2026-12-01T10:48:07Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 29 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 46 seconds (healthy)
+2026-12-01T10:48:09Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 32 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 48 seconds (healthy)
+2026-12-01T10:48:11Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 34 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 50 seconds (healthy)
+2026-12-01T10:48:13Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 36 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 52 seconds (healthy)
+2026-12-01T10:48:15Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 38 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 55 seconds (healthy)
+2026-12-01T10:48:18Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 40 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 57 seconds (healthy)
+2026-12-01T10:48:20Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 42 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up 59 seconds (healthy)
+2026-12-01T10:48:22Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 44 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:48:24Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 46 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:48:26Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 48 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:48:28Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 50 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:48:30Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 52 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:48:32Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 54 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:48:34Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 56 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:48:36Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up 58 seconds
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:48:38Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:48:40Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:48:42Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:48:44Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:48:46Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 2 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:48:48Z
+lab-redis-client-run-91ab7f6b1477|lab-redis|Up About a minute
+lab-redis-aof-1|lab-redis|Up 3 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:48:51Z
+lab-redis-client-run-303965af9e29|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up 3 minutes (healthy)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)
+2026-12-01T10:48:53Z
+lab-redis-client-run-78e8b385c8c6|lab-redis|Up Less than a second
+lab-redis-aof-1|lab-redis|Up Less than a second (health: starting)
+lab-redis-rdb-1|lab-redis|Up About a minute (healthy)

@@ -59,4 +59,5 @@ MySQL 04 已确认，进入实施窗口。
 05-locks | AUDITED | auditor | mysql-05-auditor | 05-locks/results/audit-01.md,05-locks/results/auditor-01/environment.txt,05-locks/results/auditor-01/fresh.txt,05-locks/results/auditor-01/after-reset.txt,05-locks/results/auditor-01/cleanup.txt,05-locks/results/auditor-01/verification.txt
 05-locks | ACCEPTED | coordinator | coordinator | 05-locks/results/acceptance.md
 04-mvcc | CONFIRMED | owner | mysql-04-owner | 04-mvcc/design.md
+04-mvcc | IMPLEMENTED | executor | mysql-04-executor | 04-mvcc/Makefile,04-mvcc/mvcc.py,04-mvcc/seed.sql,04-mvcc/README.md
 ```

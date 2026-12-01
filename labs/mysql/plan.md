@@ -73,4 +73,5 @@ MySQL 02 实施完毕，待独立审核。
 02-index-conversion | CONFIRMED | owner | mysql-02-owner | 02-index-conversion/design.md
 02-index-conversion | IMPLEMENTED | executor | mysql-02-executor | 02-index-conversion/Makefile,02-index-conversion/seed.sql,02-index-conversion/queries.sql,02-index-conversion/README.md
 02-index-conversion | EXECUTED | executor | mysql-02-executor | 02-index-conversion/Makefile,02-index-conversion/README.md,02-index-conversion/results/executor-01/environment.txt,02-index-conversion/results/executor-01/fresh.txt,02-index-conversion/results/executor-01/after-reset.txt,02-index-conversion/results/executor-01/cleanup.txt
+02-index-conversion | AUDITED | auditor | mysql-02-auditor | 02-index-conversion/results/audit-01.md,02-index-conversion/results/auditor-01/environment.txt,02-index-conversion/results/auditor-01/fresh.txt,02-index-conversion/results/auditor-01/after-reset.txt,02-index-conversion/results/auditor-01/cleanup.txt,02-index-conversion/results/auditor-01/verification.txt
 ```

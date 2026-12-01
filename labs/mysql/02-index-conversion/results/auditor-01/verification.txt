@@ -1,0 +1,7 @@
+实例独立性通过。实施容器 40d0afb0dd15 / UUID 23100b1e-ed74-11f1-9a70-d2fafc07c57c，审核容器 92bc2904881f / UUID 7cbae3be-ed75-11f1-9120-fa5e003b0571。MySQL 8.4.13 aarch64，镜像摘要一致 sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00。
+executor-01/fresh.txt 输入 10,000 行，订单号唯一且格式规范。字符串 ref 查找估算与实际输出均为 1，整数 index 扫描估算 10051、实际输出 10,000，过滤估算 1005、实际输出 1。各节点 loops=1，两组均返回 (4200, 4200)。整数两种 EXPLAIN 各有 ref/range 两条 1739，两组普通 SELECT 后告警为空。
+executor-01/after-reset.txt 输入 10,000 行，订单号唯一且格式规范。字符串 ref 查找估算与实际输出均为 1，整数 index 扫描估算 10051、实际输出 10,000，过滤估算 1005、实际输出 1。各节点 loops=1，两组均返回 (4200, 4200)。整数两种 EXPLAIN 各有 ref/range 两条 1739，两组普通 SELECT 后告警为空。
+executor-01 空实例启动和 reset 后实验库均为零，两个采样轮次 UUID 一致。down 后容器、网络、卷均空，端口可绑定。
+auditor-01/fresh.txt 输入 10,000 行，订单号唯一且格式规范。字符串 ref 查找估算与实际输出均为 1，整数 index 扫描估算 9748、实际输出 10,000，过滤估算 975、实际输出 1。各节点 loops=1，两组均返回 (4200, 4200)。整数两种 EXPLAIN 各有 ref/range 两条 1739，两组普通 SELECT 后告警为空。
+auditor-01/after-reset.txt 输入 10,000 行，订单号唯一且格式规范。字符串 ref 查找估算与实际输出均为 1，整数 index 扫描估算 10051、实际输出 10,000，过滤估算 1005、实际输出 1。各节点 loops=1，两组均返回 (4200, 4200)。整数两种 EXPLAIN 各有 ref/range 两条 1739，两组普通 SELECT 后告警为空。
+auditor-01 空实例启动和 reset 后实验库均为零，两个采样轮次 UUID 一致。down 后容器、网络、卷均空，端口可绑定。

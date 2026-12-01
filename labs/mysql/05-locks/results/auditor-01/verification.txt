@@ -1,0 +1,5 @@
+实例独立性通过。审核 UUID d2f76162-ed5e-11f1-95e2-760f57b56a5c，容器 2d74bf0eba0b。实施 UUID 59eb2c16-ed5e-11f1-b572-96e7551783aa，容器 8cf87c95efcb。
+executor-02/fresh.txt 核对通过。同序 B 等待 A 的主键 1，双提交后为 [11, 11]。逆序 A 等待 B 的主键 2，诊断与 CLI 确认为 B 死锁回滚，A 提交后为 [1, 1]。
+executor-02/after-reset.txt 核对通过。同序 B 等待 A 的主键 1，双提交后为 [11, 11]。逆序 A 等待 B 的主键 2，诊断与 CLI 确认为 B 死锁回滚，A 提交后为 [1, 1]。
+auditor-01/fresh.txt 核对通过。同序 B 等待 A 的主键 1，双提交后为 [11, 11]。逆序 A 等待 B 的主键 2，诊断与 CLI 确认为 B 死锁回滚，A 提交后为 [1, 1]。
+auditor-01/after-reset.txt 核对通过。同序 B 等待 A 的主键 1，双提交后为 [11, 11]。逆序 A 等待 B 的主键 2，诊断与 CLI 确认为 B 死锁回滚，A 提交后为 [1, 1]。

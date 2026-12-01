@@ -51,4 +51,5 @@ MySQL 05 已完成两轮实施采样，待独立审核。
 05-locks | FAILED | executor | mysql-05-executor | 05-locks/results/executor-01/diagnosis.md,05-locks/results/executor-01/fresh.txt,05-locks/results/executor-01/cleanup.txt
 05-locks | IMPLEMENTED | executor | mysql-05-executor | 05-locks/Makefile,05-locks/lock_lab.py
 05-locks | EXECUTED | executor | mysql-05-executor | 05-locks/Makefile,05-locks/README.md,05-locks/results/executor-02/environment.txt,05-locks/results/executor-02/fresh.txt,05-locks/results/executor-02/after-reset.txt,05-locks/results/executor-02/cleanup.txt
+05-locks | AUDITED | auditor | mysql-05-auditor | 05-locks/results/audit-01.md,05-locks/results/auditor-01/environment.txt,05-locks/results/auditor-01/fresh.txt,05-locks/results/auditor-01/after-reset.txt,05-locks/results/auditor-01/cleanup.txt,05-locks/results/auditor-01/verification.txt
 ```

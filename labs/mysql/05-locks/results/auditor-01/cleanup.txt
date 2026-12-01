@@ -1,0 +1,21 @@
+$ make down
+docker compose -p lab-mysql -f ../_env/compose.yaml -f compose.yaml down -v
+ Container lab-mysql-mysql-1 Stopping
+ Container lab-mysql-mysql-1 Stopped
+ Container lab-mysql-mysql-1 Removing
+ Container lab-mysql-mysql-1 Removed
+ Network lab-mysql_default Removing
+ Network lab-mysql_default Removed
+[exit 0]
+$ docker compose -p lab-mysql -f ../_env/compose.yaml -f compose.yaml ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+[exit 0]
+$ docker ps -aq --filter label=com.docker.compose.project=lab-mysql
+[exit 0]
+$ docker network ls -q --filter label=com.docker.compose.project=lab-mysql
+[exit 0]
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-mysql
+[exit 0]
+$ python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 13306)); s.close(); print("127.0.0.1:13306 可绑定")'
+127.0.0.1:13306 可绑定
+[exit 0]

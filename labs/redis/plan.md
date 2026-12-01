@@ -26,6 +26,7 @@
 02-eviction-policy | EXECUTED | executor | redis-02-executor | 02-eviction-policy/run.sh,02-eviction-policy/bench.py,02-eviction-policy/compose.yaml,02-eviction-policy/README.md,02-eviction-policy/results/executor-01/environment.txt,02-eviction-policy/results/executor-01/fresh.txt,02-eviction-policy/results/executor-01/after-reset.txt,02-eviction-policy/results/executor-01/cleanup.txt
 02-eviction-policy | FAILED | coordinator | redis-02-coordinator | 02-eviction-policy/results/coordination-01.md
 02-eviction-policy | EXECUTED | executor | redis-02-executor | 02-eviction-policy/run.sh,02-eviction-policy/bench.py,02-eviction-policy/compose.yaml,02-eviction-policy/README.md,02-eviction-policy/results/executor-03/environment.txt,02-eviction-policy/results/executor-03/fresh.txt,02-eviction-policy/results/executor-03/after-reset.txt,02-eviction-policy/results/executor-03/docker-events.txt,02-eviction-policy/results/executor-03/docker-event-replay.txt,02-eviction-policy/results/executor-03/docker-ps.txt,02-eviction-policy/results/executor-03/cleanup.txt
+02-eviction-policy | AUDITED | auditor | redis-02-auditor | 02-eviction-policy/results/audit-01.md,02-eviction-policy/results/auditor-01/environment.txt,02-eviction-policy/results/auditor-01/fresh.txt,02-eviction-policy/results/auditor-01/after-reset.txt,02-eviction-policy/results/auditor-01/cleanup.txt,02-eviction-policy/results/auditor-01/host-load.txt,02-eviction-policy/results/auditor-01/verification.txt
 ```
 
 ## 待协调

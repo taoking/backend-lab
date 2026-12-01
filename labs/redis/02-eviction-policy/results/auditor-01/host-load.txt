@@ -1,0 +1,10 @@
+2026-12-01T08:16:28Z
+$ docker ps --format {{.Names}}	{{.Label ...}}	{{.Status}}
+lab-redis-client-run-823a8d52a23a	lab-redis	Up 2 minutes
+lab-redis-redis-1	lab-redis	Up 2 minutes (healthy)
+
+Re-check of available daemon event history.
+2026-12-01T10:03:41Z
+$ docker events --since 2026-12-01T08:12:00Z --until 2026-12-01T08:22:00Z --filter type=container
+exit=0; historical query returned no records for Redis or other containers.
+Source evidence: Docker daemon did not replay any events for the old window during this later re-check.

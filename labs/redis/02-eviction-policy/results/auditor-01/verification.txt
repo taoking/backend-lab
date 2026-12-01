@@ -1,0 +1,104 @@
+trace stable: sha256=b0924a3aa54cbea9bcd3caee5e3b846d81be83bc128130022c6662b1499674e9, phases and key counts verified
+trace scan: sha256=27d70fa3a4310ef482c059bf80d1e072c75daeb039c40271827d2aad86344521, phases and key counts verified
+trace shift: sha256=7b74a0cbd12aba125379e099bcf595325494f48769d3647e7bbfac46415d9f60, phases and key counts verified
+executor-03/fresh: six arms, order=('allkeys-lru', 'allkeys-lfu'), run_id=4e05a27da6ad6f44b679e6ff08facc7c46d11af7
+  stable steady allkeys-lru: hit=82.380% qps=88.100 peak_qps=108 queue=1 fail=0 (rejected=0,timeout=0) app_p99=14.759ms wait_p99=0.033ms dispatch_p99=3.098ms
+  stable steady allkeys-lfu: hit=88.260% qps=58.700 peak_qps=68 queue=1 fail=0 (rejected=0,timeout=0) app_p99=14.821ms wait_p99=0.042ms dispatch_p99=2.584ms
+  scan scan allkeys-lru: hit=15.600% qps=422.000 peak_qps=442 queue=64 fail=1876 (rejected=106,timeout=1770) app_p99=162.332ms wait_p99=154.861ms dispatch_p99=3.383ms
+  scan recovery allkeys-lru: hit=78.750% qps=106.250 peak_qps=247 queue=64 fail=0 (rejected=0,timeout=0) app_p99=142.005ms wait_p99=139.067ms dispatch_p99=2.965ms
+  scan scan allkeys-lfu: hit=32.325% qps=338.375 peak_qps=357 queue=8 fail=0 (rejected=0,timeout=0) app_p99=30.831ms wait_p99=18.209ms dispatch_p99=3.426ms
+  scan recovery allkeys-lfu: hit=88.383% qps=58.083 peak_qps=80 queue=1 fail=0 (rejected=0,timeout=0) app_p99=14.353ms wait_p99=0.038ms dispatch_p99=2.988ms
+  shift shift allkeys-lru: hit=78.680% qps=106.600 peak_qps=340 queue=32 fail=0 (rejected=0,timeout=0) app_p99=79.681ms wait_p99=78.039ms dispatch_p99=3.043ms
+  shift+00s allkeys-lru: hit=69.640% qps=151.800 peak_qps=340 queue=32 fail=0 (rejected=0,timeout=0) app_p99=89.800ms wait_p99=80.729ms dispatch_p99=2.978ms
+  shift+05s allkeys-lru: hit=83.840% qps=80.800 peak_qps=100 queue=0 fail=0 (rejected=0,timeout=0) app_p99=14.911ms wait_p99=0.044ms dispatch_p99=2.997ms
+  shift+10s allkeys-lru: hit=79.960% qps=100.200 peak_qps=109 queue=0 fail=0 (rejected=0,timeout=0) app_p99=14.922ms wait_p99=0.035ms dispatch_p99=2.944ms
+  shift+15s allkeys-lru: hit=81.280% qps=93.600 peak_qps=100 queue=4 fail=0 (rejected=0,timeout=0) app_p99=27.390ms wait_p99=3.947ms dispatch_p99=23.002ms
+  shift shift allkeys-lfu: hit=48.500% qps=257.500 peak_qps=412 queue=60 fail=112 (rejected=0,timeout=112) app_p99=157.602ms wait_p99=150.308ms dispatch_p99=2.604ms
+  shift+00s allkeys-lfu: hit=35.920% qps=320.400 peak_qps=412 queue=60 fail=112 (rejected=0,timeout=112) app_p99=160.665ms wait_p99=152.225ms dispatch_p99=2.641ms
+  shift+05s allkeys-lfu: hit=52.640% qps=236.800 peak_qps=241 queue=3 fail=0 (rejected=0,timeout=0) app_p99=17.992ms wait_p99=6.250ms dispatch_p99=2.586ms
+  shift+10s allkeys-lfu: hit=52.240% qps=238.800 peak_qps=245 queue=3 fail=0 (rejected=0,timeout=0) app_p99=17.869ms wait_p99=5.188ms dispatch_p99=2.564ms
+  shift+15s allkeys-lfu: hit=53.200% qps=234.000 peak_qps=241 queue=3 fail=0 (rejected=0,timeout=0) app_p99=16.957ms wait_p99=5.346ms dispatch_p99=2.587ms
+executor-03/after-reset: six arms, order=('allkeys-lfu', 'allkeys-lru'), run_id=4e05a27da6ad6f44b679e6ff08facc7c46d11af7
+  stable steady allkeys-lfu: hit=88.780% qps=56.100 peak_qps=67 queue=1 fail=0 (rejected=0,timeout=0) app_p99=14.479ms wait_p99=0.043ms dispatch_p99=3.035ms
+  stable steady allkeys-lru: hit=82.420% qps=87.900 peak_qps=106 queue=1 fail=0 (rejected=0,timeout=0) app_p99=14.871ms wait_p99=0.044ms dispatch_p99=2.542ms
+  scan scan allkeys-lfu: hit=32.650% qps=336.750 peak_qps=359 queue=10 fail=0 (rejected=0,timeout=0) app_p99=36.498ms wait_p99=23.688ms dispatch_p99=2.738ms
+  scan recovery allkeys-lfu: hit=87.950% qps=60.250 peak_qps=75 queue=2 fail=0 (rejected=0,timeout=0) app_p99=14.653ms wait_p99=0.044ms dispatch_p99=3.124ms
+  scan scan allkeys-lru: hit=16.325% qps=418.375 peak_qps=433 queue=64 fail=1700 (rejected=76,timeout=1624) app_p99=162.565ms wait_p99=154.818ms dispatch_p99=3.302ms
+  scan recovery allkeys-lru: hit=78.817% qps=105.917 peak_qps=251 queue=62 fail=4 (rejected=0,timeout=4) app_p99=136.428ms wait_p99=133.645ms dispatch_p99=3.142ms
+  shift shift allkeys-lfu: hit=59.320% qps=203.400 peak_qps=418 queue=58 fail=23 (rejected=0,timeout=23) app_p99=148.422ms wait_p99=146.236ms dispatch_p99=2.905ms
+  shift+00s allkeys-lfu: hit=37.840% qps=310.800 peak_qps=418 queue=58 fail=23 (rejected=0,timeout=23) app_p99=158.934ms wait_p99=150.237ms dispatch_p99=2.914ms
+  shift+05s allkeys-lfu: hit=54.520% qps=227.400 peak_qps=235 queue=3 fail=0 (rejected=0,timeout=0) app_p99=16.838ms wait_p99=4.681ms dispatch_p99=2.897ms
+  shift+10s allkeys-lfu: hit=68.080% qps=159.600 peak_qps=189 queue=4 fail=0 (rejected=0,timeout=0) app_p99=15.643ms wait_p99=4.061ms dispatch_p99=2.975ms
+  shift+15s allkeys-lfu: hit=76.840% qps=115.800 peak_qps=130 queue=2 fail=0 (rejected=0,timeout=0) app_p99=15.025ms wait_p99=3.169ms dispatch_p99=2.844ms
+  shift shift allkeys-lru: hit=78.900% qps=105.500 peak_qps=350 queue=48 fail=0 (rejected=0,timeout=0) app_p99=119.606ms wait_p99=125.787ms dispatch_p99=2.759ms
+  shift+00s allkeys-lru: hit=68.440% qps=157.800 peak_qps=350 queue=48 fail=0 (rejected=0,timeout=0) app_p99=138.116ms wait_p99=130.297ms dispatch_p99=2.767ms
+  shift+05s allkeys-lru: hit=84.440% qps=77.800 peak_qps=89 queue=0 fail=0 (rejected=0,timeout=0) app_p99=14.769ms wait_p99=0.028ms dispatch_p99=2.748ms
+  shift+10s allkeys-lru: hit=81.520% qps=92.400 peak_qps=100 queue=1 fail=0 (rejected=0,timeout=0) app_p99=15.070ms wait_p99=0.041ms dispatch_p99=2.761ms
+  shift+15s allkeys-lru: hit=81.200% qps=94.000 peak_qps=99 queue=1 fail=0 (rejected=0,timeout=0) app_p99=15.078ms wait_p99=0.030ms dispatch_p99=2.758ms
+auditor-01/fresh: six arms, order=('allkeys-lru', 'allkeys-lfu'), run_id=59caf3d6e354935e117afdf19ff9613338779a67
+  stable steady allkeys-lru: hit=82.220% qps=88.900 peak_qps=111 queue=1 fail=0 (rejected=0,timeout=0) app_p99=14.772ms wait_p99=0.043ms dispatch_p99=3.086ms
+  stable steady allkeys-lfu: hit=88.800% qps=56.000 peak_qps=70 queue=1 fail=0 (rejected=0,timeout=0) app_p99=14.757ms wait_p99=0.053ms dispatch_p99=2.829ms
+  scan scan allkeys-lru: hit=16.425% qps=417.875 peak_qps=436 queue=64 fail=1997 (rejected=98,timeout=1899) app_p99=162.262ms wait_p99=155.050ms dispatch_p99=2.717ms
+  scan recovery allkeys-lru: hit=78.433% qps=107.833 peak_qps=239 queue=62 fail=0 (rejected=0,timeout=0) app_p99=115.248ms wait_p99=123.459ms dispatch_p99=2.673ms
+  scan scan allkeys-lfu: hit=32.075% qps=339.625 peak_qps=365 queue=10 fail=0 (rejected=0,timeout=0) app_p99=34.841ms wait_p99=22.717ms dispatch_p99=3.530ms
+  scan recovery allkeys-lfu: hit=87.700% qps=61.500 peak_qps=68 queue=1 fail=0 (rejected=0,timeout=0) app_p99=14.417ms wait_p99=0.048ms dispatch_p99=3.048ms
+  shift shift allkeys-lru: hit=78.000% qps=110.000 peak_qps=352 queue=40 fail=0 (rejected=0,timeout=0) app_p99=104.253ms wait_p99=104.270ms dispatch_p99=2.740ms
+  shift+00s allkeys-lru: hit=68.480% qps=157.600 peak_qps=352 queue=40 fail=0 (rejected=0,timeout=0) app_p99=115.766ms wait_p99=107.619ms dispatch_p99=2.748ms
+  shift+05s allkeys-lru: hit=82.680% qps=86.600 peak_qps=102 queue=1 fail=0 (rejected=0,timeout=0) app_p99=14.843ms wait_p99=0.039ms dispatch_p99=2.728ms
+  shift+10s allkeys-lru: hit=80.240% qps=98.800 peak_qps=106 queue=0 fail=0 (rejected=0,timeout=0) app_p99=14.872ms wait_p99=0.029ms dispatch_p99=2.712ms
+  shift+15s allkeys-lru: hit=80.600% qps=97.000 peak_qps=102 queue=1 fail=0 (rejected=0,timeout=0) app_p99=14.887ms wait_p99=0.056ms dispatch_p99=2.753ms
+  shift shift allkeys-lfu: hit=49.420% qps=252.900 peak_qps=423 queue=60 fail=24 (rejected=0,timeout=24) app_p99=155.484ms wait_p99=146.954ms dispatch_p99=3.000ms
+  shift+00s allkeys-lfu: hit=37.880% qps=310.600 peak_qps=423 queue=60 fail=24 (rejected=0,timeout=24) app_p99=159.647ms wait_p99=150.846ms dispatch_p99=3.019ms
+  shift+05s allkeys-lfu: hit=52.600% qps=237.000 peak_qps=246 queue=4 fail=0 (rejected=0,timeout=0) app_p99=16.855ms wait_p99=5.022ms dispatch_p99=3.008ms
+  shift+10s allkeys-lfu: hit=53.680% qps=231.600 peak_qps=242 queue=2 fail=0 (rejected=0,timeout=0) app_p99=15.377ms wait_p99=3.986ms dispatch_p99=2.961ms
+  shift+15s allkeys-lfu: hit=53.520% qps=232.400 peak_qps=239 queue=2 fail=0 (rejected=0,timeout=0) app_p99=15.518ms wait_p99=3.724ms dispatch_p99=3.006ms
+auditor-01/after-reset: six arms, order=('allkeys-lfu', 'allkeys-lru'), run_id=59caf3d6e354935e117afdf19ff9613338779a67
+  stable steady allkeys-lfu: hit=87.740% qps=61.300 peak_qps=75 queue=1 fail=0 (rejected=0,timeout=0) app_p99=13.872ms wait_p99=0.039ms dispatch_p99=2.904ms
+  stable steady allkeys-lru: hit=82.200% qps=89.000 peak_qps=105 queue=0 fail=0 (rejected=0,timeout=0) app_p99=14.790ms wait_p99=0.029ms dispatch_p99=2.667ms
+  scan scan allkeys-lfu: hit=32.400% qps=338.000 peak_qps=366 queue=23 fail=0 (rejected=0,timeout=0) app_p99=69.537ms wait_p99=57.760ms dispatch_p99=2.537ms
+  scan recovery allkeys-lfu: hit=86.983% qps=65.083 peak_qps=84 queue=4 fail=0 (rejected=0,timeout=0) app_p99=14.663ms wait_p99=0.031ms dispatch_p99=2.523ms
+  scan scan allkeys-lru: hit=16.250% qps=418.750 peak_qps=444 queue=64 fail=1523 (rejected=75,timeout=1448) app_p99=162.065ms wait_p99=154.325ms dispatch_p99=3.115ms
+  scan recovery allkeys-lru: hit=78.033% qps=109.833 peak_qps=257 queue=59 fail=0 (rejected=0,timeout=0) app_p99=123.933ms wait_p99=135.301ms dispatch_p99=3.018ms
+  shift shift allkeys-lfu: hit=49.160% qps=254.200 peak_qps=432 queue=64 fail=255 (rejected=6,timeout=249) app_p99=158.830ms wait_p99=152.648ms dispatch_p99=2.583ms
+  shift+00s allkeys-lfu: hit=34.400% qps=328.000 peak_qps=432 queue=64 fail=255 (rejected=6,timeout=249) app_p99=161.194ms wait_p99=154.237ms dispatch_p99=2.609ms
+  shift+05s allkeys-lfu: hit=53.200% qps=234.000 peak_qps=243 queue=2 fail=0 (rejected=0,timeout=0) app_p99=16.915ms wait_p99=4.574ms dispatch_p99=2.597ms
+  shift+10s allkeys-lfu: hit=53.520% qps=232.400 peak_qps=252 queue=3 fail=0 (rejected=0,timeout=0) app_p99=16.882ms wait_p99=4.315ms dispatch_p99=2.562ms
+  shift+15s allkeys-lfu: hit=55.520% qps=222.400 peak_qps=239 queue=2 fail=0 (rejected=0,timeout=0) app_p99=16.944ms wait_p99=4.287ms dispatch_p99=2.574ms
+  shift shift allkeys-lru: hit=78.190% qps=109.050 peak_qps=352 queue=34 fail=0 (rejected=0,timeout=0) app_p99=85.809ms wait_p99=88.435ms dispatch_p99=2.975ms
+  shift+00s allkeys-lru: hit=68.200% qps=159.000 peak_qps=352 queue=34 fail=0 (rejected=0,timeout=0) app_p99=101.204ms wait_p99=92.212ms dispatch_p99=2.991ms
+  shift+05s allkeys-lru: hit=83.680% qps=81.600 peak_qps=93 queue=1 fail=0 (rejected=0,timeout=0) app_p99=14.372ms wait_p99=0.037ms dispatch_p99=2.965ms
+  shift+10s allkeys-lru: hit=80.600% qps=97.000 peak_qps=106 queue=1 fail=0 (rejected=0,timeout=0) app_p99=14.469ms wait_p99=0.055ms dispatch_p99=2.963ms
+  shift+15s allkeys-lru: hit=80.280% qps=98.600 peak_qps=108 queue=1 fail=0 (rejected=0,timeout=0) app_p99=14.604ms wait_p99=0.041ms dispatch_p99=2.974ms
+planned=320000, dispatched=320000, terminal=320000, four batches/24 arms
+container IDs: {'executor-03': '7d20da00acd992ad6d7ac3d712153013e6d01e73eec195e6253c44b88dca7223', 'auditor-01': 'b85670251c1e7554a3ac846158a1dda14b596d14a35149b03e4a1a6793fd60f2'}
+run IDs: {'executor-03': '4e05a27da6ad6f44b679e6ff08facc7c46d11af7', 'auditor-01': '59caf3d6e354935e117afdf19ff9613338779a67'}
+hit gap (LFU minus LRU, pp), steady: +5.880, +6.360, +6.580, +5.540
+hit gap (LFU minus LRU, pp), scan: +16.725, +16.325, +15.650, +16.150
+hit gap (LFU minus LRU, pp), recovery: +9.633, +9.133, +9.267, +8.950
+hit gap (LFU minus LRU, pp), shift: -30.180, -19.580, -28.580, -29.030
+hit gap (LFU minus LRU, pp), 0: -33.720, -30.600, -30.600, -33.800
+hit gap (LFU minus LRU, pp), 5: -31.200, -29.920, -30.080, -30.480
+hit gap (LFU minus LRU, pp), 10: -27.720, -13.440, -26.560, -27.080
+hit gap (LFU minus LRU, pp), 15: -28.080, -4.360, -27.080, -24.760
+all evidence identity, configuration, trace and counter checks passed
+executor-03 2026-12-01T09:53:15.159184+00:00 start lab-redis lab-redis-redis-1
+executor-03 2026-12-01T09:53:16.891177+00:00 start lab-redis lab-redis-client-run-64f8c39d2760
+executor-03 2026-12-01T09:53:17.201493+00:00 die lab-redis lab-redis-client-run-64f8c39d2760
+executor-03 2026-12-01T09:53:17.543588+00:00 start lab-redis lab-redis-client-run-ff9bf5c12c01
+executor-03 2026-12-01T09:53:17.889915+00:00 die lab-redis lab-redis-client-run-ff9bf5c12c01
+executor-03 2026-12-01T09:53:18.173828+00:00 start lab-redis lab-redis-client-run-7b5592330976
+executor-03 2026-12-01T09:53:18.568668+00:00 die lab-redis lab-redis-client-run-7b5592330976
+executor-03 2026-12-01T09:53:18.829868+00:00 start lab-redis lab-redis-client-run-055234b06ed9
+executor-03 2026-12-01T09:55:59.494670+00:00 die lab-redis lab-redis-client-run-055234b06ed9
+executor-03 2026-12-01T09:55:59.785336+00:00 start lab-redis lab-redis-client-run-32137d1aa2ce
+executor-03 2026-12-01T09:56:00.103911+00:00 die lab-redis lab-redis-client-run-32137d1aa2ce
+executor-03 2026-12-01T09:56:00.368006+00:00 start lab-redis lab-redis-client-run-f00e86ba3714
+executor-03 2026-12-01T09:56:00.774397+00:00 die lab-redis lab-redis-client-run-f00e86ba3714
+executor-03 2026-12-01T09:56:01.037166+00:00 start lab-redis lab-redis-client-run-aff4afab9fd9
+executor-03 2026-12-01T09:58:41.705218+00:00 die lab-redis lab-redis-client-run-aff4afab9fd9
+executor-03 2026-12-01T09:58:42.164959+00:00 die lab-redis lab-redis-redis-1
+executor-03 16 live events, 15 events before replay cutoff, 65 snapshots, all container rows lab-redis
+e201f684a6c3e43083bc93ce6cd6c5a4d42a1271f1ba65f52cbc11dc24086191  design.md
+ed430ea551a829bf946ecb83fbc7324ed79001df3ec637e2677da42692a92394  bench.py
+80f39d4194ffc9e4005a671a3f1b07a8c42b5a8d9bd42d04267d017bf2cab593  run.sh
+cf63445b3c83e0a34c8ef923171cf2082c8b8e0890faf9a1f4508efcc669d9b5  compose.yaml

@@ -1,0 +1,14 @@
+
+$ ./run.sh up
+ Network lab-redis_default Creating
+ Network lab-redis_default Created
+ Container lab-redis-redis-1 Creating
+ Container lab-redis-redis-1 Created
+ Container lab-redis-redis-1 Starting
+ Container lab-redis-redis-1 Started
+ Container lab-redis-redis-1 Waiting
+ Container lab-redis-redis-1 Healthy
+ Container lab-redis-client-run-d41aa740773b Creating
+ Container lab-redis-client-run-d41aa740773b Created
+{"record": "ping", "reply": "PONG"}
+exit=0

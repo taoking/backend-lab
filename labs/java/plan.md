@@ -13,6 +13,8 @@
 
 ## 实验事件
 
+用户已确认按 05 → 09 串行推进，沿用纯 Java 和 Temurin JDK 21。每题由独立实施者实跑，再交由全新的审核员复跑。当前先做 [05 安全发布](05-safe-publication/design.md)。
+
 ```lab-events
 01-thread-pool-saturation | PROPOSED | owner | java-01-owner | README.md
 02-virtual-threads-io | PROPOSED | owner | java-02-owner | README.md
@@ -36,6 +38,12 @@
 03-gc-collectors | EXECUTED | executor | java-03-executor | 03-gc-collectors/run.sh,03-gc-collectors/run.py,03-gc-collectors/GcCollectorsLab.java,03-gc-collectors/README.md,03-gc-collectors/results/executor-02/environment.txt,03-gc-collectors/results/executor-02/fresh.txt,03-gc-collectors/results/executor-02/after-reset.txt,03-gc-collectors/results/executor-02/verification.txt,03-gc-collectors/results/executor-02/cleanup.txt
 03-gc-collectors | AUDITED | auditor | java-03-auditor | 03-gc-collectors/results/audit-01.md,03-gc-collectors/results/auditor-01/environment.txt,03-gc-collectors/results/auditor-01/fresh.txt,03-gc-collectors/results/auditor-01/after-reset.txt,03-gc-collectors/results/auditor-01/verification.txt,03-gc-collectors/results/auditor-01/cleanup.txt,03-gc-collectors/results/auditor-01/verify.py
 03-gc-collectors | ACCEPTED | coordinator | java-03-coordinator | 03-gc-collectors/results/acceptance.md
+05-safe-publication | PROPOSED | owner | java-05-owner | README.md
+06-atomic-counter | PROPOSED | owner | java-06-owner | README.md
+07-threadlocal-cleanup | PROPOSED | owner | java-07-owner | README.md
+08-future-timeout | PROPOSED | owner | java-08-owner | README.md
+09-lock-order | PROPOSED | owner | java-09-owner | README.md
+05-safe-publication | CONFIRMED | owner | java-05-owner | 05-safe-publication/design.md
 ```
 
 ## 待协调

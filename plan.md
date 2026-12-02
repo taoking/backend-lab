@@ -11,6 +11,5 @@
 
 ## 当前活跃分支与资源状态
 
-- **Redis 04 活跃分支 `lab/redis-04-ttl-jitter`**，进度见[方向计划](labs/redis/plan.md)。
 - **重型环境占用**：当前空闲（无活跃容器或集群占用）。
 - **治理分支 `lab/governance-03-role-prompts`**：收敛为“用户拍板选题 + 四角色分工（统筹者 / 技术实验负责人 / 实施者 / 独立审核员）”与单题单分支模型，落地 `.agents/skills/` 可执行规程并升级 `scripts/lab.py`。详见[演进记录](history.md#2026-12-01--四角色协同精简与可执行提示词skills落地)。

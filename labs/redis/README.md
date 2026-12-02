@@ -7,7 +7,7 @@
 | [01 相同 GET 请求速率下，值大小怎样影响延迟](01-value-size-latency/README.md) | RESP、字符串编码、TCP、延迟分位数 | 大响应从命令执行到客户端收到完整值，常规小请求与其共享服务端 | [GET](https://redis.io/docs/latest/commands/get/) · [7.4.7 命令执行](https://github.com/redis/redis/blob/7.4.7/src/server.c#L3245-L3374) · [延迟诊断](https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/) | 首题已验收。400 请求/秒档独立复跑的四组对照均达门槛。[验收](01-value-size-latency/results/acceptance.md) |
 | 热点集中到单键时，如何区别流量倾斜与大值传输 | 01 的对照和测量方法，键分布与分片 | 等值大小下改变访问分布，定位单键或单分片热点 | [Cluster 规范](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) | 待选题。需要先确定单实例或分片对照 |
 | [02 不同访问模式下，LRU 与 LFU 怎样影响命中率、回源负载和请求延迟](02-eviction-policy/README.md) | 内存上限、淘汰统计、缓存未命中回源 | 在稳定热点、一次性扫描和热点切换中，比较相同内存预算下的策略表现 | [Redis 淘汰策略](https://redis.io/docs/latest/develop/reference/eviction/) | 已验收。LFU 在稳定热点与扫描期减少回源，LRU 在热点切换初期恢复更快。[验收](02-eviction-policy/results/acceptance.md) |
-| 04 TTL 集中过期与回源峰值 | Cache-Aside、绝对过期时间、限并发回源 | 固定请求轨迹、回源容量与平均过期时点，比较同时到期与打散到期 | [PEXPIREAT](https://redis.io/docs/latest/commands/pexpireat/) | 已确认 Python 对照。[预注册设计](04-ttl-jitter/design.md) |
+| [04 TTL 集中过期与回源峰值](04-ttl-jitter/README.md) | Cache-Aside、绝对过期时间、限并发回源 | 固定请求轨迹、回源容量与平均过期时点，比较同时到期与打散到期 | [PEXPIREAT](https://redis.io/docs/latest/commands/pexpireat/) | 已验收。打散到期降低回源峰值和应用失败。[验收](04-ttl-jitter/results/acceptance.md) |
 | 副本落后或故障切换时，客户端会观察到什么 | 复制、拓扑、客户端重连、读写语义 | 复制积压、Sentinel 与 Cluster 选型，写入确认与故障恢复 | [复制](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/) · [Sentinel](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/) | 待选题。需要多实例、故障窗口及独立核对 |
 
 本轮以 Redis 7.4.7 的单实例为基线。每次领取新题、调整版本、复跑失败或季度复盘时，回查以上节点及其证据缺口。01 使用合成缓存值，生产工作负载和真实故障时间线暂缺。

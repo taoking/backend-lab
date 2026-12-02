@@ -9,7 +9,7 @@
 - Redis 01 已验收。400 档在独立环境的空实例和复位两批共四个有效配对全部达到门槛。800 档独立复跑有三组有效配对达标，复位批有一组因探针完成率不足无效。作者两档的初始批各有一个无效窗口，结论范围见[验收记录](01-value-size-latency/results/acceptance.md)。
 - Redis 02 已确认用 Python 与模拟回源比较 LRU 和 LFU。三种访问模式、固定资源预算、有效性判据与复跑口径见[预注册设计](02-eviction-policy/design.md)。
 - Redis 02 已验收。完整作者补跑和独立复跑共 12 组策略配对、24 个实验臂，全部有效。[验收](02-eviction-policy/results/acceptance.md)
-- Redis 04 优先对比 TTL 同时到期与打散到期，使用 Python 和限并发模拟回源。回环端口为 13481，与 RabbitMQ 端口隔离。[预注册设计](04-ttl-jitter/design.md)
+- Redis 04 已通过独立首轮、复位和最终验收。使用回环端口 13481，已观察到与 RabbitMQ 13656/13672 并行运行。试验结果与采样条件见[独立审核](04-ttl-jitter/results/audit-01.md)和[验收书](04-ttl-jitter/results/acceptance.md)。
 - Redis 04 作者首跑与反序复位均完成。两轮同时到期与打散到期的回源峰值均为 500 与 92 次/秒，打散组两轮零失败。Redis 与 RabbitMQ 的端口并存已取证，Redis 资源已释放，待独立审核。[现场重算](04-ttl-jitter/results/executor-01/verification.txt)
 - Redis 03 的实施和独立复跑尝试材料位于 `lab/redis-03-persistence-cow` 的提交 `6b537fc`，状态为 `EXECUTED`，等适合持久化性能采样的窗口继续审核。
 - 热键分片倾斜与故障切换保留为后续候选。
@@ -35,6 +35,7 @@
 04-ttl-jitter | CONFIRMED | owner | redis-04-owner | 04-ttl-jitter/design.md
 04-ttl-jitter | EXECUTED | executor | redis-04-executor | 04-ttl-jitter/run.sh,04-ttl-jitter/ttl_bench.py,04-ttl-jitter/compose.yaml,04-ttl-jitter/README.md,04-ttl-jitter/results/executor-01/environment.txt,04-ttl-jitter/results/executor-01/fresh.txt,04-ttl-jitter/results/executor-01/after-reset.txt,04-ttl-jitter/results/executor-01/cleanup.txt,04-ttl-jitter/results/executor-01/docker-ps.txt,04-ttl-jitter/results/executor-01/docker-events.txt,04-ttl-jitter/results/executor-01/docker-event-replay.txt,04-ttl-jitter/results/executor-01/verification.txt
 04-ttl-jitter | AUDITED | auditor | redis-04-auditor | 04-ttl-jitter/results/audit-01.md,04-ttl-jitter/results/auditor-01/environment.txt,04-ttl-jitter/results/auditor-01/compose-config.txt,04-ttl-jitter/results/auditor-01/preflight.txt,04-ttl-jitter/results/auditor-01/fresh.txt,04-ttl-jitter/results/auditor-01/after-reset.txt,04-ttl-jitter/results/auditor-01/docker-ps.txt,04-ttl-jitter/results/auditor-01/docker-events-recovered.txt,04-ttl-jitter/results/auditor-01/docker-event-replay-recovered.txt,04-ttl-jitter/results/auditor-01/cleanup.txt,04-ttl-jitter/results/auditor-01/verification.txt
+04-ttl-jitter | ACCEPTED | coordinator | redis-04-coordinator | 04-ttl-jitter/results/acceptance.md
 ```
 
 ## 待协调

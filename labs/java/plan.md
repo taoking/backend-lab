@@ -8,7 +8,8 @@
 - Java 01 已验收。实施和独立审核分别完成空环境首跑与复位重跑，四轮的输入、池配置、逐次提交及放行前后结果逐行一致。运行进程和临时目录已经清理。[验收](01-thread-pool-saturation/results/acceptance.md)
 - 本轮用户指定依次推进 Java 02 虚拟线程和 Java 04 堆内存诊断。02 已验收，实施与独立审核合计四轮共 4,608 个正式请求全部成功，JFR 对照均为 0 对 8 个事件，JVM 和端口已释放。[02 验收](02-virtual-threads-io/results/acceptance.md)
 - 04 已验收。恢复单写者后，实施和独立审核共四轮、40 个采样点与 8 份堆转储。有界组四批各 128 个存活实例，无界组从 512 增至 2,048 个，清空后均为 0。实验进程和临时目录已清理。[04 验收](04-heap-retention/results/acceptance.md) · [首轮冲突诊断](04-heap-retention/results/executor-01/diagnosis.md)
-- 03 GC 收集器对照保留为候选。
+- 用户确认推进 Java 03，加入 Parallel，沿用纯 Java 和 JDK 21。对照 G1、Parallel 与分代 ZGC，详细展示原理、实测比较与日志读法。[预注册设计](03-gc-collectors/design.md)
+- Java 03 已验收。首批分代 ZGC 停顿漏计后修正并重新取证。正式实施和独立审核共六套、18 个 JVM。Parallel 吞吐六套均领先，分代 ZGC 全局停顿最短，批次尾延迟保留排序反例。实验进程与临时目录均已清理。[验收与六套数据](03-gc-collectors/results/acceptance.md) · [独立审核](03-gc-collectors/results/audit-01.md)
 
 ## 实验事件
 
@@ -30,6 +31,11 @@
 04-heap-retention | EXECUTED | executor | java-04-executor | 04-heap-retention/run.sh,04-heap-retention/run.py,04-heap-retention/HeapRetentionLab.java,04-heap-retention/HeapDumpReader.java,04-heap-retention/README.md,04-heap-retention/results/executor-02/environment.txt,04-heap-retention/results/executor-02/fresh.txt,04-heap-retention/results/executor-02/after-reset.txt,04-heap-retention/results/executor-02/cleanup.txt,04-heap-retention/results/executor-02/verification.txt
 04-heap-retention | AUDITED | auditor | java-04-auditor | 04-heap-retention/results/audit-01.md,04-heap-retention/results/auditor-01/environment.txt,04-heap-retention/results/auditor-01/fresh.txt,04-heap-retention/results/auditor-01/after-reset.txt,04-heap-retention/results/auditor-01/cleanup.txt,04-heap-retention/results/auditor-01/verification.txt
 04-heap-retention | ACCEPTED | coordinator | java-04-coordinator | 04-heap-retention/results/acceptance.md
+03-gc-collectors | CONFIRMED | owner | java-03-owner | 03-gc-collectors/design.md
+03-gc-collectors | FAILED | executor | java-03-executor | 03-gc-collectors/results/executor-01/diagnosis.md,03-gc-collectors/results/executor-01/diagnostic-zgc-pause.txt
+03-gc-collectors | EXECUTED | executor | java-03-executor | 03-gc-collectors/run.sh,03-gc-collectors/run.py,03-gc-collectors/GcCollectorsLab.java,03-gc-collectors/README.md,03-gc-collectors/results/executor-02/environment.txt,03-gc-collectors/results/executor-02/fresh.txt,03-gc-collectors/results/executor-02/after-reset.txt,03-gc-collectors/results/executor-02/verification.txt,03-gc-collectors/results/executor-02/cleanup.txt
+03-gc-collectors | AUDITED | auditor | java-03-auditor | 03-gc-collectors/results/audit-01.md,03-gc-collectors/results/auditor-01/environment.txt,03-gc-collectors/results/auditor-01/fresh.txt,03-gc-collectors/results/auditor-01/after-reset.txt,03-gc-collectors/results/auditor-01/verification.txt,03-gc-collectors/results/auditor-01/cleanup.txt,03-gc-collectors/results/auditor-01/verify.py
+03-gc-collectors | ACCEPTED | coordinator | java-03-coordinator | 03-gc-collectors/results/acceptance.md
 ```
 
 ## 待协调

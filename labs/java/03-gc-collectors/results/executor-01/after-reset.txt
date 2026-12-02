@@ -1,0 +1,750 @@
+$ ./run.sh reset
+RESET input and raw logs removed; compiled classes retained
+Verified no seed or raw runs after reset, classes retained
+$ ./run.sh seed
+SEED file=.lab-data/seed.txt value=73
+$ ./run.sh run zgc g1 parallel
+RUN order=zgc,g1,parallel raw_directory=.lab-data/runs/run-crtc7i9x
+COMMAND /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -Xms512m -Xmx512m -XX:ActiveProcessorCount=4 -XX:+UseZGC -XX:+ZGenerational -Xlog:gc=debug,gc+init=info,gc+phases=info:stdout:uptime,level,tags -cp .lab-data/classes GcCollectorsLab .lab-data/seed.txt
+[0.003s][info][gc,init] Initializing The Z Garbage Collector
+[0.003s][info][gc,init] Version: 21.0.10+7-LTS (release)
+[0.003s][info][gc,init] NUMA Support: Disabled
+[0.003s][info][gc,init] CPUs: 10 total, 4 available
+[0.003s][info][gc,init] Memory: 16384M
+[0.003s][info][gc,init] Large Page Support: Disabled
+[0.003s][info][gc,init] Address Space Type: Contiguous/Unrestricted/Complete
+[0.003s][info][gc,init] Address Space Size: 8192M
+[0.003s][info][gc,init] Min Capacity: 512M
+[0.003s][info][gc,init] Initial Capacity: 512M
+[0.003s][info][gc,init] Max Capacity: 512M
+[0.003s][info][gc,init] Soft Max Capacity: 512M
+[0.003s][info][gc,init] Medium Page Size: 16M
+[0.003s][info][gc,init] Pre-touch: Disabled
+[0.003s][info][gc,init] Uncommit: Implicitly Disabled (-Xms equals -Xmx)
+[0.003s][info][gc,init] GC Workers for Old Generation: 1 (dynamic)
+[0.003s][info][gc,init] GC Workers for Young Generation: 1 (dynamic)
+[0.003s][info][gc,init] GC Workers Max: 1 (dynamic)
+[0.003s][info][gc,init] Runtime Workers: 3
+[0.003s][info][gc     ] Using The Z Garbage Collector
+JVM pid=25050 started_ms=1796194246387 runtime=21.0.10+7-LTS vendor=Eclipse_Adoptium arch=aarch64 processors=4 cpu_ns=38228000
+FLAGS initial_heap_bytes=536870912 max_heap_bytes=536870912 active_processors=4 g1=false parallel=false zgc=true zgenerational=true
+WORKLOAD seed=73 workers=4 payload_bytes=4096 long_slots=8192 short_slots=64 keep_every=64 allocs_per_batch=4096 warmup_batches_per_worker=128 measured_batches_per_worker=256
+WINDOW start uptime_ms=218
+[0.225s][info][gc       ] GC(40) Minor Collection (Allocation Rate) 224M(44%)->452M(88%) 0.004s
+[0.228s][info][gc,phases] GC(39) O: Concurrent Mark 8.550ms
+[0.229s][info][gc,phases] GC(39) O: Pause Mark End 0.003ms
+[0.231s][info][gc       ] Allocation Stall (pool-1-thread-2) 4.302ms
+[0.231s][info][gc       ] Allocation Stall (pool-1-thread-1) 4.284ms
+[0.231s][info][gc       ] Allocation Stall (pool-1-thread-3) 4.298ms
+[0.231s][info][gc       ] Allocation Stall (pool-1-thread-4) 4.272ms
+[0.235s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.023ms
+[0.236s][info][gc,phases] GC(39) O: Pause Relocate Start 0.002ms
+[0.237s][info][gc       ] Allocation Stall (pool-1-thread-2) 1.444ms
+[0.237s][info][gc       ] Allocation Stall (pool-1-thread-1) 1.327ms
+[0.237s][info][gc       ] Allocation Stall (pool-1-thread-3) 1.420ms
+[0.237s][info][gc       ] Allocation Stall (pool-1-thread-4) 1.803ms
+[0.237s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.421ms
+[0.237s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.361ms
+[0.237s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.437ms
+[0.237s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.011ms
+[0.237s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.023ms
+[0.237s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.061ms
+[0.237s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.100ms
+[0.237s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.075ms
+[0.238s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.191ms
+[0.238s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.196ms
+[0.238s][info][gc,phases] GC(39) O: Concurrent Relocate 1.421ms
+[0.239s][info][gc       ] Allocation Stall (pool-1-thread-2) 1.111ms
+[0.239s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.872ms
+[0.239s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.943ms
+[0.239s][info][gc       ] Allocation Stall (pool-1-thread-4) 1.040ms
+[0.245s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.615ms
+[0.245s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.619ms
+[0.245s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.620ms
+[0.245s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.576ms
+[0.249s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.192ms
+[0.249s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.192ms
+[0.249s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.196ms
+[0.249s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.140ms
+[0.251s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.472ms
+[0.251s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.476ms
+[0.251s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.415ms
+[0.251s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.473ms
+[0.257s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.858ms
+[0.257s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.832ms
+[0.257s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.832ms
+[0.257s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.855ms
+[0.261s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.344ms
+[0.261s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.285ms
+[0.261s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.348ms
+[0.261s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.345ms
+[0.263s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.015ms
+[0.264s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.760ms
+[0.264s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.740ms
+[0.264s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.750ms
+[0.264s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.735ms
+[0.267s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.010ms
+[0.267s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.343ms
+[0.267s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.361ms
+[0.267s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.274ms
+[0.267s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.344ms
+[0.270s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.633ms
+[0.270s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.640ms
+[0.270s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.633ms
+[0.270s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.645ms
+[0.272s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.012ms
+[0.273s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.698ms
+[0.273s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.696ms
+[0.273s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.693ms
+[0.273s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.642ms
+[0.276s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.445ms
+[0.276s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.511ms
+[0.276s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.515ms
+[0.276s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.515ms
+[0.276s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.027ms
+[0.278s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.007ms
+[0.279s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.556ms
+[0.279s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.654ms
+[0.279s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.661ms
+[0.279s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.018ms
+[0.279s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.656ms
+[0.282s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.204ms
+[0.282s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.173ms
+[0.282s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.172ms
+[0.282s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.203ms
+[0.283s][info][gc,phases] GC(57) Y: Pause Mark Start (Major) 0.002ms
+[0.284s][info][gc,phases] GC(57) Y: Pause Mark End 0.002ms
+[0.284s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.009ms
+[0.285s][info][gc,phases] GC(57) Y: Pause Relocate Start 0.001ms
+[0.285s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.533ms
+[0.285s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.532ms
+[0.285s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.458ms
+[0.285s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.532ms
+[0.288s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.280ms
+[0.288s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.323ms
+[0.288s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.281ms
+[0.288s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.298ms
+[0.290s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.910ms
+[0.290s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.858ms
+[0.290s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.910ms
+[0.290s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.928ms
+[0.294s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.502ms
+[0.294s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.472ms
+[0.294s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.477ms
+[0.294s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.476ms
+[0.294s][info][gc,phases] GC(57) O: Pause Mark End 0.002ms
+[0.296s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.004ms
+[0.297s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.517ms
+[0.297s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.520ms
+[0.297s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.517ms
+[0.297s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.464ms
+[0.302s][info][gc,phases] GC(57) O: Pause Relocate Start 0.002ms
+[0.302s][info][gc       ] Allocation Stall (pool-1-thread-2) 3.047ms
+[0.302s][info][gc       ] Allocation Stall (pool-1-thread-1) 3.050ms
+[0.302s][info][gc       ] Allocation Stall (pool-1-thread-4) 3.096ms
+[0.302s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.037ms
+[0.302s][info][gc       ] Allocation Stall (pool-1-thread-3) 3.095ms
+[0.303s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.011ms
+[0.303s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.023ms
+[0.303s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.062ms
+[0.303s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.125ms
+[0.303s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.256ms
+[0.303s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.392ms
+[0.304s][info][gc       ] Allocation Stall (pool-1-thread-4) 1.036ms
+[0.304s][info][gc       ] Allocation Stall (pool-1-thread-3) 1.581ms
+[0.305s][info][gc       ] Allocation Stall (pool-1-thread-2) 1.264ms
+[0.305s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.526ms
+[0.304s][info][gc       ] Allocation Stall (pool-1-thread-1) 1.446ms
+[0.310s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.009ms
+[0.311s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.222ms
+[0.311s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.144ms
+[0.311s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.220ms
+[0.311s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.216ms
+[0.314s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.472ms
+[0.314s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.465ms
+[0.314s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.470ms
+[0.314s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.513ms
+[0.317s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.013ms
+[0.317s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.415ms
+[0.317s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.414ms
+[0.317s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.469ms
+[0.317s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.428ms
+[0.320s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.005ms
+[0.320s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.022ms
+[0.320s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.437ms
+[0.320s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.436ms
+[0.320s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.435ms
+[0.320s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.386ms
+[0.323s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.272ms
+[0.323s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.265ms
+[0.323s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.270ms
+[0.323s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.280ms
+[0.326s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.007ms
+[0.326s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.697ms
+[0.326s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.782ms
+[0.326s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.783ms
+[0.326s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.012ms
+[0.326s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.807ms
+[0.329s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.005ms
+[0.330s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.116ms
+[0.330s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.111ms
+[0.330s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.113ms
+[0.330s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.044ms
+[0.332s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.007ms
+[0.332s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.027ms
+[0.332s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.666ms
+[0.332s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.669ms
+[0.332s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.667ms
+[0.332s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.591ms
+[0.335s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.146ms
+[0.335s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.212ms
+[0.335s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.219ms
+[0.335s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.222ms
+[0.335s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.019ms
+[0.337s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.012ms
+[0.338s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.515ms
+[0.338s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.520ms
+[0.338s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.483ms
+[0.338s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.476ms
+[0.341s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.510ms
+[0.341s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.576ms
+[0.341s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.574ms
+[0.341s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.579ms
+[0.341s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.018ms
+[0.342s][info][gc,phases] GC(75) Y: Pause Mark Start (Major) 0.002ms
+[0.343s][info][gc,phases] GC(75) Y: Pause Mark End 0.002ms
+[0.344s][info][gc,phases] GC(75) Y: Pause Relocate Start 0.001ms
+[0.344s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.642ms
+[0.344s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.648ms
+[0.344s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.605ms
+[0.344s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.608ms
+[0.346s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.010ms
+[0.347s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.585ms
+[0.347s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.640ms
+[0.347s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.648ms
+[0.347s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.009ms
+[0.347s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.656ms
+[0.349s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.007ms
+[0.350s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.430ms
+[0.350s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.411ms
+[0.350s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.395ms
+[0.350s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.399ms
+[0.352s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.012ms
+[0.352s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.130ms
+[0.352s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.128ms
+[0.352s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.130ms
+[0.352s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.135ms
+[0.352s][info][gc,phases] GC(75) O: Pause Mark End 0.002ms
+[0.355s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.485ms
+[0.355s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.490ms
+[0.355s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.486ms
+[0.355s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.432ms
+[0.357s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.004ms
+[0.357s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.022ms
+[0.361s][info][gc,phases] GC(75) O: Pause Relocate Start 0.002ms
+[0.361s][info][gc       ] Allocation Stall (pool-1-thread-1) 3.793ms
+[0.361s][info][gc       ] Allocation Stall (pool-1-thread-3) 3.786ms
+[0.361s][info][gc       ] Allocation Stall (pool-1-thread-2) 3.855ms
+[0.361s][info][gc       ] Allocation Stall (pool-1-thread-4) 3.936ms
+[0.361s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.008ms
+[0.362s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.005ms
+[0.362s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.019ms
+[0.362s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.058ms
+[0.362s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.061ms
+[0.362s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.016ms
+[0.362s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.033ms
+[0.362s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.009ms
+[0.362s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.054ms
+[0.362s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.128ms
+[0.362s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.296ms
+[0.362s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.376ms
+[0.362s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.300ms
+[0.363s][info][gc       ] Allocation Stall (pool-1-thread-3) 1.066ms
+[0.363s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.833ms
+[0.363s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.834ms
+[0.363s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.809ms
+[0.369s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.008ms
+[0.369s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.547ms
+[0.369s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.550ms
+[0.369s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.547ms
+[0.369s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.487ms
+[0.372s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.003ms
+[0.373s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.376ms
+[0.373s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.381ms
+[0.373s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.386ms
+[0.373s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.376ms
+[0.375s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.008ms
+[0.376s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.431ms
+[0.376s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.430ms
+[0.376s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.428ms
+[0.376s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.364ms
+[0.378s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.516ms
+[0.378s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.519ms
+[0.378s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.522ms
+[0.378s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.472ms
+[0.381s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.007ms
+[0.382s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.403ms
+[0.382s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.379ms
+[0.382s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.376ms
+[0.382s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.376ms
+[0.384s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.637ms
+[0.384s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.614ms
+[0.384s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.615ms
+[0.384s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.640ms
+[0.387s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.015ms
+[0.387s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.435ms
+[0.387s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.408ms
+[0.387s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.405ms
+[0.387s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.419ms
+[0.390s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.414ms
+[0.390s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.420ms
+[0.390s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.415ms
+[0.390s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.363ms
+[0.393s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.004ms
+[0.393s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.428ms
+[0.393s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.400ms
+[0.393s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.440ms
+[0.393s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.396ms
+[0.396s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.630ms
+[0.396s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.580ms
+[0.396s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.584ms
+[0.396s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.580ms
+[0.397s][info][gc,phases] GC(92) Y: Pause Mark Start (Major) 0.002ms
+[0.398s][info][gc,phases] GC(92) Y: Pause Mark End 0.002ms
+[0.398s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.002ms
+[0.398s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.019ms
+[0.399s][info][gc,phases] GC(92) Y: Pause Relocate Start 0.001ms
+[0.399s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.513ms
+[0.399s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.482ms
+[0.399s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.485ms
+[0.399s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.481ms
+[0.401s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.008ms
+[0.402s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.421ms
+[0.402s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.425ms
+[0.402s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.432ms
+[0.402s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.418ms
+[0.404s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.017ms
+[0.404s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.678ms
+[0.404s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.678ms
+[0.404s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.616ms
+[0.404s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.696ms
+[0.405s][info][gc,phases] GC(92) O: Pause Mark End 0.003ms
+[0.407s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.136ms
+[0.407s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.113ms
+[0.407s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.111ms
+[0.407s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.110ms
+[0.409s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.008ms
+[0.413s][info][gc,phases] GC(92) O: Pause Relocate Start 0.002ms
+[0.413s][info][gc       ] Allocation Stall (pool-1-thread-1) 3.813ms
+[0.413s][info][gc       ] Allocation Stall (pool-1-thread-4) 3.815ms
+[0.413s][info][gc       ] Allocation Stall (pool-1-thread-2) 3.853ms
+[0.413s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.006ms
+[0.413s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.011ms
+[0.413s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.008ms
+[0.413s][info][gc       ] Allocation Stall (pool-1-thread-3) 3.928ms
+[0.413s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.036ms
+[0.413s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.020ms
+[0.413s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.033ms
+[0.414s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.095ms
+[0.414s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.059ms
+[0.414s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.114ms
+[0.414s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.072ms
+[0.414s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.063ms
+[0.414s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.066ms
+[0.414s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.040ms
+[0.414s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.072ms
+[0.414s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.570ms
+[0.414s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.632ms
+[0.415s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.731ms
+[0.415s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.866ms
+[0.415s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.480ms
+[0.415s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.390ms
+[0.415s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.492ms
+[0.415s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.074ms
+[0.415s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.263ms
+[0.419s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.006ms
+[0.419s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.011ms
+[0.419s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.115ms
+[0.419s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.115ms
+[0.419s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.123ms
+[0.419s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.108ms
+[0.422s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.773ms
+[0.422s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.747ms
+[0.422s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.748ms
+[0.422s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.744ms
+[0.425s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.017ms
+[0.425s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.006ms
+[0.426s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.221ms
+[0.426s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.193ms
+[0.426s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.225ms
+[0.426s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.187ms
+[0.427s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.007ms
+[0.428s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.747ms
+[0.428s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.726ms
+[0.428s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.723ms
+[0.428s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.722ms
+[0.433s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.005ms
+[0.434s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.188ms
+[0.434s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.188ms
+[0.434s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.183ms
+[0.434s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.137ms
+[0.437s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.086ms
+[0.437s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.086ms
+[0.437s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.083ms
+[0.437s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.126ms
+[0.439s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.013ms
+[0.439s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.484ms
+[0.439s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.440ms
+[0.439s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.444ms
+[0.439s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.491ms
+[0.442s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.460ms
+[0.442s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.559ms
+[0.442s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.565ms
+[0.442s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.491ms
+[0.442s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.031ms
+[0.445s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.569ms
+[0.445s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.575ms
+[0.445s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.569ms
+[0.445s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.627ms
+[0.448s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.500ms
+[0.448s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.496ms
+[0.448s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.527ms
+[0.448s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.494ms
+[0.451s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.230ms
+[0.451s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.196ms
+[0.451s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.194ms
+[0.451s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.207ms
+[0.452s][info][gc,phases] GC(109) Y: Pause Mark Start (Major) 0.002ms
+[0.453s][info][gc,phases] GC(109) Y: Pause Mark End 0.002ms
+[0.454s][info][gc,phases] GC(109) Y: Pause Relocate Start 0.012ms
+[0.454s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.392ms
+[0.454s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.380ms
+[0.454s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.389ms
+[0.454s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.400ms
+[0.457s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.489ms
+[0.457s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.496ms
+[0.457s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.462ms
+[0.457s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.461ms
+[0.460s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.390ms
+[0.460s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.363ms
+[0.460s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.367ms
+[0.460s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.366ms
+[0.462s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.017ms
+[0.462s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.145ms
+[0.462s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.149ms
+[0.462s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.089ms
+[0.462s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.150ms
+[0.463s][info][gc,phases] GC(109) O: Pause Mark End 0.002ms
+[0.465s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.161ms
+[0.465s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.121ms
+[0.465s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.122ms
+[0.465s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.163ms
+[0.465s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.085ms
+[0.465s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.059ms
+[0.465s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.068ms
+[0.465s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.057ms
+[0.471s][info][gc,phases] GC(109) O: Pause Relocate Start 0.002ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-1) 2.876ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-2) 2.871ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-4) 2.887ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.033ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-3) 2.920ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.007ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.021ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.018ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.020ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.018ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.038ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.014ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.038ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.055ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.069ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.029ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.042ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.198ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.190ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.217ms
+[0.471s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.254ms
+[0.472s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.193ms
+[0.472s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.305ms
+[0.472s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.957ms
+[0.472s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.884ms
+[0.472s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.796ms
+[0.472s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.695ms
+[0.476s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.015ms
+[0.476s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.018ms
+[0.476s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.021ms
+[0.479s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.844ms
+[0.479s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.848ms
+[0.479s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.845ms
+[0.479s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.864ms
+[0.482s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.006ms
+[0.482s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.023ms
+[0.483s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.382ms
+[0.483s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.313ms
+[0.483s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.389ms
+[0.483s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.380ms
+[0.485s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.435ms
+[0.485s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.401ms
+[0.485s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.397ms
+[0.485s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.435ms
+[0.488s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.458ms
+[0.488s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.432ms
+[0.489s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.434ms
+[0.489s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.448ms
+[0.491s][info][gc       ] Allocation Stall (pool-1-thread-1) 0.377ms
+[0.491s][info][gc       ] Allocation Stall (pool-1-thread-4) 0.311ms
+[0.491s][info][gc       ] Allocation Stall (pool-1-thread-2) 0.387ms
+[0.491s][info][gc       ] Allocation Stall (pool-1-thread-3) 0.378ms
+[0.498s][info][gc,phases] GC(124) Y: Pause Mark Start (Major) 0.005ms
+[0.499s][info][gc,phases] GC(124) Y: Pause Mark End 0.001ms
+WINDOW end uptime_ms=498
+WORKER id=0 warmup_arrays=524288 measured_arrays=1048576 measured_long_writes=16384 retained_arrays=8256 checksum=db20b58d3095d452
+WORKER id=1 warmup_arrays=524288 measured_arrays=1048576 measured_long_writes=16384 retained_arrays=8256 checksum=d5ed8a1317e1e852
+WORKER id=2 warmup_arrays=524288 measured_arrays=1048576 measured_long_writes=16384 retained_arrays=8256 checksum=0b9a1d192c35fc52
+WORKER id=3 warmup_arrays=524288 measured_arrays=1048576 measured_long_writes=16384 retained_arrays=8256 checksum=5d049d17408a1052
+TOTAL arrays=4194304 payload_bytes=17179869184 batches=1024 checksum=f8c8ce392df9c401 wall_ns=278190750 cpu_ns=1197603000
+BATCH_NS worker=0 samples=1907292,1158084,1263292,5354750,743125,1148042,1907834,2991042,1865708,806250,755667,861667,1008458,802792,757083,1403833,776375,794209,819750,1015875,781542,746584,1313417,760292,760125,786375,825375,821625,1928417,1101375,1166292,1122375,727708,758750,1718750,987834,764291,1098958,984959,730042,1358167,841916,781208,1477541,987083,855958,1329791,796625,737458,1464209,830875,756209,919708,798042,808000,1293125,852750,766667,1188833,1068000,1814000,1028250,1066792,1412084,943875,730542,1534958,744416,1087584,5738000,1329959,1152709,919958,772583,743958,995959,923916,738167,770459,1367833,788625,730250,1258625,773833,755125,1252417,762000,802417,761250,1067625,880750,835333,1557875,1128500,1218459,1225792,755459,1415500,751125,720125,830250,1151875,796500,1279292,860042,764000,1465458,1020959,1497000,759667,801042,1354334,948083,1100667,1275250,728708,737167,977250,811458,758917,799833,1420959,790375,6116291,775209,971333,1006084,828000,750000,769125,1338417,728916,819333,801583,1091292,778959,746000,1239125,792542,1162625,1571833,804667,835292,1340250,792708,1360375,814375,780166,775084,1194459,1003209,847625,1253625,1067125,1180208,791583,771209,1502750,892333,1662167,940458,1618750,1016042,771375,1743333,872125,1011208,1078958,805625,4784500,1891625,761625,1104166,820416,937416,837792,1819958,745750,791500,742209,851500,1103000,744542,1470667,728959,1045708,1046709,959041,713625,1064792,854000,788250,808375,810084,742875,770583,1225292,770833,749459,1274167,818291,748125,1740958,848583,767667,1217917,1021667,1480833,1285000,1563625,1224750,1378000,1189375,1170916,1479500,721792,998750,1331042,1241083,761667,717333,722084,3761625,1995291,755208,797583,819459,1102000,885125,809500,1592583,776792,743375,802500,1244459,831583,816458,1540083,762958,823625,1157625,753125,815583,1119792,736500,667000,854041,695666,546333,503083,505584,479667,502042,504417,488916,492750
+BATCH_NS worker=1 samples=719083,738375,947292,902250,1206125,5368792,736250,802667,853958,1320958,731875,3920959,760875,742250,876459,824250,1027000,773083,1433625,755708,737334,799250,912875,813334,726750,1172917,724000,945292,1226833,845292,832292,1553583,915667,776042,842708,1121583,733333,866542,1494750,880459,1083542,1250209,757167,741541,1376250,807167,799542,1421750,795917,755917,1352750,1032542,769500,1340375,828792,777792,1107084,948417,746417,1569459,799084,823541,1071625,833417,1556083,794750,1010917,779000,1342917,1220250,1416125,757417,741792,3920917,2428458,772709,792458,832917,820417,807500,1238125,982084,811625,753167,1213750,770834,789791,733584,1145709,921000,1023916,1485125,881250,911000,1301416,984583,1607459,760333,782584,760500,872875,817292,782292,1691750,883500,754250,1027375,771667,721333,1295708,750041,777875,1294375,764584,766500,1428833,804709,757541,1497416,953542,760833,1134750,738542,746334,1037542,890500,797625,1245292,723042,767584,5993042,738416,857750,720458,1065375,770625,770708,723292,1268000,915917,815458,1245042,808291,802000,1349958,891833,731125,1244209,791833,780167,791500,1258625,778875,1367000,826333,1216125,1199334,771667,780125,1193584,972292,776709,1238125,767458,756292,1384625,777459,754333,1239667,769333,722167,1465083,843500,1440583,719417,820709,879000,1024833,893542,4646625,2516834,895041,812084,776209,906791,839666,776458,1502292,759250,917417,832625,953584,794208,1706458,806042,781375,799000,805292,803917,812417,989875,925750,1182458,1126000,734542,1302375,1000417,742500,1461583,932500,742875,1310125,782875,780791,1353625,918792,1391959,1050875,732541,1232125,752916,730084,1292916,1149167,1004041,1255041,1142083,778625,1067250,761625,905625,804709,734083,716375,3565959,1939125,763917,792292,806208,860833,858875,772000,771667,2137458,752875,790083,1127750,753708,1576875,928833,735584,858083,1162792,1288084,1186333,837208
+BATCH_NS worker=2 samples=808042,754333,1327042,7330625,859292,810250,1485166,733750,3712291,765958,857708,825291,807417,880708,1058292,1791083,942667,839916,790458,1373417,1126625,1186417,762084,776875,785125,801875,849959,1624875,787084,898083,808708,1289250,950625,763541,1511459,770875,881541,1139209,791917,746792,1751416,888000,748792,1411875,793541,1637291,752208,792709,1444000,739708,769666,823583,931000,811208,812250,1215375,763041,1002416,1238958,796375,1670791,777250,727917,778833,1341542,829291,764167,1260167,714000,747875,3887583,2444042,763584,805583,835167,1107209,943583,796958,1292417,980167,1456750,824541,767083,752042,1574000,796250,802417,1134959,828000,1192792,1032625,855042,804042,1470291,817208,777958,824542,873750,771208,721583,1392125,873417,966041,996709,759750,730875,1219916,745500,737291,1367916,792334,746583,1706625,761125,1565292,996292,946875,1601083,1206666,1079917,1024708,813250,1252792,734750,4721917,2038458,1091917,763042,784958,826875,760583,745667,1381416,920125,974750,1289584,979959,1086875,1211208,874583,775167,1244959,873708,744917,1188334,797666,760958,1341917,801292,722958,1335041,1001750,745000,1214875,731417,773875,1327917,897542,744250,1327917,883125,762709,1244333,704792,777708,1249375,843791,1418292,1108167,916666,826500,861041,785166,4925083,1827792,758084,748833,790667,771333,1002125,804375,1666875,1167375,780792,826042,992250,777250,1487542,737417,767292,794500,784834,893375,908125,949000,986625,791792,890792,868500,752625,1351084,784750,950875,1321000,756708,1001000,1313666,782459,1107792,1285125,751834,779333,942375,783500,718875,1374625,761792,871584,1282959,770166,720292,1151375,725208,708292,1082667,721708,888542,1076875,1221125,1084041,5273250,769000,888458,821750,821292,767708,788250,1613000,738125,763084,746708,816584,1157875,761667,1189875,733416,771125,819375,1380584,781834,800708,1579208,664583,717000,704250,678584
+BATCH_NS worker=3 samples=805625,770542,1075500,797542,1603625,6012792,772375,1458541,724875,3916541,1143875,1045375,780292,828916,801000,755541,1337375,905458,1002833,778209,948375,761166,767000,1504125,811041,758917,781167,825583,816208,1525875,783708,747541,800000,1148208,789542,750417,1483209,736459,763875,782542,1048875,763250,763291,1398500,806583,767667,1626291,806666,790417,1408833,784250,754292,1725208,1310667,1162084,1134208,1552083,742708,769625,1228500,798458,748792,2054167,708041,891709,1729250,878000,1295541,753250,732792,706583,5495791,839250,795750,804667,809459,862916,743083,775708,999083,786791,752375,1579917,865333,1108125,1206250,803833,736375,1279667,779708,764250,1099917,801417,843625,815667,1809667,755333,802917,912917,794792,806458,1442375,763250,749792,1195458,985416,1577833,959875,747500,1403584,784083,762083,1365375,804250,751833,1375875,785292,724250,1459542,1179125,1067500,1057208,760458,1315458,724542,762916,4800417,1952750,804500,713875,798667,810875,939417,1079167,1450875,772750,842708,1167500,759333,798334,1216750,812834,696416,1271167,767292,772833,862542,1203583,792417,752291,1769333,742375,1242417,898834,759792,1203625,719292,777500,1208000,750375,775125,1405125,867000,717708,1297750,1002667,712750,1183000,729083,754542,1421584,799083,760334,987792,884458,819334,5347416,1316625,745375,790917,779250,795458,905000,834750,1502875,765500,758042,771625,793250,1074292,887333,1557666,938500,756542,821000,742958,933417,1177875,774625,769791,822417,832625,936875,1431875,767041,771542,1409083,833833,832208,1381667,802416,753125,1245291,1029042,779458,975500,750875,739542,1267708,1061375,723917,1475625,1159833,1484667,1154750,1387750,1125875,797834,1243167,1160459,4000208,2331250,1051084,778875,856792,848250,1042333,1588250,719500,796542,789083,1288333,815166,715625,1170042,793084,765250,812625,1360417,777708,908125,1103458,713084,725000,730000,684166
+SUMMARY collector=zgc arrays_per_s=15077079.306 gib_per_s=57.514493 cpu_ms_per_1000_arrays=0.285531 batch_p99_ms=4.925083 pauses=24 pause_p50_ms=0.002 pause_p99_ms=0.012 pause_max_ms=0.012 pause_sum_ms=0.059 allocation_stalls=441 allocation_stall_max_ms=4.302
+EXIT collector=zgc code=0
+COMMAND /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -Xms512m -Xmx512m -XX:ActiveProcessorCount=4 -XX:+UseG1GC -Xlog:gc=debug,gc+init=info,gc+phases=info:stdout:uptime,level,tags -cp .lab-data/classes GcCollectorsLab .lab-data/seed.txt
+[0.003s][info][gc,init] CardTable entry size: 512
+[0.003s][info][gc     ] Using G1
+[0.003s][info ][gc,init] Version: 21.0.10+7-LTS (release)
+[0.003s][info ][gc,init] CPUs: 10 total, 4 available
+[0.003s][info ][gc,init] Memory: 16384M
+[0.003s][info ][gc,init] Large Page Support: Disabled
+[0.003s][info ][gc,init] NUMA Support: Disabled
+[0.003s][info ][gc,init] Compressed Oops: Enabled (Zero based)
+[0.003s][info ][gc,init] Heap Region Size: 1M
+[0.003s][info ][gc,init] Heap Min Capacity: 512M
+[0.003s][info ][gc,init] Heap Initial Capacity: 512M
+[0.003s][info ][gc,init] Heap Max Capacity: 512M
+[0.003s][info ][gc,init] Pre-touch: Disabled
+[0.003s][info ][gc,init] Parallel Workers: 4
+[0.003s][info ][gc,init] Concurrent Workers: 1
+[0.003s][info ][gc,init] Concurrent Refinement Workers: 4
+[0.003s][info ][gc,init] Periodic GC: Disabled
+JVM pid=25052 started_ms=1796194246943 runtime=21.0.10+7-LTS vendor=Eclipse_Adoptium arch=aarch64 processors=4 cpu_ns=33868000
+FLAGS initial_heap_bytes=536870912 max_heap_bytes=536870912 active_processors=4 g1=true parallel=false zgc=false zgenerational=false
+WORKLOAD seed=73 workers=4 payload_bytes=4096 long_slots=8192 short_slots=64 keep_every=64 allocs_per_batch=4096 warmup_batches_per_worker=128 measured_batches_per_worker=256
+WINDOW start uptime_ms=200
+[0.205s][info ][gc       ] GC(37) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 460M->174M(512M) 1.412ms
+[0.209s][info ][gc       ] GC(38) Pause Young (Mixed) (G1 Evacuation Pause) 461M->173M(512M) 1.247ms
+[0.213s][info ][gc       ] GC(39) Pause Young (Normal) (G1 Evacuation Pause) 459M->178M(512M) 1.266ms
+[0.218s][info ][gc       ] GC(40) Pause Young (Normal) (G1 Evacuation Pause) 463M->182M(512M) 1.316ms
+[0.222s][info ][gc       ] GC(41) Pause Young (Normal) (G1 Evacuation Pause) 466M->187M(512M) 1.174ms
+[0.226s][info ][gc       ] GC(42) Pause Young (Normal) (G1 Evacuation Pause) 470M->191M(512M) 1.285ms
+[0.231s][info ][gc       ] GC(43) Pause Young (Normal) (G1 Evacuation Pause) 474M->196M(512M) 1.345ms
+[0.235s][info ][gc       ] GC(44) Pause Young (Normal) (G1 Evacuation Pause) 479M->200M(512M) 1.289ms
+[0.239s][info ][gc       ] GC(45) Pause Young (Normal) (G1 Evacuation Pause) 483M->204M(512M) 1.289ms
+[0.244s][info ][gc       ] GC(46) Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure) 484M->209M(512M) 1.241ms
+[0.248s][info ][gc       ] GC(47) Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure) 484M->216M(512M) 1.263ms
+[0.252s][info ][gc       ] GC(48) Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure) 484M->223M(512M) 1.208ms
+[0.256s][info ][gc       ] GC(49) Pause Young (Normal) (G1 Evacuation Pause) 485M->227M(512M) 1.308ms
+[0.260s][info ][gc       ] GC(50) Pause Young (Normal) (G1 Evacuation Pause) 484M->231M(512M) 1.254ms
+[0.264s][info ][gc       ] GC(51) Pause Young (Normal) (G1 Evacuation Pause) 483M->235M(512M) 1.044ms
+[0.267s][info ][gc       ] GC(52) Pause Young (Normal) (G1 Evacuation Pause) 483M->239M(512M) 1.038ms
+[0.271s][info ][gc       ] GC(53) Pause Young (Normal) (G1 Evacuation Pause) 484M->243M(512M) 1.095ms
+[0.275s][info ][gc       ] GC(54) Pause Young (Normal) (G1 Evacuation Pause) 484M->246M(512M) 0.908ms
+[0.278s][info ][gc       ] GC(55) Pause Young (Concurrent Start) (G1 Evacuation Pause) 483M->250M(512M) 0.978ms
+[0.282s][info ][gc       ] GC(57) Pause Young (Normal) (G1 Evacuation Pause) 483M->254M(512M) 0.958ms
+[0.284s][info ][gc       ] GC(56) Pause Remark 380M->269M(512M) 0.213ms
+[0.287s][info ][gc       ] GC(58) Pause Young (Normal) (G1 Evacuation Pause) 373M->146M(512M) 1.368ms
+[0.288s][info ][gc       ] GC(56) Pause Cleanup 226M->226M(512M) 0.049ms
+[0.289s][info ][gc       ] GC(56) Concurrent Mark Cycle 10.113ms
+[0.292s][info ][gc       ] GC(59) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 437M->151M(512M) 1.407ms
+[0.296s][info ][gc       ] GC(60) Pause Young (Mixed) (G1 Evacuation Pause) 437M->153M(512M) 1.298ms
+[0.301s][info ][gc       ] GC(61) Pause Young (Normal) (G1 Evacuation Pause) 439M->158M(512M) 1.532ms
+[0.306s][info ][gc       ] GC(62) Pause Young (Normal) (G1 Evacuation Pause) 443M->162M(512M) 1.485ms
+[0.312s][info ][gc       ] GC(63) Pause Young (Normal) (G1 Evacuation Pause) 446M->167M(512M) 2.442ms
+[0.317s][info ][gc       ] GC(64) Pause Young (Normal) (G1 Evacuation Pause) 450M->171M(512M) 1.837ms
+[0.322s][info ][gc       ] GC(65) Pause Young (Normal) (G1 Evacuation Pause) 454M->175M(512M) 1.879ms
+[0.327s][info ][gc       ] GC(66) Pause Young (Normal) (G1 Evacuation Pause) 458M->180M(512M) 1.616ms
+[0.332s][info ][gc       ] GC(67) Pause Young (Normal) (G1 Evacuation Pause) 463M->184M(512M) 1.619ms
+[0.337s][info ][gc       ] GC(68) Pause Young (Normal) (G1 Evacuation Pause) 467M->189M(512M) 1.521ms
+[0.342s][info ][gc       ] GC(69) Pause Young (Normal) (G1 Evacuation Pause) 472M->193M(512M) 1.716ms
+[0.347s][info ][gc       ] GC(70) Pause Young (Normal) (G1 Evacuation Pause) 476M->197M(512M) 1.514ms
+[0.353s][info ][gc       ] GC(71) Pause Young (Normal) (G1 Evacuation Pause) 480M->202M(512M) 1.736ms
+[0.358s][info ][gc       ] GC(72) Pause Young (Normal) (G1 Evacuation Pause) 483M->206M(512M) 1.650ms
+[0.362s][info ][gc       ] GC(73) Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure) 484M->212M(512M) 1.617ms
+[0.367s][info ][gc       ] GC(74) Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure) 484M->218M(512M) 1.371ms
+[0.371s][info ][gc       ] GC(75) Pause Young (Normal) (G1 Evacuation Pause) 484M->222M(512M) 1.453ms
+[0.376s][info ][gc       ] GC(76) Pause Young (Normal) (G1 Evacuation Pause) 483M->226M(512M) 1.297ms
+[0.380s][info ][gc       ] GC(77) Pause Young (Normal) (G1 Evacuation Pause) 484M->230M(512M) 1.370ms
+[0.384s][info ][gc       ] GC(78) Pause Young (Normal) (G1 Evacuation Pause) 483M->234M(512M) 1.215ms
+[0.388s][info ][gc       ] GC(79) Pause Young (Normal) (G1 Evacuation Pause) 483M->238M(512M) 1.428ms
+[0.393s][info ][gc       ] GC(80) Pause Young (Normal) (G1 Evacuation Pause) 484M->242M(512M) 1.556ms
+[0.397s][info ][gc       ] GC(81) Pause Young (Normal) (G1 Evacuation Pause) 484M->245M(512M) 1.245ms
+[0.401s][info ][gc       ] GC(82) Pause Young (Normal) (G1 Evacuation Pause) 483M->249M(512M) 1.222ms
+[0.405s][info ][gc       ] GC(83) Pause Young (Concurrent Start) (G1 Evacuation Pause) 483M->253M(512M) 1.219ms
+[0.409s][info ][gc       ] GC(85) Pause Young (Normal) (G1 Evacuation Pause) 484M->256M(512M) 1.096ms
+[0.411s][info ][gc       ] GC(84) Pause Remark 385M->278M(512M) 0.247ms
+[0.414s][info ][gc       ] GC(86) Pause Young (Normal) (G1 Evacuation Pause) 376M->153M(512M) 1.238ms
+[0.415s][info ][gc       ] GC(84) Pause Cleanup 240M->240M(512M) 0.043ms
+[0.419s][info ][gc       ] GC(87) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 444M->157M(512M) 1.267ms
+[0.423s][info ][gc       ] GC(88) Pause Young (Mixed) (G1 Evacuation Pause) 443M->159M(512M) 1.398ms
+[0.428s][info ][gc       ] GC(89) Pause Young (Normal) (G1 Evacuation Pause) 445M->163M(512M) 1.336ms
+[0.433s][info ][gc       ] GC(90) Pause Young (Concurrent Start) (G1 Evacuation Pause) 448M->168M(512M) 1.532ms
+[0.438s][info ][gc       ] GC(92) Pause Young (Normal) (G1 Evacuation Pause) 452M->172M(512M) 1.586ms
+[0.439s][info ][gc       ] GC(91) Pause Remark 264M->238M(512M) 0.234ms
+[0.442s][info ][gc       ] GC(91) Pause Cleanup 422M->422M(512M) 0.035ms
+[0.443s][info ][gc       ] GC(93) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 429M->151M(512M) 1.677ms
+[0.449s][info ][gc       ] GC(94) Pause Young (Mixed) (G1 Evacuation Pause) 434M->153M(512M) 1.741ms
+[0.454s][info ][gc       ] GC(95) Pause Young (Concurrent Start) (G1 Evacuation Pause) 436M->157M(512M) 1.675ms
+[0.459s][info ][gc       ] GC(97) Pause Young (Normal) (G1 Evacuation Pause) 440M->162M(512M) 1.524ms
+[0.462s][info ][gc       ] GC(96) Pause Remark 381M->365M(512M) 0.773ms
+[0.465s][info ][gc       ] GC(98) Pause Young (Normal) (G1 Evacuation Pause) 429M->150M(512M) 1.525ms
+[0.470s][info ][gc       ] GC(99) Pause Young (Normal) (G1 Evacuation Pause) 433M->155M(512M) 1.759ms
+[0.470s][info ][gc       ] GC(96) Pause Cleanup 161M->161M(512M) 0.042ms
+[0.475s][info ][gc       ] GC(100) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 438M->159M(512M) 1.541ms
+[0.494s][info ][gc       ] GC(101) Pause Young (Mixed) (G1 Evacuation Pause) 442M->161M(512M) 9.205ms
+WINDOW end uptime_ms=498
+WORKER id=0 warmup_arrays=524288 measured_arrays=1048576 measured_long_writes=16384 retained_arrays=8256 checksum=db20b58d3095d452
+WORKER id=1 warmup_arrays=524288 measured_arrays=1048576 measured_long_writes=16384 retained_arrays=8256 checksum=d5ed8a1317e1e852
+WORKER id=2 warmup_arrays=524288 measured_arrays=1048576 measured_long_writes=16384 retained_arrays=8256 checksum=0b9a1d192c35fc52
+WORKER id=3 warmup_arrays=524288 measured_arrays=1048576 measured_long_writes=16384 retained_arrays=8256 checksum=5d049d17408a1052
+TOTAL arrays=4194304 payload_bytes=17179869184 batches=1024 checksum=f8c8ce392df9c401 wall_ns=296334458 cpu_ns=1041105000
+BATCH_NS worker=0 samples=2262458,658375,675916,676500,657459,1937375,668750,698709,703625,1980667,668875,679916,691958,695667,2030917,703292,717167,732583,1919250,677000,683542,713084,697458,1988875,684125,683875,685167,2078000,658583,675541,704000,2044209,669583,688125,741917,733500,2005833,662500,662875,668875,1930625,671833,681583,668708,1983542,657792,708125,690000,680584,1920542,681750,690250,671208,2011333,690667,686708,690917,1946542,673459,667750,698125,1747834,681708,707250,1798084,678834,699500,726084,1848458,743208,714917,728292,1625334,685083,695209,708417,1702209,685500,681709,711333,1650167,686958,939250,698583,3255500,761000,717792,2172750,641583,745833,690625,674375,2044667,641875,662042,650750,679334,2243417,657958,678834,734125,790917,2165792,723250,729375,662000,602375,3121875,646709,741500,723625,2586709,640084,707000,671333,728208,2597750,686958,717708,723875,694250,2281292,687458,707625,728375,2324833,659000,721000,688791,668834,2335084,640166,643667,633375,633875,2617541,686250,650292,590167,969625,2263666,599625,750917,686084,679667,2503750,661458,758167,743792,846500,2381167,1182625,781792,2319500,616000,668750,675166,697041,2091208,679917,888959,2794375,1108292,708709,715250,1980209,665958,615625,593042,702041,2068083,701875,717542,2257292,674333,722792,691667,2189791,641041,656083,633250,3365250,985208,694791,2011625,675916,728208,711292,2044625,715584,682750,716708,1960166,712375,704125,686167,2141500,1224542,2318083,605208,969209,646291,623083,680709,1937542,670666,705583,705625,2102334,671000,702459,925667,711083,2021875,677875,745250,743792,2387750,1070958,1416916,2865959,1123167,620125,591834,712041,2715084,686958,717709,722167,704792,2527584,706583,714166,709708,2638084,678458,691000,621666,666250,2382708,1105667,2008542,2543916,650167,730334,685208,1161792,2708709,699250,716875,712375,2235041,865167,1208333,704375,16773333
+BATCH_NS worker=1 samples=2325917,656042,667000,673125,667500,2041375,665875,687708,671625,1970708,682500,689625,693584,689875,2024583,713625,726708,724250,1892333,687875,694917,725542,2002334,665917,661542,676917,678334,2077833,675041,683375,708375,2045917,675875,694375,760041,720250,1988583,679916,681041,680750,1941833,668583,669834,674042,1972084,659666,685167,688000,1926250,693959,668167,675625,2012167,675750,686667,687292,1963208,673875,675292,675417,1751292,691125,701541,717041,1761000,681875,717500,738584,1852708,743709,720750,722625,1611000,689500,700792,1720792,680000,693375,706250,1667000,660375,689958,919125,2313625,772208,1215833,725292,2186417,614750,673875,670375,690833,1997583,648333,1207625,664458,702209,2623167,1153167,771959,2235708,682500,739625,738458,3592833,635833,696375,734250,742000,2783666,687291,1225125,703875,2692375,729875,725416,760542,2377125,695375,698417,726625,2335917,647625,668458,671084,660750,2216000,626708,648625,615333,608000,733208,2397458,659875,995000,699750,616541,2390833,1190709,1321792,2547459,769250,776000,699542,2484792,675708,662750,678459,659458,2513750,833584,681542,707833,2402041,708959,686042,662792,2168916,651875,696208,699041,2073500,675416,724875,1118666,2060834,681917,725917,770833,2065708,700750,817125,2373333,1017875,767958,700000,2287500,675333,699500,648708,1991000,662625,695542,724959,1944083,658625,689333,683000,2005750,678875,681125,708042,1913667,810625,965500,649041,2260334,920375,2108542,1968375,690209,709500,706250,2099333,679959,746291,693208,713917,2468458,731417,723000,710500,2390875,681792,681208,675625,683584,2282542,994208,1056333,830292,2834291,703750,692167,800000,2586666,667000,710375,734959,764583,3038083,703125,1027792,672958,2254417,677958,689292,700167,1524833,2774208,1282500,3150334,617125,651083,700750,692125,2301875,671167,649750,689334,1027792,16987375,1063375,1013500,680292,620917
+BATCH_NS worker=2 samples=2484791,661042,671959,680167,677625,2043875,681166,706583,675750,1967375,690625,689958,694125,2036458,667291,712792,718542,714167,1894083,684625,699333,711459,2001708,656833,656084,662042,655875,2076291,668958,683500,702333,2023125,682916,697125,779375,2036167,658333,698708,689250,678500,1917708,678542,676250,682792,1965458,663875,701417,691958,1933333,680375,667959,675917,2020417,690666,687500,690042,1945458,672291,676750,684125,1767833,701208,705166,720875,1740375,682709,728792,730959,1858917,739167,725250,1645583,676333,702000,702542,1896542,1092167,2396917,1088375,1369875,2536625,862416,675833,706667,2215084,1072583,887916,894542,2081625,646083,653292,1093666,2295042,665334,683458,709708,783959,2215583,706209,732333,924375,4235958,730750,730208,2614083,1018541,702875,701583,710334,2629167,712875,836125,736375,2332750,679667,697542,728209,2349208,653209,686291,673625,689208,2205959,624792,646375,626708,620708,721416,3751875,667250,574625,610708,2516750,632958,691542,696334,2494250,810542,761750,725792,2625292,697542,670666,689083,671000,2319625,645792,682584,710625,2078834,666375,711375,686250,668375,2123083,662083,703500,702333,1995750,670334,615541,603167,646125,2071875,684459,728833,665416,1971500,682083,717917,677042,2115334,645333,804791,1184875,2381250,641250,806417,748542,1971041,693458,693375,719000,2157333,706750,883167,2109417,934917,1205542,1819083,664000,940417,655541,2268584,823333,657750,619708,654625,2236292,723000,706417,692791,2259375,706417,707708,705250,2070084,648708,709083,725375,879000,2470666,676375,680209,653375,684708,2433083,1126292,710792,1393500,2814958,711125,845791,714791,2413625,695208,723125,751125,2435000,666792,704250,831750,761875,2271458,662375,695750,679583,1554458,2290417,656333,679458,760042,631250,2784166,704208,690500,701291,692791,2503292,654666,708750,698458,16486542,893500,1115084,980042
+BATCH_NS worker=3 samples=2258625,665000,671709,676958,663333,1949708,665792,693875,694959,1977458,677000,691792,689458,688750,2071875,695084,712667,713292,1906083,677583,702625,714500,691250,1989250,682875,676542,700541,2077375,675958,676041,707417,2041375,674916,691333,754250,746167,1992542,683334,683292,691084,1934875,672292,667500,682000,1979625,656542,692209,687958,1922166,686250,671833,684125,2028083,683083,683166,691375,1955208,664750,673750,690750,1772125,688583,688416,716041,1774375,667709,706625,727625,1849750,738875,724417,725875,1625291,685625,701000,1717084,676667,691250,695458,1691041,659084,679458,919334,2127458,488250,761917,623334,702666,694291,2162208,645250,683292,679083,668083,2522625,617666,677750,655708,2275042,641708,669125,689959,785875,2453459,726167,725792,668542,3095834,654666,659334,737458,722583,2657042,615584,682625,657084,711167,2877292,718292,735917,722958,2730500,704125,705084,725334,2584292,1108416,1159167,2881000,2371250,2384500,680875,657083,4038667,627666,643459,678375,709959,2437416,671583,759125,736792,686792,2378459,693334,678208,965208,2305083,643250,826708,712250,2071666,672500,701375,685958,669709,2172500,682292,699333,716708,1976417,1832625,2579334,702500,723291,680875,1921000,677333,735291,677416,2132792,650542,666167,891083,2872458,690500,716833,2398666,671959,685500,719083,1921375,687084,1052833,2051833,996625,679209,686625,1852708,656375,1329042,2330708,652834,894917,634625,608417,2038500,640292,686041,699958,710417,2085375,693291,713000,703917,2107625,635166,680667,787209,706417,2255042,642542,703500,690459,674750,2359250,663208,1294959,1146666,2724875,688875,714000,824750,850250,2696459,721791,726000,724125,2405083,667875,1116834,3009083,665042,688791,695791,1521500,2211333,648833,671250,683417,658458,640792,3326167,704375,703416,2276500,671083,641459,693125,719667,16763042,580542,555334,541375,544875,529667
+SUMMARY collector=g1 arrays_per_s=14153953.031 gib_per_s=53.993046 cpu_ms_per_1000_arrays=0.248219 batch_p99_ms=3.255500 pauses=69 pause_p50_ms=1.316 pause_p99_ms=9.205 pause_max_ms=9.205 pause_sum_ms=95.267 allocation_stalls=0 allocation_stall_max_ms=NA
+EXIT collector=g1 code=0
+COMMAND /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -Xms512m -Xmx512m -XX:ActiveProcessorCount=4 -XX:+UseParallelGC -Xlog:gc=debug,gc+init=info,gc+phases=info:stdout:uptime,level,tags -cp .lab-data/classes GcCollectorsLab .lab-data/seed.txt
+[0.003s][info][gc,init] CardTable entry size: 512
+[0.003s][info][gc     ] Using Parallel
+[0.003s][info][gc,init] Version: 21.0.10+7-LTS (release)
+[0.003s][info][gc,init] CPUs: 10 total, 4 available
+[0.003s][info][gc,init] Memory: 16384M
+[0.003s][info][gc,init] Large Page Support: Disabled
+[0.003s][info][gc,init] NUMA Support: Disabled
+[0.003s][info][gc,init] Compressed Oops: Enabled (Zero based)
+[0.003s][info][gc,init] Alignments: Space 512K, Generation 512K, Heap 8M
+[0.003s][info][gc,init] Heap Min Capacity: 512M
+[0.003s][info][gc,init] Heap Initial Capacity: 512M
+[0.003s][info][gc,init] Heap Max Capacity: 512M
+[0.003s][info][gc,init] Pre-touch: Disabled
+[0.003s][info][gc,init] Parallel Workers: 4
+JVM pid=25056 started_ms=1796194247491 runtime=21.0.10+7-LTS vendor=Eclipse_Adoptium arch=aarch64 processors=4 cpu_ns=33864000
+FLAGS initial_heap_bytes=536870912 max_heap_bytes=536870912 active_processors=4 g1=false parallel=true zgc=false zgenerational=false
+WORKLOAD seed=73 workers=4 payload_bytes=4096 long_slots=8192 short_slots=64 keep_every=64 allocs_per_batch=4096 warmup_batches_per_worker=128 measured_batches_per_worker=256
+WINDOW start uptime_ms=179
+[0.183s][info][gc     ] GC(72) Pause Young (Allocation Failure) 422M->264M(507M) 0.478ms
+[0.186s][info][gc     ] GC(73) Pause Young (Allocation Failure) 424M->266M(507M) 0.470ms
+[0.188s][info][gc     ] GC(74) Pause Young (Allocation Failure) 427M->269M(507M) 0.503ms
+[0.190s][info][gc     ] GC(75) Pause Young (Allocation Failure) 430M->271M(507M) 0.563ms
+[0.192s][info][gc     ] GC(76) Pause Young (Allocation Failure) 433M->274M(507M) 0.548ms
+[0.195s][info][gc     ] GC(77) Pause Young (Allocation Failure) 435M->276M(507M) 0.492ms
+[0.197s][info][gc     ] GC(78) Pause Young (Allocation Failure) 438M->279M(507M) 0.584ms
+[0.199s][info][gc     ] GC(79) Pause Young (Allocation Failure) 440M->281M(507M) 0.494ms
+[0.201s][info][gc     ] GC(80) Pause Young (Allocation Failure) 443M->284M(507M) 0.477ms
+[0.203s][info][gc     ] GC(81) Pause Young (Allocation Failure) 445M->286M(507M) 0.486ms
+[0.206s][info][gc     ] GC(82) Pause Young (Allocation Failure) 448M->289M(507M) 0.546ms
+[0.208s][info][gc     ] GC(83) Pause Young (Allocation Failure) 450M->291M(507M) 0.500ms
+[0.210s][info][gc     ] GC(84) Pause Young (Allocation Failure) 453M->294M(507M) 0.490ms
+[0.212s][info][gc     ] GC(85) Pause Young (Allocation Failure) 455M->296M(507M) 0.532ms
+[0.214s][info][gc     ] GC(86) Pause Young (Allocation Failure) 458M->299M(507M) 0.470ms
+[0.217s][info][gc     ] GC(87) Pause Young (Allocation Failure) 460M->301M(507M) 0.486ms
+[0.219s][info][gc     ] GC(88) Pause Young (Allocation Failure) 463M->304M(507M) 0.477ms
+[0.221s][info][gc     ] GC(89) Pause Young (Allocation Failure) 465M->306M(507M) 0.498ms
+[0.223s][info][gc     ] GC(90) Pause Young (Allocation Failure) 468M->309M(507M) 0.518ms
+[0.225s][info][gc     ] GC(91) Pause Young (Allocation Failure) 470M->311M(507M) 0.559ms
+[0.227s][info][gc     ] GC(92) Pause Young (Allocation Failure) 473M->314M(507M) 0.487ms
+[0.230s][info][gc     ] GC(93) Pause Young (Allocation Failure) 475M->316M(507M) 0.495ms
+[0.232s][info][gc     ] GC(94) Pause Young (Allocation Failure) 478M->319M(507M) 0.532ms
+[0.234s][info][gc     ] GC(95) Pause Young (Allocation Failure) 480M->322M(507M) 0.487ms
+[0.236s][info][gc     ] GC(96) Pause Young (Allocation Failure) 483M->324M(507M) 0.514ms
+[0.238s][info][gc     ] GC(97) Pause Young (Allocation Failure) 485M->326M(507M) 0.473ms
+[0.241s][info][gc     ] GC(98) Pause Young (Allocation Failure) 488M->329M(507M) 0.500ms
+[0.243s][info][gc     ] GC(99) Pause Young (Allocation Failure) 491M->332M(507M) 0.488ms
+[0.245s][info][gc     ] GC(100) Pause Young (Allocation Failure) 493M->334M(507M) 0.499ms
+[0.247s][info][gc     ] GC(101) Pause Young (Allocation Failure) 496M->337M(507M) 0.460ms
+[0.249s][info][gc     ] GC(102) Pause Young (Allocation Failure) 498M->339M(507M) 0.499ms
+[0.251s][info][gc     ] GC(103) Pause Young (Allocation Failure) 501M->342M(507M) 0.481ms
+[0.253s][info][gc     ] GC(104) Pause Young (Allocation Failure) 503M->344M(507M) 0.468ms
+[0.262s][info][gc       ] GC(105) Pause Full (Ergonomics) 506M->131M(507M) 6.830ms
+[0.264s][info][gc       ] GC(106) Pause Young (Allocation Failure) 292M->135M(507M) 0.251ms
+[0.266s][info][gc       ] GC(107) Pause Young (Allocation Failure) 296M->137M(507M) 0.363ms
+[0.268s][info][gc       ] GC(108) Pause Young (Allocation Failure) 299M->140M(507M) 0.376ms
+[0.270s][info][gc       ] GC(109) Pause Young (Allocation Failure) 301M->142M(507M) 0.369ms
+[0.272s][info][gc       ] GC(110) Pause Young (Allocation Failure) 304M->145M(507M) 0.373ms
+[0.274s][info][gc       ] GC(111) Pause Young (Allocation Failure) 306M->147M(507M) 0.362ms
+[0.276s][info][gc       ] GC(112) Pause Young (Allocation Failure) 309M->150M(507M) 0.385ms
+[0.279s][info][gc       ] GC(113) Pause Young (Allocation Failure) 311M->152M(507M) 0.353ms
+[0.281s][info][gc       ] GC(114) Pause Young (Allocation Failure) 314M->155M(507M) 0.358ms
+[0.283s][info][gc       ] GC(115) Pause Young (Allocation Failure) 316M->157M(507M) 0.391ms
+[0.285s][info][gc       ] GC(116) Pause Young (Allocation Failure) 319M->160M(507M) 0.398ms
+[0.287s][info][gc       ] GC(117) Pause Young (Allocation Failure) 321M->162M(507M) 0.420ms
+[0.289s][info][gc       ] GC(118) Pause Young (Allocation Failure) 324M->165M(507M) 0.354ms
+[0.291s][info][gc       ] GC(119) Pause Young (Allocation Failure) 326M->167M(507M) 0.367ms
+[0.293s][info][gc       ] GC(120) Pause Young (Allocation Failure) 329M->170M(507M) 0.349ms
+[0.295s][info][gc       ] GC(121) Pause Young (Allocation Failure) 331M->172M(507M) 0.355ms
+[0.297s][info][gc       ] GC(122) Pause Young (Allocation Failure) 334M->175M(507M) 0.385ms
+[0.299s][info][gc       ] GC(123) Pause Young (Allocation Failure) 336M->177M(507M) 0.343ms
+[0.301s][info][gc       ] GC(124) Pause Young (Allocation Failure) 339M->180M(507M) 0.376ms
+[0.304s][info][gc       ] GC(125) Pause Young (Allocation Failure) 341M->183M(507M) 0.356ms
+[0.306s][info][gc       ] GC(126) Pause Young (Allocation Failure) 344M->185M(507M) 0.398ms
+[0.308s][info][gc       ] GC(127) Pause Young (Allocation Failure) 347M->188M(507M) 0.361ms
+[0.310s][info][gc       ] GC(128) Pause Young (Allocation Failure) 349M->190M(507M) 0.371ms
+[0.312s][info][gc       ] GC(129) Pause Young (Allocation Failure) 352M->193M(507M) 0.359ms
+[0.314s][info][gc       ] GC(130) Pause Young (Allocation Failure) 354M->195M(507M) 0.381ms
+[0.316s][info][gc       ] GC(131) Pause Young (Allocation Failure) 357M->198M(507M) 0.366ms
+[0.318s][info][gc       ] GC(132) Pause Young (Allocation Failure) 359M->200M(507M) 0.361ms
+[0.320s][info][gc       ] GC(133) Pause Young (Allocation Failure) 362M->203M(507M) 0.360ms
+[0.322s][info][gc       ] GC(134) Pause Young (Allocation Failure) 364M->205M(507M) 0.360ms
+[0.324s][info][gc       ] GC(135) Pause Young (Allocation Failure) 367M->208M(507M) 0.366ms
+[0.326s][info][gc       ] GC(136) Pause Young (Allocation Failure) 369M->210M(507M) 0.357ms
+[0.328s][info][gc       ] GC(137) Pause Young (Allocation Failure) 372M->213M(507M) 0.380ms
+[0.330s][info][gc       ] GC(138) Pause Young (Allocation Failure) 374M->215M(507M) 0.373ms
+[0.332s][info][gc       ] GC(139) Pause Young (Allocation Failure) 377M->218M(507M) 0.378ms
+[0.334s][info][gc       ] GC(140) Pause Young (Allocation Failure) 379M->220M(507M) 0.366ms
+[0.336s][info][gc       ] GC(141) Pause Young (Allocation Failure) 382M->223M(507M) 0.310ms
+[0.338s][info][gc       ] GC(142) Pause Young (Allocation Failure) 384M->225M(507M) 0.301ms
+[0.340s][info][gc       ] GC(143) Pause Young (Allocation Failure) 387M->228M(507M) 0.295ms
+[0.342s][info][gc       ] GC(144) Pause Young (Allocation Failure) 389M->230M(507M) 0.285ms
+[0.344s][info][gc       ] GC(145) Pause Young (Allocation Failure) 392M->233M(507M) 0.292ms
+[0.346s][info][gc       ] GC(146) Pause Young (Allocation Failure) 394M->235M(507M) 0.303ms
+[0.348s][info][gc       ] GC(147) Pause Young (Allocation Failure) 397M->238M(507M) 0.293ms
+[0.350s][info][gc       ] GC(148) Pause Young (Allocation Failure) 399M->240M(507M) 0.304ms
+[0.352s][info][gc       ] GC(149) Pause Young (Allocation Failure) 402M->243M(507M) 0.296ms
+[0.354s][info][gc       ] GC(150) Pause Young (Allocation Failure) 404M->245M(507M) 0.289ms
+[0.356s][info][gc       ] GC(151) Pause Young (Allocation Failure) 407M->248M(507M) 0.317ms
+[0.358s][info][gc       ] GC(152) Pause Young (Allocation Failure) 409M->250M(507M) 0.314ms
+[0.360s][info][gc       ] GC(153) Pause Young (Allocation Failure) 412M->253M(507M) 0.301ms
+[0.362s][info][gc       ] GC(154) Pause Young (Allocation Failure) 414M->255M(507M) 0.321ms
+[0.364s][info][gc       ] GC(155) Pause Young (Allocation Failure) 417M->258M(507M) 0.320ms
+[0.366s][info][gc       ] GC(156) Pause Young (Allocation Failure) 419M->260M(507M) 0.310ms
+[0.368s][info][gc       ] GC(157) Pause Young (Allocation Failure) 422M->263M(507M) 0.316ms
+[0.371s][info][gc       ] GC(158) Pause Young (Allocation Failure) 424M->265M(507M) 0.301ms
+[0.373s][info][gc       ] GC(159) Pause Young (Allocation Failure) 427M->268M(507M) 0.301ms
+[0.375s][info][gc       ] GC(160) Pause Young (Allocation Failure) 429M->270M(507M) 0.390ms
+[0.377s][info][gc       ] GC(161) Pause Young (Allocation Failure) 432M->273M(507M) 0.399ms
+[0.379s][info][gc       ] GC(162) Pause Young (Allocation Failure) 435M->276M(507M) 0.393ms
+[0.381s][info][gc       ] GC(163) Pause Young (Allocation Failure) 437M->278M(507M) 0.324ms
+[0.384s][info][gc       ] GC(164) Pause Young (Allocation Failure) 440M->281M(507M) 0.517ms
+[0.386s][info][gc       ] GC(165) Pause Young (Allocation Failure) 442M->283M(507M) 0.332ms
+[0.388s][info][gc       ] GC(166) Pause Young (Allocation Failure) 445M->286M(507M) 0.347ms
+[0.390s][info][gc       ] GC(167) Pause Young (Allocation Failure) 447M->288M(507M) 0.330ms
+[0.392s][info][gc       ] GC(168) Pause Young (Allocation Failure) 450M->291M(507M) 0.330ms
+[0.394s][info][gc       ] GC(169) Pause Young (Allocation Failure) 452M->293M(507M) 0.350ms
+[0.397s][info][gc       ] GC(170) Pause Young (Allocation Failure) 455M->296M(507M) 0.436ms
+[0.399s][info][gc       ] GC(171) Pause Young (Allocation Failure) 457M->298M(507M) 0.341ms
+[0.401s][info][gc       ] GC(172) Pause Young (Allocation Failure) 460M->301M(507M) 0.486ms
+[0.403s][info][gc       ] GC(173) Pause Young (Allocation Failure) 462M->303M(507M) 0.356ms
+WINDOW end uptime_ms=404
+WORKER id=0 warmup_arrays=524288 measured_arrays=1048576 measured_long_writes=16384 retained_arrays=8256 checksum=db20b58d3095d452
+WORKER id=1 warmup_arrays=524288 measured_arrays=1048576 measured_long_writes=16384 retained_arrays=8256 checksum=d5ed8a1317e1e852
+WORKER id=2 warmup_arrays=524288 measured_arrays=1048576 measured_long_writes=16384 retained_arrays=8256 checksum=0b9a1d192c35fc52
+WORKER id=3 warmup_arrays=524288 measured_arrays=1048576 measured_long_writes=16384 retained_arrays=8256 checksum=5d049d17408a1052
+TOTAL arrays=4194304 payload_bytes=17179869184 batches=1024 checksum=f8c8ce392df9c401 wall_ns=222858375 cpu_ns=861428000
+BATCH_NS worker=0 samples=571334,636125,1188833,652000,642166,1165291,647500,1214958,654041,627958,1403542,945042,1206041,627500,1167125,680542,660208,1265125,645417,1199208,639625,665958,1222875,673500,1209167,695083,674667,1260750,648708,1210875,662250,661833,1175250,642708,1238542,653500,658041,1161875,653750,1177791,672375,637625,1143500,666833,1197792,672667,663417,1221708,654459,1251708,653583,643375,1168167,645584,1176750,641875,649875,1224917,641292,1186750,661500,645000,1210375,669834,1207500,694042,658666,1182541,640083,1174708,637500,680292,1187958,640750,1138084,643208,655500,1196750,663875,1171125,672459,673042,1158708,666500,7542666,656833,651667,931792,648542,1037792,662375,672375,1069792,645417,1057500,655125,670167,1111250,663416,1066250,645708,649458,1059333,693167,726667,1104209,645250,1100666,650208,1204125,644708,744167,1479000,701542,1238083,719667,1077667,642541,648500,1053042,647083,1027375,642625,645166,1036458,647708,1068292,655625,650875,1026708,689292,1066500,652625,666667,1053666,652916,1121458,671708,659209,1051542,650292,1059208,650125,639750,1037292,643625,1041375,664833,651208,1049917,638958,1048000,647000,624625,1058416,648292,1034125,642125,644584,1034292,643042,1026500,646000,636208,1082709,673375,1079333,666750,657625,1104375,710417,1117959,662375,676541,1006583,659000,1003583,661625,647000,986916,656833,643792,944750,637708,964667,648875,640042,1027833,673334,1016667,685209,660333,1037541,657125,986500,654292,644125,983666,667708,1034125,675833,675750,1010417,667459,1017167,651667,649417,1011750,641875,1026417,663958,649791,1011583,664917,1127209,664542,674834,1009167,669917,992375,681000,693667,1101292,676292,676875,1461208,733791,1135625,683500,1074250,685333,682375,1507500,930875,1040291,679042,1082042,669125,689000,1059208,671541,1050458,681500,717916,1098625,712709,1166084,749625,679791,1111708,666708,690875,1229583,670291,1052334,521625
+BATCH_NS worker=1 samples=856417,647458,1232542,649584,1145584,640791,645625,1212042,635500,1218500,608334,630208,1204125,633083,1226541,633291,650541,1293166,649125,651917,1180500,638125,1177792,652167,656583,1183541,754083,1352667,659459,1213958,662167,666125,1173584,637292,1212584,633625,639583,1155833,651459,655500,1181750,639500,1151208,646666,655541,1192625,667541,1223125,652250,645625,1240292,644375,1175334,659083,652375,1187667,646458,1211625,651000,646416,1203833,661916,1204583,669708,655667,1252417,674709,1181625,641833,647250,1153583,672791,1199875,657250,639750,1128000,655041,1181750,646375,655084,1178042,657292,1156417,649791,658292,7554292,655042,955959,646167,633167,1075959,669125,1081458,655750,658916,1068541,661459,1116500,680417,674209,1050583,655500,1058375,871916,657250,1078250,665791,1049542,639125,676292,1082709,676458,1094833,647375,656458,1132292,707625,1063458,632917,648250,1054459,636542,648125,1029666,640375,1047792,661791,647958,1073209,653917,1029833,656875,690584,1062375,672584,1075417,660709,1110625,694125,650458,1057791,660292,1050375,646667,649000,1042333,646750,1040042,663625,667125,1073708,663625,1067125,652125,641667,1073583,661375,1029333,644959,653125,1036584,638417,1031833,652875,639417,1097625,671458,1087625,661083,657416,1123541,717417,1120208,669583,685042,1009917,654666,1017125,663083,650041,1005208,641584,981917,661083,636875,957875,652334,994208,676333,684750,1057084,684625,1018667,677417,662833,1004417,669875,989750,668916,669083,1070042,684042,1029458,680291,693916,1004041,643083,1015250,655583,673125,1035250,648125,1005750,684542,650375,1137875,686500,1022375,664041,669208,1022167,700708,1119167,689833,747041,1091709,642166,698291,1093750,672709,1041750,694666,668000,1239417,644125,1080083,666000,696833,1070584,673291,1041500,660625,678291,1054916,692333,715458,1069958,713875,1396583,752458,1124583,677833,758041,1202417,677083,1142833
+BATCH_NS worker=2 samples=557792,630291,1193458,635708,648833,1161084,642125,1217834,652792,776209,1322584,616125,1366750,694542,1224542,646334,660792,1282917,650708,1179125,640750,659459,1184667,662625,1193708,661833,668667,1333917,653375,1228917,654959,669083,1174416,653875,1228625,637416,655500,1162750,639666,1190416,657875,651292,1148792,660375,1215750,653625,676167,1226625,657875,1252334,651916,646833,1172834,652625,1179209,647500,659000,1217125,649791,1186833,663542,660208,1211875,670833,1207458,690458,662208,1184208,648708,1154792,635917,673875,1178417,646583,1134541,642583,637209,1199417,652834,1163417,662209,673209,1149875,665167,7533875,679375,690209,971833,650292,1061875,672166,673916,1074625,656958,1068375,664375,667000,1129667,672167,1059208,639875,653250,1124083,617666,644792,1049833,646958,1067875,649000,641875,1083167,638333,1091583,648750,775958,1165000,703167,1058875,673333,647375,1036375,650500,1013666,638625,655041,1054750,655041,1064250,640292,638500,1035666,662291,1086500,650291,662666,1054166,656375,1097583,696583,666209,1035709,652333,1061667,627792,647334,1041875,647500,1060500,673292,658625,1054041,649708,1051792,639250,627292,1045250,659250,633583,1044958,644667,1039917,655500,635625,1035459,638667,1075334,671375,665959,1071500,650375,1105625,706292,728417,1055834,681542,1005375,649459,667959,1018417,652834,964542,656250,643542,955792,638209,968917,654584,644875,1010833,665292,1043792,691458,659375,1032041,658875,1022708,655292,644625,996542,672917,1053167,681250,657125,1031708,667833,1017000,656042,647250,1015709,646583,1044417,653333,648125,1013917,664625,1138125,667875,683875,1010167,661000,1003167,700041,692417,1104792,693958,1235458,982209,1196708,695834,706167,1053334,688041,1347000,661833,662750,1090917,669584,692958,1054250,676417,1059917,665042,684958,1045375,711250,1079334,703291,715000,1334084,809916,1117916,675000,1315667,1093458,1152333,527666
+BATCH_NS worker=3 samples=613708,627625,1208500,652917,1165542,647125,645000,1211417,640667,1346000,610500,639500,1230042,631583,685958,1191750,654000,1348625,645542,655125,1196125,633250,1246667,651292,660292,1189875,657917,1268959,638292,656208,1195041,668500,1164792,635083,653500,1208459,632208,1155333,648541,635708,1178250,646667,1147084,647584,658334,1194583,670125,1248292,660500,652584,1230917,637250,1176666,645208,641291,1187375,643459,1217917,641584,630875,1202209,655417,1190042,671083,655291,1211542,672250,1186541,632833,645166,1161750,653375,1210541,650791,641666,1125583,639833,1181500,654250,665625,1160292,653250,655584,1166167,661917,7521542,659125,660375,939542,651000,1057042,665250,677458,1091708,659917,1064084,665750,671208,1150083,672333,1045000,659750,651166,1261833,778375,1120000,663250,1086000,647416,641250,1110042,801625,1149250,645209,666000,1148000,707250,1084750,637458,647834,1036542,652167,1029542,643916,654000,1050000,649750,1073958,642084,644750,1031709,663875,1090125,644791,667458,1060042,664334,1133042,670333,658958,1043541,652208,1048209,646208,638666,1052750,643416,1037000,666459,653417,1040042,632792,1059625,654083,638208,1070334,650792,1046166,651500,636542,1059333,654375,1037583,649875,644500,1090083,665375,1087542,663458,659875,1115000,714500,1109958,672709,684333,1011875,659709,1018833,672750,649125,981250,650500,963834,647917,648292,980625,664959,991625,675708,689459,1020542,684708,1002333,688375,674334,1024292,653209,980083,676834,671167,1061750,673334,1037833,662291,675500,1007167,672292,1026500,657917,666208,1039917,659125,993667,678083,665167,1140792,683917,1023833,666500,675958,1014959,702167,1124500,699000,699292,1104542,687667,1161458,671292,766959,1052417,693625,1457167,666708,675875,1076458,692666,1094250,663459,680209,1058417,677541,1053000,682375,764500,1094542,712667,1169250,728542,687458,1117041,667541,1304541,653167,667375,1222375
+SUMMARY collector=parallel arrays_per_s=18820490.816 gib_per_s=71.794475 cpu_ms_per_1000_arrays=0.205380 batch_p99_ms=1.366750 pauses=102 pause_p50_ms=0.373 pause_p99_ms=0.584 pause_max_ms=6.830 pause_sum_ms=47.305 allocation_stalls=0 allocation_stall_max_ms=NA
+EXIT collector=parallel code=0
+RUN complete

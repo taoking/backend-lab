@@ -1,0 +1,31 @@
+2026-12-02T15:00:24+08:00
+ec8648a2ec1fc2837015009881310e27a422e695
+Darwin arm64
+hw.ncpu: 10
+hw.memsize: 17179869184
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=7864419)	95%; AC attached; not charging present: true
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
+javac 21.0.10
+Python 3.14.6
+JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+Pre-existing .lab-data and experiment JVMs: absent
+15:00  up 14 days, 13:34, 13 users, load averages: 2.06 2.22 2.19
+ %CPU COMM
+ 34.9 /Applications/iTerm.app/Contents/MacOS/iTerm2
+ 21.3 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 11.0 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+  4.9 /System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor
+  4.6 /Users/tao/.codex/packages/app-server-daemon/releases/0.173.0-aarch64-apple-darwin/bin/codex
+  3.7 codex
+  3.1 /System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager
+Docker running count and sorted ID set hash
+       5
+075bec5eac509c44c74fba1433d9beff1f65d0c1e7069d5035d7def6311fe231  -
+Existing active experiment containers
+lab-java container inventory
+lab-java network inventory
+lab-java volume inventory
+TCP listeners in assigned range

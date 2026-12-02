@@ -1,0 +1,34 @@
+
+$ ./run.sh down
+DOWN .lab-data removed
+After down: .lab-data absent
+Experiment JVM pid 27269 gone
+Experiment JVM pid 27270 gone
+Experiment JVM pid 27271 gone
+Experiment JVM pid 27276 gone
+Experiment JVM pid 27277 gone
+Experiment JVM pid 27279 gone
+Experiment JVM pid 27284 gone
+Experiment JVM pid 27285 gone
+Experiment JVM pid 27288 gone
+Experiment JVM pid 27452 gone
+Experiment JVM pid 27453 gone
+Experiment JVM pid 27454 gone
+lab-java container inventory
+lab-java network inventory
+lab-java volume inventory
+TCP listeners in assigned range
+2026-12-02T15:02:06+08:00
+15:02  up 14 days, 13:36, 13 users, load averages: 2.45 2.29 2.21
+ %CPU COMM
+ 50.2 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+ 26.8 /Applications/iTerm.app/Contents/MacOS/iTerm2
+ 16.4 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  9.9 /Applications/Docker.app/Contents/MacOS/com.docker.backend
+  3.8 /Applications/Docker.app/Contents/Resources/bin/docker
+  3.1 /System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager
+  2.3 /Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/Frameworks/Docker Desktop Helper (Renderer).app/Contents/MacOS/Docker Desktop Helper (Renderer)
+Docker running count and sorted ID set hash
+       5
+075bec5eac509c44c74fba1433d9beff1f65d0c1e7069d5035d7def6311fe231  -
+Container start or die events since audit preflight

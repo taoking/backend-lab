@@ -1,0 +1,4 @@
+$ docker events --filter type=container --filter event=start --filter event=die --format '{{.TimeNano}}|{{.Action}}|{{index .Actor.Attributes "name"}}|{{index .Actor.Attributes "com.docker.compose.project"}}|{{.ID}}' --since 2026-12-02T18:02:37.085023+00:00 --until 2026-12-02T18:03:48.955719+00:00
+started=2026-12-02T18:03:48.955880+00:00
+Error parsing format: template: :1:120: executing "" at <.ID>: can't evaluate field ID in type *events.Message
+exit=64 finished=2026-12-02T18:03:48.965855+00:00

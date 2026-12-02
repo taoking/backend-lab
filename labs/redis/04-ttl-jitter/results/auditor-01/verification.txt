@@ -1,0 +1,19 @@
+request SHA-256=0cff10299a5b29be7508a98a67dfa8eded39b318dd85dd3c2509dfac8517dbe7
+TTL mapping SHA-256={'simultaneous': '5fa6aed83bd5de2fc0d5d82b7759d99b7c1fd2ebc5c491fa2a02915c37e742f8', 'staggered': '9fa927f7546dbeeed484a7f909d6056af41e4fb91c2fabec4eddd8d5ac996f9b'}
+Redis 02 dependency SHA-256=ed430ea551a829bf946ecb83fbc7324ed79001df3ec637e2677da42692a92394
+executor-01 fresh.txt simultaneous peak=500 attempts=734 queues=64 failed=222 rejected=40 timeout=182 success_p95_ms=27.193 success_p99_ms=156.546 dispatch_p99_ms=2.484 terminal=7000
+executor-01 fresh.txt staggered peak=92 attempts=512 queues=0 failed=0 rejected=0 timeout=0 success_p95_ms=11.162 success_p99_ms=12.634 dispatch_p99_ms=2.447 terminal=7000
+executor-01 fresh.txt independently recomputed peak ratio=0.184000
+executor-01 after-reset.txt staggered peak=92 attempts=512 queues=0 failed=0 rejected=0 timeout=0 success_p95_ms=11.295 success_p99_ms=13.425 dispatch_p99_ms=3.151 terminal=7000
+executor-01 after-reset.txt simultaneous peak=500 attempts=709 queues=64 failed=197 rejected=40 timeout=157 success_p95_ms=31.101 success_p99_ms=157.925 dispatch_p99_ms=3.456 terminal=7000
+executor-01 after-reset.txt independently recomputed peak ratio=0.184000
+auditor-01 fresh.txt simultaneous peak=500 attempts=764 queues=64 failed=252 rejected=44 timeout=208 success_p95_ms=59.519 success_p99_ms=146.493 dispatch_p99_ms=3.054 terminal=7000
+auditor-01 fresh.txt staggered peak=92 attempts=512 queues=0 failed=0 rejected=0 timeout=0 success_p95_ms=11.671 success_p99_ms=14.127 dispatch_p99_ms=3.061 terminal=7000
+auditor-01 fresh.txt independently recomputed peak ratio=0.184000
+auditor-01 after-reset.txt staggered peak=93 attempts=512 queues=1 failed=0 rejected=0 timeout=0 success_p95_ms=11.614 success_p99_ms=14.185 dispatch_p99_ms=2.758 terminal=7000
+auditor-01 after-reset.txt simultaneous peak=499 attempts=776 queues=64 failed=264 rejected=52 timeout=212 success_p95_ms=57.243 success_p99_ms=157.820 dispatch_p99_ms=2.763 terminal=7000
+auditor-01 after-reset.txt independently recomputed peak ratio=0.186373
+terminal requests across four pairs=56000; run_ids={'executor-01': {'f6d821bb618853b943427498adb9ca250b3e1265'}, 'auditor-01': {'db032b4367f3b3136dfd31b6bb18ccef49ff3d8e'}}
+executor-01: 18 matching live/replayed events; RabbitMQ bindings and Redis 13481 observed
+auditor-01: 18 matching recovered/replayed events; 36 Docker snapshots; RabbitMQ absent
+PASS: four paired rounds, mappings, requests, reconciliation, new run identity, bindings, events and cleanup.

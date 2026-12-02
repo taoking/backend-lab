@@ -1,0 +1,20 @@
+$ docker events --filter type=container --filter event=start --filter event=die --format '{{.TimeNano}}|{{.Action}}|{{index .Actor.Attributes "name"}}|{{index .Actor.Attributes "com.docker.compose.project"}}|{{.Actor.ID}}' --since 2026-12-02T18:02:37.085143+00:00 --until 2026-12-02T18:03:49.511662+00:00
+1796234557386752126|start|lab-redis-redis-1|lab-redis|fdbbb8bf461aea42909b6ea2534b75c4f29ed0cf881330ee9c11716608fffb1e
+1796234559088327418|start|lab-redis-client-run-be993cc30621|lab-redis|1d1a77260c117a8558a8a90454f56e4e8064fb4bb7d6b8b85314ce49fbf7e62a
+1796234559442437168|die|lab-redis-client-run-be993cc30621|lab-redis|1d1a77260c117a8558a8a90454f56e4e8064fb4bb7d6b8b85314ce49fbf7e62a
+1796234559769234585|start|lab-redis-client-run-ca330816c09e|lab-redis|5aaf0a3ee6483399b608f1a31441b796c4bc5014d334ee94ba7a24ab0e747d55
+1796234560100100169|die|lab-redis-client-run-ca330816c09e|lab-redis|5aaf0a3ee6483399b608f1a31441b796c4bc5014d334ee94ba7a24ab0e747d55
+1796234560385943711|start|lab-redis-client-run-fd9634c652e9|lab-redis|a3e07a777b321d7f45c6b976ab39c6d6087365201b600bfb83e67399b9822467
+1796234560750245127|die|lab-redis-client-run-fd9634c652e9|lab-redis|a3e07a777b321d7f45c6b976ab39c6d6087365201b600bfb83e67399b9822467
+1796234561063336669|start|lab-redis-client-run-c6bbdeda8ad5|lab-redis|20d17f9479e49b3a70eafe5135b1962e18378efc1beb2a1a0f5de144039a5277
+1796234593565724254|die|lab-redis-client-run-c6bbdeda8ad5|lab-redis|20d17f9479e49b3a70eafe5135b1962e18378efc1beb2a1a0f5de144039a5277
+1796234593860775546|start|lab-redis-client-run-018d8a0bc65b|lab-redis|be9710553ac6622cc037d7c353e7f942a4ad118ccc3aadcf3385eb85e356f6f6
+1796234594193143504|die|lab-redis-client-run-018d8a0bc65b|lab-redis|be9710553ac6622cc037d7c353e7f942a4ad118ccc3aadcf3385eb85e356f6f6
+1796234594505242046|start|lab-redis-client-run-a54ce45671fa|lab-redis|ebaa38d2fee9918377ae938d4ecd01f499f3b1a12203f9a037da71cc1946df4b
+1796234594806754296|die|lab-redis-client-run-a54ce45671fa|lab-redis|ebaa38d2fee9918377ae938d4ecd01f499f3b1a12203f9a037da71cc1946df4b
+1796234595115998796|start|lab-redis-client-run-bdac8f9d5314|lab-redis|7f6c195af4495e872605ac843eab55f4f23bbb3076b4b39c37a9bdee7dc7e895
+1796234595466710755|die|lab-redis-client-run-bdac8f9d5314|lab-redis|7f6c195af4495e872605ac843eab55f4f23bbb3076b4b39c37a9bdee7dc7e895
+1796234595773142421|start|lab-redis-client-run-805bc66b5b10|lab-redis|63d04d53b538183d645c2f7fc8dcf959336eae0e89e44c7836054dad8533d26f
+1796234628260759839|die|lab-redis-client-run-805bc66b5b10|lab-redis|63d04d53b538183d645c2f7fc8dcf959336eae0e89e44c7836054dad8533d26f
+1796234628652184923|die|lab-redis-redis-1|lab-redis|fdbbb8bf461aea42909b6ea2534b75c4f29ed0cf881330ee9c11716608fffb1e
+exit=0

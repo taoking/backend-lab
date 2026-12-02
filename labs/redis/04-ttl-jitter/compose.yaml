@@ -1,0 +1,50 @@
+name: lab-redis
+
+services:
+  redis:
+    image: redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - "0"
+      - --maxmemory-policy
+      - noeviction
+      - --dir
+      - /data
+    ports:
+      - "127.0.0.1:13481:6379"
+    tmpfs:
+      - /data
+    cpus: 1.0
+    mem_limit: 256m
+    healthcheck:
+      test: [CMD, redis-cli, PING]
+      interval: 1h
+      start_period: 30s
+      start_interval: 1s
+      timeout: 2s
+      retries: 12
+    labels:
+      org.backend-lab.experiment: redis-04-ttl-jitter
+
+  client:
+    image: python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0
+    entrypoint: [python3, -B, -u, /lab/ttl_bench.py]
+    environment:
+      PYTHONPATH: /reuse
+    volumes:
+      - .:/lab:ro
+      - ../02-eviction-policy:/reuse:ro
+    cpus: 2.0
+    mem_limit: 256m
+    labels:
+      org.backend-lab.experiment: redis-04-ttl-jitter
+
+networks:
+  default:
+    labels:
+      org.backend-lab.experiment: redis-04-ttl-jitter

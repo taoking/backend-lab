@@ -1,0 +1,43 @@
+operator=redis-04-executor
+round=executor-01
+started=2026-12-02T17:56:11.229547+00:00
+$ git rev-parse HEAD
+7227c99849ed797ccded4d0d1697937a31bedffe
+exit=0 time=2026-12-02T17:56:11.240417+00:00
+$ shasum -a 256 design.md ttl_bench.py run.sh compose.yaml ../02-eviction-policy/bench.py
+bb0b0c91a2d7a5cbfe156730b3631f7e0a038c0275765fadee4d040dcf2cc6c9  design.md
+7a33d0c1dbdd82552777fa3f9e52b1176e59f8cb831b35d4e27a91ba5b9b080c  ttl_bench.py
+b4b1c57fbd67aa5937f1baf3c035b45158b1426c46c526d7252e1697540b4d05  run.sh
+6a2d5719cc13ff3b28d18b322bf2809507d7971445733465b312e2c319855db5  compose.yaml
+ed430ea551a829bf946ecb83fbc7324ed79001df3ec637e2677da42692a92394  ../02-eviction-policy/bench.py
+exit=0 time=2026-12-02T17:56:11.270616+00:00
+$ docker version --format 'client={{.Client.Version}} server={{.Server.Version}}'
+client=29.4.2 server=29.4.2
+exit=0 time=2026-12-02T17:56:11.294269+00:00
+$ docker compose version
+Docker Compose version v5.1.3
+exit=0 time=2026-12-02T17:56:11.328097+00:00
+$ docker info --format 'architecture={{.Architecture}} os={{.OSType}} cpus={{.NCPU}} memory={{.MemTotal}}'
+architecture=aarch64 os=linux cpus=10 memory=8321712128
+exit=0 time=2026-12-02T17:56:11.778955+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 4 minutes
+exit=0 time=2026-12-02T17:56:11.805835+00:00
+$ docker stats --no-stream --format '{{.Name}}|{{.CPUPerc}}|{{.MemUsage}}'
+lab-rabbitmq-rabbitmq-1|0.25%|103.9MiB / 1GiB
+exit=0 time=2026-12-02T17:56:12.848115+00:00
+$ docker ps -aq --filter label=com.docker.compose.project=lab-redis
+exit=0 time=2026-12-02T17:56:12.891967+00:00
+$ docker network ls -q --filter label=com.docker.compose.project=lab-redis
+exit=0 time=2026-12-02T17:56:12.927850+00:00
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-redis
+exit=0 time=2026-12-02T17:56:12.950134+00:00
+$ lsof -nP -iTCP:13481 -sTCP:LISTEN
+exit=1 time=2026-12-02T17:56:12.970074+00:00
+$ docker inspect --format 'id={{.Id}} image={{.Image}} cpu_nanos={{.HostConfig.NanoCpus}} mem_bytes={{.HostConfig.Memory}} ports={{json .NetworkSettings.Ports}}' lab-redis-redis-1
+id=140e5fc3a197841eff08974d8f823bd84f2a592d46c3240763b75e9a0f5adc5e image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf cpu_nanos=1000000000 mem_bytes=268435456 ports={"6379/tcp":[{"HostIp":"127.0.0.1","HostPort":"13481"}]}
+exit=0 time=2026-12-02T17:56:18.492919+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 2 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:18.530709+00:00

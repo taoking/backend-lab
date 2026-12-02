@@ -1,0 +1,103 @@
+$ docker compose --project-name lab-redis --file compose.yaml config --format json
+started=2026-12-02T18:02:37.041422+00:00
+{
+  "name": "lab-redis",
+  "networks": {
+    "default": {
+      "name": "lab-redis_default",
+      "ipam": {},
+      "labels": {
+        "org.backend-lab.experiment": "redis-04-ttl-jitter"
+      }
+    }
+  },
+  "services": {
+    "client": {
+      "cpus": 2,
+      "command": null,
+      "entrypoint": [
+        "python3",
+        "-B",
+        "-u",
+        "/lab/ttl_bench.py"
+      ],
+      "environment": {
+        "PYTHONPATH": "/reuse"
+      },
+      "image": "python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0",
+      "labels": {
+        "org.backend-lab.experiment": "redis-04-ttl-jitter"
+      },
+      "mem_limit": "268435456",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/Users/tao/workspace/backend-lab-redis-01/labs/redis/04-ttl-jitter",
+          "target": "/lab",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "/Users/tao/workspace/backend-lab-redis-01/labs/redis/02-eviction-policy",
+          "target": "/reuse",
+          "read_only": true,
+          "bind": {}
+        }
+      ]
+    },
+    "redis": {
+      "cpus": 1,
+      "command": [
+        "redis-server",
+        "--save",
+        "",
+        "--appendonly",
+        "no",
+        "--maxmemory",
+        "0",
+        "--maxmemory-policy",
+        "noeviction",
+        "--dir",
+        "/data"
+      ],
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "redis-cli",
+          "PING"
+        ],
+        "timeout": "2s",
+        "interval": "1h0m0s",
+        "retries": 12,
+        "start_period": "30s",
+        "start_interval": "1s"
+      },
+      "image": "redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf",
+      "labels": {
+        "org.backend-lab.experiment": "redis-04-ttl-jitter"
+      },
+      "mem_limit": "268435456",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 6379,
+          "published": "13481",
+          "protocol": "tcp"
+        }
+      ],
+      "tmpfs": [
+        "/data"
+      ]
+    }
+  }
+}
+exit=0 finished=2026-12-02T18:02:37.084926+00:00

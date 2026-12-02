@@ -1,0 +1,32 @@
+actor=java-08-auditor branch=lab/java-08-future-timeout head=6c76c5136154193dab476ed73464eed2fc9eeedc
+started_at=2026-12-02T16:37:54+08:00
+JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+execution=native no_docker=true no_listener=true
+$ uname -sm
+Darwin arm64
+exit=0
+$ sw_vers -productVersion
+27.3
+exit=0
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -version
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
+exit=0
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/javac -version
+javac 21.0.10
+exit=0
+$ sh -c 'command -v timeout'
+/usr/bin/timeout
+exit=0
+$ git rev-parse '1e8a516^{commit}'
+1e8a51686f9487c574dd9495fd1321518966158f
+exit=0
+$ git status --short --branch
+## lab/java-08-future-timeout
+?? results/auditor-01/
+exit=0
+$ test '!' -e .lab-data
+exit=0
+$ ps -axo pid=,command=  # Java command with main class FutureTimeoutLab
+FutureTimeoutLab JVM scan: none

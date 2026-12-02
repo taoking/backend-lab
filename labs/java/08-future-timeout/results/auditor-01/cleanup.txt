@@ -1,0 +1,19 @@
+$ ./run.sh down
+down state=.lab-data removed
+exit=0
+$ test '!' -e .lab-data
+exit=0
+READY/START PIDs: 55190 55198 55201 55214 55220
+pid_count=5 distinct=5
+$ ps -p 55190 -o pid=,command=
+exit=1
+$ ps -p 55198 -o pid=,command=
+exit=1
+$ ps -p 55201 -o pid=,command=
+exit=1
+$ ps -p 55214 -o pid=,command=
+exit=1
+$ ps -p 55220 -o pid=,command=
+exit=1
+$ ps -axo pid=,command=  # Java command with main class FutureTimeoutLab
+FutureTimeoutLab JVM scan: none

@@ -59,6 +59,7 @@
 07-threadlocal-cleanup | ACCEPTED | coordinator | java-07-coordinator | 07-threadlocal-cleanup/results/acceptance.md
 08-future-timeout | CONFIRMED | owner | java-08-owner | 08-future-timeout/design.md
 08-future-timeout | EXECUTED | executor | java-08-executor | 08-future-timeout/run.sh,08-future-timeout/FutureTimeoutLab.java,08-future-timeout/README.md,08-future-timeout/results/executor-01/environment.txt,08-future-timeout/results/executor-01/fresh.txt,08-future-timeout/results/executor-01/after-reset.txt,08-future-timeout/results/executor-01/cleanup.txt
+08-future-timeout | AUDITED | auditor | java-08-auditor | 08-future-timeout/results/audit-01.md,08-future-timeout/results/auditor-01/environment.txt,08-future-timeout/results/auditor-01/fresh.txt,08-future-timeout/results/auditor-01/after-reset.txt,08-future-timeout/results/auditor-01/cleanup.txt,08-future-timeout/results/auditor-01/verification.txt
 ```
 
 ## 待协调

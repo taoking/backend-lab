@@ -1,0 +1,17 @@
+executor-01/fresh/baseline: pid=54020 worker=20 get_ms=2011.407 verified=true
+executor-01/fresh/timeout: pid=54022 worker=20 get_ms=211.226 verified=true
+executor-01/after-reset/baseline: pid=54035 worker=20 get_ms=2011.029 verified=true
+executor-01/after-reset/timeout: pid=54037 worker=20 get_ms=210.948 verified=true
+executor-01: probe_and_group_pids=54014,54020,54022,54035,54037 down_state_removed=true no_live_pid=true
+auditor-01/fresh/baseline: pid=55198 worker=20 get_ms=2010.715 verified=true
+auditor-01/fresh/timeout: pid=55201 worker=20 get_ms=210.369 verified=true
+auditor-01/after-reset/baseline: pid=55214 worker=20 get_ms=2010.813 verified=true
+auditor-01/after-reset/timeout: pid=55220 worker=20 get_ms=210.541 verified=true
+auditor-01: probe_and_group_pids=55190,55198,55201,55214,55220 down_state_removed=true no_live_pid=true
+cross_operator: identical_phase_order_and_key_states=true distinct_jvm_pids=10
+auditor_reset: class_hashes_unchanged=3 seed_removed_and_restored=true
+$ git diff --exit-code 1e8a516 6c76c51 -- labs/java/08-future-timeout/design.md
+exit=0
+$ sh -n labs/java/08-future-timeout/run.sh
+exit=0
+verification=PASS

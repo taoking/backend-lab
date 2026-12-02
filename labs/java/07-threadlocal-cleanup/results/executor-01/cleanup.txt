@@ -1,0 +1,4 @@
+$ ./run.sh down
+down state=.lab-data removed
+test ! -e .lab-data: exit=0
+ThreadLocalCleanupLab JVM scan: none

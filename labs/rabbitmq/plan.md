@@ -8,6 +8,8 @@
 
 03 已验收。在 RabbitMQ 4.3.4 Quorum 上，四轮中 `nack` 组均交付至第 9 次后由清理 ACK 收尾，死信 0 条。`reject` 组均在第 4 次拒绝后由死信队列收到 1 条原始消息，死信原因为 `delivery_limit`。[实验](03-retry-dead-letter/README.md) · [验收书](03-retry-dead-letter/results/acceptance.md)
 
+04 已验收。在 RabbitMQ 4.3.4 Quorum 队列与快（10 ms）/慢（100 ms）双消费者 200 条突发积压下，四轮均显示 `prefetch=0` 按 `100/100` 轮询囤积（`Unacked` 峰 `159–163`，快消费者空等超 `9.2 s`，排空 `10.51–10.58 s`）；`prefetch=1` 将 `Unacked` 压在 `<= 2`，实现 `176–177 / 23–24` 公平分发（排空 `2.43–2.54 s`，提速 `4.14x–4.35x`）；`prefetch=10` 维持 `Unacked <= 20` 与 `170–171 / 29–30` 分配（排空 `3.07–3.19 s`）。[实验](04-prefetch-backlog/README.md) · [独立审核](04-prefetch-backlog/results/audit-01.md) · [验收书](04-prefetch-backlog/results/acceptance.md)
+
 ## 实验事件
 
 ```lab-events
@@ -33,8 +35,9 @@
 04-prefetch-backlog | FAILED | executor | rabbitmq-04-executor | 04-prefetch-backlog/results/executor-01/environment.txt,04-prefetch-backlog/results/executor-01/fresh.txt,04-prefetch-backlog/results/executor-01/diagnosis.md,04-prefetch-backlog/results/executor-01/cleanup.txt,04-prefetch-backlog/results/executor-02/environment.txt,04-prefetch-backlog/results/executor-02/fresh.txt,04-prefetch-backlog/results/executor-02/diagnosis.md,04-prefetch-backlog/results/executor-02/cleanup.txt,04-prefetch-backlog/results/executor-03/environment.txt,04-prefetch-backlog/results/executor-03/fresh.txt,04-prefetch-backlog/results/executor-03/diagnosis.md,04-prefetch-backlog/results/executor-03/cleanup.txt
 04-prefetch-backlog | EXECUTED | executor | rabbitmq-04-executor | 04-prefetch-backlog/run.sh,04-prefetch-backlog/README.md,04-prefetch-backlog/results/executor-04/environment.txt,04-prefetch-backlog/results/executor-04/fresh.txt,04-prefetch-backlog/results/executor-04/after-reset.txt,04-prefetch-backlog/results/executor-04/cleanup.txt
 04-prefetch-backlog | AUDITED | auditor | rabbitmq-04-auditor | 04-prefetch-backlog/results/audit-01.md,04-prefetch-backlog/results/auditor-01/preflight.txt,04-prefetch-backlog/results/auditor-01/environment.txt,04-prefetch-backlog/results/auditor-01/fresh.txt,04-prefetch-backlog/results/auditor-01/after-reset.txt,04-prefetch-backlog/results/auditor-01/comparison.txt,04-prefetch-backlog/results/auditor-01/cleanup.txt
+04-prefetch-backlog | ACCEPTED | coordinator | rabbitmq-04-coordinator | 04-prefetch-backlog/results/acceptance.md
 ```
 
 ## 待协调
 
-04 已确认设计（分支 `lab/rabbitmq-04-prefetch-backlog`），独占 `lab-rabbitmq` 与回环端口 `13656`、`13672` 推进实施与独立审核。
+04 已签收，`lab-rabbitmq` 与回环端口 `13656`、`13672` 已完全释放。

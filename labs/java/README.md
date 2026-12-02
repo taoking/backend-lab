@@ -4,7 +4,7 @@
 
 | 研究问题 | 先修节点 | 机制与工程场景 | 一手资料 | 证据与优先级 |
 | --- | --- | --- | --- | --- |
-| 01 线程池饱和时怎样排队、扩容和拒绝 | Java 线程、阻塞队列、闩锁 | 单次任务突发期间，追踪核心线程、队列容量和最大线程数如何共同决定拒绝 | [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) | 首题已确认。[预注册设计](01-thread-pool-saturation/design.md) |
+| [01 线程池饱和时怎样排队、扩容和拒绝](01-thread-pool-saturation/README.md) | Java 线程、阻塞队列、闩锁 | 单次任务突发期间，追踪核心线程、队列容量和最大线程数如何共同决定拒绝 | [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) | 已验收。容量 6 时池大小保持 2，容量 2 时池扩到 4 并拒绝第 7、8 个任务。[验收](01-thread-pool-saturation/results/acceptance.md) |
 | 02 阻塞 I/O 下，平台线程与虚拟线程有何差异 | 线程执行模型、并发与吞吐 | 固定下游容量，比较吞吐、P99 和线程占用。单独对照 JDK 21 pinning 并取证 | [Java 21 虚拟线程](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html) | 候选，待确认负载与最小对照 |
 | 03 G1 与分代 ZGC 如何取舍 | 堆、对象生命周期、GC 停顿 | 固定堆大小与分配负载，比较停顿、应用吞吐和 CPU 开销 | [Java 21 GC 指南](https://docs.oracle.com/en/java/javase/21/gctuning/available-collectors.html) | 候选，待确认负载和指标采样口径 |
 | 04 JVM 堆内存泄漏怎样排查 | 堆对象、可达性、GC Roots | 比较有界缓存与持续保留对象，以 GC 后存活量、类直方图和堆转储追踪保留关系 | [Java 21 jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html) | 候选，待确认快照与重型诊断文件清理方案 |

@@ -2,8 +2,9 @@
 
 | 问题 | 证据入口 | 验证进度 |
 | --- | --- | --- |
-| 任务已经排队，线程池为什么还没达到最大线程数？ | [01 预注册设计](01-thread-pool-saturation/design.md) | 待实跑与独立复核 |
-| 队列容量怎样影响突发请求的排队和拒绝？ | [01 预注册设计](01-thread-pool-saturation/design.md) | 待实跑与独立复核 |
+| 任务已经排队，线程池为什么还没达到最大线程数？ | [01 逐次提交输出](01-thread-pool-saturation/results/auditor-01/fresh.txt) | 已验收。达到核心线程数后优先入队，队列满后才尝试扩容 |
+| 队列容量怎样影响突发请求的排队和拒绝？ | [01 实验与面试要点](01-thread-pool-saturation/README.md#面试要点) | 已验收。小队列在本次突发中更早触发扩容，线程和队列同时饱和后拒绝 |
+| FIFO 队列能保证整个线程池按提交顺序启动任务吗？ | [01 放行前任务集合](01-thread-pool-saturation/results/auditor-01/after-reset.txt) | 已验收。后提交的第 5、6 个任务由新增线程接手，较早提交的第 3、4 个任务仍在队列 |
 | 虚拟线程适合什么负载？怎样判断是否发生 pinning？ | [研究路线](README.md) | 候选 |
 | 怎样用停顿、吞吐和 CPU 开销评估 GC？ | [研究路线](README.md) | 候选 |
 | 怎样区分短期分配高峰和持续对象保留？ | [研究路线](README.md) | 候选 |

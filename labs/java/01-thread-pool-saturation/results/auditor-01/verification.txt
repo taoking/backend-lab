@@ -1,0 +1,6 @@
+results/executor-01/fresh.txt pid=86168 start_ms=1796174647846 records=23 match=PASS
+results/executor-01/after-reset.txt pid=86177 start_ms=1796174647913 records=23 match=PASS
+results/auditor-01/fresh.txt pid=87159 start_ms=1796174941426 records=23 match=PASS
+results/auditor-01/after-reset.txt pid=87168 start_ms=1796174941493 records=23 match=PASS
+distinct_run_jvms=4
+all_pairs_match=PASS

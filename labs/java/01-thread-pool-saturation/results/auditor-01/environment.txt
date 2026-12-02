@@ -1,0 +1,25 @@
+$ date -Iseconds
+2026-12-02T09:29:00+08:00
+exit=0
+$ git rev-parse HEAD
+7a73391283234958c165327e067b7eb2985c798b
+exit=0
+$ uname -sm
+Darwin arm64
+exit=0
+$ java -version
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
+exit=0
+$ javac -version
+javac 21.0.10
+exit=0
+$ sh -n ./run.sh
+exit=0
+$ test ! -e .lab-data
+exit=0
+$ jps -l / docker ps/network ls/volume ls (lab-java) / lsof -nP -iTCP -sTCP:LISTEN (13500–13599)
+lab_jvms=0
+lab-java containers=none networks=none volumes=none
+reserved_tcp_listeners=0

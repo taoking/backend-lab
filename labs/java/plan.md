@@ -18,6 +18,7 @@
 04-heap-retention | PROPOSED | owner | java-04-owner | README.md
 01-thread-pool-saturation | CONFIRMED | owner | java-01-owner | 01-thread-pool-saturation/design.md
 01-thread-pool-saturation | EXECUTED | executor | java-01-executor | 01-thread-pool-saturation/run.sh,01-thread-pool-saturation/ThreadPoolSaturationLab.java,01-thread-pool-saturation/README.md,01-thread-pool-saturation/results/executor-01/environment.txt,01-thread-pool-saturation/results/executor-01/fresh.txt,01-thread-pool-saturation/results/executor-01/after-reset.txt,01-thread-pool-saturation/results/executor-01/cleanup.txt
+01-thread-pool-saturation | AUDITED | auditor | java-01-auditor | 01-thread-pool-saturation/results/audit-01.md,01-thread-pool-saturation/results/auditor-01/environment.txt,01-thread-pool-saturation/results/auditor-01/fresh.txt,01-thread-pool-saturation/results/auditor-01/after-reset.txt,01-thread-pool-saturation/results/auditor-01/cleanup.txt,01-thread-pool-saturation/results/auditor-01/verification.txt,01-thread-pool-saturation/results/auditor-01/missing-seed.txt
 ```
 
 ## 待协调

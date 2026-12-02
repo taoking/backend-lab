@@ -9,6 +9,16 @@
 | [03 Parallel、G1 与分代 ZGC 怎样取舍](03-gc-collectors/README.md) | 堆、对象可达性、分代、GC 停顿 | 固定堆和分配负载，对比吞吐、CPU、全局暂停和分配等待 | [Java 21 GC 指南](https://docs.oracle.com/en/java/javase/21/gctuning/available-collectors.html) | 已验收。六套中 Parallel 吞吐最高，分代 ZGC 全局暂停 P99 为 3–6 μs，同时有毫秒级分配等待。[合并数据](03-gc-collectors/results/acceptance.md#实施与独立复跑汇总) |
 | [04 JVM 堆内存泄漏怎样排查](04-heap-retention/README.md) | 堆对象、可达性、GC Roots | 比较有界缓存与持续保留对象，以 GC 后存活量、类直方图和堆转储追踪保留关系 | [Java 21 jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html) | 已验收。有界组每批保留 128 个实例，无界组增至 2,048 个。八份转储均确认静态缓存引用链，清空后两组均归零。[验收](04-heap-retention/results/acceptance.md) |
 
+## 下一轮实验
+
+| 顺序 | 研究问题 | 对照与证据 |
+| --- | --- | --- |
+| [05 Java 内存模型与安全发布](05-safe-publication/README.md) | 看到就绪标记后，能否读到写线程已填好的数据？ | 已验收。正式四轮合计 8,388,608 次观察，两组就绪样本均读到 42。普通组零旧值仅描述实跑。[验收](05-safe-publication/results/acceptance.md) |
+| 06 并发计数与丢失更新 | 为什么线程看得到共享计数，更新仍可能丢失？ | `volatile count++` 与 `AtomicInteger.incrementAndGet()` 对照，核对更新次数与最终值。 |
+| 07 线程池复用与请求上下文 | 上一项任务退出后，工作线程上的上下文会怎样？ | 同一线程连续处理两个任务，对比异常退出时是否在 `finally` 调用 `ThreadLocal.remove()`。 |
+| 08 异步超时与工作线程占用 | 调用方超时后，工作线程何时可以接下一项任务？ | 记录 `CompletableFuture.orTimeout()`、底层任务和队列任务各自的进度。 |
+| 09 锁顺序与死锁诊断 | 怎样从线程现场找出持锁等待环？ | 对比相反与一致的加锁顺序，用线程转储和 `ThreadMXBean` 核对。 |
+
 ## 共享环境
 
 方向预留宿主机端口段 13500–13599。首题在 Darwin arm64 上使用 Eclipse Temurin 21.0.10+7，通过 `java` 和 `javac` 运行，使用实验目录下的 `.lab-data/` 保存临时文件。首题无需容器或监听端口。

@@ -1,0 +1,12 @@
+python3: 核对首跑、复位重跑、分组计数和实际 JVM 参数
+fresh.txt plain PASS expected=1048576 observed=1048576 ready_42=524424 ready_0=0 other=0
+fresh.txt volatile PASS expected=1048576 observed=1048576 ready_42=524125 ready_0=0 other=0
+after-reset.txt plain PASS expected=1048576 observed=1048576 ready_42=524448 ready_0=0 other=0
+after-reset.txt volatile PASS expected=1048576 observed=1048576 ready_42=523531 ready_0=0 other=0
+PID distinct=5 ids=35080,35086,35087,35099,35101
+ps -p 35080 -o pid= -> exit=1 no_process
+ps -p 35086 -o pid= -> exit=1 no_process
+ps -p 35087 -o pid= -> exit=1 no_process
+ps -p 35099 -o pid= -> exit=1 no_process
+ps -p 35101 -o pid= -> exit=1 no_process
+local_state=absent PASS

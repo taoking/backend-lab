@@ -1,0 +1,11 @@
++cleanup_state:3> ./run.sh down
+down state=.lab-data removed
++cleanup_state:4> test ! -e .lab-data
++cleanup_state:5> lab_processes
++lab_processes:1> ps -axo 'pid=,comm=,args='
++lab_processes:1> awk $'\n        $2 ~ /(^|\\/)java$/ && /(^|[[:space:]])SafePublicationLab([[:space:]]|$)/ {\n            print\n            found = 1\n        }\n        END { if (found) exit 1; print "lab_jvms=0" }\n    '
+lab_jvms=0
++cleanup_state:6> test -s results/auditor-01/fresh.txt
++cleanup_state:7> test -s results/auditor-01/after-reset.txt
++cleanup_state:8> printf '%s\n' 'cleanup local_state=absent archived_runs=present'
+cleanup local_state=absent archived_runs=present

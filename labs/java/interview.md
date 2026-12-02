@@ -12,3 +12,4 @@
 | 为什么看了 GC P99 还要核对最大值和事件类型？ | [03 Parallel 日志计算示例](03-gc-collectors/README.md#从原始数值算出吞吐p99-和-cpu) | 已验收。首套的 103 次暂停中，P99 为 0.652 ms，同时有 6.239 ms 的 Full GC。 |
 | 怎样区分短期分配高峰和持续对象保留？ | [04 四轮诊断复算](04-heap-retention/results/auditor-01/verification.txt) | 已验收。相同写入量下，有界组 GC 后计数保持 128，无界组增长至 2,048 |
 | 类直方图发现存活对象增长后，怎样定位保留它们的字段？ | [04 独立审核](04-heap-retention/results/audit-01.md) | 已验收。沿堆转储中的对象 ID 和引用边追到静态 `CACHE`，清空后复测目标类计数 |
+| 为什么 `volatile ready` 可以发布先写入的普通字段？ | [05 独立审核与原始计数](05-safe-publication/results/audit-01.md) | 已验收。标记写读串起 happens-before 关系；普通组零旧值只描述本次采样。 |

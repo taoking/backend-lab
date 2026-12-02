@@ -1,0 +1,28 @@
++zsh:21> date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-02T08:08:51Z
++zsh:22> pwd -P
+/Users/tao/workspace/backend-lab-java/labs/java/05-safe-publication
++zsh:23> git branch --show-current
+lab/java-05-safe-publication
++zsh:24> git rev-parse HEAD
+9f25e8bef7fe17782de8f85c35e89f66e0cb75bd
++zsh:25> git diff --exit-code 954f944 HEAD -- design.md
++zsh:26> uname -srm
+Darwin 27.3.0 arm64
++zsh:27> sw_vers
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C5047e
++zsh:28> /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -version
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
++zsh:29> /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/javac -version
+javac 21.0.10
++zsh:30> test ! -e .lab-data
++zsh:31> lab_processes
++lab_processes:1> ps -axo 'pid=,comm=,args='
++lab_processes:1> awk $'\n        $2 ~ /(^|\\/)java$/ && /(^|[[:space:]])SafePublicationLab([[:space:]]|$)/ {\n            print\n            found = 1\n        }\n        END { if (found) exit 1; print "lab_jvms=0" }\n    '
+lab_jvms=0
++zsh:32> printf '%s\n' 'preflight local_state=absent'
+preflight local_state=absent

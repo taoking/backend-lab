@@ -1,0 +1,20 @@
+executor-01/fresh plain pid=34971 total=1048576 not_ready=524299 ready_42=524277 ready_0=0 other=0 PASS
+executor-01/fresh volatile pid=34972 total=1048576 not_ready=524370 ready_42=524206 ready_0=0 other=0 PASS
+executor-01/after-reset plain pid=34982 total=1048576 not_ready=524346 ready_42=524230 ready_0=0 other=0 PASS
+executor-01/after-reset volatile pid=34983 total=1048576 not_ready=524377 ready_42=524199 ready_0=0 other=0 PASS
+executor-02/fresh plain pid=35086 total=1048576 not_ready=524152 ready_42=524424 ready_0=0 other=0 PASS
+executor-02/fresh volatile pid=35087 total=1048576 not_ready=524451 ready_42=524125 ready_0=0 other=0 PASS
+executor-02/after-reset plain pid=35099 total=1048576 not_ready=524128 ready_42=524448 ready_0=0 other=0 PASS
+executor-02/after-reset volatile pid=35101 total=1048576 not_ready=525045 ready_42=523531 ready_0=0 other=0 PASS
+auditor-01/fresh plain pid=37167 total=1048576 not_ready=524258 ready_42=524318 ready_0=0 other=0 PASS
+auditor-01/fresh volatile pid=37168 total=1048576 not_ready=524389 ready_42=524187 ready_0=0 other=0 PASS
+auditor-01/after-reset plain pid=37184 total=1048576 not_ready=524288 ready_42=524288 ready_0=0 other=0 PASS
+auditor-01/after-reset volatile pid=37185 total=1048576 not_ready=524453 ready_42=524123 ready_0=0 other=0 PASS
+cross_batch_pids distinct=15 PASS
+formal_observed=8388608 historical_observed=4194304
+ps -p 37160 -o pid= -> exit=1 stdout=''
+ps -p 37167 -o pid= -> exit=1 stdout=''
+ps -p 37168 -o pid= -> exit=1 stdout=''
+ps -p 37184 -o pid= -> exit=1 stdout=''
+ps -p 37185 -o pid= -> exit=1 stdout=''
+audit_cleanup local_state=absent lab_pid_count=0 PASS

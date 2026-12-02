@@ -13,3 +13,4 @@
 | 怎样区分短期分配高峰和持续对象保留？ | [04 四轮诊断复算](04-heap-retention/results/auditor-01/verification.txt) | 已验收。相同写入量下，有界组 GC 后计数保持 128，无界组增长至 2,048 |
 | 类直方图发现存活对象增长后，怎样定位保留它们的字段？ | [04 独立审核](04-heap-retention/results/audit-01.md) | 已验收。沿堆转储中的对象 ID 和引用边追到静态 `CACHE`，清空后复测目标类计数 |
 | 为什么 `volatile ready` 可以发布先写入的普通字段？ | [05 独立审核与原始计数](05-safe-publication/results/audit-01.md) | 已验收。标记写读串起 happens-before 关系；普通组零旧值只描述本次采样。 |
+| 为什么 `volatile count++` 仍会丢失更新？ | [06 原始字节码与对照数据](06-atomic-counter/README.md#原理分析) | 已验收。其他线程可以插入字段读写之间，`AtomicInteger.incrementAndGet()` 将读改写作为一个原子操作。 |

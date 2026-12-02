@@ -1,0 +1,38 @@
++ ./run.sh down
+down state=.lab-data removed
++ test '!' -e .lab-data
++ test -s results/executor-01/fresh.txt
++ test -s results/executor-01/after-reset.txt
++ test -s results/executor-01/bytecode.txt
++ printf '%s\n' 'cleanup local_state=absent archived_runs=present bytecode=present'
+cleanup local_state=absent archived_runs=present bytecode=present
++ lab_jvms
++ ps -axo pid=,comm=,args=
++ awk '$2 ~ /(^|\/)java$/ && /(^| )AtomicCounterLab( |$)/ { print; found=1 } END { if (found) exit 1; print "lab_jvms=0" }'
+lab_jvms=0
+++ awk '/^(ready pid=|mode=[^ ]+ pid=)/ {split($2, field, "="); print field[2]}' results/executor-01/fresh.txt results/executor-01/after-reset.txt
++ for jvm_pid in '$(awk '\''/^(ready pid=|mode=[^ ]+ pid=)/ {split($2, field, "="); print field[2]}'\'' "$batch/fresh.txt" "$batch/after-reset.txt")'
++ ps -p 41677 -o pid=
++ test 1 -eq 1
++ printf 'cleanup pid=%s absent\n' 41677
+cleanup pid=41677 absent
++ for jvm_pid in '$(awk '\''/^(ready pid=|mode=[^ ]+ pid=)/ {split($2, field, "="); print field[2]}'\'' "$batch/fresh.txt" "$batch/after-reset.txt")'
++ ps -p 41682 -o pid=
++ test 1 -eq 1
++ printf 'cleanup pid=%s absent\n' 41682
+cleanup pid=41682 absent
++ for jvm_pid in '$(awk '\''/^(ready pid=|mode=[^ ]+ pid=)/ {split($2, field, "="); print field[2]}'\'' "$batch/fresh.txt" "$batch/after-reset.txt")'
++ ps -p 41683 -o pid=
++ test 1 -eq 1
++ printf 'cleanup pid=%s absent\n' 41683
+cleanup pid=41683 absent
++ for jvm_pid in '$(awk '\''/^(ready pid=|mode=[^ ]+ pid=)/ {split($2, field, "="); print field[2]}'\'' "$batch/fresh.txt" "$batch/after-reset.txt")'
++ ps -p 41694 -o pid=
++ test 1 -eq 1
++ printf 'cleanup pid=%s absent\n' 41694
+cleanup pid=41694 absent
++ for jvm_pid in '$(awk '\''/^(ready pid=|mode=[^ ]+ pid=)/ {split($2, field, "="); print field[2]}'\'' "$batch/fresh.txt" "$batch/after-reset.txt")'
++ ps -p 41695 -o pid=
++ test 1 -eq 1
++ printf 'cleanup pid=%s absent\n' 41695
+cleanup pid=41695 absent

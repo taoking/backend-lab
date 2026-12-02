@@ -1,0 +1,25 @@
++ ./run.sh reset
+reset seed=.lab-data/workload.txt removed
++ test '!' -e .lab-data/workload.txt
++ test -s .lab-data/classes/AtomicCounterLab.class
++ printf '%s\n' 'reset_check seed=absent classes=present'
+reset_check seed=absent classes=present
++ ./run.sh seed
+seed workers=4 updates_per_worker=100000 path=.lab-data/workload.txt
++ cat .lab-data/workload.txt
+4 100000
++ ./run.sh run
+mode=volatile pid=43338 started_ms=1796199541162 workers=4 updates_per_worker=100000 initial=0
+jvm_args=[-Xms128m, -Xmx128m, -XX:+UseG1GC]
+worker=1 completed=100000
+worker=2 completed=100000
+worker=3 completed=100000
+worker=4 completed=100000
+expected=400000 completed=400000 final=287280 lost=112720
+mode=atomic pid=43339 started_ms=1796199541216 workers=4 updates_per_worker=100000 initial=0
+jvm_args=[-Xms128m, -Xmx128m, -XX:+UseG1GC]
+worker=1 completed=100000
+worker=2 completed=100000
+worker=3 completed=100000
+worker=4 completed=100000
+expected=400000 completed=400000 final=400000 lost=0

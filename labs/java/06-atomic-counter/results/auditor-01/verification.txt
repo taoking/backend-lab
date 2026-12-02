@@ -1,0 +1,29 @@
++ run_rc=0
++ ./run.sh run
+请先运行 seed。
++ run_rc=2
++ test 2 -eq 2
++ seed_rc=0
++ ./run.sh seed
+请先运行 up。
++ seed_rc=2
++ test 2 -eq 2
++ test '!' -e .lab-data
++ sh -n run.sh
++ diff -u -I '^+ ' results/executor-01/bytecode.txt results/auditor-01/bytecode.txt
+diff: ^+ : repetition-operator operand invalid
+
+上方 diff 正则在本机无效。以下改为逐行比较反汇编正文，并执行跨批次复算。
++ python3 -
+executor-01/fresh.txt volatile PASS pid=41682 started_ms=1796199290243 completed=400000 final=270299 lost=129701
+executor-01/fresh.txt atomic PASS pid=41683 started_ms=1796199290297 completed=400000 final=400000 lost=0
+executor-01/after-reset.txt volatile PASS pid=41694 started_ms=1796199290457 completed=400000 final=299734 lost=100266
+executor-01/after-reset.txt atomic PASS pid=41695 started_ms=1796199290510 completed=400000 final=400000 lost=0
+executor-01 PID/startup uniqueness and cleanup PASS pids=41677,41682,41683,41694,41695
+auditor-01/fresh.txt volatile PASS pid=43325 started_ms=1796199540938 completed=400000 final=262439 lost=137561
+auditor-01/fresh.txt atomic PASS pid=43326 started_ms=1796199540994 completed=400000 final=400000 lost=0
+auditor-01/after-reset.txt volatile PASS pid=43338 started_ms=1796199541162 completed=400000 final=287280 lost=112720
+auditor-01/after-reset.txt atomic PASS pid=43339 started_ms=1796199541216 completed=400000 final=400000 lost=0
+auditor-01 PID/startup uniqueness and cleanup PASS pids=43319,43325,43326,43338,43339
+bytecode PASS identical_disassembly=true volatile=getfield,iconst_1,iadd,putfield atomic=AtomicInteger.incrementAndGet
+cross-batch PASS groups=8 independently_launched_jvms=10 completed_updates=3200000

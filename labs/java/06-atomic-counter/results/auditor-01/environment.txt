@@ -1,0 +1,36 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-02T08:19:00Z
++ uname -sm
+Darwin arm64
++ sw_vers
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C5047e
++ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -version
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
++ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/javac -version
+javac 21.0.10
++ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/javap -version
+21.0.10
++ git branch --show-current
+lab/java-06-atomic-counter
++ git rev-parse HEAD 70a0fc3
+6ffab9480880cd05326d4a24f2b7969ef3e5c799
+70a0fc38884cb9d337807933b851dd5ee4834379
++ git diff --exit-code 70a0fc3 6ffab94 -- design.md
++ shasum -a 256 design.md README.md run.sh AtomicCounterLab.java
+1f76fd7a1b6bd8b655464df9081e0d8bc50d9bb28d554fc75e3261686eef3bd8  design.md
+cdf5c46e34930c98abfc272f00daedd5589445ce513ddccfc916fc7bab7805f2  README.md
+5c149d8f0f9ce262cd304212b241d9242d0a8fdf45894e4fc62a653b5a558ce6  run.sh
+25ea00d6145f2377671aa11029115f108500e5252a5465c9260b45013b06b0fa  AtomicCounterLab.java
++ sh -n run.sh
++ test -x run.sh
++ test '!' -e .lab-data
++ printf '%s\n' 'preflight local_state=absent'
+preflight local_state=absent
++ lab_jvms
++ ps -axo pid=,comm=,args=
++ awk '$2 ~ /(^|\/)java$/ && /(^| )AtomicCounterLab( |$)/ { print; found=1 } END { if (found) exit 1; print "lab_jvms=0" }'
+lab_jvms=0

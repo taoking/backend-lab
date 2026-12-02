@@ -44,8 +44,10 @@
 05-quorum-failover | EXECUTED | executor | rabbitmq-05-executor | 05-quorum-failover/run.sh,05-quorum-failover/README.md,05-quorum-failover/results/executor-03/preflight.txt,05-quorum-failover/results/executor-03/environment.txt,05-quorum-failover/results/executor-03/fresh.txt,05-quorum-failover/results/executor-03/after-reset.txt,05-quorum-failover/results/executor-03/comparison.txt,05-quorum-failover/results/executor-03/cleanup.txt
 05-quorum-failover | AUDITED | auditor | rabbitmq-05-auditor | 05-quorum-failover/results/audit-01.md,05-quorum-failover/results/auditor-01/preflight.txt,05-quorum-failover/results/auditor-01/up.txt,05-quorum-failover/results/auditor-01/environment.txt,05-quorum-failover/results/auditor-01/fresh.txt,05-quorum-failover/results/auditor-01/after-reset.txt,05-quorum-failover/results/auditor-01/comparison.txt,05-quorum-failover/results/auditor-01/cleanup.txt
 05-quorum-failover | ACCEPTED | coordinator | rabbitmq-05-coordinator | 05-quorum-failover/results/acceptance.md
+06-dlx-recovery | PROPOSED | owner | rabbitmq-06-owner | README.md
+06-dlx-recovery | CONFIRMED | owner | rabbitmq-06-owner | 06-dlx-recovery/design.md
 ```
 
 ## 待协调
 
-05 已签收，三节点环境和回环端口已释放。下一题为 06 死信绑定恢复，之后推进 07 消费者退出与 ACK。
+06 已完成设计预注册，待独立实施、独立复跑和统筹验收。 07 排在 06 签收之后。

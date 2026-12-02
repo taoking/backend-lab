@@ -1,0 +1,6 @@
+services:
+  rabbitmq:
+    environment:
+      RABBITMQ_DEFAULT_VHOST: dead-letter-retry
+    volumes:
+      - ../.lab-data/dead-letter-retry:/var/lib/rabbitmq

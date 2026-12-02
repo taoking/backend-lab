@@ -1,0 +1,6 @@
+actor=rabbitmq-03-executor date=2026-12-03T00:25:28+0800
+$ docker compose -p lab-rabbitmq ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+project containers=<none> networks=<none> volumes=<none>
+experiment data directory: absent
+ports 13656,13672: no listeners

@@ -22,8 +22,10 @@
 02-publisher-routing | ACCEPTED | coordinator | rabbitmq-02-coordinator | 02-publisher-routing/results/acceptance.md
 03-retry-dead-letter | PROPOSED | owner | rabbitmq-03-owner | HANDOFF.md
 03-retry-dead-letter | CONFIRMED | owner | rabbitmq-03-owner | 03-retry-dead-letter/design.md
+03-retry-dead-letter | FAILED | executor | rabbitmq-03-executor | 03-retry-dead-letter/results/executor-01/fresh.txt,03-retry-dead-letter/results/executor-01/diagnosis.md,03-retry-dead-letter/results/executor-01/cleanup.txt
+03-retry-dead-letter | EXECUTED | executor | rabbitmq-03-executor | 03-retry-dead-letter/run.sh,03-retry-dead-letter/README.md,03-retry-dead-letter/results/executor-02/preflight.txt,03-retry-dead-letter/results/executor-02/environment.txt,03-retry-dead-letter/results/executor-02/fresh.txt,03-retry-dead-letter/results/executor-02/after-reset.txt,03-retry-dead-letter/results/executor-02/comparison.txt,03-retry-dead-letter/results/executor-02/cleanup.txt
 ```
 
 ## 待协调
 
-03 已确认，在 `lab/rabbitmq-03-retry-dead-letter` 分支串行实施与独立审核。PHP 对照、隔离配置与验收口径见[实验设计](03-retry-dead-letter/design.md)。
+03 已完成实施首跑和同实例复位重跑，项目资源已释放。`lab/rabbitmq-03-retry-dead-letter` 分支待独立审核。[实验说明与证据](03-retry-dead-letter/README.md)

@@ -1,0 +1,43 @@
++ ./run.sh reset
+{"event":"topology_deleted","queue":"lab02.target","exchange":"lab02.orders"}
+++ compose ps -q rabbitmq
+++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq ps -q rabbitmq
++ test 5a9dff16884f3efbb83e08c9c3b79e89714fde2b7edcf9c3059a570ab17aca21 = 5a9dff16884f3efbb83e08c9c3b79e89714fde2b7edcf9c3059a570ab17aca21
++ printf 'instance=%s\n' 5a9dff16884f3efbb83e08c9c3b79e89714fde2b7edcf9c3059a570ab17aca21
+instance=5a9dff16884f3efbb83e08c9c3b79e89714fde2b7edcf9c3059a570ab17aca21
++ broker list_bindings -p publisher-routing source_name destination_name destination_kind routing_key --timeout 5
++ compose exec -T rabbitmq rabbitmqctl -q --formatter json list_bindings -p publisher-routing source_name destination_name destination_kind routing_key --timeout 5
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq exec -T rabbitmq rabbitmqctl -q --formatter json list_bindings -p publisher-routing source_name destination_name destination_kind routing_key --timeout 5
+[
+]
++ broker list_queues -p publisher-routing name messages_ready messages_unacknowledged --timeout 5
++ compose exec -T rabbitmq rabbitmqctl -q --formatter json list_queues -p publisher-routing name messages_ready messages_unacknowledged --timeout 5
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq exec -T rabbitmq rabbitmqctl -q --formatter json list_queues -p publisher-routing name messages_ready messages_unacknowledged --timeout 5
+[
+]
++ ./run.sh seed
+{"event":"seeded","exchange":"lab02.orders","queue":"lab02.target","messages_ready":0,"consumers":0}
+{"event":"bindings","exchange":"lab02.orders","bindings":[{"source_name":"lab02.orders","destination_name":"lab02.target","destination_kind":"queue","routing_key":"order.ready"}]}
++ ./run.sh run
+{"event":"bindings","exchange":"lab02.orders","bindings":[{"source_name":"lab02.orders","destination_name":"lab02.target","destination_kind":"queue","routing_key":"order.ready"}]}
+{"event":"publish","group":"A","message_id":"unroutable-001","exchange":"lab02.orders","routing_key":"order.unbound","mandatory":false,"body":"order-001"}
+{"event":"publisher_callback","group":"A","sequence":1,"kind":"ack","message_id":"unroutable-001"}
+{"event":"queue_get","group":"A","queue":"lab02.target","delivery":"empty"}
+{"event":"publish","group":"B","message_id":"unroutable-001","exchange":"lab02.orders","routing_key":"order.unbound","mandatory":true,"body":"order-001"}
+{"event":"publisher_callback","group":"B","sequence":2,"kind":"return","message_id":"unroutable-001","reply_code":312,"reply_text":"NO_ROUTE","exchange":"lab02.orders","routing_key":"order.unbound"}
+{"event":"publisher_callback","group":"B","sequence":3,"kind":"ack","message_id":"unroutable-001"}
+{"event":"queue_get","group":"B","queue":"lab02.target","delivery":"empty"}
+{"event":"publish","group":"C","message_id":"routable-001","exchange":"lab02.orders","routing_key":"order.ready","mandatory":true,"body":"order-001"}
+{"event":"publisher_callback","group":"C","sequence":4,"kind":"ack","message_id":"routable-001"}
+{"event":"queue_get","group":"C","queue":"lab02.target","delivery":"message","message_id":"routable-001","body":"order-001"}
+{"event":"consumer_ack","group":"C","message_id":"routable-001"}
+{"event":"queue_follow_up","group":"C","message_id":null}
+{"event":"experiment_complete","groups":3,"publisher_callbacks":4}
++ broker list_queues -p publisher-routing name messages_ready messages_unacknowledged --timeout 5
++ compose exec -T rabbitmq rabbitmqctl -q --formatter json list_queues -p publisher-routing name messages_ready messages_unacknowledged --timeout 5
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq exec -T rabbitmq rabbitmqctl -q --formatter json list_queues -p publisher-routing name messages_ready messages_unacknowledged --timeout 5
+[
+{"name":"lab02.target","messages_unacknowledged":0,"messages_ready":0}
+]
++ set +x
+after-reset=pass

@@ -1,0 +1,34 @@
+name: lab-rabbitmq
+
+x-broker: &broker
+  image: rabbitmq:4.3.4-management-alpine@sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+  cpus: 2
+  mem_limit: 1g
+  environment:
+    RABBITMQ_DEFAULT_USER: lab
+    RABBITMQ_DEFAULT_PASS: lab-local-only
+    RABBITMQ_DEFAULT_VHOST: quorum-failover
+
+services:
+  a:
+    <<: *broker
+    hostname: a
+    ports:
+      - "127.0.0.1:13657:5672"
+    volumes:
+      - ../.lab-data/quorum-failover/a:/var/lib/rabbitmq
+      - ./rabbitmq.conf:/etc/rabbitmq/conf.d/30-lab.conf:ro
+  b:
+    <<: *broker
+    hostname: b
+    volumes:
+      - ../.lab-data/quorum-failover/b:/var/lib/rabbitmq
+      - ./rabbitmq.conf:/etc/rabbitmq/conf.d/30-lab.conf:ro
+  c:
+    <<: *broker
+    hostname: c
+    ports:
+      - "127.0.0.1:13656:5672"
+    volumes:
+      - ../.lab-data/quorum-failover/c:/var/lib/rabbitmq
+      - ./rabbitmq.conf:/etc/rabbitmq/conf.d/30-lab.conf:ro

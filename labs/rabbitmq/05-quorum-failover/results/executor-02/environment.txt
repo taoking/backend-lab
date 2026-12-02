@@ -1,0 +1,23 @@
+$ date -Iseconds
+2026-12-03T07:28:16+08:00
+$ docker compose version
+Docker Compose version v5.1.3
+$ docker info resource limit
+arch=aarch64 cpus=10 memory_bytes=8321712128
+$ php --version
+PHP 8.4.26 (cli) (built: Sep 22 2026 15:00:02) (NTS)
+Copyright (c) The PHP Group
+Built by Homebrew
+Zend Engine v4.4.26, Copyright (c) Zend Technologies
+    with Zend OPcache v8.4.26, Copyright (c), by Zend Technologies
+$ composer --version
+Composer version 2.9.7 2026-04-14 13:31:52
+PHP version 8.4.26 (/opt/homebrew/Cellar/php@8.4/8.4.26/bin/php)
+Run the "diagnose" command to get more detailed diagnostics output.
+$ docker image inspect locked tag
+linux/arm64 rabbitmq@sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+$ docker compose exec -T c rabbitmqctl cluster_status --formatter json (versions and running nodes)
+{"running_nodes": ["rabbit@a", "rabbit@b", "rabbit@c"], "versions": {"rabbit@a": {"erlang_version": "27.3.4.15", "rabbitmq_name": "RabbitMQ", "rabbitmq_version": "4.3.4"}, "rabbit@b": {"erlang_version": "27.3.4.15", "rabbitmq_name": "RabbitMQ", "rabbitmq_version": "4.3.4"}, "rabbit@c": {"erlang_version": "27.3.4.15", "rabbitmq_name": "RabbitMQ", "rabbitmq_version": "4.3.4"}}}
+/lab-rabbitmq-a-1 9451126e8f8a4e1221861e86f7c3daef5bb0d5157ffb8c211aadd4f1e217a921 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef memory_bytes=1073741824 nano_cpus=2000000000
+/lab-rabbitmq-b-1 ff5d01efd171b5c7cfe3b9df8a1abe71f506749008da3d8e100262167f40e095 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef memory_bytes=1073741824 nano_cpus=2000000000
+/lab-rabbitmq-c-1 6b1843cda4d2fb75a69f5299d247757d99bbeb1c9c2f34a17a3eb98fd4c545a9 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef memory_bytes=1073741824 nano_cpus=2000000000

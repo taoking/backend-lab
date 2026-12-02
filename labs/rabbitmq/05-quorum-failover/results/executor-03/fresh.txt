@@ -1,0 +1,197 @@
+$ ./run.sh up
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Nothing to install, update or remove
+Generating autoload files
+2 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+ Network lab-rabbitmq_default Creating
+ Network lab-rabbitmq_default Created
+ Container lab-rabbitmq-c-1 Creating
+ Container lab-rabbitmq-c-1 Created
+ Container lab-rabbitmq-c-1 Starting
+ Container lab-rabbitmq-c-1 Started
+running_nodes=rabbit@c
+ Container lab-rabbitmq-b-1 Creating
+ Container lab-rabbitmq-c-1 Running
+ Container lab-rabbitmq-a-1 Creating
+ Container lab-rabbitmq-b-1 Created
+ Container lab-rabbitmq-a-1 Created
+ Container lab-rabbitmq-a-1 Starting
+ Container lab-rabbitmq-b-1 Starting
+ Container lab-rabbitmq-a-1 Started
+ Container lab-rabbitmq-b-1 Started
+running_nodes=rabbit@a rabbit@b rabbit@c
+{"event":"declare","queue":"lab05_readiness","type":"quorum","ready":0,"consumers":0}
+{"event":"publish_sent","queue":"lab05_readiness","id":"readiness","mandatory":true}
+{"event":"confirm","id":"readiness","outcome":"ack"}
+{"event":"get_requested","phase":"readiness","queue":"lab05_readiness"}
+{"event":"delivery","phase":"readiness","id":"readiness","redelivered":false}
+{"event":"consumer_ack_sent","phase":"readiness","id":"readiness"}
+{"event":"readiness_ok","port":13656,"php":"8.4.26","php_amqplib":"v3.7.5"}
+node=a container_id=13d496fbc12729b59263a80998402844524746219539410dc52a2b7020363d18 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+node=b container_id=603bfc94e43e05b455b01e085a416dfc3a08c085c98e9f6cc6acbdd8ae5669a1 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+node=c container_id=0f63280bd06516ef77f9c625f6499773cc8dffc4721eed7038288043731d7c35 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+$ ./run.sh seed
+running_nodes=rabbit@a rabbit@b rabbit@c
+{"event":"declare","queue":"lab05_majority","type":"quorum","ready":0,"consumers":0}
+{"event":"publish_sent","queue":"lab05_majority","id":"seed-01","mandatory":true}
+{"event":"confirm","id":"seed-01","outcome":"ack"}
+{"event":"publish_sent","queue":"lab05_majority","id":"seed-02","mandatory":true}
+{"event":"confirm","id":"seed-02","outcome":"ack"}
+{"event":"publish_sent","queue":"lab05_majority","id":"seed-03","mandatory":true}
+{"event":"confirm","id":"seed-03","outcome":"ack"}
+{"event":"publish_sent","queue":"lab05_majority","id":"seed-04","mandatory":true}
+{"event":"confirm","id":"seed-04","outcome":"ack"}
+{"event":"publish_sent","queue":"lab05_majority","id":"seed-05","mandatory":true}
+{"event":"confirm","id":"seed-05","outcome":"ack"}
+[
+{"Node Name":"rabbit@a","Raft State":"leader","Membership":"voter","Last Log Index":9,"Last Written":9,"Last Applied":9,"Commit Index":9,"Snapshot Index":-1,"Term":1,"Machine Version":8}
+,{"Node Name":"rabbit@b","Raft State":"follower","Membership":"voter","Last Log Index":9,"Last Written":9,"Last Applied":9,"Commit Index":9,"Snapshot Index":-1,"Term":1,"Machine Version":8}
+,{"Node Name":"rabbit@c","Raft State":"follower","Membership":"voter","Last Log Index":9,"Last Written":9,"Last Applied":9,"Commit Index":9,"Snapshot Index":-1,"Term":1,"Machine Version":8}
+]
+$ ./run.sh run
+queue=lab05_majority stopping_services=a
+node=a container_id=13d496fbc12729b59263a80998402844524746219539410dc52a2b7020363d18 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+node=b container_id=603bfc94e43e05b455b01e085a416dfc3a08c085c98e9f6cc6acbdd8ae5669a1 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+node=c container_id=0f63280bd06516ef77f9c625f6499773cc8dffc4721eed7038288043731d7c35 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+stop_initial_leader=a
+ Container lab-rabbitmq-a-1 Stopping
+ Container lab-rabbitmq-a-1 Stopped
+running_nodes=rabbit@b rabbit@c
+[
+{"Node Name":"rabbit@a","Raft State":"noconnection","Membership":"","Last Log Index":"","Last Written":"","Last Applied":"","Commit Index":"","Snapshot Index":"","Term":"","Machine Version":""}
+,{"Node Name":"rabbit@b","Raft State":"leader","Membership":"voter","Last Log Index":10,"Last Written":10,"Last Applied":10,"Commit Index":10,"Snapshot Index":-1,"Term":2,"Machine Version":8}
+,{"Node Name":"rabbit@c","Raft State":"follower","Membership":"voter","Last Log Index":10,"Last Written":10,"Last Applied":10,"Commit Index":10,"Snapshot Index":-1,"Term":2,"Machine Version":8}
+]
+operation=fault-publish window_seconds=10 endpoint=127.0.0.1:13656
+{"event":"handshake_ok","operation":"publish","port":13656}
+{"event":"publish_sent","queue":"lab05_majority","id":"during-fault","mandatory":true}
+{"event":"confirm","id":"during-fault","outcome":"ack"}
+{"event":"probe_result","operation":"publish","phase":"publish","outcome":"ack","elapsed_ms":11.5,"reply_code":null,"detail":null}
+operation=fault-publish process_exit=0
+operation=fault-get window_seconds=10 endpoint=127.0.0.1:13656
+{"event":"handshake_ok","operation":"get","port":13656}
+{"event":"get_requested","phase":"fault","queue":"lab05_majority"}
+{"event":"delivery","phase":"fault","id":"seed-01","redelivered":false}
+{"event":"consumer_ack_sent","phase":"fault","id":"seed-01"}
+{"event":"probe_result","operation":"get","phase":"get","outcome":"delivered","elapsed_ms":9.5,"reply_code":null,"detail":null}
+operation=fault-get process_exit=0
+restore_services=a
+ Container lab-rabbitmq-a-1 Starting
+ Container lab-rabbitmq-a-1 Started
+running_nodes=rabbit@a rabbit@b rabbit@c
+[
+{"Node Name":"rabbit@a","Raft State":"follower","Membership":"voter","Last Log Index":16,"Last Written":16,"Last Applied":16,"Commit Index":16,"Snapshot Index":-1,"Term":2,"Machine Version":8}
+,{"Node Name":"rabbit@b","Raft State":"leader","Membership":"voter","Last Log Index":16,"Last Written":16,"Last Applied":16,"Commit Index":16,"Snapshot Index":-1,"Term":2,"Machine Version":8}
+,{"Node Name":"rabbit@c","Raft State":"follower","Membership":"voter","Last Log Index":16,"Last Written":16,"Last Applied":16,"Commit Index":16,"Snapshot Index":-1,"Term":2,"Machine Version":8}
+]
+node=a container_id=13d496fbc12729b59263a80998402844524746219539410dc52a2b7020363d18 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+node=b container_id=603bfc94e43e05b455b01e085a416dfc3a08c085c98e9f6cc6acbdd8ae5669a1 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+node=c container_id=0f63280bd06516ef77f9c625f6499773cc8dffc4721eed7038288043731d7c35 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+{"event":"publish_sent","queue":"lab05_majority","id":"after-recovery","mandatory":true}
+{"event":"confirm","id":"after-recovery","outcome":"ack"}
+{"event":"get_requested","phase":"recovery","queue":"lab05_majority"}
+{"event":"delivery","phase":"recovery","id":"seed-02","redelivered":false}
+{"event":"consumer_ack_sent","phase":"recovery","id":"seed-02"}
+{"event":"get_requested","phase":"recovery","queue":"lab05_majority"}
+{"event":"delivery","phase":"recovery","id":"seed-03","redelivered":false}
+{"event":"consumer_ack_sent","phase":"recovery","id":"seed-03"}
+{"event":"get_requested","phase":"recovery","queue":"lab05_majority"}
+{"event":"delivery","phase":"recovery","id":"seed-04","redelivered":false}
+{"event":"consumer_ack_sent","phase":"recovery","id":"seed-04"}
+{"event":"get_requested","phase":"recovery","queue":"lab05_majority"}
+{"event":"delivery","phase":"recovery","id":"seed-05","redelivered":false}
+{"event":"consumer_ack_sent","phase":"recovery","id":"seed-05"}
+{"event":"get_requested","phase":"recovery","queue":"lab05_majority"}
+{"event":"delivery","phase":"recovery","id":"during-fault","redelivered":false}
+{"event":"consumer_ack_sent","phase":"recovery","id":"during-fault"}
+{"event":"get_requested","phase":"recovery","queue":"lab05_majority"}
+{"event":"delivery","phase":"recovery","id":"after-recovery","redelivered":false}
+{"event":"consumer_ack_sent","phase":"recovery","id":"after-recovery"}
+{"event":"get_requested","phase":"recovery","queue":"lab05_majority"}
+{"event":"get_empty","phase":"recovery"}
+{"event":"group_result","queue":"lab05_majority","confirmed_during_fault":true,"delivered_during_fault":["seed-01"],"expected_seed_ids_after_recovery":["seed-02","seed-03","seed-04","seed-05"],"recovered_ids":["seed-02","seed-03","seed-04","seed-05","during-fault","after-recovery"],"fault_id_seen_after_recovery":true,"recovery_barrier_id":"after-recovery"}
+running_nodes=rabbit@a rabbit@b rabbit@c
+{"event":"declare","queue":"lab05_minority","type":"quorum","ready":0,"consumers":0}
+{"event":"publish_sent","queue":"lab05_minority","id":"seed-01","mandatory":true}
+{"event":"confirm","id":"seed-01","outcome":"ack"}
+{"event":"publish_sent","queue":"lab05_minority","id":"seed-02","mandatory":true}
+{"event":"confirm","id":"seed-02","outcome":"ack"}
+{"event":"publish_sent","queue":"lab05_minority","id":"seed-03","mandatory":true}
+{"event":"confirm","id":"seed-03","outcome":"ack"}
+{"event":"publish_sent","queue":"lab05_minority","id":"seed-04","mandatory":true}
+{"event":"confirm","id":"seed-04","outcome":"ack"}
+{"event":"publish_sent","queue":"lab05_minority","id":"seed-05","mandatory":true}
+{"event":"confirm","id":"seed-05","outcome":"ack"}
+[
+{"Node Name":"rabbit@a","Raft State":"leader","Membership":"voter","Last Log Index":9,"Last Written":9,"Last Applied":9,"Commit Index":9,"Snapshot Index":-1,"Term":1,"Machine Version":8}
+,{"Node Name":"rabbit@b","Raft State":"follower","Membership":"voter","Last Log Index":9,"Last Written":9,"Last Applied":9,"Commit Index":9,"Snapshot Index":-1,"Term":1,"Machine Version":8}
+,{"Node Name":"rabbit@c","Raft State":"follower","Membership":"voter","Last Log Index":9,"Last Written":9,"Last Applied":9,"Commit Index":9,"Snapshot Index":-1,"Term":1,"Machine Version":8}
+]
+queue=lab05_minority stopping_services=a b
+node=a container_id=13d496fbc12729b59263a80998402844524746219539410dc52a2b7020363d18 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+node=b container_id=603bfc94e43e05b455b01e085a416dfc3a08c085c98e9f6cc6acbdd8ae5669a1 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+node=c container_id=0f63280bd06516ef77f9c625f6499773cc8dffc4721eed7038288043731d7c35 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+stop_initial_leader=a
+ Container lab-rabbitmq-a-1 Stopping
+ Container lab-rabbitmq-a-1 Stopped
+ Container lab-rabbitmq-b-1 Stopping
+ Container lab-rabbitmq-b-1 Stopped
+running_nodes=rabbit@c
+queue_status_without_majority
+[
+{"Node Name":"rabbit@a","Raft State":"noconnection","Membership":"","Last Log Index":"","Last Written":"","Last Applied":"","Commit Index":"","Snapshot Index":"","Term":"","Machine Version":""}
+,{"Node Name":"rabbit@b","Raft State":"noconnection","Membership":"","Last Log Index":"","Last Written":"","Last Applied":"","Commit Index":"","Snapshot Index":"","Term":"","Machine Version":""}
+,{"Node Name":"rabbit@c","Raft State":"pre_vote","Membership":"voter","Last Log Index":10,"Last Written":10,"Last Applied":10,"Commit Index":10,"Snapshot Index":-1,"Term":2,"Machine Version":8}
+]
+operation=fault-publish window_seconds=10 endpoint=127.0.0.1:13656
+{"event":"handshake_ok","operation":"publish","port":13656}
+{"event":"publish_sent","queue":"lab05_minority","id":"during-fault","mandatory":true}
+outer_deadline_seconds=10
+operation=fault-publish process_exit=124
+operation=fault-get window_seconds=10 endpoint=127.0.0.1:13656
+{"event":"handshake_ok","operation":"get","port":13656}
+{"event":"get_requested","phase":"fault","queue":"lab05_minority"}
+{"event":"probe_result","operation":"get","phase":"get","outcome":"broker_protocol_close","elapsed_ms":678.7,"reply_code":541,"detail":"INTERNAL_ERROR - Cannot get a message from queue 'queue 'lab05_minority' in vhost 'quorum-failover'': nodedown(60, 70)"}
+operation=fault-get process_exit=0
+restore_services=a b
+ Container lab-rabbitmq-b-1 Starting
+ Container lab-rabbitmq-a-1 Starting
+ Container lab-rabbitmq-b-1 Started
+ Container lab-rabbitmq-a-1 Started
+running_nodes=rabbit@a rabbit@b rabbit@c
+[
+{"Node Name":"rabbit@a","Raft State":"follower","Membership":"voter","Last Log Index":14,"Last Written":14,"Last Applied":14,"Commit Index":14,"Snapshot Index":-1,"Term":3,"Machine Version":8}
+,{"Node Name":"rabbit@b","Raft State":"leader","Membership":"voter","Last Log Index":14,"Last Written":14,"Last Applied":14,"Commit Index":14,"Snapshot Index":-1,"Term":3,"Machine Version":8}
+,{"Node Name":"rabbit@c","Raft State":"follower","Membership":"voter","Last Log Index":14,"Last Written":14,"Last Applied":14,"Commit Index":14,"Snapshot Index":-1,"Term":3,"Machine Version":8}
+]
+node=a container_id=13d496fbc12729b59263a80998402844524746219539410dc52a2b7020363d18 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+node=b container_id=603bfc94e43e05b455b01e085a416dfc3a08c085c98e9f6cc6acbdd8ae5669a1 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+node=c container_id=0f63280bd06516ef77f9c625f6499773cc8dffc4721eed7038288043731d7c35 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+{"event":"publish_sent","queue":"lab05_minority","id":"after-recovery","mandatory":true}
+{"event":"confirm","id":"after-recovery","outcome":"ack"}
+{"event":"get_requested","phase":"recovery","queue":"lab05_minority"}
+{"event":"delivery","phase":"recovery","id":"seed-01","redelivered":false}
+{"event":"consumer_ack_sent","phase":"recovery","id":"seed-01"}
+{"event":"get_requested","phase":"recovery","queue":"lab05_minority"}
+{"event":"delivery","phase":"recovery","id":"seed-02","redelivered":false}
+{"event":"consumer_ack_sent","phase":"recovery","id":"seed-02"}
+{"event":"get_requested","phase":"recovery","queue":"lab05_minority"}
+{"event":"delivery","phase":"recovery","id":"seed-03","redelivered":false}
+{"event":"consumer_ack_sent","phase":"recovery","id":"seed-03"}
+{"event":"get_requested","phase":"recovery","queue":"lab05_minority"}
+{"event":"delivery","phase":"recovery","id":"seed-04","redelivered":false}
+{"event":"consumer_ack_sent","phase":"recovery","id":"seed-04"}
+{"event":"get_requested","phase":"recovery","queue":"lab05_minority"}
+{"event":"delivery","phase":"recovery","id":"seed-05","redelivered":false}
+{"event":"consumer_ack_sent","phase":"recovery","id":"seed-05"}
+{"event":"get_requested","phase":"recovery","queue":"lab05_minority"}
+{"event":"delivery","phase":"recovery","id":"during-fault","redelivered":false}
+{"event":"consumer_ack_sent","phase":"recovery","id":"during-fault"}
+{"event":"get_requested","phase":"recovery","queue":"lab05_minority"}
+{"event":"delivery","phase":"recovery","id":"after-recovery","redelivered":false}
+{"event":"consumer_ack_sent","phase":"recovery","id":"after-recovery"}
+{"event":"get_requested","phase":"recovery","queue":"lab05_minority"}
+{"event":"get_empty","phase":"recovery"}
+{"event":"group_result","queue":"lab05_minority","confirmed_during_fault":false,"delivered_during_fault":[],"expected_seed_ids_after_recovery":["seed-01","seed-02","seed-03","seed-04","seed-05"],"recovered_ids":["seed-01","seed-02","seed-03","seed-04","seed-05","during-fault","after-recovery"],"fault_id_seen_after_recovery":true,"recovery_barrier_id":"after-recovery"}

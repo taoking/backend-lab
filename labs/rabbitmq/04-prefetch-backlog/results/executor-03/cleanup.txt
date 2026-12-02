@@ -1,0 +1,12 @@
+$ ./run.sh down
+ Container lab-rabbitmq-rabbitmq-1 Stopping 
+ Container lab-rabbitmq-rabbitmq-1 Stopped 
+ Container lab-rabbitmq-rabbitmq-1 Removing 
+ Container lab-rabbitmq-rabbitmq-1 Removed 
+ Network lab-rabbitmq_default Removing 
+ Network lab-rabbitmq_default Removed 
+$ docker compose -p lab-rabbitmq ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+project containers=<none> networks=<none> volumes=<none>
+experiment data directory: absent
+ports 13656,13672: no listeners

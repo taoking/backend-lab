@@ -1,0 +1,6 @@
+services:
+  rabbitmq:
+    environment:
+      RABBITMQ_DEFAULT_VHOST: prefetch-backlog
+    volumes:
+      - ../.lab-data/prefetch-backlog:/var/lib/rabbitmq

@@ -1,0 +1,10 @@
+{
+    "name": "backend-lab/rabbitmq-prefetch-backlog",
+    "description": "RabbitMQ Quorum queue consumer prefetch and backlog drain experiment",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "~8.4.0",
+        "php-amqplib/php-amqplib": "3.7.5"
+    }
+}

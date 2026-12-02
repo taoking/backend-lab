@@ -30,6 +30,8 @@
 03-retry-dead-letter | ACCEPTED | coordinator | rabbitmq-03-coordinator | 03-retry-dead-letter/results/acceptance.md
 04-prefetch-backlog | PROPOSED | owner | rabbitmq-04-owner | README.md
 04-prefetch-backlog | CONFIRMED | owner | rabbitmq-04-owner | 04-prefetch-backlog/design.md
+04-prefetch-backlog | FAILED | executor | rabbitmq-04-executor | 04-prefetch-backlog/results/executor-01/environment.txt,04-prefetch-backlog/results/executor-01/fresh.txt,04-prefetch-backlog/results/executor-01/diagnosis.md,04-prefetch-backlog/results/executor-01/cleanup.txt,04-prefetch-backlog/results/executor-02/environment.txt,04-prefetch-backlog/results/executor-02/fresh.txt,04-prefetch-backlog/results/executor-02/diagnosis.md,04-prefetch-backlog/results/executor-02/cleanup.txt,04-prefetch-backlog/results/executor-03/environment.txt,04-prefetch-backlog/results/executor-03/fresh.txt,04-prefetch-backlog/results/executor-03/diagnosis.md,04-prefetch-backlog/results/executor-03/cleanup.txt
+04-prefetch-backlog | EXECUTED | executor | rabbitmq-04-executor | 04-prefetch-backlog/run.sh,04-prefetch-backlog/README.md,04-prefetch-backlog/results/executor-04/environment.txt,04-prefetch-backlog/results/executor-04/fresh.txt,04-prefetch-backlog/results/executor-04/after-reset.txt,04-prefetch-backlog/results/executor-04/cleanup.txt
 ```
 
 ## 待协调

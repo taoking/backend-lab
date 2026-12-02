@@ -1,0 +1,17 @@
+$ ./run.sh down
+DOWN state=.lab-data removed
+exit=0
+$ test '!' -e .lab-data
+exit=0
+$ jps -l
+experiment_jvms=0
+$ ps -p 5291 -o pid=,comm=
+exit=1
+$ ps -p 5297 -o pid=,comm=
+exit=1
+$ ps -p 5319 -o pid=,comm=
+exit=1
+$ ps -p 5346 -o pid=,comm=
+exit=1
+$ ps -p 5369 -o pid=,comm=
+exit=1

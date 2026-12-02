@@ -1,0 +1,23 @@
+experiment=java-04 role=executor actor=java-04-executor
+workload=native JVM, no container or port
+state_before_first_up=absent
+jdk_resolver=/usr/libexec/java_home -v 21
+$ date +%Y-%m-%dT%H:%M:%S%z
+2026-12-02T10:57:29+0800
+exit=0
+$ uname -srm
+Darwin 27.3.0 arm64
+exit=0
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -version
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
+exit=0
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/javac -version
+javac 21.0.10
+exit=0
+$ python3 --version
+Python 3.14.6
+exit=0
+$ jps -l
+experiment_jvms=0

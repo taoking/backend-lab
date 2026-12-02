@@ -1,0 +1,239 @@
+$ ./run.sh up
+$ curl --fail --silent --show-error --location --max-time 45 -o .lab-data/org-netbeans-lib-profiler-RELEASE240.part https://repo.maven.apache.org/maven2/org/netbeans/modules/org-netbeans-lib-profiler/RELEASE240/org-netbeans-lib-profiler-RELEASE240.jar
+PROFILER sha256=109601804215ed64e8b03da96224e4bf782a2c4fb09afb5ab3249d1c6a4693ab
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/javac --release 21 -Xlint:all -Werror -cp .lab-data/org-netbeans-lib-profiler-RELEASE240.jar -d .lab-data/classes HeapRetentionLab.java HeapDumpReader.java
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -Xms64m -Xmx64m -XX:+UseG1GC -XX:ActiveProcessorCount=4 -Xlog:gc:file=.lab-data/probe.gc.log -cp .lab-data/classes HeapRetentionLab 128
+READY pid=5291 start_ms=1796180256047 version=21.0.10+7-LTS capacity=128 cache=0
+> stop
+STOP
+GC_LOG file=.lab-data/probe.gc.log
+[0.003s][info][gc] Using G1
+JVM_EXIT pid=5291 code=0
+exit=0
+$ ./run.sh seed
+SEED file=.lab-data/seed.txt capacity=128 batch_size=512 batches=4
+exit=0
+$ ./run.sh run
+ARM name=bounded capacity=128 batch_size=512 batches=4
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -Xms64m -Xmx64m -XX:+UseG1GC -XX:ActiveProcessorCount=4 -Xlog:gc:file=.lab-data/recordings/bounded/workload.gc.log -cp .lab-data/classes HeapRetentionLab 128
+READY pid=5297 start_ms=1796180256210 version=21.0.10+7-LTS capacity=128 cache=0
+> load 512
+PAUSED inserted=512 cache=128
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.run
+5297:
+Command executed successfully
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.heap_info
+5297:
+ garbage-first heap   total 65536K, used 2035K [0x0000000124000000, 0x0000000128000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+ Metaspace       used 873K, committed 1088K, reserved 1114112K
+  class space    used 83K, committed 192K, reserved 1048576K
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.class_histogram
+histogram_exit=0
+  44:           128           2048  HeapRetentionLab$Payload
+Total         35656        2084160
+SAMPLE stage=1 inserted=512 cache=128 heap_used_kib=2035 payload_count=128 payload_shallow_bytes=2048
+> load 512
+PAUSED inserted=1024 cache=128
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.run
+5297:
+Command executed successfully
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.heap_info
+5297:
+ garbage-first heap   total 65536K, used 2035K [0x0000000124000000, 0x0000000128000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+ Metaspace       used 875K, committed 1088K, reserved 1114112K
+  class space    used 83K, committed 192K, reserved 1048576K
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.class_histogram
+histogram_exit=0
+  44:           128           2048  HeapRetentionLab$Payload
+Total         35656        2084160
+SAMPLE stage=2 inserted=1024 cache=128 heap_used_kib=2035 payload_count=128 payload_shallow_bytes=2048
+> load 512
+PAUSED inserted=1536 cache=128
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.run
+5297:
+Command executed successfully
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.heap_info
+5297:
+ garbage-first heap   total 65536K, used 2035K [0x0000000124000000, 0x0000000128000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+ Metaspace       used 875K, committed 1088K, reserved 1114112K
+  class space    used 83K, committed 192K, reserved 1048576K
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.class_histogram
+histogram_exit=0
+  44:           128           2048  HeapRetentionLab$Payload
+Total         35656        2084160
+SAMPLE stage=3 inserted=1536 cache=128 heap_used_kib=2035 payload_count=128 payload_shallow_bytes=2048
+> load 512
+PAUSED inserted=2048 cache=128
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.run
+5297:
+Command executed successfully
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.heap_info
+5297:
+ garbage-first heap   total 65536K, used 2035K [0x0000000124000000, 0x0000000128000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+ Metaspace       used 879K, committed 1088K, reserved 1114112K
+  class space    used 83K, committed 192K, reserved 1048576K
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.class_histogram
+histogram_exit=0
+  44:           128           2048  HeapRetentionLab$Payload
+Total         35656        2084160
+SAMPLE stage=4 inserted=2048 cache=128 heap_used_kib=2035 payload_count=128 payload_shallow_bytes=2048
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.heap_dump /Users/tao/workspace/backend-lab-java/labs/java/04-heap-retention/.lab-data/recordings/bounded/heap.hprof
+5297:
+Dumping heap to /Users/tao/workspace/backend-lab-java/labs/java/04-heap-retention/.lab-data/recordings/bounded/heap.hprof ...
+Heap dump file created [4734471 bytes in 0.005 secs]
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -Xmx128m -cp .lab-data/classes:.lab-data/org-netbeans-lib-profiler-RELEASE240.jar HeapDumpReader .lab-data/recordings/bounded/heap.hprof
+HPROF payload_count=128 representative=HeapRetentionLab$Payload@0x124125560 body_length=4096
+EDGE source=java.util.LinkedHashMap$Entry@0x124126580 field=value target=HeapRetentionLab$Payload@0x124125560
+EDGE source=java.util.LinkedHashMap@0x124111458 field=head target=java.util.LinkedHashMap$Entry@0x124126580
+EDGE source=java.lang.Class@0x124110c68 field=HeapRetentionLab.CACHE target=java.util.LinkedHashMap@0x124111458
+EDGE source=java.lang.Class@0x127eb7880 field=appClass target=java.lang.Class@0x124110c68
+ROOT object=java.lang.Class@0x127eb7880 kind=sticky class
+> clear
+PAUSED inserted=2048 cache=0
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.run
+5297:
+Command executed successfully
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.heap_info
+5297:
+ garbage-first heap   total 65536K, used 1512K [0x0000000124000000, 0x0000000128000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+ Metaspace       used 879K, committed 1088K, reserved 1114112K
+  class space    used 83K, committed 192K, reserved 1048576K
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5297 GC.class_histogram
+histogram_exit=0
+histogram_target_row=absent
+Total         35144        1548608
+SAMPLE stage=clear inserted=2048 cache=0 heap_used_kib=1512 payload_count=0 payload_shallow_bytes=0
+> stop
+STOP
+ARM_RESULT name=bounded histogram=128,128,128,128,0 hprof=128
+GC_LOG file=.lab-data/recordings/bounded/workload.gc.log
+[0.003s][info][gc] Using G1
+[0.186s][info][gc] GC(0) Pause Full (Diagnostic Command) 5M->1M(64M) 3.971ms
+[0.337s][info][gc] GC(1) Pause Full (Heap Inspection Initiated GC) 1M->1M(64M) 1.053ms
+[0.404s][info][gc] GC(2) Pause Full (Diagnostic Command) 4M->1M(64M) 1.244ms
+[0.536s][info][gc] GC(3) Pause Full (Heap Inspection Initiated GC) 1M->1M(64M) 1.031ms
+[0.601s][info][gc] GC(4) Pause Full (Diagnostic Command) 4M->1M(64M) 1.025ms
+[0.739s][info][gc] GC(5) Pause Full (Heap Inspection Initiated GC) 1M->1M(64M) 1.029ms
+[0.803s][info][gc] GC(6) Pause Full (Diagnostic Command) 4M->1M(64M) 1.032ms
+[0.942s][info][gc] GC(7) Pause Full (Heap Inspection Initiated GC) 1M->1M(64M) 0.978ms
+[1.007s][info][gc] GC(8) Pause Full (Heap Dump Initiated GC) 1M->1M(64M) 1.022ms
+[1.239s][info][gc] GC(9) Pause Full (Diagnostic Command) 2M->1M(64M) 0.969ms
+[1.379s][info][gc] GC(10) Pause Full (Heap Inspection Initiated GC) 1M->1M(64M) 1.008ms
+JVM_EXIT pid=5297 code=0
+ARM name=unbounded capacity=0 batch_size=512 batches=4
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -Xms64m -Xmx64m -XX:+UseG1GC -XX:ActiveProcessorCount=4 -Xlog:gc:file=.lab-data/recordings/unbounded/workload.gc.log -cp .lab-data/classes HeapRetentionLab 0
+READY pid=5319 start_ms=1796180257618 version=21.0.10+7-LTS capacity=0 cache=0
+> load 512
+PAUSED inserted=512 cache=512
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.run
+5319:
+Command executed successfully
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.heap_info
+5319:
+ garbage-first heap   total 65536K, used 3621K [0x000000011f000000, 0x0000000123000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+ Metaspace       used 865K, committed 1088K, reserved 1114112K
+  class space    used 83K, committed 192K, reserved 1048576K
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.class_histogram
+histogram_exit=0
+  20:           512           8192  HeapRetentionLab$Payload
+Total         37068        3708392
+SAMPLE stage=1 inserted=512 cache=512 heap_used_kib=3621 payload_count=512 payload_shallow_bytes=8192
+> load 512
+PAUSED inserted=1024 cache=1024
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.run
+5319:
+Command executed successfully
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.heap_info
+5319:
+ garbage-first heap   total 65536K, used 5759K [0x000000011f000000, 0x0000000123000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+ Metaspace       used 865K, committed 1088K, reserved 1114112K
+  class space    used 83K, committed 192K, reserved 1048576K
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.class_histogram
+histogram_exit=0
+  14:          1024          16384  HeapRetentionLab$Payload
+Total         39127        5897616
+SAMPLE stage=2 inserted=1024 cache=1024 heap_used_kib=5759 payload_count=1024 payload_shallow_bytes=16384
+> load 512
+PAUSED inserted=1536 cache=1536
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.run
+5319:
+Command executed successfully
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.heap_info
+5319:
+ garbage-first heap   total 65536K, used 7889K [0x000000011f000000, 0x0000000123000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+ Metaspace       used 865K, committed 1088K, reserved 1114112K
+  class space    used 83K, committed 192K, reserved 1048576K
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.class_histogram
+histogram_exit=0
+  14:          1536          24576  HeapRetentionLab$Payload
+Total         41184        8078416
+SAMPLE stage=3 inserted=1536 cache=1536 heap_used_kib=7889 payload_count=1536 payload_shallow_bytes=24576
+> load 512
+PAUSED inserted=2048 cache=2048
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.run
+5319:
+Command executed successfully
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.heap_info
+5319:
+ garbage-first heap   total 65536K, used 10035K [0x000000011f000000, 0x0000000123000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+ Metaspace       used 868K, committed 1088K, reserved 1114112K
+  class space    used 83K, committed 192K, reserved 1048576K
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.class_histogram
+histogram_exit=0
+  13:          2048          32768  HeapRetentionLab$Payload
+Total         43242       10275952
+SAMPLE stage=4 inserted=2048 cache=2048 heap_used_kib=10035 payload_count=2048 payload_shallow_bytes=32768
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.heap_dump /Users/tao/workspace/backend-lab-java/labs/java/04-heap-retention/.lab-data/recordings/unbounded/heap.hprof
+5319:
+Dumping heap to /Users/tao/workspace/backend-lab-java/labs/java/04-heap-retention/.lab-data/recordings/unbounded/heap.hprof ...
+Heap dump file created [13056519 bytes in 0.005 secs]
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -Xmx128m -cp .lab-data/classes:.lab-data/org-netbeans-lib-profiler-RELEASE240.jar HeapDumpReader .lab-data/recordings/unbounded/heap.hprof
+HPROF payload_count=2048 representative=HeapRetentionLab$Payload@0x11f14cbb8 body_length=4096
+EDGE source=java.util.LinkedHashMap$Entry@0x11f14dbd8 field=value target=HeapRetentionLab$Payload@0x11f14cbb8
+EDGE source=java.util.LinkedHashMap@0x11f207aa0 field=head target=java.util.LinkedHashMap$Entry@0x11f14dbd8
+EDGE source=java.lang.Class@0x11f2072b0 field=HeapRetentionLab.CACHE target=java.util.LinkedHashMap@0x11f207aa0
+EDGE source=java.lang.Class@0x122eb7880 field=appClass target=java.lang.Class@0x11f2072b0
+ROOT object=java.lang.Class@0x122eb7880 kind=sticky class
+> clear
+PAUSED inserted=2048 cache=0
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.run
+5319:
+Command executed successfully
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.heap_info
+5319:
+ garbage-first heap   total 65536K, used 1527K [0x000000011f000000, 0x0000000123000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+ Metaspace       used 868K, committed 1088K, reserved 1114112K
+  class space    used 83K, committed 192K, reserved 1048576K
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 5319 GC.class_histogram
+histogram_exit=0
+histogram_target_row=absent
+Total         35141        1563808
+SAMPLE stage=clear inserted=2048 cache=0 heap_used_kib=1527 payload_count=0 payload_shallow_bytes=0
+> stop
+STOP
+ARM_RESULT name=unbounded histogram=512,1024,1536,2048,0 hprof=2048
+GC_LOG file=.lab-data/recordings/unbounded/workload.gc.log
+[0.003s][info][gc] Using G1
+[0.182s][info][gc] GC(0) Pause Full (Diagnostic Command) 5M->3M(64M) 2.337ms
+[0.341s][info][gc] GC(1) Pause Full (Heap Inspection Initiated GC) 3M->3M(64M) 1.114ms
+[0.403s][info][gc] GC(2) Pause Full (Diagnostic Command) 5M->5M(64M) 1.069ms
+[0.541s][info][gc] GC(3) Pause Full (Heap Inspection Initiated GC) 5M->5M(64M) 1.156ms
+[0.607s][info][gc] GC(4) Pause Full (Diagnostic Command) 7M->7M(64M) 1.253ms
+[0.743s][info][gc] GC(5) Pause Full (Heap Inspection Initiated GC) 7M->7M(64M) 1.138ms
+[0.809s][info][gc] GC(6) Pause Full (Diagnostic Command) 9M->9M(64M) 1.254ms
+[0.958s][info][gc] GC(7) Pause Full (Heap Inspection Initiated GC) 9M->9M(64M) 1.164ms
+[1.023s][info][gc] GC(8) Pause Full (Heap Dump Initiated GC) 9M->9M(64M) 1.222ms
+[1.249s][info][gc] GC(9) Pause Full (Diagnostic Command) 10M->1M(64M) 1.020ms
+[1.384s][info][gc] GC(10) Pause Full (Heap Inspection Initiated GC) 1M->1M(64M) 1.004ms
+JVM_EXIT pid=5319 code=0
+exit=0

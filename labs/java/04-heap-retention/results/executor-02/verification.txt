@@ -1,0 +1,5 @@
+fresh.txt bounded pid=5297 start_ms=1796180256210 histogram=[128, 128, 128, 128, 0] hprof=128 root_chain=verified
+fresh.txt unbounded pid=5319 start_ms=1796180257618 histogram=[512, 1024, 1536, 2048, 0] hprof=2048 root_chain=verified
+after-reset.txt bounded pid=5346 start_ms=1796180259158 histogram=[128, 128, 128, 128, 0] hprof=128 root_chain=verified
+after-reset.txt unbounded pid=5369 start_ms=1796180260605 histogram=[512, 1024, 1536, 2048, 0] hprof=2048 root_chain=verified
+PASS 4 个独立负载 JVM，20 个诊断采样点，4 份堆转储，清理完成

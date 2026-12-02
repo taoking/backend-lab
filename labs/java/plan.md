@@ -9,6 +9,8 @@
 - 本轮用户指定依次推进 Java 02 虚拟线程和 Java 04 堆内存诊断。02 已验收，实施与独立审核合计四轮共 4,608 个正式请求全部成功，JFR 对照均为 0 对 8 个事件，JVM 和端口已释放。[02 验收](02-virtual-threads-io/results/acceptance.md)
 - 04 已确认对照，用回收后堆占用、类直方图和堆快照比较有界缓存与持续保留。03 GC 收集器对照保留为候选。[04 预注册设计](04-heap-retention/design.md)
 
+- 04 首次实施的并发写入冲突已保全取证。恢复单写者后，空环境首跑与复位重跑均已完成。有界组四批各 128 个存活实例，持续保留组从 512 增至 2048，两组清空后均为 0，转储证实静态缓存保留链。已清理实验进程与临时目录，待独立审核。[首轮失败诊断](04-heap-retention/results/executor-01/diagnosis.md) · [正式复算](04-heap-retention/results/executor-02/verification.txt)
+
 ## 实验事件
 
 ```lab-events
@@ -25,6 +27,8 @@
 02-virtual-threads-io | AUDITED | auditor | java-02-auditor | 02-virtual-threads-io/results/audit-01.md,02-virtual-threads-io/results/auditor-01/environment.txt,02-virtual-threads-io/results/auditor-01/fresh.txt,02-virtual-threads-io/results/auditor-01/after-reset.txt,02-virtual-threads-io/results/auditor-01/fresh-jfr-baseline.txt,02-virtual-threads-io/results/auditor-01/fresh-jfr-monitor.txt,02-virtual-threads-io/results/auditor-01/after-reset-jfr-baseline.txt,02-virtual-threads-io/results/auditor-01/after-reset-jfr-monitor.txt,02-virtual-threads-io/results/auditor-01/darwin-ps.txt,02-virtual-threads-io/results/auditor-01/darwin-ps-crosscheck.txt,02-virtual-threads-io/results/auditor-01/verification.txt,02-virtual-threads-io/results/auditor-01/cleanup.txt
 02-virtual-threads-io | ACCEPTED | coordinator | java-02-coordinator | 02-virtual-threads-io/results/acceptance.md
 04-heap-retention | CONFIRMED | owner | java-04-owner | 04-heap-retention/design.md
+04-heap-retention | FAILED | executor | java-04-executor | 04-heap-retention/results/executor-01/diagnosis.md
+04-heap-retention | EXECUTED | executor | java-04-executor | 04-heap-retention/run.sh,04-heap-retention/run.py,04-heap-retention/HeapRetentionLab.java,04-heap-retention/HeapDumpReader.java,04-heap-retention/README.md,04-heap-retention/results/executor-02/environment.txt,04-heap-retention/results/executor-02/fresh.txt,04-heap-retention/results/executor-02/after-reset.txt,04-heap-retention/results/executor-02/cleanup.txt,04-heap-retention/results/executor-02/verification.txt
 ```
 
 ## 待协调

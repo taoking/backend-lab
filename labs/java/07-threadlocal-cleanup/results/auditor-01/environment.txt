@@ -1,0 +1,22 @@
+actor=java-07-auditor branch=lab/java-07-threadlocal-cleanup
+implementation=e7e2e64d8d33967264f3cfc84aaeaaae8e50bdc3 design=628495aa2b93b3c36a2cb62f148d4bd23611df90
+started_at=2026-12-02T16:28:18+0800
+checkout=/Users/tao/workspace/backend-lab-java
+Darwin arm64
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C5047e
+JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
+javac 21.0.10
+jvm_args=-Xms128m -Xmx128m -XX:+UseG1GC
+test ! -e .lab-data: exit=0
+$ ps -axww -o pid=,command= [filter Java executable and lab main class]
+ThreadLocalCleanupLab JVM scan: none
+$ shasum -a 256 design.md README.md run.sh ThreadLocalCleanupLab.java
+aa98457bf0564211b0fb686fc83133ab9cba850b66c76271dbe8d9e92cdb2753  design.md
+7bcd2e78f99a9661a6ae97365c6e95cfe69b7370122508485ccb73f6945271e9  README.md
+1d26b9040ef26ddbe19e1b1dc97f182c5eee3f47d7419078dfdd550b8ee6b57f  run.sh
+69512dbafbcac223df1404d0b574fe3ecda44b8cdd6fd0d164c406b801679a4b  ThreadLocalCleanupLab.java

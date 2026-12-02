@@ -1,0 +1,38 @@
+$ shasum -a 256 .lab-data/classes/ThreadLocalCleanupLab.class
+49c5e8f8e2dbf66c6809dc65a672db4b3774d680d621896dff4d627f1c9b58da  .lab-data/classes/ThreadLocalCleanupLab.class
+$ ./run.sh reset
+reset seed=.lab-data/request-id.txt removed
+exit=0
+test ! -e .lab-data/request-id.txt: exit=0
+$ shasum -a 256 .lab-data/classes/ThreadLocalCleanupLab.class
+49c5e8f8e2dbf66c6809dc65a672db4b3774d680d621896dff4d627f1c9b58da  .lab-data/classes/ThreadLocalCleanupLab.class
+class SHA-256 unchanged
+$ ./run.sh seed
+seed request_a=request-A-001 path=.lab-data/request-id.txt
+exit=0
+$ ./run.sh run
+pid=49650 phase=START group=baseline workers=1 request_a=request-A-001 timeout_seconds=5
+pid=49650 phase=A_SUBMIT task=A
+pid=49650 phase=A_SET thread_id=20 value=request-A-001
+pid=49650 phase=A_FINALLY thread_id=20 removed=false
+pid=49650 phase=A_FUTURE state=FAILED cause=java.lang.IllegalStateException message=request-a-failed
+pid=49650 phase=B_SUBMIT task=B
+pid=49650 phase=B_FIRST_GET thread_id=20 value=request-A-001
+pid=49650 phase=B_FINALLY thread_id=20 removed=true
+pid=49650 phase=B_FUTURE state=SUCCESS same_worker=true
+pid=49650 phase=EXECUTOR_STOP terminated=true
+pid=49650 phase=WORKER_EXIT thread_id=20 joined=true alive=false
+pid=49650 phase=PASS group=baseline
+pid=49651 phase=START group=cleanup workers=1 request_a=request-A-001 timeout_seconds=5
+pid=49651 phase=A_SUBMIT task=A
+pid=49651 phase=A_SET thread_id=20 value=request-A-001
+pid=49651 phase=A_FINALLY thread_id=20 removed=true
+pid=49651 phase=A_FUTURE state=FAILED cause=java.lang.IllegalStateException message=request-a-failed
+pid=49651 phase=B_SUBMIT task=B
+pid=49651 phase=B_FIRST_GET thread_id=20 value=null
+pid=49651 phase=B_FINALLY thread_id=20 removed=true
+pid=49651 phase=B_FUTURE state=SUCCESS same_worker=true
+pid=49651 phase=EXECUTOR_STOP terminated=true
+pid=49651 phase=WORKER_EXIT thread_id=20 joined=true alive=false
+pid=49651 phase=PASS group=cleanup
+exit=0

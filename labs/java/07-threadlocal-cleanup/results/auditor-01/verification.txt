@@ -1,0 +1,13 @@
+command=python3 - (independent replay log verification)
+batch=executor-02 round=fresh group=baseline pid=48444 worker_a=20 worker_b=20 a_future=FAILED cause=java.lang.IllegalStateException message=request-a-failed b_first_get=request-A-001 b_future=SUCCESS same_worker=true terminated=true joined=true alive=false
+batch=executor-02 round=fresh group=cleanup pid=48445 worker_a=20 worker_b=20 a_future=FAILED cause=java.lang.IllegalStateException message=request-a-failed b_first_get=null b_future=SUCCESS same_worker=true terminated=true joined=true alive=false
+batch=executor-02 round=after-reset group=baseline pid=48455 worker_a=20 worker_b=20 a_future=FAILED cause=java.lang.IllegalStateException message=request-a-failed b_first_get=request-A-001 b_future=SUCCESS same_worker=true terminated=true joined=true alive=false
+batch=executor-02 round=after-reset group=cleanup pid=48456 worker_a=20 worker_b=20 a_future=FAILED cause=java.lang.IllegalStateException message=request-a-failed b_first_get=null b_future=SUCCESS same_worker=true terminated=true joined=true alive=false
+batch=executor-02 probe_and_group_pids=48439,48444,48445,48455,48456 live_pids_after_down=0
+batch=auditor-01 round=fresh group=baseline pid=49639 worker_a=20 worker_b=20 a_future=FAILED cause=java.lang.IllegalStateException message=request-a-failed b_first_get=request-A-001 b_future=SUCCESS same_worker=true terminated=true joined=true alive=false
+batch=auditor-01 round=fresh group=cleanup pid=49640 worker_a=20 worker_b=20 a_future=FAILED cause=java.lang.IllegalStateException message=request-a-failed b_first_get=null b_future=SUCCESS same_worker=true terminated=true joined=true alive=false
+batch=auditor-01 round=after-reset group=baseline pid=49650 worker_a=20 worker_b=20 a_future=FAILED cause=java.lang.IllegalStateException message=request-a-failed b_first_get=request-A-001 b_future=SUCCESS same_worker=true terminated=true joined=true alive=false
+batch=auditor-01 round=after-reset group=cleanup pid=49651 worker_a=20 worker_b=20 a_future=FAILED cause=java.lang.IllegalStateException message=request-a-failed b_first_get=null b_future=SUCCESS same_worker=true terminated=true joined=true alive=false
+batch=auditor-01 probe_and_group_pids=49634,49639,49640,49650,49651 live_pids_after_down=0
+class_sha256_before_and_after_reset_in_both_batches=49c5e8f8e2dbf66c6809dc65a672db4b3774d680d621896dff4d627f1c9b58da
+outcome=PASS groups=8 distinct_jvm_pids=10 lifecycle_order_verified=true semantic_group_logs_match=true

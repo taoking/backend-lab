@@ -1,0 +1,18 @@
+$ ./run.sh down
+down state=.lab-data removed
+exit=0
+test ! -e .lab-data: exit=0
+READY/START PIDs from both logs: 49634 49639 49640 49650 49651
+PID count=5 distinct=5
+$ ps -p 49634 -o pid=,command=
+exit=1 (no process)
+$ ps -p 49639 -o pid=,command=
+exit=1 (no process)
+$ ps -p 49640 -o pid=,command=
+exit=1 (no process)
+$ ps -p 49650 -o pid=,command=
+exit=1 (no process)
+$ ps -p 49651 -o pid=,command=
+exit=1 (no process)
+$ ps -axww -o pid=,command= [filter Java executable and lab main class]
+ThreadLocalCleanupLab JVM scan: none

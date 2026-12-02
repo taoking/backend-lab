@@ -56,6 +56,7 @@
 07-threadlocal-cleanup | FAILED | executor | java-07-executor | 07-threadlocal-cleanup/results/executor-01/diagnosis.md,07-threadlocal-cleanup/results/executor-01/environment.txt,07-threadlocal-cleanup/results/executor-01/fresh.txt,07-threadlocal-cleanup/results/executor-01/after-reset.txt,07-threadlocal-cleanup/results/executor-01/cleanup.txt
 07-threadlocal-cleanup | EXECUTED | executor | java-07-executor | 07-threadlocal-cleanup/run.sh,07-threadlocal-cleanup/ThreadLocalCleanupLab.java,07-threadlocal-cleanup/README.md,07-threadlocal-cleanup/results/executor-02/environment.txt,07-threadlocal-cleanup/results/executor-02/fresh.txt,07-threadlocal-cleanup/results/executor-02/after-reset.txt,07-threadlocal-cleanup/results/executor-02/cleanup.txt
 07-threadlocal-cleanup | AUDITED | auditor | java-07-auditor | 07-threadlocal-cleanup/results/audit-01.md,07-threadlocal-cleanup/results/auditor-01/environment.txt,07-threadlocal-cleanup/results/auditor-01/fresh.txt,07-threadlocal-cleanup/results/auditor-01/after-reset.txt,07-threadlocal-cleanup/results/auditor-01/cleanup.txt,07-threadlocal-cleanup/results/auditor-01/verification.txt
+07-threadlocal-cleanup | ACCEPTED | coordinator | java-07-coordinator | 07-threadlocal-cleanup/results/acceptance.md
 ```
 
 ## 待协调

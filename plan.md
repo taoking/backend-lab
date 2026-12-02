@@ -6,8 +6,10 @@
 | --- | --- | --- |
 | MySQL | 13300–13399 | [研究路线](labs/mysql/README.md) · [任务计划](labs/mysql/plan.md) · [面试索引](labs/mysql/interview.md) |
 | Redis | 13400–13499 | [研究路线](labs/redis/README.md) · [任务计划](labs/redis/plan.md) · [面试索引](labs/redis/interview.md) |
+| Java | 13500–13599 | [研究路线](labs/java/README.md) · [任务计划](labs/java/plan.md) · [面试索引](labs/java/interview.md) |
 
 ## 当前活跃分支与资源状态
 
 - **重型环境占用**：当前空闲（无活跃容器或集群占用）。
+- **Java `lab/java-01-thread-pool-saturation`**：线程池首题在独立方向工作树推进，使用本机 JDK，无服务端口和重型环境需求。
 - **治理分支 `lab/governance-03-role-prompts`**：收敛为“用户拍板选题 + 四角色分工（统筹者 / 技术实验负责人 / 实施者 / 独立审核员）”与单题单分支模型，落地 `.agents/skills/` 可执行规程并升级 `scripts/lab.py`。详见[演进记录](history.md#2026-12-01--四角色协同精简与可执行提示词skills落地)。

@@ -6,7 +6,7 @@
 
 - 用户已确认 Java 路线顺序及首题，以纯 Java 验证队列容量对线程池扩容和拒绝的影响。[预注册设计](01-thread-pool-saturation/design.md)
 - Java 01 已验收。实施和独立审核分别完成空环境首跑与复位重跑，四轮的输入、池配置、逐次提交及放行前后结果逐行一致。运行进程和临时目录已经清理。[验收](01-thread-pool-saturation/results/acceptance.md)
-- 本轮用户指定依次推进 Java 02 虚拟线程和 Java 04 堆内存诊断。02 已确认平台线程与虚拟线程固定负载对照，以及独立 pinning 子实验。[02 预注册设计](02-virtual-threads-io/design.md)
+- 本轮用户指定依次推进 Java 02 虚拟线程和 Java 04 堆内存诊断。02 已验收，实施与独立审核合计四轮共 4,608 个正式请求全部成功，JFR 对照均为 0 对 8 个事件，JVM 和端口已释放。[02 验收](02-virtual-threads-io/results/acceptance.md)
 - 04 在 02 签收后开始，比较有界缓存与持续保留对象的缓存。03 GC 收集器对照保留为候选。
 
 ## 实验事件
@@ -23,6 +23,7 @@
 02-virtual-threads-io | CONFIRMED | owner | java-02-owner | 02-virtual-threads-io/design.md
 02-virtual-threads-io | EXECUTED | executor | java-02-executor | 02-virtual-threads-io/run.sh,02-virtual-threads-io/VirtualThreadIo.java,02-virtual-threads-io/PinningProbe.java,02-virtual-threads-io/README.md,02-virtual-threads-io/results/executor-01/environment.txt,02-virtual-threads-io/results/executor-01/fresh.txt,02-virtual-threads-io/results/executor-01/after-reset.txt,02-virtual-threads-io/results/executor-01/cleanup.txt
 02-virtual-threads-io | AUDITED | auditor | java-02-auditor | 02-virtual-threads-io/results/audit-01.md,02-virtual-threads-io/results/auditor-01/environment.txt,02-virtual-threads-io/results/auditor-01/fresh.txt,02-virtual-threads-io/results/auditor-01/after-reset.txt,02-virtual-threads-io/results/auditor-01/fresh-jfr-baseline.txt,02-virtual-threads-io/results/auditor-01/fresh-jfr-monitor.txt,02-virtual-threads-io/results/auditor-01/after-reset-jfr-baseline.txt,02-virtual-threads-io/results/auditor-01/after-reset-jfr-monitor.txt,02-virtual-threads-io/results/auditor-01/darwin-ps.txt,02-virtual-threads-io/results/auditor-01/darwin-ps-crosscheck.txt,02-virtual-threads-io/results/auditor-01/verification.txt,02-virtual-threads-io/results/auditor-01/cleanup.txt
+02-virtual-threads-io | ACCEPTED | coordinator | java-02-coordinator | 02-virtual-threads-io/results/acceptance.md
 ```
 
 ## 待协调

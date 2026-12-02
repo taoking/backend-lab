@@ -1,0 +1,101 @@
+$ date -Iseconds
+2026-12-03T07:47:33+08:00
+$ docker compose version
+Docker Compose version v5.1.3
+$ docker info --format architecture/cpus/memory
+arch=aarch64 cpus=10 memory_bytes=8321712128
+$ docker image inspect locked tag
+linux/arm64 rabbitmq@sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+$ docker inspect lab-rabbitmq-rabbitmq-1
+container=78f3ad97007bba4cfdfe7f426584a16048806525e075fd53b2a23a9bf23d4d8f image=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef memory_bytes=1073741824 nano_cpus=2000000000
+$ php --version
+PHP 8.4.26 (cli) (built: Sep 22 2026 15:00:02) (NTS)
+Copyright (c) The PHP Group
+Built by Homebrew
+Zend Engine v4.4.26, Copyright (c) Zend Technologies
+    with Zend OPcache v8.4.26, Copyright (c), by Zend Technologies
+$ composer --version
+Composer version 2.9.7 2026-04-14 13:31:52
+PHP version 8.4.26 (/opt/homebrew/Cellar/php@8.4/8.4.26/bin/php)
+Run the "diagnose" command to get more detailed diagnostics output.
+$ composer show php-amqplib/php-amqplib
+name     : php-amqplib/php-amqplib
+descrip. : Formerly videlalvaro/php-amqplib.  This library is a pure PHP implementation of the AMQP protocol. It's been tested against RabbitMQ.
+keywords : message, queue, rabbitmq
+versions : * v3.7.5
+released : 2026-09-28, 2 months ago
+type     : library
+license  : GNU Lesser General Public License v2.1 or later (LGPL-2.1-or-later) (OSI approved) https://spdx.org/licenses/LGPL-2.1-or-later.html#licenseText
+homepage : https://github.com/php-amqplib/php-amqplib/
+source   : [git] https://github.com/php-amqplib/php-amqplib.git 96da6d97b5a2da782be3234631ef64ac2c912298
+dist     : [zip] https://api.github.com/repos/php-amqplib/php-amqplib/zipball/96da6d97b5a2da782be3234631ef64ac2c912298 96da6d97b5a2da782be3234631ef64ac2c912298
+path     : /Users/tao/workspace/backend-lab-rabbitmq/labs/rabbitmq/06-dlx-recovery/vendor/php-amqplib/php-amqplib
+names    : php-amqplib/php-amqplib, videlalvaro/php-amqplib
+
+support
+issues : https://github.com/php-amqplib/php-amqplib/issues
+source : https://github.com/php-amqplib/php-amqplib/tree/v3.7.5
+
+autoload
+psr-4
+PhpAmqpLib\ => PhpAmqpLib/
+
+requires
+ext-mbstring *
+ext-sockets *
+php ^7.2||^8.0
+phpseclib/phpseclib ^2.0|^3.0|^4.0.1
+
+requires (dev)
+ext-curl *
+nategood/httpful ^0.2.20
+phpunit/phpunit ^7.5|^9.5
+squizlabs/php_codesniffer ^3.6
+
+conflicts
+php 7.4.0 - 7.4.1
+
+replaces
+videlalvaro/php-amqplib self.version
+$ rabbitmq-diagnostics -q server_version
+4.3.4
+$ rabbitmq-diagnostics -q erlang_version
+Erlang/OTP 27.3.4.15
+$ rabbitmqctl -q eval application:get_env timeout
+{ok,3000}
+$ rabbitmqctl -q --formatter json list_feature_flags name state
+[
+{"name":"classic_mirrored_queue_version","state":"enabled"}
+,{"name":"classic_queue_type_delivery_support","state":"enabled"}
+,{"name":"detailed_queues_endpoint","state":"enabled"}
+,{"name":"direct_exchange_routing_v2","state":"enabled"}
+,{"name":"drop_unroutable_metric","state":"enabled"}
+,{"name":"empty_basic_get_metric","state":"enabled"}
+,{"name":"feature_flags_v2","state":"enabled"}
+,{"name":"implicit_default_bindings","state":"enabled"}
+,{"name":"khepri_db","state":"enabled"}
+,{"name":"listener_records_in_ets","state":"enabled"}
+,{"name":"maintenance_mode_status","state":"enabled"}
+,{"name":"message_containers","state":"enabled"}
+,{"name":"message_containers_deaths_v2","state":"enabled"}
+,{"name":"quorum_queue","state":"enabled"}
+,{"name":"quorum_queue_non_voters","state":"enabled"}
+,{"name":"rabbit_exchange_type_local_random","state":"enabled"}
+,{"name":"rabbitmq_4.0.0","state":"enabled"}
+,{"name":"rabbitmq_4.1.0","state":"enabled"}
+,{"name":"rabbitmq_4.2.0","state":"enabled"}
+,{"name":"rabbitmq_4.3.0","state":"enabled"}
+,{"name":"restart_streams","state":"enabled"}
+,{"name":"stream_filtering","state":"enabled"}
+,{"name":"stream_queue","state":"enabled"}
+,{"name":"stream_sac_coordinator_unblock_group","state":"enabled"}
+,{"name":"stream_single_active_consumer","state":"enabled"}
+,{"name":"stream_update_config_command","state":"enabled"}
+,{"name":"tie_binding_to_dest_with_keep_while_cond","state":"enabled"}
+,{"name":"topic_binding_projection_v4","state":"enabled"}
+,{"name":"topic_binding_projection_v5","state":"enabled"}
+,{"name":"track_qq_members_uids","state":"enabled"}
+,{"name":"tracking_records_in_ets","state":"enabled"}
+,{"name":"user_limits","state":"enabled"}
+,{"name":"virtual_host_metadata","state":"enabled"}
+]

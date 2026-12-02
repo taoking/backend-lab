@@ -1,0 +1,10 @@
+{
+    "name": "backend-lab/rabbitmq-dlx-recovery",
+    "description": "RabbitMQ Quorum queue dead-letter routing recovery",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "~8.4.0",
+        "php-amqplib/php-amqplib": "3.7.5"
+    }
+}

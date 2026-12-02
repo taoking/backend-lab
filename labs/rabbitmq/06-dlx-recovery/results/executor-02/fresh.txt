@@ -1,0 +1,72 @@
+$ ./run.sh up
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Nothing to install, update or remove
+Generating autoload files
+2 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+ Network lab-rabbitmq_default Creating
+ Network lab-rabbitmq_default Created
+ Container lab-rabbitmq-rabbitmq-1 Creating
+ Container lab-rabbitmq-rabbitmq-1 Created
+ Container lab-rabbitmq-rabbitmq-1 Starting
+ Container lab-rabbitmq-rabbitmq-1 Started
+{"event":"publish","queue":"amq.gen-4jacLLgfyuJlPEoahE4cjg","message_id":"ready","body":"order-001","mandatory":true}
+{"event":"publisher_callback","kind":"ack","message_id":"ready"}
+{"event":"amqp_ready","vhost":"dlx-recovery","broker_version":["S","4.3.4"],"php_version":"8.4.26","php_amqplib":"v3.7.5"}
+dead_letter_worker_publisher_confirm_timeout={ok,3000}
+feature_flag_stream_queue=enabled
+container_before_run=54e17e392abae8f9bc98663af66866c816934a02348aa52aba6b0f5ad6b043d2
+$ ./run.sh seed
+Setting policy "lab06-a" for pattern "^lab06\.a\.source$" to "{"dead-letter-exchange":"lab06.a.dead","dead-letter-routing-key":"delivery.failed","overflow":"reject-publish","dead-letter-strategy":"at-most-once"}" with priority "0" for vhost "dlx-recovery" ...
+{"event":"topology_declared","group":"a","source":"lab06.a.source","exchange":"lab06.a.dead","target":"lab06.a.dlq"}
+Setting policy "lab06-b" for pattern "^lab06\.b\.source$" to "{"dead-letter-exchange":"lab06.b.dead","dead-letter-routing-key":"delivery.failed","overflow":"reject-publish","dead-letter-strategy":"at-least-once"}" with priority "0" for vhost "dlx-recovery" ...
+{"event":"topology_declared","group":"b","source":"lab06.b.source","exchange":"lab06.b.dead","target":"lab06.b.dlq"}
+[
+{"name":"lab06-a","priority":0,"pattern":"^lab06\\.a\\.source$","vhost":"dlx-recovery","apply-to":"quorum_queues","definition":"{\"dead-letter-exchange\":\"lab06.a.dead\",\"dead-letter-routing-key\":\"delivery.failed\",\"dead-letter-strategy\":\"at-most-once\",\"overflow\":\"reject-publish\"}"}
+,{"name":"lab06-b","priority":0,"pattern":"^lab06\\.b\\.source$","vhost":"dlx-recovery","apply-to":"quorum_queues","definition":"{\"dead-letter-exchange\":\"lab06.b.dead\",\"dead-letter-routing-key\":\"delivery.failed\",\"dead-letter-strategy\":\"at-least-once\",\"overflow\":\"reject-publish\"}"}
+]
+{"event":"broker_topology","group":"a","phase":"before","queues":[{"name":"lab06.a.source","type":"quorum","messages_unacknowledged":0,"consumers":0,"durable":true,"policy":"lab06-a","operator_policy":"","messages_ready":0},{"name":"lab06.a.dlq","type":"classic","messages_unacknowledged":0,"consumers":0,"durable":true,"policy":"","operator_policy":"","messages_ready":0}],"dead_bindings":[]}
+{"event":"broker_topology","group":"b","phase":"before","queues":[{"name":"lab06.b.source","type":"quorum","messages_unacknowledged":0,"consumers":0,"durable":true,"policy":"lab06-b","operator_policy":"","messages_ready":0},{"name":"lab06.b.dlq","type":"classic","messages_unacknowledged":0,"consumers":0,"durable":true,"policy":"","operator_policy":"","messages_ready":0}],"dead_bindings":[]}
+$ ./run.sh run
+group=a dead_letter_strategy=at_most_once
+{"event":"broker_topology","group":"a","phase":"before","queues":[{"name":"lab06.a.source","type":"quorum","messages_unacknowledged":0,"consumers":0,"durable":true,"policy":"lab06-a","operator_policy":"","messages_ready":0},{"name":"lab06.a.dlq","type":"classic","messages_unacknowledged":0,"consumers":0,"durable":true,"policy":"","operator_policy":"","messages_ready":0}],"dead_bindings":[]}
+rejected_before rabbitmq_global_messages_dead_lettered_rejected_total{queue_type="rabbit_quorum_queue",dead_letter_strategy="at_most_once"} 0.0
+{"event":"publish","queue":"lab06.a.source","message_id":"a-original","body":"order-001","mandatory":true}
+{"event":"publisher_callback","kind":"ack","message_id":"a-original"}
+{"event":"source_delivery","queue":"lab06.a.source","message_id":"a-original","body":"order-001"}
+{"event":"source_response","message_id":"a-original","method":"basic.reject","requeue":false}
+rejected_after rabbitmq_global_messages_dead_lettered_rejected_total{queue_type="rabbit_quorum_queue",dead_letter_strategy="at_most_once"} 1.0
+rejected_counter_delta=1
+{"event":"observation","group":"a","phase":"before","window_seconds":2,"deliveries":{"a-original":0,"a-control":0},"empty_polls":19}
+{"event":"binding_restored","group":"a","exchange":"lab06.a.dead","target":"lab06.a.dlq","routing_key":"delivery.failed"}
+{"event":"observation","group":"a","phase":"recovery","window_seconds":10,"deliveries":{"a-original":0,"a-control":0},"empty_polls":92}
+{"event":"broker_topology","group":"a","phase":"restored","queues":[{"name":"lab06.a.source","type":"quorum","messages_unacknowledged":0,"consumers":0,"durable":true,"policy":"lab06-a","operator_policy":"","messages_ready":0},{"name":"lab06.a.dlq","type":"classic","messages_unacknowledged":0,"consumers":0,"durable":true,"policy":"","operator_policy":"","messages_ready":0}],"dead_bindings":[{"source_name":"lab06.a.dead","destination_name":"lab06.a.dlq","destination_kind":"queue","routing_key":"delivery.failed"}]}
+{"event":"publish","queue":"lab06.a.source","message_id":"a-control","body":"order-001","mandatory":true}
+{"event":"publisher_callback","kind":"ack","message_id":"a-control"}
+{"event":"source_delivery","queue":"lab06.a.source","message_id":"a-control","body":"order-001"}
+{"event":"source_response","message_id":"a-control","method":"basic.reject","requeue":false}
+{"event":"target_delivery","group":"a","phase":"control","queue":"lab06.a.dlq","message_id":"a-control","body":"order-001","x-death":[{"count":1,"reason":"rejected","queue":"lab06.a.source","time":{"date":"2026-12-02 23:43:52.000000","timezone_type":1,"timezone":"+00:00"},"exchange":"","routing-keys":["lab06.a.source"]}],"elapsed_ms":115.4}
+{"event":"observation","group":"a","phase":"control","window_seconds":4,"deliveries":{"a-original":0,"a-control":1},"empty_polls":38}
+group=b dead_letter_strategy=at_least_once
+{"event":"broker_topology","group":"b","phase":"before","queues":[{"name":"lab06.b.source","type":"quorum","messages_unacknowledged":0,"consumers":0,"durable":true,"policy":"lab06-b","operator_policy":"","messages_ready":0},{"name":"lab06.b.dlq","type":"classic","messages_unacknowledged":0,"consumers":0,"durable":true,"policy":"","operator_policy":"","messages_ready":0}],"dead_bindings":[]}
+rejected_before rabbitmq_global_messages_dead_lettered_rejected_total{queue_type="rabbit_quorum_queue",dead_letter_strategy="at_least_once"} 0.0
+{"event":"publish","queue":"lab06.b.source","message_id":"b-original","body":"order-001","mandatory":true}
+{"event":"publisher_callback","kind":"ack","message_id":"b-original"}
+{"event":"source_delivery","queue":"lab06.b.source","message_id":"b-original","body":"order-001"}
+{"event":"source_response","message_id":"b-original","method":"basic.reject","requeue":false}
+rejected_after rabbitmq_global_messages_dead_lettered_rejected_total{queue_type="rabbit_quorum_queue",dead_letter_strategy="at_least_once"} 1.0
+rejected_counter_delta=1
+worker_warning_count_before=0 after=1
+2026-12-02 23:43:57.128558+00:00 [warning] <0.1148.0> Cannot forward any dead-letter messages from source queue 'lab06.b.source' in vhost 'dlx-recovery' with configured dead-letter-exchange exchange 'lab06.b.dead' in vhost 'dlx-recovery' and configured dead-letter-routing-key 'delivery.failed'. This can happen either if the dead-letter routing topology is misconfigured (for example no queue bound to dead-letter-exchange or wrong dead-letter-routing-key configured) or if non-mirrored classic queues are bound whose host node is down. Fix this issue to prevent dead-lettered messages from piling up in the source queue. This message will not be logged again.
+{"event":"observation","group":"b","phase":"before","window_seconds":2,"deliveries":{"b-original":0,"b-control":0},"empty_polls":19}
+{"event":"binding_restored","group":"b","exchange":"lab06.b.dead","target":"lab06.b.dlq","routing_key":"delivery.failed"}
+{"event":"target_delivery","group":"b","phase":"recovery","queue":"lab06.b.dlq","message_id":"b-original","body":"order-001","x-death":[{"count":1,"reason":"rejected","queue":"lab06.b.source","time":{"date":"2026-12-02 23:43:57.000000","timezone_type":1,"timezone":"+00:00"},"exchange":"","routing-keys":["lab06.b.source"]}],"elapsed_ms":654.9}
+{"event":"observation","group":"b","phase":"recovery","window_seconds":10,"deliveries":{"b-original":1,"b-control":0},"empty_polls":92}
+{"event":"broker_topology","group":"b","phase":"restored","queues":[{"name":"lab06.b.source","type":"quorum","messages_unacknowledged":0,"consumers":0,"durable":true,"policy":"lab06-b","operator_policy":"","messages_ready":0},{"name":"lab06.b.dlq","type":"classic","messages_unacknowledged":0,"consumers":0,"durable":true,"policy":"","operator_policy":"","messages_ready":0}],"dead_bindings":[{"source_name":"lab06.b.dead","destination_name":"lab06.b.dlq","destination_kind":"queue","routing_key":"delivery.failed"}]}
+{"event":"publish","queue":"lab06.b.source","message_id":"b-control","body":"order-001","mandatory":true}
+{"event":"publisher_callback","kind":"ack","message_id":"b-control"}
+{"event":"source_delivery","queue":"lab06.b.source","message_id":"b-control","body":"order-001"}
+{"event":"source_response","message_id":"b-control","method":"basic.reject","requeue":false}
+{"event":"target_delivery","group":"b","phase":"control","queue":"lab06.b.dlq","message_id":"b-control","body":"order-001","x-death":[{"count":1,"reason":"rejected","queue":"lab06.b.source","time":{"date":"2026-12-02 23:44:10.000000","timezone_type":1,"timezone":"+00:00"},"exchange":"","routing-keys":["lab06.b.source"]}],"elapsed_ms":112.6}
+{"event":"observation","group":"b","phase":"control","window_seconds":4,"deliveries":{"b-original":0,"b-control":1},"empty_polls":37}

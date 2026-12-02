@@ -12,6 +12,8 @@
 
 05 已验收。两个副本四轮均正向确认并交付。一个副本时握手成功，发布 10 秒无确认且消费收到 541。恢复后全部种子完成 ID 对账，四轮均读回超时探针。[实验](05-quorum-failover/README.md) · [验收书](05-quorum-failover/results/acceptance.md)
 
+06 已验收。恢复绑定前，两种策略实际交付均为 0。恢复后 10 秒内 at-most-once 四轮均无旧 ID，at-least-once 四轮均补投 1 条，两组的新正向对照均送达。[实验](06-dlx-recovery/README.md) · [验收书](06-dlx-recovery/results/acceptance.md)
+
 ## 实验事件
 
 ```lab-events
@@ -44,8 +46,14 @@
 05-quorum-failover | EXECUTED | executor | rabbitmq-05-executor | 05-quorum-failover/run.sh,05-quorum-failover/README.md,05-quorum-failover/results/executor-03/preflight.txt,05-quorum-failover/results/executor-03/environment.txt,05-quorum-failover/results/executor-03/fresh.txt,05-quorum-failover/results/executor-03/after-reset.txt,05-quorum-failover/results/executor-03/comparison.txt,05-quorum-failover/results/executor-03/cleanup.txt
 05-quorum-failover | AUDITED | auditor | rabbitmq-05-auditor | 05-quorum-failover/results/audit-01.md,05-quorum-failover/results/auditor-01/preflight.txt,05-quorum-failover/results/auditor-01/up.txt,05-quorum-failover/results/auditor-01/environment.txt,05-quorum-failover/results/auditor-01/fresh.txt,05-quorum-failover/results/auditor-01/after-reset.txt,05-quorum-failover/results/auditor-01/comparison.txt,05-quorum-failover/results/auditor-01/cleanup.txt
 05-quorum-failover | ACCEPTED | coordinator | rabbitmq-05-coordinator | 05-quorum-failover/results/acceptance.md
+06-dlx-recovery | PROPOSED | owner | rabbitmq-06-owner | README.md
+06-dlx-recovery | CONFIRMED | owner | rabbitmq-06-owner | 06-dlx-recovery/design.md
+06-dlx-recovery | FAILED | executor | rabbitmq-06-executor | 06-dlx-recovery/results/executor-01/fresh.txt,06-dlx-recovery/results/executor-01/environment.txt,06-dlx-recovery/results/executor-01/cleanup.txt,06-dlx-recovery/results/executor-01/diagnosis.md
+06-dlx-recovery | EXECUTED | executor | rabbitmq-06-executor | 06-dlx-recovery/run.sh,06-dlx-recovery/README.md,06-dlx-recovery/results/executor-02/preflight.txt,06-dlx-recovery/results/executor-02/environment.txt,06-dlx-recovery/results/executor-02/fresh.txt,06-dlx-recovery/results/executor-02/after-reset.txt,06-dlx-recovery/results/executor-02/comparison.txt,06-dlx-recovery/results/executor-02/cleanup.txt
+06-dlx-recovery | AUDITED | auditor | rabbitmq-06-auditor | 06-dlx-recovery/results/audit-01.md,06-dlx-recovery/results/auditor-01/preflight.txt,06-dlx-recovery/results/auditor-01/up.txt,06-dlx-recovery/results/auditor-01/environment.txt,06-dlx-recovery/results/auditor-01/fresh.txt,06-dlx-recovery/results/auditor-01/after-reset.txt,06-dlx-recovery/results/auditor-01/comparison.txt,06-dlx-recovery/results/auditor-01/cleanup.txt,06-dlx-recovery/results/auditor-01/checks.txt
+06-dlx-recovery | ACCEPTED | coordinator | rabbitmq-06-coordinator | 06-dlx-recovery/results/acceptance.md
 ```
 
 ## 待协调
 
-05 已签收，三节点环境和回环端口已释放。下一题为 06 死信绑定恢复，之后推进 07 消费者退出与 ACK。
+06 已签收，项目运行资源已释放。下一题为 07 消费者退出与 ACK。

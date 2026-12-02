@@ -1,0 +1,6 @@
+executor-02/fresh.txt A(before/original/control)=0/0/1 B=0/1/1 quorum_rejected_delta=1/1 new_b_warning=0->1 publisher_ack=4 nack=0 return=0 x-death=3/3 b-original_ms=654.9
+executor-02/after-reset.txt A(before/original/control)=0/0/1 B=0/1/1 quorum_rejected_delta=1/1 new_b_warning=1->2 publisher_ack=4 nack=0 return=0 x-death=3/3 b-original_ms=662.2
+auditor-01/fresh.txt A(before/original/control)=0/0/1 B=0/1/1 quorum_rejected_delta=1/1 new_b_warning=0->1 publisher_ack=4 nack=0 return=0 x-death=3/3 b-original_ms=670.8
+auditor-01/after-reset.txt A(before/original/control)=0/0/1 B=0/1/1 quorum_rejected_delta=1/1 new_b_warning=1->2 publisher_ack=4 nack=0 return=0 x-death=3/3 b-original_ms=670.4
+independent_containers={'executor-02': '54e17e392abae8f9bc98663af66866c816934a02348aa52aba6b0f5ad6b043d2', 'auditor-01': '78f3ad97007bba4cfdfe7f426584a16048806525e075fd53b2a23a9bf23d4d8f'} reset_preserves_container=true
+rounds=4 groups=8 publisher_ack=16 old_recovered=4 positive_controls=8 x-death_checked=12 b-original_ms_range=654.9..670.8

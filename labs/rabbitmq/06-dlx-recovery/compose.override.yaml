@@ -1,0 +1,8 @@
+services:
+  rabbitmq:
+    environment:
+      RABBITMQ_DEFAULT_VHOST: dlx-recovery
+    volumes:
+      - ../.lab-data/dlx-recovery:/var/lib/rabbitmq
+      - ../06-dlx-recovery/advanced.config:/etc/rabbitmq/advanced.config:ro
+      - ../06-dlx-recovery/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro

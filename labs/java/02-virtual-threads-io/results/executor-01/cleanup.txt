@@ -1,0 +1,48 @@
+$ ./run.sh down
+STOPPED server_pid=93985
+DOWN state=.lab-data removed
+exit=0
+$ test ! -e .lab-data
+exit=0
+$ probe_port
+listener_13520=0
+exit=0
+$ probe_jvms
+experiment_jvms=0
+exit=0
+$ ps -p 93985 -o pid=,comm=
+pid=93985 absent
+$ ps -p 93990 -o pid=,comm=
+pid=93990 absent
+$ ps -p 94004 -o pid=,comm=
+pid=94004 absent
+$ ps -p 94021 -o pid=,comm=
+pid=94021 absent
+$ ps -p 94040 -o pid=,comm=
+pid=94040 absent
+$ ps -p 94093 -o pid=,comm=
+pid=94093 absent
+$ ps -p 94143 -o pid=,comm=
+pid=94143 absent
+$ ps -p 94144 -o pid=,comm=
+pid=94144 absent
+$ ps -p 94152 -o pid=,comm=
+pid=94152 absent
+$ ps -p 94166 -o pid=,comm=
+pid=94166 absent
+$ ps -p 94183 -o pid=,comm=
+pid=94183 absent
+$ ps -p 94199 -o pid=,comm=
+pid=94199 absent
+$ ps -p 94251 -o pid=,comm=
+pid=94251 absent
+$ ps -p 94313 -o pid=,comm=
+pid=94313 absent
+$ ps -p 94314 -o pid=,comm=
+pid=94314 absent
+$ docker ps -aq --filter label=com.docker.compose.project=lab-java
+containers=none
+$ docker network ls -q --filter label=com.docker.compose.project=lab-java
+networks=none
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-java
+volumes=none

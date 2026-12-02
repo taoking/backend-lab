@@ -21,6 +21,7 @@
 01-thread-pool-saturation | AUDITED | auditor | java-01-auditor | 01-thread-pool-saturation/results/audit-01.md,01-thread-pool-saturation/results/auditor-01/environment.txt,01-thread-pool-saturation/results/auditor-01/fresh.txt,01-thread-pool-saturation/results/auditor-01/after-reset.txt,01-thread-pool-saturation/results/auditor-01/cleanup.txt,01-thread-pool-saturation/results/auditor-01/verification.txt,01-thread-pool-saturation/results/auditor-01/missing-seed.txt
 01-thread-pool-saturation | ACCEPTED | coordinator | java-01-coordinator | 01-thread-pool-saturation/results/acceptance.md
 02-virtual-threads-io | CONFIRMED | owner | java-02-owner | 02-virtual-threads-io/design.md
+02-virtual-threads-io | EXECUTED | executor | java-02-executor | 02-virtual-threads-io/run.sh,02-virtual-threads-io/VirtualThreadIo.java,02-virtual-threads-io/PinningProbe.java,02-virtual-threads-io/README.md,02-virtual-threads-io/results/executor-01/environment.txt,02-virtual-threads-io/results/executor-01/fresh.txt,02-virtual-threads-io/results/executor-01/after-reset.txt,02-virtual-threads-io/results/executor-01/cleanup.txt
 ```
 
 ## 待协调

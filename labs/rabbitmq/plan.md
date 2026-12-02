@@ -10,6 +10,8 @@
 
 04 已验收。在 RabbitMQ 4.3.4 Quorum 队列与快（10 ms）/慢（100 ms）双消费者 200 条突发积压下，四轮均显示 `prefetch=0` 按 `100/100` 轮询囤积（`Unacked` 峰 `159–163`，快消费者空等超 `9.2 s`，排空 `10.51–10.58 s`）；`prefetch=1` 将 `Unacked` 压在 `<= 2`，实现 `176–177 / 23–24` 公平分发（排空 `2.43–2.54 s`，提速 `4.14x–4.35x`）；`prefetch=10` 维持 `Unacked <= 20` 与 `170–171 / 29–30` 分配（排空 `3.07–3.19 s`）。[实验](04-prefetch-backlog/README.md) · [独立审核](04-prefetch-backlog/results/audit-01.md) · [验收书](04-prefetch-backlog/results/acceptance.md)
 
+05 已验收。两个副本四轮均正向确认并交付。一个副本时握手成功，发布 10 秒无确认且消费收到 541。恢复后全部种子完成 ID 对账，四轮均读回超时探针。[实验](05-quorum-failover/README.md) · [验收书](05-quorum-failover/results/acceptance.md)
+
 ## 实验事件
 
 ```lab-events
@@ -41,8 +43,9 @@
 05-quorum-failover | FAILED | executor | rabbitmq-05-executor | 05-quorum-failover/results/executor-01/fresh.txt,05-quorum-failover/results/executor-01/diagnostic.txt,05-quorum-failover/results/executor-01/cleanup.txt,05-quorum-failover/results/executor-01/diagnosis.md,05-quorum-failover/results/executor-02/environment.txt,05-quorum-failover/results/executor-02/fresh.txt,05-quorum-failover/results/executor-02/cleanup.txt,05-quorum-failover/results/executor-02/diagnosis.md
 05-quorum-failover | EXECUTED | executor | rabbitmq-05-executor | 05-quorum-failover/run.sh,05-quorum-failover/README.md,05-quorum-failover/results/executor-03/preflight.txt,05-quorum-failover/results/executor-03/environment.txt,05-quorum-failover/results/executor-03/fresh.txt,05-quorum-failover/results/executor-03/after-reset.txt,05-quorum-failover/results/executor-03/comparison.txt,05-quorum-failover/results/executor-03/cleanup.txt
 05-quorum-failover | AUDITED | auditor | rabbitmq-05-auditor | 05-quorum-failover/results/audit-01.md,05-quorum-failover/results/auditor-01/preflight.txt,05-quorum-failover/results/auditor-01/up.txt,05-quorum-failover/results/auditor-01/environment.txt,05-quorum-failover/results/auditor-01/fresh.txt,05-quorum-failover/results/auditor-01/after-reset.txt,05-quorum-failover/results/auditor-01/comparison.txt,05-quorum-failover/results/auditor-01/cleanup.txt
+05-quorum-failover | ACCEPTED | coordinator | rabbitmq-05-coordinator | 05-quorum-failover/results/acceptance.md
 ```
 
 ## 待协调
 
-本轮按 05 → 06 → 07 串行推进。05 已确认三副本剩余两个与一个的最小对照，现交实施子会话。06 核对死信路由恢复后的补投，07 核对 ACK 边界的重投与业务幂等，均在前题签收后切出单题分支。沿用 RabbitMQ 4.3.4、PHP 8.4 CLI 和 php-amqplib 3.7.5。
+05 已签收，三节点环境和回环端口已释放。下一题为 06 死信绑定恢复，之后推进 07 消费者退出与 ACK。

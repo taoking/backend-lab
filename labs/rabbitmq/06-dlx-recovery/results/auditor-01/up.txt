@@ -1,0 +1,19 @@
+$ ./run.sh up
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Nothing to install, update or remove
+Generating autoload files
+2 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+ Network lab-rabbitmq_default Creating
+ Network lab-rabbitmq_default Created
+ Container lab-rabbitmq-rabbitmq-1 Creating
+ Container lab-rabbitmq-rabbitmq-1 Created
+ Container lab-rabbitmq-rabbitmq-1 Starting
+ Container lab-rabbitmq-rabbitmq-1 Started
+{"event":"publish","queue":"amq.gen-zTkMuyIStL-C2U2EJ6rVvw","message_id":"ready","body":"order-001","mandatory":true}
+{"event":"publisher_callback","kind":"ack","message_id":"ready"}
+{"event":"amqp_ready","vhost":"dlx-recovery","broker_version":["S","4.3.4"],"php_version":"8.4.26","php_amqplib":"v3.7.5"}
+dead_letter_worker_publisher_confirm_timeout={ok,3000}
+feature_flag_stream_queue=enabled
+exit=0 step=up

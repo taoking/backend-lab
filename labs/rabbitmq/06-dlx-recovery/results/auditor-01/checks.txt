@@ -1,0 +1,26 @@
+$ git diff --exit-code 390f59d 943e10e -- ../_env design.md
+exit=0
+$ bash -n run.sh
+exit=0
+$ php -l experiment.php
+No syntax errors detected in experiment.php
+exit=0
+$ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq config -q
+exit=0
+$ composer validate
+./composer.json is valid, but with a few warnings
+See https://getcomposer.org/doc/04-schema.md for details on the schema
+# General warnings
+- require.php-amqplib/php-amqplib : exact version constraints (3.7.5) should be avoided if the package follows semantic versioning
+exit=0
+$ composer check-platform-reqs
+Checking platform requirements for packages in the vendor dir
+ext-mbstring 8.4.26   success
+ext-sockets  8.4.26   success
+php          8.4.26   success
+exit=0
+$ git diff --check 390f59d 943e10e
+exit=0
+$ docker compose config --format json | python3 <effective-config checks>
+image digest and limits passed, loopback ports and private mount paths passed
+exit=0

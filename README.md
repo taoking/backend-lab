@@ -18,11 +18,12 @@ cd backend-lab
 | MySQL | 复合索引、索引失效、执行计划、MVCC、锁竞争 | 13300–13399 | [路线](labs/mysql/README.md) · [面试题](labs/mysql/interview.md) |
 | Redis | 值大小与延迟、热键、内存淘汰、复制与故障切换 | 13400–13499 | [路线](labs/redis/README.md) · [面试题](labs/redis/interview.md) |
 | Java | 线程池、虚拟线程、GC、堆内存诊断 | 13500–13599 | [路线](labs/java/README.md) · [面试题](labs/java/interview.md) |
+| RabbitMQ | 队列类型、消费确认与重读 | 13600–13699 | [路线](labs/rabbitmq/README.md) · [面试题](labs/rabbitmq/interview.md) |
 
 调度与资源见[任务看板](plan.md)，全部实验进度用 `python3 scripts/lab.py` 查看（Python 3.9+、Git）。以下方向按需启用，开工时按[新增方向](#新增方向)登记。
 
 - Spring Cloud：服务雪崩、熔断、限流、链路追踪
-- RabbitMQ、Kafka：消息丢失、重复消费、积压、吞吐量
+- Kafka：消息丢失、重复消费、积压、吞吐量
 - StarRocks、Doris：查询性能、物化视图、数据建模
 - PHP：Laravel 队列、Hyperf 协程、PHP 8.x
 - Linux、Docker、Kubernetes 与可观测性：服务故障、资源限制、扩缩容与诊断

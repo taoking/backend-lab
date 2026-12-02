@@ -1,0 +1,31 @@
+$ ./run.sh up
+jvm pid=86145 start_ms=1796174647780 version=21.0.10+7-LTS vendor=Eclipse Adoptium os=Mac OS X arch=aarch64 options=[-Xms64m, -Xmx64m, -XX:+UseG1GC] gc=[G1 Young Generation, G1 Concurrent GC, G1 Old Generation]
+entrypoint=ready
+$ ./run.sh seed
+seed tasks=8
+$ ./run.sh run
+jvm pid=86168 start_ms=1796174647846 version=21.0.10+7-LTS vendor=Eclipse Adoptium os=Mac OS X arch=aarch64 options=[-Xms64m, -Xmx64m, -XX:+UseG1GC] gc=[G1 Young Generation, G1 Concurrent GC, G1 Old Generation]
+input tasks=[1, 2, 3, 4, 5, 6, 7, 8]
+arm capacity=6 core=2 max=4 keep_alive_seconds=30 core_timeout=false queue=ArrayBlockingQueue policy=AbortPolicy
+submit capacity=6 task=1 result=accepted workers=1 queued=0
+submit capacity=6 task=2 result=accepted workers=2 queued=0
+submit capacity=6 task=3 result=accepted workers=2 queued=1
+submit capacity=6 task=4 result=accepted workers=2 queued=2
+submit capacity=6 task=5 result=accepted workers=2 queued=3
+submit capacity=6 task=6 result=accepted workers=2 queued=4
+submit capacity=6 task=7 result=accepted workers=2 queued=5
+submit capacity=6 task=8 result=accepted workers=2 queued=6
+before_release capacity=6 workers=2 started=2 started_ids=[1, 2] queued=6 rejected=0 rejected_ids=[] completed=0
+after_release capacity=6 completed=8 completed_ids=[1, 2, 3, 4, 5, 6, 7, 8] accepted_ids=[1, 2, 3, 4, 5, 6, 7, 8] started_ids=[1, 2, 3, 4, 5, 6, 7, 8] terminated=true
+arm capacity=2 core=2 max=4 keep_alive_seconds=30 core_timeout=false queue=ArrayBlockingQueue policy=AbortPolicy
+submit capacity=2 task=1 result=accepted workers=1 queued=0
+submit capacity=2 task=2 result=accepted workers=2 queued=0
+submit capacity=2 task=3 result=accepted workers=2 queued=1
+submit capacity=2 task=4 result=accepted workers=2 queued=2
+submit capacity=2 task=5 result=accepted workers=3 queued=2
+submit capacity=2 task=6 result=accepted workers=4 queued=2
+submit capacity=2 task=7 result=rejected workers=4 queued=2
+submit capacity=2 task=8 result=rejected workers=4 queued=2
+before_release capacity=2 workers=4 started=4 started_ids=[1, 2, 5, 6] queued=2 rejected=2 rejected_ids=[7, 8] completed=0
+after_release capacity=2 completed=6 completed_ids=[1, 2, 3, 4, 5, 6] accepted_ids=[1, 2, 3, 4, 5, 6] started_ids=[1, 2, 3, 4, 5, 6] terminated=true
+exit=0

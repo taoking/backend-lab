@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | MySQL | 13300–13399 | [研究路线](labs/mysql/README.md) · [任务计划](labs/mysql/plan.md) · [面试索引](labs/mysql/interview.md) |
 | Redis | 13400–13499 | [研究路线](labs/redis/README.md) · [任务计划](labs/redis/plan.md) · [面试索引](labs/redis/interview.md) |
+| Java | 13500–13599 | [研究路线](labs/java/README.md) · [任务计划](labs/java/plan.md) · [面试索引](labs/java/interview.md) |
 
 ## 当前活跃分支与资源状态
 

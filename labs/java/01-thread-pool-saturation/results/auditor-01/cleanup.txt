@@ -1,0 +1,15 @@
+$ ./run.sh down
+down state=.lab-data removed
+exit=0
+$ test ! -e .lab-data
+exit=0
+$ ps -p 87151 -o pid=,comm=
+pid=87151 absent
+$ ps -p 87159 -o pid=,comm=
+pid=87159 absent
+$ ps -p 87168 -o pid=,comm=
+pid=87168 absent
+$ jps -l / docker ps/network ls/volume ls (lab-java) / lsof -nP -iTCP -sTCP:LISTEN (13500–13599)
+lab_jvms=0
+lab-java containers=none networks=none volumes=none
+reserved_tcp_listeners=0

@@ -54,6 +54,8 @@
 06-dlx-recovery | ACCEPTED | coordinator | rabbitmq-06-coordinator | 06-dlx-recovery/results/acceptance.md
 07-consumer-ack-window | PROPOSED | owner | rabbitmq-07-owner | README.md
 07-consumer-ack-window | CONFIRMED | owner | rabbitmq-07-owner | 07-consumer-ack-window/design.md
+07-consumer-ack-window | FAILED | executor | rabbitmq-07-executor | 07-consumer-ack-window/results/executor-01/fresh.txt,07-consumer-ack-window/results/executor-01/after-reset.txt,07-consumer-ack-window/results/executor-01/cleanup.txt,07-consumer-ack-window/results/executor-01/stdio-diagnostic.txt,07-consumer-ack-window/results/executor-01/diagnosis.md
+07-consumer-ack-window | EXECUTED | executor | rabbitmq-07-executor | 07-consumer-ack-window/run.sh,07-consumer-ack-window/README.md,07-consumer-ack-window/results/executor-02/preflight.txt,07-consumer-ack-window/results/executor-02/environment.txt,07-consumer-ack-window/results/executor-02/fresh.txt,07-consumer-ack-window/results/executor-02/after-reset.txt,07-consumer-ack-window/results/executor-02/comparison.txt,07-consumer-ack-window/results/executor-02/cleanup.txt
 ```
 
 ## 待协调

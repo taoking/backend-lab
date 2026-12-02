@@ -1,0 +1,11 @@
+{
+    "name": "backend-lab/rabbitmq-consumer-ack-window",
+    "description": "RabbitMQ consumer crash before and after acknowledgement",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "~8.4.0",
+        "ext-pdo_sqlite": "*",
+        "php-amqplib/php-amqplib": "3.7.5"
+    }
+}

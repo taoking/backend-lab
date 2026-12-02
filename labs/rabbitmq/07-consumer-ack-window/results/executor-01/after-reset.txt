@@ -1,0 +1,14 @@
+container_before_reset=d4826f3c389ca21b01fc6593466cc2d9b6a152975fc0b6594a718f38366780b7
+$ ./run.sh reset
+{"event":"reset","queues_deleted":["lab07.before-ack","lab07.after-ack"],"sqlite_removed":true}
+$ ./run.sh seed
+{"event":"broker_queue","group":"B","phase":"seed","name":"lab07.after-ack","type":"quorum","messages_unacknowledged":0,"consumers":0,"durable":true,"messages_ready":0}
+{"event":"sqlite_seeded","group":"B","queue":"lab07.after-ack","business_count":0}
+$ ./run.sh run
+container_before_run=d4826f3c389ca21b01fc6593466cc2d9b6a152975fc0b6594a718f38366780b7
+{"event":"broker_queue","group":"A","phase":"final","name":"lab07.before-ack","type":"quorum","messages_unacknowledged":0,"consumers":0,"durable":true,"messages_ready":0}
+{"event":"group_result","group":"A","queue":"lab07.before-ack","first_worker_pid":85192,"replacement_pid":85279,"replacement_deliveries":1,"business_count_final":2}
+{"event":"broker_queue","group":"B","phase":"final","name":"lab07.after-ack","type":"quorum","messages_unacknowledged":0,"consumers":0,"durable":true,"messages_ready":0}
+{"event":"group_result","group":"B","queue":"lab07.after-ack","first_worker_pid":85380,"replacement_pid":85526,"replacement_deliveries":0,"business_count_final":1}
+container_after_run=d4826f3c389ca21b01fc6593466cc2d9b6a152975fc0b6594a718f38366780b7
+container_after_reset=d4826f3c389ca21b01fc6593466cc2d9b6a152975fc0b6594a718f38366780b7

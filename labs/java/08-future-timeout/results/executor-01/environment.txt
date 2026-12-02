@@ -1,0 +1,20 @@
+actor=java-08-executor branch=lab/java-08-future-timeout design=1e8a516
+started_at=2026-12-02T16:34:51+08:00
+$ uname -sm
+Darwin arm64
+exit=0
+$ sw_vers -productVersion
+27.3
+exit=0
+$ java -version
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
+exit=0
+$ javac -version
+javac 21.0.10
+exit=0
+jvm_args=-Xms128m -Xmx128m -XX:+UseG1GC
+compiler_and_jvm_bound=timeout -k 2s 30s
+test ! -e .lab-data: exit=0
+FutureTimeoutLab JVM scan: none

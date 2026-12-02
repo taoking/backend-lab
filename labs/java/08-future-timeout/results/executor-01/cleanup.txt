@@ -1,0 +1,18 @@
+$ ./run.sh down
+down state=.lab-data removed
+exit=0
+$ test '!' -e .lab-data
+exit=0
+READY/START PIDs from both logs: 54014 54020 54022 54035 54037
+PID count=5 distinct=5
+$ ps -p 54014 -o pid=,command=
+exit=1
+$ ps -p 54020 -o pid=,command=
+exit=1
+$ ps -p 54022 -o pid=,command=
+exit=1
+$ ps -p 54035 -o pid=,command=
+exit=1
+$ ps -p 54037 -o pid=,command=
+exit=1
+FutureTimeoutLab JVM scan: none

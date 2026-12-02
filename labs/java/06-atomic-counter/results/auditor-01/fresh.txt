@@ -1,0 +1,21 @@
++ ./run.sh up
+ready pid=43319 single_thread_check=passed
++ ./run.sh seed
+seed workers=4 updates_per_worker=100000 path=.lab-data/workload.txt
++ cat .lab-data/workload.txt
+4 100000
++ ./run.sh run
+mode=volatile pid=43325 started_ms=1796199540938 workers=4 updates_per_worker=100000 initial=0
+jvm_args=[-Xms128m, -Xmx128m, -XX:+UseG1GC]
+worker=1 completed=100000
+worker=2 completed=100000
+worker=3 completed=100000
+worker=4 completed=100000
+expected=400000 completed=400000 final=262439 lost=137561
+mode=atomic pid=43326 started_ms=1796199540994 workers=4 updates_per_worker=100000 initial=0
+jvm_args=[-Xms128m, -Xmx128m, -XX:+UseG1GC]
+worker=1 completed=100000
+worker=2 completed=100000
+worker=3 completed=100000
+worker=4 completed=100000
+expected=400000 completed=400000 final=400000 lost=0

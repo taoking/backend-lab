@@ -1,0 +1,10 @@
++ ./run.sh down
+down state=.lab-data removed
++ test '!' -e .lab-data
++ test -s results/executor-02/fresh.txt
++ test -s results/executor-02/after-reset.txt
++ printf '%s\n' 'cleanup local_state=absent archived_runs=present'
+cleanup local_state=absent archived_runs=present
++ ps -axo pid=,comm=,args=
++ awk '$2 ~ /(^|\/)java$/ && /(^| )SafePublicationLab( |$)/ { print; found=1 } END { if (found) exit 1; print "cleanup lab_jvms=0" }'
+cleanup lab_jvms=0

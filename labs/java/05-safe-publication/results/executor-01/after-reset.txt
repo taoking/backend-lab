@@ -1,0 +1,15 @@
++ ./run.sh reset
+reset seed=.lab-data/batches.txt removed
++ test '!' -e .lab-data/batches.txt
++ test -f .lab-data/classes/SafePublicationLab.class
++ ./run.sh seed
+seed batches=8192 path=.lab-data/batches.txt
++ ./run.sh run
+jvm pid=34982 vendor=Eclipse Adoptium version=21.0.10+7-LTS vm_args=[-Xms128m, -Xmx128m, -XX:+UseG1GC]
+input group=plain batches=8192 trials_per_batch=128 trials=1048576 platform_workers=2
+result group=plain expected=1048576 observed=1048576 not_ready=524346 ready_42=524230 ready_0=0 other=0
+other_payload_counts group=plain values={}
+jvm pid=34983 vendor=Eclipse Adoptium version=21.0.10+7-LTS vm_args=[-Xms128m, -Xmx128m, -XX:+UseG1GC]
+input group=volatile batches=8192 trials_per_batch=128 trials=1048576 platform_workers=2
+result group=volatile expected=1048576 observed=1048576 not_ready=524377 ready_42=524199 ready_0=0 other=0
+other_payload_counts group=volatile values={}

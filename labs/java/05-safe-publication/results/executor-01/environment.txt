@@ -1,0 +1,22 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-02T08:04:00Z
++ uname -sm
+Darwin arm64
++ sw_vers
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C5047e
++ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -version
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
++ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/javac -version
+javac 21.0.10
++ git rev-parse --short HEAD
+954f944
++ test '!' -e .lab-data
++ printf '%s\n' 'preflight local_state=absent worktree_branch=lab/java-05-safe-publication'
+preflight local_state=absent worktree_branch=lab/java-05-safe-publication
++ ps -axo pid=,comm=,args=
++ awk '$2 ~ /(^|\/)java$/ && /(^| )SafePublicationLab( |$)/ { print; found=1 } END { if (found) exit 1; print "preflight lab_jvms=0" }'
+preflight lab_jvms=0

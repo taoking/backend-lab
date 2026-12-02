@@ -1,0 +1,15 @@
++ test '!' -e .lab-data
++ ./run.sh up
+jvm pid=35080 vendor=Eclipse Adoptium version=21.0.10+7-LTS vm_args=[-Xms128m, -Xmx128m, -XX:+UseG1GC]
+up probe=SafePublicationLab status=ready
++ ./run.sh seed
+seed batches=8192 path=.lab-data/batches.txt
++ ./run.sh run
+jvm pid=35086 vendor=Eclipse Adoptium version=21.0.10+7-LTS vm_args=[-Xms128m, -Xmx128m, -XX:+UseG1GC]
+input group=plain batches=8192 trials_per_batch=128 trials=1048576 platform_workers=2
+result group=plain expected=1048576 observed=1048576 not_ready=524152 ready_42=524424 ready_0=0 other=0
+other_payload_counts group=plain values={}
+jvm pid=35087 vendor=Eclipse Adoptium version=21.0.10+7-LTS vm_args=[-Xms128m, -Xmx128m, -XX:+UseG1GC]
+input group=volatile batches=8192 trials_per_batch=128 trials=1048576 platform_workers=2
+result group=volatile expected=1048576 observed=1048576 not_ready=524451 ready_42=524125 ready_0=0 other=0
+other_payload_counts group=volatile values={}

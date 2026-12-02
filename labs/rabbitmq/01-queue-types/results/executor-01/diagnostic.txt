@@ -1,0 +1,57 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-02T15:07:44Z
++ docker compose -f ../_env/compose.yaml -p lab-rabbitmq exec -T rabbitmq rabbitmqctl -q --formatter json list_queues -p queue-types name type messages_ready messages_unacknowledged
+[
+{"name":"stream","type":"stream","messages_unacknowledged":0,"messages_ready":100}
+,{"name":"quorum","type":"quorum","messages_unacknowledged":0,"messages_ready":0}
+,{"name":"classic","type":"classic","messages_unacknowledged":0,"messages_ready":0}
+]
++ docker compose -f ../_env/compose.yaml -p lab-rabbitmq exec -T rabbitmq rabbitmqctl help list_queues
+
+Usage
+
+rabbitmqctl [--node <node>] [--longnames] [--quiet] list_queues [--vhost <vhost>] [--online] [--offline] [--local] [--no-table-headers] [<column>, ...] [--timeout <timeout>]
+
+Lists queues and their properties.
+
+
+Arguments and Options
+
+<column>
+	must be one of arguments, auto_delete, consumer_capacity, consumer_utilisation, consumers, disk_reads, disk_writes, durable, effective_policy_definition, exclusive, exclusive_consumer_pid, exclusive_consumer_tag, head_message_timestamp, leader, members, memory, message_bytes, message_bytes_persistent, message_bytes_ram, message_bytes_ready, message_bytes_unacknowledged, messages, messages_persistent, messages_ram, messages_ready, messages_ready_ram, messages_unacknowledged, messages_unacknowledged_ram, name, online, operator_policy, owner_pid, pid, policy, state, type
+
+--online
+	lists only queues on online (reachable) nodes
+
+--offline
+	lists only queues on offline (unreachable) nodes
+
+--local
+	only return queues hosted on the target node
+
+
+Relevant Doc Guides
+
+ * https://rabbitmq.com/docs/queues/
+
+
+General Options
+
+The following options are accepted by most or all commands.
+
+short            | long          | description
+-----------------|---------------|--------------------------------
+-?               | --help        | displays command help
+-n <node>        | --node <node> | connect to node <node>
+-l               | --longnames   | use long host names
+-t               | --timeout <n> | for commands that support it, operation timeout in seconds
+-q               | --quiet       | suppress informational messages
+-s               | --silent      | suppress informational messages
+                                 | and table header row
+-p               | --vhost       | for commands that are scoped to a virtual host,
+                 |               | virtual host to use
+                 | --formatter   | alternative result formatter to use
+                                 | if supported: json, pretty_table, table, csv, erlang
+                                   not all commands support all (or any) alternative formatters.
+
++ set +x

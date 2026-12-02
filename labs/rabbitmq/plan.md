@@ -9,8 +9,10 @@
 ```lab-events
 01-queue-types | PROPOSED | owner | rabbitmq-01-owner | README.md
 01-queue-types | CONFIRMED | owner | rabbitmq-01-owner | 01-queue-types/design.md
+01-queue-types | FAILED | executor | rabbitmq-01-executor | 01-queue-types/results/executor-01/fresh.txt,01-queue-types/results/executor-01/diagnostic.txt,01-queue-types/results/executor-01/cleanup.txt,01-queue-types/results/executor-01/diagnosis.md
+01-queue-types | EXECUTED | executor | rabbitmq-01-executor | 01-queue-types/run.sh,01-queue-types/README.md,01-queue-types/results/executor-02/environment.txt,01-queue-types/results/executor-02/fresh.txt,01-queue-types/results/executor-02/after-reset.txt,01-queue-types/results/executor-02/cleanup.txt
 ```
 
 ## 待协调
 
-实验分支为 `lab/rabbitmq-01-queue-types`。独立实施者完成首跑、同实例复位重跑和清理后移交独立审核员。后续选题见[研究路线](README.md)。
+实验分支为 `lab/rabbitmq-01-queue-types`。空实例首跑、同实例复位重跑与资源清理已完成，待独立审核。后续选题见[研究路线](README.md)。

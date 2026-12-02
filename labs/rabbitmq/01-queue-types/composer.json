@@ -1,0 +1,10 @@
+{
+    "name": "backend-lab/rabbitmq-queue-types",
+    "description": "RabbitMQ queue types experiment over AMQP 0-9-1",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "~8.4.0",
+        "php-amqplib/php-amqplib": "3.7.5"
+    }
+}

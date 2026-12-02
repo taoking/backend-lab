@@ -1,0 +1,16 @@
+name: lab-rabbitmq
+services:
+  rabbitmq:
+    image: rabbitmq:4.3.4-management-alpine@sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+    hostname: lab-rabbitmq
+    cpus: 2
+    mem_limit: 1g
+    environment:
+      RABBITMQ_DEFAULT_USER: lab
+      RABBITMQ_DEFAULT_PASS: lab-local-only
+      RABBITMQ_DEFAULT_VHOST: queue-types
+    ports:
+      - "127.0.0.1:13656:5672"
+      - "127.0.0.1:13672:15672"
+    volumes:
+      - ../.lab-data/queue-types:/var/lib/rabbitmq

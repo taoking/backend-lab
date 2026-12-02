@@ -1,0 +1,93 @@
+first_ps_sample_header_rows=1 target_pid=95386 thread_rows=52
+$ ./run.sh up
+JVM role=server pid=95833 start_ms=1796178788311 version=21.0.10+7-LTS vendor=Eclipse Adoptium os=Mac OS X arch=aarch64 flags=[-Xms64m, -Xmx128m, -XX:+UseG1GC, -XX:ActiveProcessorCount=4, -Djdk.virtualThreadScheduler.parallelism=4, -Djdk.virtualThreadScheduler.maxPoolSize=4]
+LISTEN address=/127.0.0.1:13520 workers=32 backlog=256 service_ms=100
+JVM role=probe pid=95839 start_ms=1796178788433 version=21.0.10+7-LTS vendor=Eclipse Adoptium os=Mac OS X arch=aarch64 flags=[-Xms64m, -Xmx128m, -XX:+UseG1GC, -XX:ActiveProcessorCount=4, -Djdk.virtualThreadScheduler.parallelism=4, -Djdk.virtualThreadScheduler.maxPoolSize=4]
+READY response=A elapsed_ns=116144667
+exit=0
+$ lsof -nP -iTCP:13520 -sTCP:LISTEN
+COMMAND   PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+java    95833  tao    5u  IPv6 0x585208e85e4724a4      0t0  TCP 127.0.0.1:13520 (LISTEN)
+exit=0
+$ /bin/ps -M -o pid= -p 95833
+USER   PID   TT   %CPU STAT PRI     STIME     UTIME COMMAND
+tao  95833   ??    0.6 S    31T   0:00.00   0:00.00 /Librar 95833
+     95833         0.4 S    31T   0:00.00   0:00.00         95833
+     95833         6.0 S    31T   0:00.01   0:00.03         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         1.0 S    31T   0:00.00   0:00.01         95833
+     95833         1.7 S    31T   0:00.00   0:00.01         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+     95833         0.0 S    31T   0:00.00   0:00.00         95833
+exit=0
+$ /usr/bin/top -l 1 -n 1 -pid 95833 -stats pid,th
+Processes: 700 total, 3 running, 697 sleeping, 5091 threads
+2026/12/02 10:33:08
+Load Avg: 2.61, 2.20, 2.06
+CPU usage: 8.2% user, 10.49% sys, 81.48% idle
+SharedLibs: 546M resident, 117M data, 99M linkedit.
+MemRegions: 501001 total, 3778M resident, 187M private, 2058M shared.
+PhysMem: 15G used (2567M wired, 5264M compressor), 188M unused.
+VM: 352T vsize, 57G framework vsize, 3840199(0) swapins, 5413175(0) swapouts.
+Networks: packets: 102320027/158G in, 61780272/38G out.
+Disks: 273292872/3763G read, 59493447/1179G written.
+
+PID    #TH
+95833  53
+exit=0
+target_pid=95833 ps_thread_rows=53 top_threads=53 check=PASS
+$ ./run.sh down
+STOPPED server_pid=95833
+DOWN state=.lab-data removed
+exit=0
+$ test '!' -e .lab-data
+exit=0
+$ ps -p 95833 -o pid=,comm=
+exit=1
+$ lsof -nP -iTCP:13520 -sTCP:LISTEN
+exit=1

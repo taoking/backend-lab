@@ -1,0 +1,25 @@
+$ date -Iseconds
+2026-12-02T10:27:21+08:00
+exit=0
+$ uname -sm
+Darwin arm64
+exit=0
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -version
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
+exit=0
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/javac -version
+javac 21.0.10
+exit=0
+$ sysctl kern.ipc.somaxconn
+kern.ipc.somaxconn: 128
+exit=0
+$ test ! -e .lab-data
+exit=0
+$ probe_port
+listener_13520=0
+exit=0
+$ probe_jvms
+experiment_jvms=0
+exit=0

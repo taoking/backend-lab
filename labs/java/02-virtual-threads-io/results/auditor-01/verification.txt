@@ -1,0 +1,81 @@
+command=python3 - (audit parser of recorded WAVE, LATENCY_NS, OS_SAMPLE, DOWNSTREAM, PINNING and separate jfr print text)
+
+log=results/executor-01/fresh.txt
+jvm=server pid=93985 start_ms=1796178444434
+jvm=probe pid=93990 start_ms=1796178444557
+jvm=client pid=94004 start_ms=1796178444749
+arm=platform/16 client_pid=94004 success=64 downstream_peak=16 interval_ns=445157084 throughput=143.769 p99_ns=111895625 os_baseline=21 os_sample_count=14 os_peak=42
+jvm=client pid=94021 start_ms=1796178445435
+arm=virtual/16 client_pid=94021 success=64 downstream_peak=16 interval_ns=447034376 throughput=143.166 p99_ns=111850417 os_baseline=30 os_sample_count=12 os_peak=32
+jvm=client pid=94040 start_ms=1796178446566
+arm=virtual/128 client_pid=94040 success=512 downstream_peak=32 interval_ns=1764551791 throughput=290.159 p99_ns=431844625 os_baseline=30 os_sample_count=47 os_peak=33
+jvm=client pid=94093 start_ms=1796178449360
+arm=platform/128 client_pid=94093 success=512 downstream_peak=32 interval_ns=1750200624 throughput=292.538 p99_ns=429031625 os_baseline=24 os_sample_count=47 os_peak=154
+jvm=pinning-baseline pid=94143 start_ms=1796178451721
+pinning=baseline started_and_completed=8 event_count=0 experiment_events=0 elapsed_ms=160.738 cli_match=False
+jvm=pinning-monitor pid=94144 start_ms=1796178452067
+pinning=monitor started_and_completed=8 event_count=8 experiment_events=8 elapsed_ms=320.318 cli_match=False
+
+log=results/executor-01/after-reset.txt
+jvm=reset pid=94152 start_ms=1796178452608
+jvm=client pid=94166 start_ms=1796178452705
+arm=platform/16 client_pid=94166 success=64 downstream_peak=16 interval_ns=444041833 throughput=144.131 p99_ns=110987250 os_baseline=21 os_sample_count=13 os_peak=42
+jvm=client pid=94183 start_ms=1796178453385
+arm=virtual/16 client_pid=94183 success=64 downstream_peak=16 interval_ns=444889873 throughput=143.856 p99_ns=111005958 os_baseline=30 os_sample_count=14 os_peak=32
+jvm=client pid=94199 start_ms=1796178454473
+arm=virtual/128 client_pid=94199 success=512 downstream_peak=32 interval_ns=1741465874 throughput=294.005 p99_ns=427268208 os_baseline=30 os_sample_count=45 os_peak=33
+jvm=client pid=94251 start_ms=1796178457278
+arm=platform/128 client_pid=94251 success=512 downstream_peak=32 interval_ns=1738160126 throughput=294.564 p99_ns=432462791 os_baseline=24 os_sample_count=46 os_peak=154
+jvm=pinning-baseline pid=94313 start_ms=1796178459633
+pinning=baseline started_and_completed=8 event_count=0 experiment_events=0 elapsed_ms=161.100 cli_match=False
+jvm=pinning-monitor pid=94314 start_ms=1796178459992
+pinning=monitor started_and_completed=8 event_count=8 experiment_events=8 elapsed_ms=311.839 cli_match=False
+
+log=results/auditor-01/fresh.txt
+jvm=server pid=95386 start_ms=1796178733614
+jvm=probe pid=95391 start_ms=1796178733737
+jvm=client pid=95404 start_ms=1796178733931
+arm=platform/16 client_pid=95404 success=64 downstream_peak=16 interval_ns=444111332 throughput=144.108 p99_ns=110880541 os_baseline=21 os_sample_count=14 os_peak=42
+jvm=client pid=95422 start_ms=1796178734614
+arm=virtual/16 client_pid=95422 success=64 downstream_peak=16 interval_ns=445652500 throughput=143.610 p99_ns=111831417 os_baseline=30 os_sample_count=13 os_peak=32
+jvm=client pid=95441 start_ms=1796178735732
+arm=virtual/128 client_pid=95441 success=512 downstream_peak=32 interval_ns=1740075458 throughput=294.240 p99_ns=426722667 os_baseline=30 os_sample_count=48 os_peak=33
+jvm=client pid=95496 start_ms=1796178738520
+arm=platform/128 client_pid=95496 success=512 downstream_peak=32 interval_ns=1733755042 throughput=295.313 p99_ns=427779125 os_baseline=24 os_sample_count=47 os_peak=154
+jvm=pinning-baseline pid=95547 start_ms=1796178740880
+pinning=baseline started_and_completed=8 event_count=0 experiment_events=0 elapsed_ms=160.592 cli_match=True
+jvm=pinning-monitor pid=95548 start_ms=1796178741224
+pinning=monitor started_and_completed=8 event_count=8 experiment_events=8 elapsed_ms=320.367 cli_match=True
+
+log=results/auditor-01/after-reset.txt
+jvm=reset pid=95557 start_ms=1796178741881
+jvm=client pid=95571 start_ms=1796178741977
+arm=platform/16 client_pid=95571 success=64 downstream_peak=16 interval_ns=444643458 throughput=143.936 p99_ns=112238500 os_baseline=21 os_sample_count=13 os_peak=42
+jvm=client pid=95589 start_ms=1796178742660
+arm=virtual/16 client_pid=95589 success=64 downstream_peak=16 interval_ns=446682375 throughput=143.279 p99_ns=112001958 os_baseline=30 os_sample_count=13 os_peak=32
+jvm=client pid=95607 start_ms=1796178743774
+arm=virtual/128 client_pid=95607 success=512 downstream_peak=32 interval_ns=1736318127 throughput=294.877 p99_ns=427755916 os_baseline=30 os_sample_count=47 os_peak=33
+jvm=client pid=95660 start_ms=1796178746526
+arm=platform/128 client_pid=95660 success=512 downstream_peak=32 interval_ns=1737220626 throughput=294.724 p99_ns=427260875 os_baseline=24 os_sample_count=49 os_peak=154
+jvm=pinning-baseline pid=95725 start_ms=1796178748890
+pinning=baseline started_and_completed=8 event_count=0 experiment_events=0 elapsed_ms=160.670 cli_match=True
+jvm=pinning-monitor pid=95726 start_ms=1796178749249
+pinning=monitor started_and_completed=8 event_count=8 experiment_events=8 elapsed_ms=320.860 cli_match=True
+
+concurrency=16 four_round_comparison
+executor-01/fresh virtual_minus_platform_percent throughput=-0.420 p99=-0.040
+executor-01/after-reset virtual_minus_platform_percent throughput=-0.191 p99=+0.017
+auditor-01/fresh virtual_minus_platform_percent throughput=-0.346 p99=+0.858
+auditor-01/after-reset virtual_minus_platform_percent throughput=-0.456 p99=-0.211
+platform throughput_req_s=143.769..144.131 p99_ms=110.881..112.239 os_peaks=[42, 42, 42, 42]
+virtual throughput_req_s=143.166..143.856 p99_ms=111.006..112.002 os_peaks=[32, 32, 32, 32]
+
+concurrency=128 four_round_comparison
+executor-01/fresh virtual_minus_platform_percent throughput=-0.813 p99=+0.656
+executor-01/after-reset virtual_minus_platform_percent throughput=-0.190 p99=-1.201
+auditor-01/fresh virtual_minus_platform_percent throughput=-0.363 p99=-0.247
+auditor-01/after-reset virtual_minus_platform_percent throughput=+0.052 p99=+0.116
+platform throughput_req_s=292.538..295.313 p99_ms=427.261..432.463 os_peaks=[154, 154, 154, 154]
+virtual throughput_req_s=290.159..294.877 p99_ms=426.723..431.845 os_peaks=[33, 33, 33, 33]
+
+check=PASS logs=4 clients=16 formal_waves=64 formal_tcp_requests=4608 pinning_probes=8 distinct_jvms=30

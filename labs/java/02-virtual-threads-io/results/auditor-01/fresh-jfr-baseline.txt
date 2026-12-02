@@ -1,0 +1,2 @@
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jfr print --events jdk.VirtualThreadPinned --stack-depth 16 .lab-data/baseline.jfr
+exit=0

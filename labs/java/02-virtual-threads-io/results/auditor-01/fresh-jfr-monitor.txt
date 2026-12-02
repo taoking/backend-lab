@@ -1,0 +1,130 @@
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jfr print --events jdk.VirtualThreadPinned --stack-depth 16 .lab-data/monitor.jfr
+jdk.VirtualThreadPinned {
+  startTime = 10:32:21.332 (2026-12-02)
+  duration = 156 ms
+  eventThread = "pinning-worker-1" (javaThreadId = 25, virtual)
+  stackTrace = [
+    java.lang.VirtualThread.parkOnCarrierThread(boolean, long) line: 689
+    java.lang.VirtualThread.parkNanos(long) line: 648
+    java.lang.VirtualThread.sleepNanos(long) line: 807
+    java.lang.Thread.sleep(long) line: 507
+    PinningProbe.lambda$runTasks$1(CountDownLatch, CountDownLatch, boolean, Object) line: 85
+    java.util.concurrent.FutureTask.run() line: 317
+    java.lang.VirtualThread.run(Runnable) line: 329
+    jdk.internal.vm.Continuation.enterSpecial(Continuation, boolean, boolean)
+  ]
+}
+
+jdk.VirtualThreadPinned {
+  startTime = 10:32:21.332 (2026-12-02)
+  duration = 156 ms
+  eventThread = "pinning-worker-3" (javaThreadId = 27, virtual)
+  stackTrace = [
+    java.lang.VirtualThread.parkOnCarrierThread(boolean, long) line: 689
+    java.lang.VirtualThread.parkNanos(long) line: 648
+    java.lang.VirtualThread.sleepNanos(long) line: 807
+    java.lang.Thread.sleep(long) line: 507
+    PinningProbe.lambda$runTasks$1(CountDownLatch, CountDownLatch, boolean, Object) line: 85
+    java.util.concurrent.FutureTask.run() line: 317
+    java.lang.VirtualThread.run(Runnable) line: 329
+    jdk.internal.vm.Continuation.enterSpecial(Continuation, boolean, boolean)
+  ]
+}
+
+jdk.VirtualThreadPinned {
+  startTime = 10:32:21.332 (2026-12-02)
+  duration = 160 ms
+  eventThread = "pinning-worker-0" (javaThreadId = 23, virtual)
+  stackTrace = [
+    java.lang.VirtualThread.parkOnCarrierThread(boolean, long) line: 689
+    java.lang.VirtualThread.parkNanos(long) line: 648
+    java.lang.VirtualThread.sleepNanos(long) line: 807
+    java.lang.Thread.sleep(long) line: 507
+    PinningProbe.lambda$runTasks$1(CountDownLatch, CountDownLatch, boolean, Object) line: 85
+    java.util.concurrent.FutureTask.run() line: 317
+    java.lang.VirtualThread.run(Runnable) line: 329
+    jdk.internal.vm.Continuation.enterSpecial(Continuation, boolean, boolean)
+  ]
+}
+
+jdk.VirtualThreadPinned {
+  startTime = 10:32:21.332 (2026-12-02)
+  duration = 160 ms
+  eventThread = "pinning-worker-2" (javaThreadId = 26, virtual)
+  stackTrace = [
+    java.lang.VirtualThread.parkOnCarrierThread(boolean, long) line: 689
+    java.lang.VirtualThread.parkNanos(long) line: 648
+    java.lang.VirtualThread.sleepNanos(long) line: 807
+    java.lang.Thread.sleep(long) line: 507
+    PinningProbe.lambda$runTasks$1(CountDownLatch, CountDownLatch, boolean, Object) line: 85
+    java.util.concurrent.FutureTask.run() line: 317
+    java.lang.VirtualThread.run(Runnable) line: 329
+    jdk.internal.vm.Continuation.enterSpecial(Continuation, boolean, boolean)
+  ]
+}
+
+jdk.VirtualThreadPinned {
+  startTime = 10:32:21.492 (2026-12-02)
+  duration = 157 ms
+  eventThread = "pinning-worker-4" (javaThreadId = 28, virtual)
+  stackTrace = [
+    java.lang.VirtualThread.parkOnCarrierThread(boolean, long) line: 689
+    java.lang.VirtualThread.parkNanos(long) line: 648
+    java.lang.VirtualThread.sleepNanos(long) line: 807
+    java.lang.Thread.sleep(long) line: 507
+    PinningProbe.lambda$runTasks$1(CountDownLatch, CountDownLatch, boolean, Object) line: 85
+    java.util.concurrent.FutureTask.run() line: 317
+    java.lang.VirtualThread.run(Runnable) line: 329
+    jdk.internal.vm.Continuation.enterSpecial(Continuation, boolean, boolean)
+  ]
+}
+
+jdk.VirtualThreadPinned {
+  startTime = 10:32:21.489 (2026-12-02)
+  duration = 160 ms
+  eventThread = "pinning-worker-6" (javaThreadId = 30, virtual)
+  stackTrace = [
+    java.lang.VirtualThread.parkOnCarrierThread(boolean, long) line: 689
+    java.lang.VirtualThread.parkNanos(long) line: 648
+    java.lang.VirtualThread.sleepNanos(long) line: 807
+    java.lang.Thread.sleep(long) line: 507
+    PinningProbe.lambda$runTasks$1(CountDownLatch, CountDownLatch, boolean, Object) line: 85
+    java.util.concurrent.FutureTask.run() line: 317
+    java.lang.VirtualThread.run(Runnable) line: 329
+    jdk.internal.vm.Continuation.enterSpecial(Continuation, boolean, boolean)
+  ]
+}
+
+jdk.VirtualThreadPinned {
+  startTime = 10:32:21.489 (2026-12-02)
+  duration = 160 ms
+  eventThread = "pinning-worker-5" (javaThreadId = 29, virtual)
+  stackTrace = [
+    java.lang.VirtualThread.parkOnCarrierThread(boolean, long) line: 689
+    java.lang.VirtualThread.parkNanos(long) line: 648
+    java.lang.VirtualThread.sleepNanos(long) line: 807
+    java.lang.Thread.sleep(long) line: 507
+    PinningProbe.lambda$runTasks$1(CountDownLatch, CountDownLatch, boolean, Object) line: 85
+    java.util.concurrent.FutureTask.run() line: 317
+    java.lang.VirtualThread.run(Runnable) line: 329
+    jdk.internal.vm.Continuation.enterSpecial(Continuation, boolean, boolean)
+  ]
+}
+
+jdk.VirtualThreadPinned {
+  startTime = 10:32:21.492 (2026-12-02)
+  duration = 160 ms
+  eventThread = "pinning-worker-7" (javaThreadId = 31, virtual)
+  stackTrace = [
+    java.lang.VirtualThread.parkOnCarrierThread(boolean, long) line: 689
+    java.lang.VirtualThread.parkNanos(long) line: 648
+    java.lang.VirtualThread.sleepNanos(long) line: 807
+    java.lang.Thread.sleep(long) line: 507
+    PinningProbe.lambda$runTasks$1(CountDownLatch, CountDownLatch, boolean, Object) line: 85
+    java.util.concurrent.FutureTask.run() line: 317
+    java.lang.VirtualThread.run(Runnable) line: 329
+    jdk.internal.vm.Continuation.enterSpecial(Continuation, boolean, boolean)
+  ]
+}
+
+exit=0

@@ -1,0 +1,134 @@
++ ./run.sh up
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Nothing to install, update or remove
+Generating autoload files
+2 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+ Network lab-rabbitmq_default Creating
+ Network lab-rabbitmq_default Created
+ Container lab-rabbitmq-rabbitmq-1 Creating
+ Container lab-rabbitmq-rabbitmq-1 Created
+ Container lab-rabbitmq-rabbitmq-1 Starting
+ Container lab-rabbitmq-rabbitmq-1 Started
+{"event":"amqp_ready","vhost":"publisher-routing","broker_version":["S","4.3.4"]}
+++ compose ps -q rabbitmq
+++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq ps -q rabbitmq
++ container=31fa17af9bcc1de318a7cac6786383c8aa6ecb3801d9087e1fa0f09a0717f696
++ test -n 31fa17af9bcc1de318a7cac6786383c8aa6ecb3801d9087e1fa0f09a0717f696
++ docker inspect --format 'instance={{.Id}} image={{.Image}} nanocpus={{.HostConfig.NanoCpus}} memory={{.HostConfig.Memory}} mounts={{range .Mounts}}{{.Source}}:{{.Destination}} {{end}}' 31fa17af9bcc1de318a7cac6786383c8aa6ecb3801d9087e1fa0f09a0717f696
+instance=31fa17af9bcc1de318a7cac6786383c8aa6ecb3801d9087e1fa0f09a0717f696 image=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef nanocpus=2000000000 memory=1073741824 mounts=/Users/tao/workspace/backend-lab-rabbitmq/labs/rabbitmq/.lab-data/publisher-routing:/var/lib/rabbitmq
++ compose exec -T rabbitmq rabbitmqctl version
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq exec -T rabbitmq rabbitmqctl version
+4.3.4
++ composer show --locked php-amqplib/php-amqplib --no-ansi
+name     : php-amqplib/php-amqplib
+descrip. : Formerly videlalvaro/php-amqplib.  This library is a pure PHP implementation of the AMQP protocol. It's been tested against RabbitMQ.
+keywords : message, queue, rabbitmq
+versions : * v3.7.5
+released : 2026-09-28, 2 months ago
+type     : library
+license  : GNU Lesser General Public License v2.1 or later (LGPL-2.1-or-later) (OSI approved) https://spdx.org/licenses/LGPL-2.1-or-later.html#licenseText
+homepage : https://github.com/php-amqplib/php-amqplib/
+source   : [git] https://github.com/php-amqplib/php-amqplib.git 96da6d97b5a2da782be3234631ef64ac2c912298
+dist     : [zip] https://api.github.com/repos/php-amqplib/php-amqplib/zipball/96da6d97b5a2da782be3234631ef64ac2c912298 96da6d97b5a2da782be3234631ef64ac2c912298
+path     : /Users/tao/workspace/backend-lab-rabbitmq/labs/rabbitmq/02-publisher-routing/vendor/php-amqplib/php-amqplib
+names    : php-amqplib/php-amqplib, videlalvaro/php-amqplib
+
+support
+issues : https://github.com/php-amqplib/php-amqplib/issues
+source : https://github.com/php-amqplib/php-amqplib/tree/v3.7.5
+
+autoload
+psr-4
+PhpAmqpLib\ => PhpAmqpLib/
+
+requires
+ext-mbstring *
+ext-sockets *
+php ^7.2||^8.0
+phpseclib/phpseclib ^2.0|^3.0|^4.0.1
+
+requires (dev)
+ext-curl *
+nategood/httpful ^0.2.20
+phpunit/phpunit ^7.5|^9.5
+squizlabs/php_codesniffer ^3.6
+
+conflicts
+php 7.4.0 - 7.4.1
+
+replaces
+videlalvaro/php-amqplib self.version
++ php -r 'require "vendor/autoload.php"; echo "installed_php_amqplib=", Composer\InstalledVersions::getPrettyVersion("php-amqplib/php-amqplib"), PHP_EOL;'
+installed_php_amqplib=v3.7.5
++ broker list_policies -p publisher-routing
++ compose exec -T rabbitmq rabbitmqctl -q --formatter json list_policies -p publisher-routing
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq exec -T rabbitmq rabbitmqctl -q --formatter json list_policies -p publisher-routing
+[]
++ broker list_operator_policies -p publisher-routing
++ compose exec -T rabbitmq rabbitmqctl -q --formatter json list_operator_policies -p publisher-routing
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq exec -T rabbitmq rabbitmqctl -q --formatter json list_operator_policies -p publisher-routing
+[]
++ broker list_bindings -p publisher-routing source_name destination_name destination_kind routing_key --timeout 5
++ compose exec -T rabbitmq rabbitmqctl -q --formatter json list_bindings -p publisher-routing source_name destination_name destination_kind routing_key --timeout 5
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq exec -T rabbitmq rabbitmqctl -q --formatter json list_bindings -p publisher-routing source_name destination_name destination_kind routing_key --timeout 5
+[
+]
++ broker list_queues -p publisher-routing name type durable messages_ready messages_unacknowledged consumers --timeout 5
++ compose exec -T rabbitmq rabbitmqctl -q --formatter json list_queues -p publisher-routing name type durable messages_ready messages_unacknowledged consumers --timeout 5
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq exec -T rabbitmq rabbitmqctl -q --formatter json list_queues -p publisher-routing name type durable messages_ready messages_unacknowledged consumers --timeout 5
+[
+]
++ ./run.sh seed
+{"event":"seeded","exchange":"lab02.orders","queue":"lab02.target","messages_ready":0,"consumers":0}
+{"event":"bindings","exchange":"lab02.orders","bindings":[{"source_name":"lab02.orders","destination_name":"lab02.target","destination_kind":"queue","routing_key":"order.ready"}]}
++ broker list_exchanges -p publisher-routing name type durable arguments --timeout 5
++ compose exec -T rabbitmq rabbitmqctl -q --formatter json list_exchanges -p publisher-routing name type durable arguments --timeout 5
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq exec -T rabbitmq rabbitmqctl -q --formatter json list_exchanges -p publisher-routing name type durable arguments --timeout 5
+[
+{"name":"","type":"direct","arguments":[],"durable":true}
+,{"name":"amq.direct","type":"direct","arguments":[],"durable":true}
+,{"name":"amq.fanout","type":"fanout","arguments":[],"durable":true}
+,{"name":"amq.headers","type":"headers","arguments":[],"durable":true}
+,{"name":"amq.match","type":"headers","arguments":[],"durable":true}
+,{"name":"amq.rabbitmq.trace","type":"topic","arguments":[],"durable":true}
+,{"name":"amq.topic","type":"topic","arguments":[],"durable":true}
+,{"name":"lab02.orders","type":"direct","arguments":[],"durable":true}
+]
++ broker list_bindings -p publisher-routing source_name destination_name destination_kind routing_key --timeout 5
++ compose exec -T rabbitmq rabbitmqctl -q --formatter json list_bindings -p publisher-routing source_name destination_name destination_kind routing_key --timeout 5
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq exec -T rabbitmq rabbitmqctl -q --formatter json list_bindings -p publisher-routing source_name destination_name destination_kind routing_key --timeout 5
+[
+{"source_name":"","destination_name":"lab02.target","destination_kind":"queue","routing_key":"lab02.target"}
+,{"source_name":"lab02.orders","destination_name":"lab02.target","destination_kind":"queue","routing_key":"order.ready"}
+]
++ broker list_queues -p publisher-routing name type durable messages_ready messages_unacknowledged consumers --timeout 5
++ compose exec -T rabbitmq rabbitmqctl -q --formatter json list_queues -p publisher-routing name type durable messages_ready messages_unacknowledged consumers --timeout 5
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq exec -T rabbitmq rabbitmqctl -q --formatter json list_queues -p publisher-routing name type durable messages_ready messages_unacknowledged consumers --timeout 5
+[
+{"name":"lab02.target","type":"classic","messages_unacknowledged":0,"consumers":0,"durable":true,"messages_ready":0}
+]
++ ./run.sh run
+{"event":"bindings","exchange":"lab02.orders","bindings":[{"source_name":"lab02.orders","destination_name":"lab02.target","destination_kind":"queue","routing_key":"order.ready"}]}
+{"event":"publish","group":"A","message_id":"unroutable-001","exchange":"lab02.orders","routing_key":"order.unbound","mandatory":false,"body":"order-001"}
+{"event":"publisher_callback","group":"A","sequence":1,"kind":"ack","message_id":"unroutable-001"}
+{"event":"queue_get","group":"A","queue":"lab02.target","delivery":"empty"}
+{"event":"publish","group":"B","message_id":"unroutable-001","exchange":"lab02.orders","routing_key":"order.unbound","mandatory":true,"body":"order-001"}
+{"event":"publisher_callback","group":"B","sequence":2,"kind":"return","message_id":"unroutable-001","reply_code":312,"reply_text":"NO_ROUTE","exchange":"lab02.orders","routing_key":"order.unbound"}
+{"event":"publisher_callback","group":"B","sequence":3,"kind":"ack","message_id":"unroutable-001"}
+{"event":"queue_get","group":"B","queue":"lab02.target","delivery":"empty"}
+{"event":"publish","group":"C","message_id":"routable-001","exchange":"lab02.orders","routing_key":"order.ready","mandatory":true,"body":"order-001"}
+{"event":"publisher_callback","group":"C","sequence":4,"kind":"ack","message_id":"routable-001"}
+{"event":"queue_get","group":"C","queue":"lab02.target","delivery":"message","message_id":"routable-001","body":"order-001"}
+{"event":"consumer_ack","group":"C","message_id":"routable-001"}
+{"event":"queue_follow_up","group":"C","message_id":null}
+{"event":"experiment_complete","groups":3,"publisher_callbacks":4}
++ broker list_queues -p publisher-routing name messages_ready messages_unacknowledged --timeout 5
++ compose exec -T rabbitmq rabbitmqctl -q --formatter json list_queues -p publisher-routing name messages_ready messages_unacknowledged --timeout 5
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq exec -T rabbitmq rabbitmqctl -q --formatter json list_queues -p publisher-routing name messages_ready messages_unacknowledged --timeout 5
+[
+{"name":"lab02.target","messages_unacknowledged":0,"messages_ready":0}
+]
++ set +x
+fresh=pass

@@ -18,7 +18,7 @@ cd backend-lab
 | MySQL | 复合索引、索引失效、执行计划、MVCC、锁竞争 | 13300–13399 | [路线](labs/mysql/README.md) · [面试题](labs/mysql/interview.md) |
 | Redis | 值大小与延迟、热键、内存淘汰、复制与故障切换 | 13400–13499 | [路线](labs/redis/README.md) · [面试题](labs/redis/interview.md) |
 | Java | 线程池、虚拟线程、GC、堆内存诊断 | 13500–13599 | [路线](labs/java/README.md) · [面试题](labs/java/interview.md) |
-| RabbitMQ | 队列类型、消费确认与重读 | 13600–13699 | [路线](labs/rabbitmq/README.md) · [面试题](labs/rabbitmq/interview.md) |
+| RabbitMQ | 队列类型、消费确认与重读、发布确认与路由 | 13600–13699 | [路线](labs/rabbitmq/README.md) · [面试题](labs/rabbitmq/interview.md) |
 
 调度与资源见[任务看板](plan.md)，全部实验进度用 `python3 scripts/lab.py` 查看（Python 3.9+、Git）。以下方向按需启用，开工时按[新增方向](#新增方向)登记。
 

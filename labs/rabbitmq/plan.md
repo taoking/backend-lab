@@ -4,6 +4,8 @@
 
 首题已验收。使用 PHP CLI 和 php-amqplib，实施和独立审核共四轮。Classic、Quorum、Stream 的第一个订阅者均 ACK 100 条，第二个订阅者分别收到 0、0、100 条。[实验](01-queue-types/README.md) · [验收书](01-queue-types/results/acceptance.md)
 
+02 已验收。PHP 对照四轮均显示无法路由的消息也可收到发布 ACK，`mandatory=true` 时同一消息先收到 `312 NO_ROUTE`。匹配路由的正向校验每轮实际交付一条。[实验](02-publisher-routing/README.md) · [验收书](02-publisher-routing/results/acceptance.md)
+
 ## 实验事件
 
 ```lab-events
@@ -13,8 +15,13 @@
 01-queue-types | EXECUTED | executor | rabbitmq-01-executor | 01-queue-types/run.sh,01-queue-types/README.md,01-queue-types/results/executor-02/environment.txt,01-queue-types/results/executor-02/fresh.txt,01-queue-types/results/executor-02/after-reset.txt,01-queue-types/results/executor-02/cleanup.txt
 01-queue-types | AUDITED | auditor | rabbitmq-01-auditor | 01-queue-types/results/audit-01.md,01-queue-types/results/auditor-02/preflight.txt,01-queue-types/results/auditor-02/up.txt,01-queue-types/results/auditor-02/environment.txt,01-queue-types/results/auditor-02/fresh.txt,01-queue-types/results/auditor-02/after-reset.txt,01-queue-types/results/auditor-02/comparison.txt,01-queue-types/results/auditor-02/cleanup.txt
 01-queue-types | ACCEPTED | coordinator | rabbitmq-01-coordinator | 01-queue-types/results/acceptance.md
+02-publisher-routing | PROPOSED | owner | rabbitmq-02-owner | README.md
+02-publisher-routing | CONFIRMED | owner | rabbitmq-02-owner | 02-publisher-routing/design.md
+02-publisher-routing | EXECUTED | executor | rabbitmq-02-executor | 02-publisher-routing/run.sh,02-publisher-routing/README.md,02-publisher-routing/results/executor-01/environment.txt,02-publisher-routing/results/executor-01/fresh.txt,02-publisher-routing/results/executor-01/after-reset.txt,02-publisher-routing/results/executor-01/cleanup.txt
+02-publisher-routing | AUDITED | auditor | rabbitmq-02-auditor | 02-publisher-routing/results/audit-01.md,02-publisher-routing/results/auditor-01/preflight.txt,02-publisher-routing/results/auditor-01/environment.txt,02-publisher-routing/results/auditor-01/fresh.txt,02-publisher-routing/results/auditor-01/after-reset.txt,02-publisher-routing/results/auditor-01/comparison.txt,02-publisher-routing/results/auditor-01/cleanup.txt
+02-publisher-routing | ACCEPTED | coordinator | rabbitmq-02-coordinator | 02-publisher-routing/results/acceptance.md
 ```
 
 ## 待协调
 
-当前无资源占用。后续选题见[研究路线](README.md)。
+02 已交还方向工作树与 `lab-rabbitmq` 资源。03 待启动，PHP 对照、分支、隔离配置与验收口径见[接手指南](HANDOFF.md)。

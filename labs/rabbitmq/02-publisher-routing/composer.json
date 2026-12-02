@@ -1,0 +1,10 @@
+{
+    "name": "backend-lab/rabbitmq-publisher-routing",
+    "description": "RabbitMQ publisher confirms and unroutable messages",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "~8.4.0",
+        "php-amqplib/php-amqplib": "3.7.5"
+    }
+}

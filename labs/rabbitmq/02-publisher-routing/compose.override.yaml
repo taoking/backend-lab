@@ -1,0 +1,6 @@
+services:
+  rabbitmq:
+    environment:
+      RABBITMQ_DEFAULT_VHOST: publisher-routing
+    volumes:
+      - ../.lab-data/publisher-routing:/var/lib/rabbitmq

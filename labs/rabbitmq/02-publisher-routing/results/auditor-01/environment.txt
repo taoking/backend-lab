@@ -1,0 +1,35 @@
++ uname -sm
+Darwin arm64
++ php -v
+PHP 8.4.26 (cli) (built: Sep 22 2026 15:00:02) (NTS)
+Copyright (c) The PHP Group
+Built by Homebrew
+Zend Engine v4.4.26, Copyright (c) Zend Technologies
+    with Zend OPcache v8.4.26, Copyright (c), by Zend Technologies
++ composer --no-ansi --version
+Composer version 2.9.7 2026-04-14 13:31:52
+PHP version 8.4.26 (/opt/homebrew/Cellar/php@8.4/8.4.26/bin/php)
+Run the "diagnose" command to get more detailed diagnostics output.
++ php -l experiment.php
+No syntax errors detected in experiment.php
++ bash -n run.sh
++ composer validate --no-check-publish
+./composer.json is valid, but with a few warnings
+See https://getcomposer.org/doc/04-schema.md for details on the schema
+# General warnings
+- require.php-amqplib/php-amqplib : exact version constraints (3.7.5) should be avoided if the package follows semantic versioning
++ composer check-platform-reqs
+Checking platform requirements for packages in the vendor dir
+ext-mbstring 8.4.26   success
+ext-sockets  8.4.26   success
+php          8.4.26   success
++ compose version
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq version
+Docker Compose version v5.1.3
++ compose config --quiet
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq config --quiet
++ compose config --format json
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq config --format json
++ python3 -c 'import json, pathlib, sys; c=json.load(sys.stdin); r=c["services"]["rabbitmq"]; assert c["name"]=="lab-rabbitmq"; assert r["environment"]["RABBITMQ_DEFAULT_VHOST"]=="publisher-routing"; assert len(r["volumes"])==1; v=r["volumes"][0]; assert v["type"]=="bind" and v["target"]=="/var/lib/rabbitmq" and pathlib.Path(v["source"]).resolve()==pathlib.Path("../.lab-data/publisher-routing").resolve(); assert {(p["host_ip"],str(p["published"]),p["target"]) for p in r["ports"]}=={("127.0.0.1","13656",5672),("127.0.0.1","13672",15672)}; print("compose_topology=pass", c["name"], v["source"], r["ports"])'
+compose_topology=pass lab-rabbitmq /Users/tao/workspace/backend-lab-rabbitmq/labs/rabbitmq/.lab-data/publisher-routing [{'mode': 'ingress', 'host_ip': '127.0.0.1', 'target': 5672, 'published': '13656', 'protocol': 'tcp'}, {'mode': 'ingress', 'host_ip': '127.0.0.1', 'target': 15672, 'published': '13672', 'protocol': 'tcp'}]
++ set +x

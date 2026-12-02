@@ -18,6 +18,7 @@
 02-publisher-routing | PROPOSED | owner | rabbitmq-02-owner | README.md
 02-publisher-routing | CONFIRMED | owner | rabbitmq-02-owner | 02-publisher-routing/design.md
 02-publisher-routing | EXECUTED | executor | rabbitmq-02-executor | 02-publisher-routing/run.sh,02-publisher-routing/README.md,02-publisher-routing/results/executor-01/environment.txt,02-publisher-routing/results/executor-01/fresh.txt,02-publisher-routing/results/executor-01/after-reset.txt,02-publisher-routing/results/executor-01/cleanup.txt
+02-publisher-routing | AUDITED | auditor | rabbitmq-02-auditor | 02-publisher-routing/results/audit-01.md,02-publisher-routing/results/auditor-01/preflight.txt,02-publisher-routing/results/auditor-01/environment.txt,02-publisher-routing/results/auditor-01/fresh.txt,02-publisher-routing/results/auditor-01/after-reset.txt,02-publisher-routing/results/auditor-01/comparison.txt,02-publisher-routing/results/auditor-01/cleanup.txt
 ```
 
 ## 待协调

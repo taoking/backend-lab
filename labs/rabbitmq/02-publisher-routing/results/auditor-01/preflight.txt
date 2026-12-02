@@ -1,0 +1,23 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-02T16:00:25Z
++ git rev-parse HEAD
+85152433938b2b37836c9016163bcab468c17cc8
++ check_empty
++ compose ps -a
++ docker compose -f ../_env/compose.yaml -f compose.override.yaml -p lab-rabbitmq ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+++ docker ps -aq --filter label=com.docker.compose.project=lab-rabbitmq
++ test -z ''
+++ docker network ls -q --filter label=com.docker.compose.project=lab-rabbitmq
++ test -z ''
+++ docker volume ls -q --filter label=com.docker.compose.project=lab-rabbitmq
++ test -z ''
++ test '!' -e ../.lab-data/publisher-routing
++ test '!' -e ../.lab-data/queue-types
++ check_ports
++ local status=0
++ lsof -nP -iTCP:13656 -iTCP:13672 -sTCP:LISTEN
++ status=1
++ test 1 -eq 1
++ set +x
+preflight=pass

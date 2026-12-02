@@ -1,0 +1,7 @@
+executor-01/fresh  A ACK/0  B Return(312 NO_ROUTE)→ACK/0  C ACK/1→consumer ACK→empty
+executor-01/after-reset  A ACK/0  B Return(312 NO_ROUTE)→ACK/0  C ACK/1→consumer ACK→empty
+executor-01 same_instance_after_reset=5a9dff16884f3efbb83e08c9c3b79e89714fde2b7edcf9c3059a570ab17aca21 cleanup=pass
+auditor-01/fresh  A ACK/0  B Return(312 NO_ROUTE)→ACK/0  C ACK/1→consumer ACK→empty
+auditor-01/after-reset  A ACK/0  B Return(312 NO_ROUTE)→ACK/0  C ACK/1→consumer ACK→empty
+auditor-01 same_instance_after_reset=31fa17af9bcc1de318a7cac6786383c8aa6ecb3801d9087e1fa0f09a0717f696 cleanup=pass
+independent_instances=2 exact_event_match=true publisher_ack=12 publisher_nack=0 return=4 delivered=4

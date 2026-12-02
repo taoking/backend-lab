@@ -1,0 +1,21 @@
+Four-run deterministic verification and metric comparison
+executor_container=94f0e28bf1213a2840fc75a0fcf0d20f12d49481081c9dcd567e8d104fdbef8d
+auditor_container=67bde594d3760e08eaa8576d9044aecc203be844b55412f8135e8e1fd3330fc8
+container_isolation=PASS (distinct fresh instances; reset preserved container ID in both batches)
+
+group | run | ready_peak | unacked_peak(total/per_ch) | fast/slow | fast_idle_tail_ms | drain_ms | speedup_vs_A
+A | executor-04/fresh | 0 | 162/96 | 100/100 (50%/50%) | 9229.5 | 10568.8 | 1.00x
+A | executor-04/after-reset | 0 | 159/96 | 100/100 (50%/50%) | 9248.9 | 10513.3 | 1.00x
+A | auditor-01/fresh | 0 | 163/96 | 100/100 (50%/50%) | 9280 | 10582.6 | 1.00x
+A | auditor-01/after-reset | 0 | 163/96 | 100/100 (50%/50%) | 9243.9 | 10541 | 1.00x
+B | executor-04/fresh | 189 | 2/1 | 176/24 (88%/12%) | 60.1 | 2542.9 | 4.16x
+B | executor-04/after-reset | 189 | 2/1 | 176/24 (88%/12%) | 82.3 | 2538.5 | 4.14x
+B | auditor-01/fresh | 188 | 2/1 | 177/23 (88.5%/11.5%) | 13.1 | 2432.5 | 4.35x
+B | auditor-01/after-reset | 189 | 2/1 | 176/24 (88%/12%) | 46.6 | 2515.8 | 4.19x
+C | executor-04/fresh | 170 | 20/10 | 170/30 (85%/15%) | 911.3 | 3175.9 | 3.33x
+C | executor-04/after-reset | 170 | 20/10 | 170/30 (85%/15%) | 955.7 | 3189.6 | 3.30x
+C | auditor-01/fresh | 171 | 20/10 | 171/29 (85.5%/14.5%) | 850.5 | 3069.8 | 3.45x
+C | auditor-01/after-reset | 170 | 20/10 | 170/30 (85%/15%) | 912.6 | 3170.8 | 3.32x
+
+deterministic_invariants=PASS
+ordering_trend=PASS (B < C << A across all 4 runs)

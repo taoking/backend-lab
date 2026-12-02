@@ -1,0 +1,49 @@
+$ ./run.sh down
+STOPPED server_pid=95386
+DOWN state=.lab-data removed
+exit=0
+$ test '!' -e .lab-data
+exit=0
+$ lsof -nP -iTCP:13520 -sTCP:LISTEN
+exit=1
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jps -l
+95755 jdk.jcmd/sun.tools.jps.Jps
+exit=0
+$ docker ps -aq --filter label=com.docker.compose.project=lab-java
+exit=0
+$ docker network ls -q --filter label=com.docker.compose.project=lab-java
+exit=0
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-java
+exit=0
+cleanup_scope=lab-java listeners=0 experiment_jvms=0 containers=0 networks=0 volumes=0
+$ ps -p 95386 -o pid=,comm=
+exit=1
+$ ps -p 95391 -o pid=,comm=
+exit=1
+$ ps -p 95404 -o pid=,comm=
+exit=1
+$ ps -p 95422 -o pid=,comm=
+exit=1
+$ ps -p 95441 -o pid=,comm=
+exit=1
+$ ps -p 95496 -o pid=,comm=
+exit=1
+$ ps -p 95547 -o pid=,comm=
+exit=1
+$ ps -p 95548 -o pid=,comm=
+exit=1
+$ ps -p 95557 -o pid=,comm=
+exit=1
+$ ps -p 95571 -o pid=,comm=
+exit=1
+$ ps -p 95589 -o pid=,comm=
+exit=1
+$ ps -p 95607 -o pid=,comm=
+exit=1
+$ ps -p 95660 -o pid=,comm=
+exit=1
+$ ps -p 95725 -o pid=,comm=
+exit=1
+$ ps -p 95726 -o pid=,comm=
+exit=1
+all_recorded_jvms_exited=15

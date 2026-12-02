@@ -6,8 +6,8 @@
 
 - 用户已确认 Java 路线顺序及首题，以纯 Java 验证队列容量对线程池扩容和拒绝的影响。[预注册设计](01-thread-pool-saturation/design.md)
 - Java 01 已验收。实施和独立审核分别完成空环境首跑与复位重跑，四轮的输入、池配置、逐次提交及放行前后结果逐行一致。运行进程和临时目录已经清理。[验收](01-thread-pool-saturation/results/acceptance.md)
-- Java 01 已完成实施者首跑和复位重跑，队列容量 `6` 的两轮均启动 `2`、排队 `6`、拒绝 `0`，容量 `2` 的两轮均启动 `4`、排队 `2`、拒绝 `2`。已清理运行资源，等待独立审核。[实验说明](01-thread-pool-saturation/README.md)
-- 虚拟线程、GC 和堆内存泄漏按路线顺序候选，每题另行确认具体对照。
+- 本轮用户指定依次推进 Java 02 虚拟线程和 Java 04 堆内存诊断。02 已确认平台线程与虚拟线程固定负载对照，以及独立 pinning 子实验。[02 预注册设计](02-virtual-threads-io/design.md)
+- 04 在 02 签收后开始，比较有界缓存与持续保留对象的缓存。03 GC 收集器对照保留为候选。
 
 ## 实验事件
 
@@ -20,6 +20,7 @@
 01-thread-pool-saturation | EXECUTED | executor | java-01-executor | 01-thread-pool-saturation/run.sh,01-thread-pool-saturation/ThreadPoolSaturationLab.java,01-thread-pool-saturation/README.md,01-thread-pool-saturation/results/executor-01/environment.txt,01-thread-pool-saturation/results/executor-01/fresh.txt,01-thread-pool-saturation/results/executor-01/after-reset.txt,01-thread-pool-saturation/results/executor-01/cleanup.txt
 01-thread-pool-saturation | AUDITED | auditor | java-01-auditor | 01-thread-pool-saturation/results/audit-01.md,01-thread-pool-saturation/results/auditor-01/environment.txt,01-thread-pool-saturation/results/auditor-01/fresh.txt,01-thread-pool-saturation/results/auditor-01/after-reset.txt,01-thread-pool-saturation/results/auditor-01/cleanup.txt,01-thread-pool-saturation/results/auditor-01/verification.txt,01-thread-pool-saturation/results/auditor-01/missing-seed.txt
 01-thread-pool-saturation | ACCEPTED | coordinator | java-01-coordinator | 01-thread-pool-saturation/results/acceptance.md
+02-virtual-threads-io | CONFIRMED | owner | java-02-owner | 02-virtual-threads-io/design.md
 ```
 
 ## 待协调

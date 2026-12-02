@@ -1,0 +1,21 @@
+actor=java-09-executor
+timestamp=2026-12-02T16:44:20+0800
+$ uname -sm
+Darwin arm64
+$ sw_vers -productVersion
+27.3
+$ /usr/libexec/java_home -v 21
+/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+$ java -version
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
+$ javac -version
+javac 21.0.10
+$ timeout --version
+timeout: unrecognized option `--version'
+Usage: timeout [-f | --foreground] [-k time | --kill-after time] [-p | --preserve-status] [-s signal | --signal signal]  [-v | --verbose] <duration> <command> [arg ...]
+initial_state=absent listening_ports=none containers=none
+$ command -v timeout
+/usr/bin/timeout
+The system timeout reports usage for --version. The experiment uses its supported -k option.

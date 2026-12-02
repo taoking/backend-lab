@@ -62,6 +62,7 @@
 08-future-timeout | AUDITED | auditor | java-08-auditor | 08-future-timeout/results/audit-01.md,08-future-timeout/results/auditor-01/environment.txt,08-future-timeout/results/auditor-01/fresh.txt,08-future-timeout/results/auditor-01/after-reset.txt,08-future-timeout/results/auditor-01/cleanup.txt,08-future-timeout/results/auditor-01/verification.txt
 08-future-timeout | ACCEPTED | coordinator | java-08-coordinator | 08-future-timeout/results/acceptance.md
 09-lock-order | CONFIRMED | owner | java-09-owner | 09-lock-order/design.md
+09-lock-order | EXECUTED | executor | java-09-executor | 09-lock-order/run.sh,09-lock-order/LockOrderLab.java,09-lock-order/LockOrderControl.java,09-lock-order/README.md,09-lock-order/results/executor-01/environment.txt,09-lock-order/results/executor-01/fresh.txt,09-lock-order/results/executor-01/after-reset.txt,09-lock-order/results/executor-01/cleanup.txt,09-lock-order/results/executor-01/verify.py,09-lock-order/results/executor-01/verification.txt
 ```
 
 ## 待协调

@@ -36,8 +36,10 @@
 04-prefetch-backlog | EXECUTED | executor | rabbitmq-04-executor | 04-prefetch-backlog/run.sh,04-prefetch-backlog/README.md,04-prefetch-backlog/results/executor-04/environment.txt,04-prefetch-backlog/results/executor-04/fresh.txt,04-prefetch-backlog/results/executor-04/after-reset.txt,04-prefetch-backlog/results/executor-04/cleanup.txt
 04-prefetch-backlog | AUDITED | auditor | rabbitmq-04-auditor | 04-prefetch-backlog/results/audit-01.md,04-prefetch-backlog/results/auditor-01/preflight.txt,04-prefetch-backlog/results/auditor-01/environment.txt,04-prefetch-backlog/results/auditor-01/fresh.txt,04-prefetch-backlog/results/auditor-01/after-reset.txt,04-prefetch-backlog/results/auditor-01/comparison.txt,04-prefetch-backlog/results/auditor-01/cleanup.txt
 04-prefetch-backlog | ACCEPTED | coordinator | rabbitmq-04-coordinator | 04-prefetch-backlog/results/acceptance.md
+05-quorum-failover | PROPOSED | owner | rabbitmq-05-owner | README.md
+05-quorum-failover | CONFIRMED | owner | rabbitmq-05-owner | 05-quorum-failover/design.md
 ```
 
 ## 待协调
 
-04 已签收，`lab-rabbitmq` 与回环端口 `13656`、`13672` 已完全释放。
+本轮按 05 → 06 → 07 串行推进。05 已确认三副本剩余两个与一个的最小对照，现交实施子会话。06 核对死信路由恢复后的补投，07 核对 ACK 边界的重投与业务幂等，均在前题签收后切出单题分支。沿用 RabbitMQ 4.3.4、PHP 8.4 CLI 和 php-amqplib 3.7.5。

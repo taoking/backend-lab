@@ -1,0 +1,41 @@
+$ ./run.sh up
+pid=54014 seq=01 elapsed_us=5035 phase=READY runtime=21.0.10+7-LTS vendor=Eclipse Adoptium
+exit=0
+$ ./run.sh seed
+seed input_a=request-A-001 input_b=request-B-001 path=.lab-data/inputs.txt
+exit=0
+$ ./run.sh run
+pid=54020 seq=01 elapsed_us=8230 phase=START group=baseline workers=1 queue_capacity=1 input_a=request-A-001 input_b=request-B-001 get_seconds=2 release_seconds=10
+pid=54020 seq=02 elapsed_us=14561 phase=A_SUBMIT task=A
+pid=54020 seq=03 elapsed_us=15589 phase=A_START worker=20 input=request-A-001
+pid=54020 seq=04 elapsed_us=15788 phase=B_SUBMIT task=B
+pid=54020 seq=05 elapsed_us=15951 phase=B_QUEUED b_queued=true queue_size=1 b_started=false a_state=RUNNING a_worker=20 thread_state=TIMED_WAITING a_interrupted=false a_released=false
+pid=54020 seq=06 elapsed_us=16093 phase=GET_START seconds=2
+pid=54020 seq=07 elapsed_us=2027500 phase=GET_END thrown=java.util.concurrent.TimeoutException future=RUNNING done=false cancelled=false
+pid=54020 seq=08 elapsed_us=2028932 phase=BEFORE_RELEASE b_queued=true queue_size=1 b_started=false a_state=RUNNING a_worker=20 thread_state=TIMED_WAITING a_interrupted=false a_released=false
+pid=54020 seq=09 elapsed_us=2029914 phase=RELEASE_A task=A
+pid=54020 seq=10 elapsed_us=2030798 phase=A_EXIT state=RETURNED worker=20 interrupted=false
+pid=54020 seq=11 elapsed_us=2031871 phase=B_START worker=20 input=request-B-001
+pid=54020 seq=12 elapsed_us=2032897 phase=B_COMPLETE future=SUCCESS worker=20 same_worker=true
+pid=54020 seq=13 elapsed_us=2033729 phase=A_FUTURE_FINAL state=SUCCESS result=request-A-001
+pid=54020 seq=14 elapsed_us=2034995 phase=EXECUTOR_STOP terminated=true
+pid=54020 seq=15 elapsed_us=2036107 phase=WORKER_EXIT worker=20 joined=true alive=false
+pid=54020 seq=16 elapsed_us=2036533 phase=PASS group=baseline
+pid=54022 seq=01 elapsed_us=9492 phase=START group=timeout workers=1 queue_capacity=1 input_a=request-A-001 input_b=request-B-001 get_seconds=2 release_seconds=10
+pid=54022 seq=02 elapsed_us=16286 phase=A_SUBMIT task=A
+pid=54022 seq=03 elapsed_us=17052 phase=A_START worker=20 input=request-A-001
+pid=54022 seq=04 elapsed_us=17243 phase=B_SUBMIT task=B
+pid=54022 seq=05 elapsed_us=17434 phase=B_QUEUED b_queued=true queue_size=1 b_started=false a_state=RUNNING a_worker=20 thread_state=TIMED_WAITING a_interrupted=false a_released=false
+pid=54022 seq=06 elapsed_us=17589 phase=ARM_TIMEOUT millis=200
+pid=54022 seq=07 elapsed_us=18537 phase=GET_START seconds=2
+pid=54022 seq=08 elapsed_us=229763 phase=GET_END thrown=java.util.concurrent.ExecutionException cause=java.util.concurrent.TimeoutException future=FAILED done=true cancelled=false
+pid=54022 seq=09 elapsed_us=230870 phase=BEFORE_RELEASE b_queued=true queue_size=1 b_started=false a_state=RUNNING a_worker=20 thread_state=TIMED_WAITING a_interrupted=false a_released=false
+pid=54022 seq=10 elapsed_us=231443 phase=RELEASE_A task=A
+pid=54022 seq=11 elapsed_us=232006 phase=A_EXIT state=RETURNED worker=20 interrupted=false
+pid=54022 seq=12 elapsed_us=232670 phase=B_START worker=20 input=request-B-001
+pid=54022 seq=13 elapsed_us=233702 phase=B_COMPLETE future=SUCCESS worker=20 same_worker=true
+pid=54022 seq=14 elapsed_us=234262 phase=A_FUTURE_FINAL state=FAILED cause=java.util.concurrent.TimeoutException
+pid=54022 seq=15 elapsed_us=235278 phase=EXECUTOR_STOP terminated=true
+pid=54022 seq=16 elapsed_us=236509 phase=WORKER_EXIT worker=20 joined=true alive=false
+pid=54022 seq=17 elapsed_us=237012 phase=PASS group=timeout
+exit=0

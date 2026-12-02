@@ -46,6 +46,8 @@
 05-quorum-failover | ACCEPTED | coordinator | rabbitmq-05-coordinator | 05-quorum-failover/results/acceptance.md
 06-dlx-recovery | PROPOSED | owner | rabbitmq-06-owner | README.md
 06-dlx-recovery | CONFIRMED | owner | rabbitmq-06-owner | 06-dlx-recovery/design.md
+06-dlx-recovery | FAILED | executor | rabbitmq-06-executor | 06-dlx-recovery/results/executor-01/fresh.txt,06-dlx-recovery/results/executor-01/environment.txt,06-dlx-recovery/results/executor-01/cleanup.txt,06-dlx-recovery/results/executor-01/diagnosis.md
+06-dlx-recovery | EXECUTED | executor | rabbitmq-06-executor | 06-dlx-recovery/run.sh,06-dlx-recovery/README.md,06-dlx-recovery/results/executor-02/preflight.txt,06-dlx-recovery/results/executor-02/environment.txt,06-dlx-recovery/results/executor-02/fresh.txt,06-dlx-recovery/results/executor-02/after-reset.txt,06-dlx-recovery/results/executor-02/comparison.txt,06-dlx-recovery/results/executor-02/cleanup.txt
 ```
 
 ## 待协调

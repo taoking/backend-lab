@@ -1,0 +1,15 @@
+$ ./run.sh down
+ Container lab-rabbitmq-rabbitmq-1 Stopping
+ Container lab-rabbitmq-rabbitmq-1 Stopped
+ Container lab-rabbitmq-rabbitmq-1 Removing
+ Container lab-rabbitmq-rabbitmq-1 Removed
+ Network lab-rabbitmq_default Removing
+ Network lab-rabbitmq_default Removed
+$ docker compose ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+$ docker network ls project
+NETWORK ID   NAME      DRIVER    SCOPE
+$ docker volume ls project
+DRIVER    VOLUME NAME
+$ lsof ports 13656 and 13672
+project_resources=0 listening_ports=0 experiment_data=absent

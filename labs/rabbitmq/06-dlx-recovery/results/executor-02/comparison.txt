@@ -1,0 +1,7 @@
+fresh.txt a before=(0, 0) recovery=(0, 0) control=(0, 1) deliveries=[('a-control', 115.4)]
+fresh.txt b before=(0, 0) recovery=(1, 0) control=(0, 1) deliveries=[('b-original', 654.9), ('b-control', 112.6)]
+fresh.txt broker_rejected_delta_a=1 broker_rejected_delta_b=1 no_route_warnings=0->1 publisher_ack=4 returns=0
+after-reset.txt a before=(0, 0) recovery=(0, 0) control=(0, 1) deliveries=[('a-control', 113.4)]
+after-reset.txt b before=(0, 0) recovery=(1, 0) control=(0, 1) deliveries=[('b-original', 662.2), ('b-control', 112.6)]
+after-reset.txt broker_rejected_delta_a=1 broker_rejected_delta_b=1 no_route_warnings=1->2 publisher_ack=4 returns=0
+rounds=2 groups=4 same_container=54e17e392abae8f9bc98663af66866c816934a02348aa52aba6b0f5ad6b043d2 cleanup=pass

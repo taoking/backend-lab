@@ -1,0 +1,14 @@
+$ date -Iseconds
+2026-12-02T09:24:05+08:00
+$ uname -sm
+Darwin arm64
+$ java -version
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
+$ javac -version
+javac 21.0.10
+$ test ! -e .lab-data
+state=absent
+$ docker ps -aq / network ls -q / volume ls -q (Compose 项目标签 lab-java)
+lab-java docker containers=none networks=none volumes=none

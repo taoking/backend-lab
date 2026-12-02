@@ -1,0 +1,15 @@
+$ ./run.sh down
+ Container lab-rabbitmq-rabbitmq-1 Stopping
+ Container lab-rabbitmq-rabbitmq-1 Stopped
+ Container lab-rabbitmq-rabbitmq-1 Removing
+ Container lab-rabbitmq-rabbitmq-1 Removed
+ Network lab-rabbitmq_default Removing
+ Network lab-rabbitmq_default Removed
+$ docker compose -p lab-rabbitmq ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+containers=<none>
+networks=<none>
+volumes=<none>
+source data directory ../.lab-data/dead-letter-retry absent
+ports 13656,13672 have no listeners
+down_exit=0 clean_exit=0

@@ -24,6 +24,7 @@
 03-retry-dead-letter | CONFIRMED | owner | rabbitmq-03-owner | 03-retry-dead-letter/design.md
 03-retry-dead-letter | FAILED | executor | rabbitmq-03-executor | 03-retry-dead-letter/results/executor-01/fresh.txt,03-retry-dead-letter/results/executor-01/diagnosis.md,03-retry-dead-letter/results/executor-01/cleanup.txt
 03-retry-dead-letter | EXECUTED | executor | rabbitmq-03-executor | 03-retry-dead-letter/run.sh,03-retry-dead-letter/README.md,03-retry-dead-letter/results/executor-02/preflight.txt,03-retry-dead-letter/results/executor-02/environment.txt,03-retry-dead-letter/results/executor-02/fresh.txt,03-retry-dead-letter/results/executor-02/after-reset.txt,03-retry-dead-letter/results/executor-02/comparison.txt,03-retry-dead-letter/results/executor-02/cleanup.txt
+03-retry-dead-letter | AUDITED | auditor | rabbitmq-03-auditor | 03-retry-dead-letter/results/audit-01.md,03-retry-dead-letter/results/auditor-01/preflight.txt,03-retry-dead-letter/results/auditor-01/up.txt,03-retry-dead-letter/results/auditor-01/environment.txt,03-retry-dead-letter/results/auditor-01/fresh.txt,03-retry-dead-letter/results/auditor-01/after-reset.txt,03-retry-dead-letter/results/auditor-01/comparison.txt,03-retry-dead-letter/results/auditor-01/cleanup.txt
 ```
 
 ## 待协调

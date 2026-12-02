@@ -1,0 +1,7 @@
+$ docker compose -p lab-rabbitmq ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+containers=<none>
+networks=<none>
+volumes=<none>
+source data directory ../.lab-data/dead-letter-retry absent
+ports 13656,13672 have no listeners

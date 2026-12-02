@@ -1,0 +1,12 @@
+executor-02: fresh/reset container=d11a21698506c41827a90bd619a85cdea4932c4e8a3d87cddf0203d04b728107
+auditor-01: fresh/reset container=7410036980a45d3b46425a03390fb4f43e52ace2fe3d665e0fc1b699e87e2aeb
+executor-02/fresh.txt A/B=A publish_ack=1 source=9 acquired=[None, 1, 2, 3, 4, 5, 6, 7, 8] failed=[None, None, None, None, None, None, None, None, None] stop=cleanup_ack dead=0
+executor-02/fresh.txt A/B=B publish_ack=1 source=4 acquired=[None, 1, 2, 3] failed=[None, 1, 2, 3] stop=observation_window_elapsed dead=1
+executor-02/after-reset.txt A/B=A publish_ack=1 source=9 acquired=[None, 1, 2, 3, 4, 5, 6, 7, 8] failed=[None, None, None, None, None, None, None, None, None] stop=cleanup_ack dead=0
+executor-02/after-reset.txt A/B=B publish_ack=1 source=4 acquired=[None, 1, 2, 3] failed=[None, 1, 2, 3] stop=observation_window_elapsed dead=1
+auditor-01/fresh.txt A/B=A publish_ack=1 source=9 acquired=[None, 1, 2, 3, 4, 5, 6, 7, 8] failed=[None, None, None, None, None, None, None, None, None] stop=cleanup_ack dead=0
+auditor-01/fresh.txt A/B=B publish_ack=1 source=4 acquired=[None, 1, 2, 3] failed=[None, 1, 2, 3] stop=observation_window_elapsed dead=1
+auditor-01/after-reset.txt A/B=A publish_ack=1 source=9 acquired=[None, 1, 2, 3, 4, 5, 6, 7, 8] failed=[None, None, None, None, None, None, None, None, None] stop=cleanup_ack dead=0
+auditor-01/after-reset.txt A/B=B publish_ack=1 source=4 acquired=[None, 1, 2, 3] failed=[None, 1, 2, 3] stop=observation_window_elapsed dead=1
+PASS: four rounds agree on topology, publishers, responses, delivery headers and dead-letter evidence.
+Compared without x-death time and dead queue empty poll counts.

@@ -1,0 +1,32 @@
+auditor=redis-04-auditor
+working_directory=/Users/tao/workspace/backend-lab-redis-01/labs/redis/04-ttl-jitter
+started_utc=2026-12-02T18:02:36.424725+00:00
+$ git rev-parse HEAD
+started=2026-12-02T18:02:36.425022+00:00
+1a9e9f3d4804c0c931389b7275b393c9a8445622
+exit=0 finished=2026-12-02T18:02:36.431339+00:00
+$ shasum -a 256 design.md README.md run.sh compose.yaml ttl_bench.py ../02-eviction-policy/bench.py
+started=2026-12-02T18:02:36.431439+00:00
+bb0b0c91a2d7a5cbfe156730b3631f7e0a038c0275765fadee4d040dcf2cc6c9  design.md
+b8fdf4dbb3af4c8c36b006cd8f58e328be14126201152c550640199d590d6105  README.md
+b4b1c57fbd67aa5937f1baf3c035b45158b1426c46c526d7252e1697540b4d05  run.sh
+6a2d5719cc13ff3b28d18b322bf2809507d7971445733465b312e2c319855db5  compose.yaml
+7a33d0c1dbdd82552777fa3f9e52b1176e59f8cb831b35d4e27a91ba5b9b080c  ttl_bench.py
+ed430ea551a829bf946ecb83fbc7324ed79001df3ec637e2677da42692a92394  ../02-eviction-policy/bench.py
+exit=0 finished=2026-12-02T18:02:36.444783+00:00
+$ docker version --format '{{.Server.Version}} {{.Server.Os}}/{{.Server.Arch}}'
+started=2026-12-02T18:02:36.444868+00:00
+29.4.2 linux/arm64
+exit=0 finished=2026-12-02T18:02:36.523690+00:00
+$ docker compose version
+started=2026-12-02T18:02:36.523819+00:00
+Docker Compose version v5.1.3
+exit=0 finished=2026-12-02T18:02:36.609713+00:00
+$ docker info --format 'cpus={{.NCPU}} memory={{.MemTotal}}'
+started=2026-12-02T18:02:36.609868+00:00
+cpus=10 memory=8321712128
+exit=0 finished=2026-12-02T18:02:37.041197+00:00
+$ docker inspect --format 'container={{.Id}} started={{.State.StartedAt}} ports={{json .NetworkSettings.Ports}} image={{.Config.Image}} labels={{index .Config.Labels "org.backend-lab.experiment"}}' lab-redis-redis-1
+started=2026-12-02T18:02:39.502222+00:00
+container=fdbbb8bf461aea42909b6ea2534b75c4f29ed0cf881330ee9c11716608fffb1e started=2026-12-02T18:02:37.332873084Z ports={"6379/tcp":[{"HostIp":"127.0.0.1","HostPort":"13481"}]} image=redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf labels=redis-04-ttl-jitter
+exit=0 finished=2026-12-02T18:02:39.527088+00:00

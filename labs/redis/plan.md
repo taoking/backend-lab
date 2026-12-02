@@ -34,6 +34,7 @@
 04-ttl-jitter | PROPOSED | owner | redis-04-owner | README.md
 04-ttl-jitter | CONFIRMED | owner | redis-04-owner | 04-ttl-jitter/design.md
 04-ttl-jitter | EXECUTED | executor | redis-04-executor | 04-ttl-jitter/run.sh,04-ttl-jitter/ttl_bench.py,04-ttl-jitter/compose.yaml,04-ttl-jitter/README.md,04-ttl-jitter/results/executor-01/environment.txt,04-ttl-jitter/results/executor-01/fresh.txt,04-ttl-jitter/results/executor-01/after-reset.txt,04-ttl-jitter/results/executor-01/cleanup.txt,04-ttl-jitter/results/executor-01/docker-ps.txt,04-ttl-jitter/results/executor-01/docker-events.txt,04-ttl-jitter/results/executor-01/docker-event-replay.txt,04-ttl-jitter/results/executor-01/verification.txt
+04-ttl-jitter | AUDITED | auditor | redis-04-auditor | 04-ttl-jitter/results/audit-01.md,04-ttl-jitter/results/auditor-01/environment.txt,04-ttl-jitter/results/auditor-01/compose-config.txt,04-ttl-jitter/results/auditor-01/preflight.txt,04-ttl-jitter/results/auditor-01/fresh.txt,04-ttl-jitter/results/auditor-01/after-reset.txt,04-ttl-jitter/results/auditor-01/docker-ps.txt,04-ttl-jitter/results/auditor-01/docker-events-recovered.txt,04-ttl-jitter/results/auditor-01/docker-event-replay-recovered.txt,04-ttl-jitter/results/auditor-01/cleanup.txt,04-ttl-jitter/results/auditor-01/verification.txt
 ```
 
 ## 待协调

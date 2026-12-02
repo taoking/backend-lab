@@ -52,8 +52,10 @@
 06-dlx-recovery | EXECUTED | executor | rabbitmq-06-executor | 06-dlx-recovery/run.sh,06-dlx-recovery/README.md,06-dlx-recovery/results/executor-02/preflight.txt,06-dlx-recovery/results/executor-02/environment.txt,06-dlx-recovery/results/executor-02/fresh.txt,06-dlx-recovery/results/executor-02/after-reset.txt,06-dlx-recovery/results/executor-02/comparison.txt,06-dlx-recovery/results/executor-02/cleanup.txt
 06-dlx-recovery | AUDITED | auditor | rabbitmq-06-auditor | 06-dlx-recovery/results/audit-01.md,06-dlx-recovery/results/auditor-01/preflight.txt,06-dlx-recovery/results/auditor-01/up.txt,06-dlx-recovery/results/auditor-01/environment.txt,06-dlx-recovery/results/auditor-01/fresh.txt,06-dlx-recovery/results/auditor-01/after-reset.txt,06-dlx-recovery/results/auditor-01/comparison.txt,06-dlx-recovery/results/auditor-01/cleanup.txt,06-dlx-recovery/results/auditor-01/checks.txt
 06-dlx-recovery | ACCEPTED | coordinator | rabbitmq-06-coordinator | 06-dlx-recovery/results/acceptance.md
+07-consumer-ack-window | PROPOSED | owner | rabbitmq-07-owner | README.md
+07-consumer-ack-window | CONFIRMED | owner | rabbitmq-07-owner | 07-consumer-ack-window/design.md
 ```
 
 ## 待协调
 
-06 已签收，项目运行资源已释放。下一题为 07 消费者退出与 ACK。
+07 已完成设计预注册，待独立实施、独立复跑和统筹验收。

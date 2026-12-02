@@ -1,0 +1,38 @@
++ sh -n run.sh
++ ./run.sh run
+请先运行 seed。
++ test 2 -eq 2
++ ./run.sh seed
+请先运行 up。
++ test 2 -eq 2
++ test '!' -e .lab-data
++ python3 -
+fresh.txt volatile PASS pid=41682 final=270299 lost=129701
+fresh.txt atomic PASS pid=41683 final=400000 lost=0
+after-reset.txt volatile PASS pid=41694 final=299734 lost=100266
+after-reset.txt atomic PASS pid=41695 final=400000 lost=0
+PID uniqueness, startup order and cleanup PASS pids=41677,41682,41683,41694,41695
+Traceback (most recent call last):
+  File "<stdin>", line 45, in <module>
+ValueError: too many values to unpack (expected 2, got 3)
+
+正式运行的归档完整。外层 zsh 显示日志时使用了只读变量名 status，随后直接读取已写入的原始证据。
+
+上方补充核对把 javap 命令回显误算为待匹配字段，以下跳过回显后重跑核对。
++ sh -n run.sh
++ test -x run.sh
++ ./run.sh run
+请先运行 seed。
++ test 2 -eq 2
++ ./run.sh seed
+请先运行 up。
++ test 2 -eq 2
++ test '!' -e .lab-data
++ python3 -
+fresh.txt volatile PASS pid=41682 final=270299 lost=129701
+fresh.txt atomic PASS pid=41683 final=400000 lost=0
+after-reset.txt volatile PASS pid=41694 final=299734 lost=100266
+after-reset.txt atomic PASS pid=41695 final=400000 lost=0
+PID uniqueness, startup order and cleanup PASS pids=41677,41682,41683,41694,41695
+bytecode PASS volatile=getfield,iadd,putfield atomic=AtomicInteger.incrementAndGet
+README evidence links PASS

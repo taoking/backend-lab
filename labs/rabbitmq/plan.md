@@ -32,6 +32,7 @@
 04-prefetch-backlog | CONFIRMED | owner | rabbitmq-04-owner | 04-prefetch-backlog/design.md
 04-prefetch-backlog | FAILED | executor | rabbitmq-04-executor | 04-prefetch-backlog/results/executor-01/environment.txt,04-prefetch-backlog/results/executor-01/fresh.txt,04-prefetch-backlog/results/executor-01/diagnosis.md,04-prefetch-backlog/results/executor-01/cleanup.txt,04-prefetch-backlog/results/executor-02/environment.txt,04-prefetch-backlog/results/executor-02/fresh.txt,04-prefetch-backlog/results/executor-02/diagnosis.md,04-prefetch-backlog/results/executor-02/cleanup.txt,04-prefetch-backlog/results/executor-03/environment.txt,04-prefetch-backlog/results/executor-03/fresh.txt,04-prefetch-backlog/results/executor-03/diagnosis.md,04-prefetch-backlog/results/executor-03/cleanup.txt
 04-prefetch-backlog | EXECUTED | executor | rabbitmq-04-executor | 04-prefetch-backlog/run.sh,04-prefetch-backlog/README.md,04-prefetch-backlog/results/executor-04/environment.txt,04-prefetch-backlog/results/executor-04/fresh.txt,04-prefetch-backlog/results/executor-04/after-reset.txt,04-prefetch-backlog/results/executor-04/cleanup.txt
+04-prefetch-backlog | AUDITED | auditor | rabbitmq-04-auditor | 04-prefetch-backlog/results/audit-01.md,04-prefetch-backlog/results/auditor-01/preflight.txt,04-prefetch-backlog/results/auditor-01/environment.txt,04-prefetch-backlog/results/auditor-01/fresh.txt,04-prefetch-backlog/results/auditor-01/after-reset.txt,04-prefetch-backlog/results/auditor-01/comparison.txt,04-prefetch-backlog/results/auditor-01/cleanup.txt
 ```
 
 ## 待协调

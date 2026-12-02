@@ -4,7 +4,7 @@
 
 | 研究问题 | 先修节点 | 机制与工程场景 | 一手资料 | 证据与优先级 |
 | --- | --- | --- | --- | --- |
-| [01 Classic、Quorum、Stream 在 ACK 后还能重读吗](01-queue-types/design.md) | AMQP 0-9-1 发布、订阅与 ACK | 比较工作队列的消费确认与 Stream 的保留、按偏移重读 | [确认](https://www.rabbitmq.com/docs/confirms) · [Streams](https://www.rabbitmq.com/docs/streams) | 已确认。本轮先跑 |
+| [01 Classic、Quorum、Stream 在 ACK 后还能重读吗](01-queue-types/README.md) | AMQP 0-9-1 发布、订阅与 ACK | 比较工作队列的消费确认与 Stream 的保留、按偏移重读 | [确认](https://www.rabbitmq.com/docs/confirms) · [Streams](https://www.rabbitmq.com/docs/streams) | 已验收。四轮第二个订阅者均分别收到 0、0、100 条，Stream 从 `first` 读回相同 ID。[验收](01-queue-types/results/acceptance.md) |
 | 02 怎样定位投递链路丢消息 | 01、绑定与路由 | 对照 Publisher Confirm、Mandatory Return 与消费者 ACK，观察发布结果、返回和重投 | [确认](https://www.rabbitmq.com/docs/confirms) | 后续候选 |
 | 03 失败消息怎样停止反复重投 | 02、拒绝与重新入队 | 对照重投与有界重试，核对交付次数与死信去向 | [Quorum 毒丸消息处理](https://www.rabbitmq.com/docs/quorum-queues#poison-message-handling) | 后续候选 |
 | 04 预取量怎样影响积压 | 01、消费者处理速度 | 固定负载和处理耗时，对照预取量，观测未确认数、积压与排空时间 | [消费者预取](https://www.rabbitmq.com/docs/consumer-prefetch) | 后续候选 |

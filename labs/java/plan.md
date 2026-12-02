@@ -31,6 +31,7 @@
 04-heap-retention | AUDITED | auditor | java-04-auditor | 04-heap-retention/results/audit-01.md,04-heap-retention/results/auditor-01/environment.txt,04-heap-retention/results/auditor-01/fresh.txt,04-heap-retention/results/auditor-01/after-reset.txt,04-heap-retention/results/auditor-01/cleanup.txt,04-heap-retention/results/auditor-01/verification.txt
 04-heap-retention | ACCEPTED | coordinator | java-04-coordinator | 04-heap-retention/results/acceptance.md
 03-gc-collectors | CONFIRMED | owner | java-03-owner | 03-gc-collectors/design.md
+03-gc-collectors | FAILED | executor | java-03-executor | 03-gc-collectors/results/executor-01/diagnosis.md,03-gc-collectors/results/executor-01/diagnostic-zgc-pause.txt
 ```
 
 ## 待协调

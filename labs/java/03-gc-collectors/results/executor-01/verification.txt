@@ -1,0 +1,41 @@
+Matched round=1 collector=g1 pid=25030 batches=1024 pauses=71 allocation_stalls=0 full_pauses=0 evacuation_failure_pauses=5
+Matched round=1 collector=parallel pid=25031 batches=1024 pauses=103 allocation_stalls=0 full_pauses=1 evacuation_failure_pauses=0
+Matched round=1 collector=zgc pid=25033 batches=1024 pauses=25 allocation_stalls=428 full_pauses=0 evacuation_failure_pauses=0
+Matched round=2 collector=parallel pid=25037 batches=1024 pauses=103 allocation_stalls=0 full_pauses=1 evacuation_failure_pauses=0
+Matched round=2 collector=zgc pid=25039 batches=1024 pauses=23 allocation_stalls=427 full_pauses=0 evacuation_failure_pauses=0
+Matched round=2 collector=g1 pid=25040 batches=1024 pauses=70 allocation_stalls=0 full_pauses=0 evacuation_failure_pauses=4
+Matched round=3 collector=zgc pid=25050 batches=1024 pauses=24 allocation_stalls=441 full_pauses=0 evacuation_failure_pauses=0
+Matched round=3 collector=g1 pid=25052 batches=1024 pauses=69 allocation_stalls=0 full_pauses=0 evacuation_failure_pauses=5
+Matched round=3 collector=parallel pid=25056 batches=1024 pauses=102 allocation_stalls=0 full_pauses=1 evacuation_failure_pauses=0
+PASS nine distinct load JVMs, matched 9216 batch samples and all archived GC rows; checksum=f8c8ce392df9c401
+g1
+  gib_per_s: min=53.993 median=60.355 max=62.084
+  cpu_ms_per_1000_arrays: min=0.241277 median=0.242079 max=0.248219
+  batch_p99_ms: min=2.35137 median=2.64308 max=3.2555
+  pauses: min=69 median=70 max=71
+  pause_p50_ms: min=1.195 median=1.2 max=1.316
+  pause_p99_ms: min=1.85 median=1.862 max=9.205
+  pause_max_ms: min=1.85 median=1.862 max=9.205
+  pause_sum_ms: min=75.11 median=78.841 max=95.267
+  allocation_stalls: min=0 median=0 max=0
+parallel
+  gib_per_s: min=71.5518 median=71.7945 max=73.2594
+  cpu_ms_per_1000_arrays: min=0.201525 median=0.20491 max=0.20538
+  batch_p99_ms: min=1.23254 median=1.36675 max=1.46817
+  pauses: min=102 median=103 max=103
+  pause_p50_ms: min=0.371 median=0.373 max=0.376
+  pause_p99_ms: min=0.524 median=0.584 max=0.599
+  pause_max_ms: min=6.228 median=6.517 max=6.83
+  pause_sum_ms: min=44.922 median=46.713 max=47.305
+  allocation_stalls: min=0 median=0 max=0
+zgc
+  gib_per_s: min=57.5145 median=58.4284 max=59.0969
+  cpu_ms_per_1000_arrays: min=0.280268 median=0.282481 max=0.285531
+  batch_p99_ms: min=4.49704 median=4.92508 max=5.06517
+  pauses: min=23 median=24 max=25
+  pause_p50_ms: min=0.002 median=0.002 max=0.002
+  pause_p99_ms: min=0.003 median=0.004 max=0.012
+  pause_max_ms: min=0.003 median=0.004 max=0.012
+  pause_sum_ms: min=0.041 median=0.046 max=0.059
+  allocation_stalls: min=427 median=428 max=441
+  allocation_stall_max_ms: min=3.148 median=3.834 max=4.302

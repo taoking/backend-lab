@@ -1,0 +1,32 @@
+Post-run host snapshot:
+2026-12-02T14:50:47+0800
+14:50  up 14 days, 13:25, 13 users, load averages: 3.13 2.25 2.06
+%CPU COMM
+30.5 iTerm2
+25.9 WindowServer
+24.5 com.apple.Virtualization.VirtualMachine
+13.7 cloudd
+12.1 Storage
+Running containers, global count: 5
+Running container set SHA-256: 075bec5eac509c44c74fba1433d9beff1f65d0c1e7069d5035d7def6311fe231
+Backend-lab containers currently running:
+$ ./run.sh down
+DOWN .lab-data removed
+No .lab-data directory
+Experiment JVM pid 25022 is gone
+Experiment JVM pid 25023 is gone
+Experiment JVM pid 25024 is gone
+Experiment JVM pid 25030 is gone
+Experiment JVM pid 25031 is gone
+Experiment JVM pid 25033 is gone
+Experiment JVM pid 25037 is gone
+Experiment JVM pid 25039 is gone
+Experiment JVM pid 25040 is gone
+Experiment JVM pid 25050 is gone
+Experiment JVM pid 25052 is gone
+Experiment JVM pid 25056 is gone
+docker ps -a --filter label=com.docker.compose.project=lab-java
+docker network ls --filter label=com.docker.compose.project=lab-java
+docker volume ls --filter label=com.docker.compose.project=lab-java
+No lab-java containers, networks or volumes
+Native workload used no listening ports

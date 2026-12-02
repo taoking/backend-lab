@@ -1,0 +1,25 @@
+实施方实例 {'a': '13d496fbc12729b59263a80998402844524746219539410dc52a2b7020363d18', 'b': '603bfc94e43e05b455b01e085a416dfc3a08c085c98e9f6cc6acbdd8ae5669a1', 'c': '0f63280bd06516ef77f9c625f6499773cc8dffc4721eed7038288043731d7c35'}
+审核方实例 {'a': '8aa98e4af6934f576e9ec5672ad77182443e3b4429155da1b930f536eb7a3a49', 'b': 'fa14aecb31472702290a7879452aefce7923560120d210ea29e5db0fef9fea3b', 'c': '390651af46224bb16600517ebf73dce256fa02a14608d278621ad92f9f89e29c'}
+results/executor-03/fresh.txt
+  A 初始 Leader=a 三 voter，故障 Leader=rabbit@b 两 voter，1 发布 ACK、1 交付/ACK，恢复 6 个唯一 ID
+    稳定 ID 核对 ['after-recovery', 'during-fault', 'seed-02', 'seed-03', 'seed-04', 'seed-05']
+  B 初始 Leader=a 三 voter，故障 1 voter 无 Leader，10 秒无确认、541、0 交付，恢复 7 个唯一 ID
+    稳定 ID 核对 ['after-recovery', 'during-fault', 'seed-01', 'seed-02', 'seed-03', 'seed-04', 'seed-05']
+results/executor-03/after-reset.txt
+  reset=已删除两条实验队列，容器 ID 不变
+  A 初始 Leader=a 三 voter，故障 Leader=rabbit@c 两 voter，1 发布 ACK、1 交付/ACK，恢复 6 个唯一 ID
+    稳定 ID 核对 ['after-recovery', 'during-fault', 'seed-02', 'seed-03', 'seed-04', 'seed-05']
+  B 初始 Leader=a 三 voter，故障 1 voter 无 Leader，10 秒无确认、541、0 交付，恢复 7 个唯一 ID
+    稳定 ID 核对 ['after-recovery', 'during-fault', 'seed-01', 'seed-02', 'seed-03', 'seed-04', 'seed-05']
+results/auditor-01/fresh.txt
+  A 初始 Leader=a 三 voter，故障 Leader=rabbit@b 两 voter，1 发布 ACK、1 交付/ACK，恢复 6 个唯一 ID
+    稳定 ID 核对 ['after-recovery', 'during-fault', 'seed-02', 'seed-03', 'seed-04', 'seed-05']
+  B 初始 Leader=a 三 voter，故障 1 voter 无 Leader，10 秒无确认、541、0 交付，恢复 7 个唯一 ID
+    稳定 ID 核对 ['after-recovery', 'during-fault', 'seed-01', 'seed-02', 'seed-03', 'seed-04', 'seed-05']
+results/auditor-01/after-reset.txt
+  reset=已删除两条实验队列，容器 ID 不变
+  A 初始 Leader=a 三 voter，故障 Leader=rabbit@b 两 voter，1 发布 ACK、1 交付/ACK，恢复 6 个唯一 ID
+    稳定 ID 核对 ['after-recovery', 'during-fault', 'seed-02', 'seed-03', 'seed-04', 'seed-05']
+  B 初始 Leader=a 三 voter，故障 1 voter 无 Leader，10 秒无确认、541、0 交付，恢复 7 个唯一 ID
+    稳定 ID 核对 ['after-recovery', 'during-fault', 'seed-01', 'seed-02', 'seed-03', 'seed-04', 'seed-05']
+四轮核对通过，每轮两组各有 5 个播种 ACK，共 40 条。

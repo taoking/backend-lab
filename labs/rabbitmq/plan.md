@@ -40,6 +40,7 @@
 05-quorum-failover | CONFIRMED | owner | rabbitmq-05-owner | 05-quorum-failover/design.md
 05-quorum-failover | FAILED | executor | rabbitmq-05-executor | 05-quorum-failover/results/executor-01/fresh.txt,05-quorum-failover/results/executor-01/diagnostic.txt,05-quorum-failover/results/executor-01/cleanup.txt,05-quorum-failover/results/executor-01/diagnosis.md,05-quorum-failover/results/executor-02/environment.txt,05-quorum-failover/results/executor-02/fresh.txt,05-quorum-failover/results/executor-02/cleanup.txt,05-quorum-failover/results/executor-02/diagnosis.md
 05-quorum-failover | EXECUTED | executor | rabbitmq-05-executor | 05-quorum-failover/run.sh,05-quorum-failover/README.md,05-quorum-failover/results/executor-03/preflight.txt,05-quorum-failover/results/executor-03/environment.txt,05-quorum-failover/results/executor-03/fresh.txt,05-quorum-failover/results/executor-03/after-reset.txt,05-quorum-failover/results/executor-03/comparison.txt,05-quorum-failover/results/executor-03/cleanup.txt
+05-quorum-failover | AUDITED | auditor | rabbitmq-05-auditor | 05-quorum-failover/results/audit-01.md,05-quorum-failover/results/auditor-01/preflight.txt,05-quorum-failover/results/auditor-01/up.txt,05-quorum-failover/results/auditor-01/environment.txt,05-quorum-failover/results/auditor-01/fresh.txt,05-quorum-failover/results/auditor-01/after-reset.txt,05-quorum-failover/results/auditor-01/comparison.txt,05-quorum-failover/results/auditor-01/cleanup.txt
 ```
 
 ## 待协调

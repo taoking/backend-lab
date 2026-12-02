@@ -28,8 +28,10 @@
 03-retry-dead-letter | EXECUTED | executor | rabbitmq-03-executor | 03-retry-dead-letter/run.sh,03-retry-dead-letter/README.md,03-retry-dead-letter/results/executor-02/preflight.txt,03-retry-dead-letter/results/executor-02/environment.txt,03-retry-dead-letter/results/executor-02/fresh.txt,03-retry-dead-letter/results/executor-02/after-reset.txt,03-retry-dead-letter/results/executor-02/comparison.txt,03-retry-dead-letter/results/executor-02/cleanup.txt
 03-retry-dead-letter | AUDITED | auditor | rabbitmq-03-auditor | 03-retry-dead-letter/results/audit-01.md,03-retry-dead-letter/results/auditor-01/preflight.txt,03-retry-dead-letter/results/auditor-01/up.txt,03-retry-dead-letter/results/auditor-01/environment.txt,03-retry-dead-letter/results/auditor-01/fresh.txt,03-retry-dead-letter/results/auditor-01/after-reset.txt,03-retry-dead-letter/results/auditor-01/comparison.txt,03-retry-dead-letter/results/auditor-01/cleanup.txt
 03-retry-dead-letter | ACCEPTED | coordinator | rabbitmq-03-coordinator | 03-retry-dead-letter/results/acceptance.md
+04-prefetch-backlog | PROPOSED | owner | rabbitmq-04-owner | README.md
+04-prefetch-backlog | CONFIRMED | owner | rabbitmq-04-owner | 04-prefetch-backlog/design.md
 ```
 
 ## 待协调
 
-03 已签收，RabbitMQ 方向工作树与 `lab-rabbitmq` 运行资源已交还。
+04 已确认设计（分支 `lab/rabbitmq-04-prefetch-backlog`），独占 `lab-rabbitmq` 与回环端口 `13656`、`13672` 推进实施与独立审核。

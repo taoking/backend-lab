@@ -1,0 +1,6 @@
+actor=rabbitmq-03-executor comparison=fresh.txt,after-reset.txt
+fresh.txt group=A source_deliveries=9 acquired=[None, 1, 2, 3, 4, 5, 6, 7, 8] failed=[None, None, None, None, None, None, None, None, None] stop=cleanup_ack dead_deliveries=0
+fresh.txt group=B source_deliveries=4 acquired=[None, 1, 2, 3] failed=[None, 1, 2, 3] stop=observation_window_elapsed dead_deliveries=1
+after-reset.txt group=A source_deliveries=9 acquired=[None, 1, 2, 3, 4, 5, 6, 7, 8] failed=[None, None, None, None, None, None, None, None, None] stop=cleanup_ack dead_deliveries=0
+after-reset.txt group=B source_deliveries=4 acquired=[None, 1, 2, 3] failed=[None, 1, 2, 3] stop=observation_window_elapsed dead_deliveries=1
+publisher ACK, message IDs, redelivered flags, source responses and dead-letter evidence match both rounds

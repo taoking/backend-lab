@@ -6,6 +6,8 @@
 
 02 已验收。PHP 对照四轮均显示无法路由的消息也可收到发布 ACK，`mandatory=true` 时同一消息先收到 `312 NO_ROUTE`。匹配路由的正向校验每轮实际交付一条。[实验](02-publisher-routing/README.md) · [验收书](02-publisher-routing/results/acceptance.md)
 
+03 已验收。在 RabbitMQ 4.3.4 Quorum 上，四轮中 `nack` 组均交付至第 9 次后由清理 ACK 收尾，死信 0 条。`reject` 组均在第 4 次拒绝后由死信队列收到 1 条原始消息，死信原因为 `delivery_limit`。[实验](03-retry-dead-letter/README.md) · [验收书](03-retry-dead-letter/results/acceptance.md)
+
 ## 实验事件
 
 ```lab-events
@@ -20,8 +22,14 @@
 02-publisher-routing | EXECUTED | executor | rabbitmq-02-executor | 02-publisher-routing/run.sh,02-publisher-routing/README.md,02-publisher-routing/results/executor-01/environment.txt,02-publisher-routing/results/executor-01/fresh.txt,02-publisher-routing/results/executor-01/after-reset.txt,02-publisher-routing/results/executor-01/cleanup.txt
 02-publisher-routing | AUDITED | auditor | rabbitmq-02-auditor | 02-publisher-routing/results/audit-01.md,02-publisher-routing/results/auditor-01/preflight.txt,02-publisher-routing/results/auditor-01/environment.txt,02-publisher-routing/results/auditor-01/fresh.txt,02-publisher-routing/results/auditor-01/after-reset.txt,02-publisher-routing/results/auditor-01/comparison.txt,02-publisher-routing/results/auditor-01/cleanup.txt
 02-publisher-routing | ACCEPTED | coordinator | rabbitmq-02-coordinator | 02-publisher-routing/results/acceptance.md
+03-retry-dead-letter | PROPOSED | owner | rabbitmq-03-owner | HANDOFF.md
+03-retry-dead-letter | CONFIRMED | owner | rabbitmq-03-owner | 03-retry-dead-letter/design.md
+03-retry-dead-letter | FAILED | executor | rabbitmq-03-executor | 03-retry-dead-letter/results/executor-01/fresh.txt,03-retry-dead-letter/results/executor-01/diagnosis.md,03-retry-dead-letter/results/executor-01/cleanup.txt
+03-retry-dead-letter | EXECUTED | executor | rabbitmq-03-executor | 03-retry-dead-letter/run.sh,03-retry-dead-letter/README.md,03-retry-dead-letter/results/executor-02/preflight.txt,03-retry-dead-letter/results/executor-02/environment.txt,03-retry-dead-letter/results/executor-02/fresh.txt,03-retry-dead-letter/results/executor-02/after-reset.txt,03-retry-dead-letter/results/executor-02/comparison.txt,03-retry-dead-letter/results/executor-02/cleanup.txt
+03-retry-dead-letter | AUDITED | auditor | rabbitmq-03-auditor | 03-retry-dead-letter/results/audit-01.md,03-retry-dead-letter/results/auditor-01/preflight.txt,03-retry-dead-letter/results/auditor-01/up.txt,03-retry-dead-letter/results/auditor-01/environment.txt,03-retry-dead-letter/results/auditor-01/fresh.txt,03-retry-dead-letter/results/auditor-01/after-reset.txt,03-retry-dead-letter/results/auditor-01/comparison.txt,03-retry-dead-letter/results/auditor-01/cleanup.txt
+03-retry-dead-letter | ACCEPTED | coordinator | rabbitmq-03-coordinator | 03-retry-dead-letter/results/acceptance.md
 ```
 
 ## 待协调
 
-02 已交还方向工作树与 `lab-rabbitmq` 资源。03 待启动，PHP 对照、分支、隔离配置与验收口径见[接手指南](HANDOFF.md)。
+03 已签收，RabbitMQ 方向工作树与 `lab-rabbitmq` 运行资源已交还。

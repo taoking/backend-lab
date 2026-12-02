@@ -48,6 +48,7 @@
 05-safe-publication | EXECUTED | executor | java-05-executor | 05-safe-publication/run.sh,05-safe-publication/SafePublicationLab.java,05-safe-publication/README.md,05-safe-publication/results/executor-02/environment.txt,05-safe-publication/results/executor-02/fresh.txt,05-safe-publication/results/executor-02/after-reset.txt,05-safe-publication/results/executor-02/cleanup.txt,05-safe-publication/results/executor-02/verification.txt
 05-safe-publication | AUDITED | auditor | java-05-auditor | 05-safe-publication/results/audit-01.md,05-safe-publication/results/auditor-01/environment.txt,05-safe-publication/results/auditor-01/fresh.txt,05-safe-publication/results/auditor-01/after-reset.txt,05-safe-publication/results/auditor-01/cleanup.txt,05-safe-publication/results/auditor-01/verification.txt
 05-safe-publication | ACCEPTED | coordinator | java-05-coordinator | 05-safe-publication/results/acceptance.md
+06-atomic-counter | CONFIRMED | owner | java-06-owner | 06-atomic-counter/design.md
 ```
 
 ## 待协调

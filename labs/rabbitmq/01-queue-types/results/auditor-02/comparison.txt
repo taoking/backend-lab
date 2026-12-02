@@ -1,0 +1,17 @@
+author_instance 4a28cb979e7ac0f5a4bf1f160bfcd902525cdb3a904bd1ccb03a9d3d54b3e9f0
+auditor_instance b88fafe53869ffad6c33f912281e4c7567d4f0cdc74b8492f7cb92a60ef4ba5f
+same_instance_after_reset True
+composer_locked_and_installed_packages_match 4
+results/executor-02/fresh.txt classic: confirms=100 A=100 B=0 B_window_ms=5009.43 broker_samples=[(0, 0)]
+results/executor-02/fresh.txt quorum: confirms=100 A=100 B=0 B_window_ms=5009.86 broker_samples=[(100, 0), (100, 0), (100, 0), (0, 0)]
+results/executor-02/fresh.txt stream: confirms=100 A=100 B=100 B_window_ms=5005.82 broker_samples=[]
+results/executor-02/after-reset.txt classic: confirms=100 A=100 B=0 B_window_ms=5005.89 broker_samples=[(0, 0)]
+results/executor-02/after-reset.txt quorum: confirms=100 A=100 B=0 B_window_ms=5006.23 broker_samples=[(100, 0), (100, 0), (100, 0), (0, 0)]
+results/executor-02/after-reset.txt stream: confirms=100 A=100 B=100 B_window_ms=5006.2 broker_samples=[]
+results/auditor-02/fresh.txt classic: confirms=100 A=100 B=0 B_window_ms=5008.51 broker_samples=[(0, 0)]
+results/auditor-02/fresh.txt quorum: confirms=100 A=100 B=0 B_window_ms=5015.07 broker_samples=[(100, 0), (100, 0), (100, 0), (0, 0)]
+results/auditor-02/fresh.txt stream: confirms=100 A=100 B=100 B_window_ms=5010.68 broker_samples=[]
+results/auditor-02/after-reset.txt classic: confirms=100 A=100 B=0 B_window_ms=5010.81 broker_samples=[(0, 0)]
+results/auditor-02/after-reset.txt quorum: confirms=100 A=100 B=0 B_window_ms=5014.6 broker_samples=[(100, 0), (100, 0), (100, 0), (0, 0)]
+results/auditor-02/after-reset.txt stream: confirms=100 A=100 B=100 B_window_ms=5011.32 broker_samples=[]
+comparison=pass

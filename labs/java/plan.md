@@ -10,8 +10,7 @@
 - 04 已验收。恢复单写者后，实施和独立审核共四轮、40 个采样点与 8 份堆转储。有界组四批各 128 个存活实例，无界组从 512 增至 2,048 个，清空后均为 0。实验进程和临时目录已清理。[04 验收](04-heap-retention/results/acceptance.md) · [首轮冲突诊断](04-heap-retention/results/executor-01/diagnosis.md)
 - 用户确认推进 Java 03，加入 Parallel，沿用纯 Java 和 JDK 21。对照 G1、Parallel 与分代 ZGC，详细展示原理、实测比较与日志读法。[预注册设计](03-gc-collectors/design.md)
 - Java 03 已验收。首批分代 ZGC 停顿漏计后修正并重新取证。正式实施和独立审核共六套、18 个 JVM。Parallel 吞吐六套均领先，分代 ZGC 全局停顿最短，批次尾延迟保留排序反例。实验进程与临时目录均已清理。[验收与六套数据](03-gc-collectors/results/acceptance.md) · [独立审核](03-gc-collectors/results/audit-01.md)
-
-- 用户已确认按 05 → 09 串行推进，沿用纯 Java 和 Temurin JDK 21。每题由独立实施者实跑，再交由全新的审核员复跑。[05 安全发布已验收](05-safe-publication/results/acceptance.md)
+- Java 05～09 已按用户确认的顺序验收。各题以纯 Java 和 Temurin JDK 21 实施，分别完成首跑、复位重跑、独立审核及清理。[05 安全发布](05-safe-publication/results/acceptance.md) · [06 并发计数](06-atomic-counter/results/acceptance.md) · [07 上下文清理](07-threadlocal-cleanup/results/acceptance.md) · [08 异步超时](08-future-timeout/results/acceptance.md) · [09 死锁诊断](09-lock-order/results/acceptance.md)
 
 ## 实验事件
 
@@ -64,8 +63,9 @@
 09-lock-order | CONFIRMED | owner | java-09-owner | 09-lock-order/design.md
 09-lock-order | EXECUTED | executor | java-09-executor | 09-lock-order/run.sh,09-lock-order/LockOrderLab.java,09-lock-order/LockOrderControl.java,09-lock-order/README.md,09-lock-order/results/executor-01/environment.txt,09-lock-order/results/executor-01/fresh.txt,09-lock-order/results/executor-01/after-reset.txt,09-lock-order/results/executor-01/cleanup.txt,09-lock-order/results/executor-01/verify.py,09-lock-order/results/executor-01/verification.txt
 09-lock-order | AUDITED | auditor | java-09-auditor | 09-lock-order/results/audit-01.md,09-lock-order/results/auditor-01/environment.txt,09-lock-order/results/auditor-01/fresh.txt,09-lock-order/results/auditor-01/after-reset.txt,09-lock-order/results/auditor-01/cleanup.txt,09-lock-order/results/auditor-01/reconstruct.py,09-lock-order/results/auditor-01/verification.txt
+09-lock-order | ACCEPTED | coordinator | java-09-coordinator | 09-lock-order/results/acceptance.md
 ```
 
 ## 待协调
 
-首题使用原生 JVM，无共享服务。方向端口段见[研究路线](README.md)。
+Java 01～09 均已验收，本轮无待协调实验。方向端口段见[研究路线](README.md)。

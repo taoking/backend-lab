@@ -1,0 +1,10 @@
+actor=java-07-executor branch=lab/java-07-threadlocal-cleanup design=628495a
+started_at=2026-12-02T16:25:43+0800
+Darwin arm64
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
+javac 21.0.10
+jvm_args=-Xms128m -Xmx128m -XX:+UseG1GC
+test ! -e .lab-data: exit=0
+ThreadLocalCleanupLab JVM scan: none

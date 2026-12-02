@@ -1,0 +1,32 @@
+$ ./run.sh up
+pid=49634 phase=READY runtime=21.0.10+7-LTS vendor=Eclipse Adoptium
+exit=0
+$ ./run.sh seed
+seed request_a=request-A-001 path=.lab-data/request-id.txt
+exit=0
+$ ./run.sh run
+pid=49639 phase=START group=baseline workers=1 request_a=request-A-001 timeout_seconds=5
+pid=49639 phase=A_SUBMIT task=A
+pid=49639 phase=A_SET thread_id=20 value=request-A-001
+pid=49639 phase=A_FINALLY thread_id=20 removed=false
+pid=49639 phase=A_FUTURE state=FAILED cause=java.lang.IllegalStateException message=request-a-failed
+pid=49639 phase=B_SUBMIT task=B
+pid=49639 phase=B_FIRST_GET thread_id=20 value=request-A-001
+pid=49639 phase=B_FINALLY thread_id=20 removed=true
+pid=49639 phase=B_FUTURE state=SUCCESS same_worker=true
+pid=49639 phase=EXECUTOR_STOP terminated=true
+pid=49639 phase=WORKER_EXIT thread_id=20 joined=true alive=false
+pid=49639 phase=PASS group=baseline
+pid=49640 phase=START group=cleanup workers=1 request_a=request-A-001 timeout_seconds=5
+pid=49640 phase=A_SUBMIT task=A
+pid=49640 phase=A_SET thread_id=20 value=request-A-001
+pid=49640 phase=A_FINALLY thread_id=20 removed=true
+pid=49640 phase=A_FUTURE state=FAILED cause=java.lang.IllegalStateException message=request-a-failed
+pid=49640 phase=B_SUBMIT task=B
+pid=49640 phase=B_FIRST_GET thread_id=20 value=null
+pid=49640 phase=B_FINALLY thread_id=20 removed=true
+pid=49640 phase=B_FUTURE state=SUCCESS same_worker=true
+pid=49640 phase=EXECUTOR_STOP terminated=true
+pid=49640 phase=WORKER_EXIT thread_id=20 joined=true alive=false
+pid=49640 phase=PASS group=cleanup
+exit=0

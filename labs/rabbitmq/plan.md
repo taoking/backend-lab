@@ -12,6 +12,8 @@
 
 05 已验收。两个副本四轮均正向确认并交付。一个副本时握手成功，发布 10 秒无确认且消费收到 541。恢复后全部种子完成 ID 对账，四轮均读回超时探针。[实验](05-quorum-failover/README.md) · [验收书](05-quorum-failover/results/acceptance.md)
 
+06 已验收。恢复绑定前，两种策略实际交付均为 0。恢复后 10 秒内 at-most-once 四轮均无旧 ID，at-least-once 四轮均补投 1 条，两组的新正向对照均送达。[实验](06-dlx-recovery/README.md) · [验收书](06-dlx-recovery/results/acceptance.md)
+
 ## 实验事件
 
 ```lab-events
@@ -49,8 +51,9 @@
 06-dlx-recovery | FAILED | executor | rabbitmq-06-executor | 06-dlx-recovery/results/executor-01/fresh.txt,06-dlx-recovery/results/executor-01/environment.txt,06-dlx-recovery/results/executor-01/cleanup.txt,06-dlx-recovery/results/executor-01/diagnosis.md
 06-dlx-recovery | EXECUTED | executor | rabbitmq-06-executor | 06-dlx-recovery/run.sh,06-dlx-recovery/README.md,06-dlx-recovery/results/executor-02/preflight.txt,06-dlx-recovery/results/executor-02/environment.txt,06-dlx-recovery/results/executor-02/fresh.txt,06-dlx-recovery/results/executor-02/after-reset.txt,06-dlx-recovery/results/executor-02/comparison.txt,06-dlx-recovery/results/executor-02/cleanup.txt
 06-dlx-recovery | AUDITED | auditor | rabbitmq-06-auditor | 06-dlx-recovery/results/audit-01.md,06-dlx-recovery/results/auditor-01/preflight.txt,06-dlx-recovery/results/auditor-01/up.txt,06-dlx-recovery/results/auditor-01/environment.txt,06-dlx-recovery/results/auditor-01/fresh.txt,06-dlx-recovery/results/auditor-01/after-reset.txt,06-dlx-recovery/results/auditor-01/comparison.txt,06-dlx-recovery/results/auditor-01/cleanup.txt,06-dlx-recovery/results/auditor-01/checks.txt
+06-dlx-recovery | ACCEPTED | coordinator | rabbitmq-06-coordinator | 06-dlx-recovery/results/acceptance.md
 ```
 
 ## 待协调
 
-06 已完成设计预注册，待独立实施、独立复跑和统筹验收。 07 排在 06 签收之后。
+06 已签收，项目运行资源已释放。下一题为 07 消费者退出与 ACK。

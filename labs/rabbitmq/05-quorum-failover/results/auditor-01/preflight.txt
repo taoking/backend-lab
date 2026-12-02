@@ -1,0 +1,11 @@
+2026-12-03T07:34:50+08:00
+## lab/rabbitmq-05-quorum-failover
+d263b253f022db0f573c195b056050b922241f87
+$ docker compose -f compose.yaml -p lab-rabbitmq ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+$ docker network ls --filter label=com.docker.compose.project=lab-rabbitmq
+NETWORK ID   NAME      DRIVER    SCOPE
+$ docker volume ls --filter label=com.docker.compose.project=lab-rabbitmq
+DRIVER    VOLUME NAME
+$ lsof -nP -iTCP:13656-13657 -sTCP:LISTEN
+project_resources=0 listening_ports=0 experiment_data=absent

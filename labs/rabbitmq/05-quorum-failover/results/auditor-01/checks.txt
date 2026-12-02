@@ -1,0 +1,26 @@
+$ bash -n run.sh
+exit=0
+$ php -l experiment.php
+No syntax errors detected in experiment.php
+$ docker compose -f compose.yaml -p lab-rabbitmq config --quiet
+exit=0
+$ composer validate --no-check-publish --no-interaction
+./composer.json is valid, but with a few warnings
+See https://getcomposer.org/doc/04-schema.md for details on the schema
+# General warnings
+- require.php-amqplib/php-amqplib : exact version constraints (3.7.5) should be avoided if the package follows semantic versioning
+exit=0
+$ composer validate --strict --no-check-publish --no-interaction
+./composer.json is valid, but with a few warnings
+See https://getcomposer.org/doc/04-schema.md for details on the schema
+# General warnings
+- require.php-amqplib/php-amqplib : exact version constraints (3.7.5) should be avoided if the package follows semantic versioning
+strict_exit=1
+$ composer check-platform-reqs --no-interaction
+Checking platform requirements for packages in the vendor dir
+ext-mbstring 8.4.26   success
+ext-sockets  8.4.26   success
+php          8.4.26   success
+exit=0
+$ git diff --exit-code bc5f696..d263b25 -- design.md ../_env
+exit=0

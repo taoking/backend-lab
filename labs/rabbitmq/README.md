@@ -8,7 +8,9 @@
 | [02 发布端收到 Confirm 后，消息一定进队列了吗](02-publisher-routing/README.md) | 01、交换机绑定与路由键 | 对同一条无法路由的消息切换 `mandatory`，记录 Confirm、Return 和队列实际交付 | [发布确认时机](https://www.rabbitmq.com/docs/confirms#when-will-published-messages-be-confirmed-by-the-broker) | 已验收。四轮无法路由的消息均收到发布 ACK，开启 `mandatory` 时先收到 312 退回。[验收](02-publisher-routing/results/acceptance.md) |
 | [03 失败消息怎样停止反复重投](03-retry-dead-letter/README.md) | 02、拒绝与重新入队 | 在 Quorum 上对照 `basic.nack` 和 `basic.reject`，核对交付次数与死信去向 | [Quorum 4.3 投递计数](https://www.rabbitmq.com/docs/4.3/quorum-queues#when-is-delivery-count-incremented) | 已验收。四轮中 `nack` 组到第 9 次交付由 ACK 收尾，`reject` 组第 4 次拒绝后实际收取 1 条死信。[验收](03-retry-dead-letter/results/acceptance.md) |
 | [04 预取量怎样影响积压](04-prefetch-backlog/README.md) | 01、消费者处理速度 | 固定 200 条突发积压与快/慢双消费者（10 ms vs 100 ms），对照 `prefetch=0 / 1 / 10`，观测未确认峰值、任务倾斜与排空耗时 | [消费者预取](https://www.rabbitmq.com/docs/consumer-prefetch) | 已验收。四轮中 `prefetch=0` 均分 `100/100` 耗时 `10.51–10.58 s`，`prefetch=1` 压住 `Unacked <= 2` 耗时 `2.43–2.54 s`（加速 `4.14x–4.35x`），`prefetch=10` 耗时 `3.07–3.19 s`。[独立审核](04-prefetch-backlog/results/audit-01.md) · [验收](04-prefetch-backlog/results/acceptance.md) |
-| 05 Quorum 队列在节点故障时何时还能服务 | 01、集群成员和多数派 | 三节点下控制存活成员数量，观测可用性和已确认消息 ID | [Quorum Queues](https://www.rabbitmq.com/docs/quorum-queues) | 后续候选 |
+| [05 Quorum 三副本失去多数派前后怎样表现](05-quorum-failover/README.md) | 01、02、集群多数派 | 保持同一入口，停止初始 Leader，对照剩余两个与一个副本的发布确认、交付及恢复后的消息 ID | [Quorum Queues](https://www.rabbitmq.com/docs/4.3/quorum-queues#quorum-queue-behaviour) | 已验收。两个副本四轮均有发布 ACK 和交付，仅一个时发布 10 秒无确认且消费返回 541。恢复后读回全部种子和超时探针。[验收](05-quorum-failover/results/acceptance.md) |
+| 06 死信路由恢复后能否补投 | 03、死信交换机和 Publisher Confirm | 暂时缺失目标绑定，对照 at-most-once 与 at-least-once，恢复绑定后按 ID 核查 | [Quorum 死信](https://www.rabbitmq.com/docs/4.3/quorum-queues#dead-lettering) | 已列入本轮 |
+| 07 消费者在 ACK 前退出会怎样 | 02、03、消费幂等 | 固定业务写入与手动 ACK，只改变进程退出时点，记录重投与业务写入次数 | [消费可靠性](https://www.rabbitmq.com/docs/4.3/reliability#data-safety-on-the-consumer-side) | 已列入本轮 |
 
 ## 共享环境
 

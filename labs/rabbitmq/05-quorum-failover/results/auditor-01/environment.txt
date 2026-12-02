@@ -1,0 +1,20 @@
+2026-12-03T07:35:14+08:00
+arm64
+Docker client=29.4.2 server=29.4.2 arch=arm64
+Docker Compose version v5.1.3
+PHP 8.4.26 (cli) (built: Sep 22 2026 15:00:02) (NTS)
+Copyright (c) The PHP Group
+Built by Homebrew
+Zend Engine v4.4.26, Copyright (c) Zend Technologies
+    with Zend OPcache v8.4.26, Copyright (c), by Zend Technologies
+name     : php-amqplib/php-amqplib
+versions : * v3.7.5
+names    : php-amqplib/php-amqplib, videlalvaro/php-amqplib
+Python 3.14.6
+node=a container_id=8aa98e4af6934f576e9ec5672ad77182443e3b4429155da1b930f536eb7a3a49 image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef quota=2000000000 memory=1073741824
+4.3.4
+node=b container_id=fa14aecb31472702290a7879452aefce7923560120d210ea29e5db0fef9fea3b image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef quota=2000000000 memory=1073741824
+4.3.4
+node=c container_id=390651af46224bb16600517ebf73dce256fa02a14608d278621ad92f9f89e29c image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef quota=2000000000 memory=1073741824
+4.3.4
+["rabbitmq@sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef"]

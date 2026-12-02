@@ -1,0 +1,5 @@
+[
+{"Node Name":"rabbit@a","Raft State":"leader","Membership":"voter","Last Log Index":9,"Last Written":9,"Last Applied":9,"Commit Index":9,"Snapshot Index":-1,"Term":1,"Machine Version":8}
+,{"Node Name":"rabbit@b","Raft State":"follower","Membership":"voter","Last Log Index":9,"Last Written":9,"Last Applied":9,"Commit Index":9,"Snapshot Index":-1,"Term":1,"Machine Version":8}
+,{"Node Name":"rabbit@c","Raft State":"follower","Membership":"voter","Last Log Index":9,"Last Written":9,"Last Applied":9,"Commit Index":9,"Snapshot Index":-1,"Term":1,"Machine Version":8}
+]

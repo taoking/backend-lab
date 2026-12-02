@@ -1,0 +1,8 @@
+$ docker compose ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+$ docker network ls project
+NETWORK ID   NAME      DRIVER    SCOPE
+$ docker volume ls project
+DRIVER    VOLUME NAME
+$ lsof ports 13656 to 13657
+project_resources=0 listening_ports=0 experiment_data=absent

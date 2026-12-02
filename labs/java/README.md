@@ -13,7 +13,7 @@
 
 | 顺序 | 研究问题 | 对照与证据 |
 | --- | --- | --- |
-| [05 Java 内存模型与安全发布](05-safe-publication/design.md) | 看到就绪标记后，能否读到写线程已填好的数据？ | 普通字段与 `volatile` 字段对照，按读者观察到的标记和载荷归类。 |
+| [05 Java 内存模型与安全发布](05-safe-publication/README.md) | 看到就绪标记后，能否读到写线程已填好的数据？ | 已验收。正式四轮合计 8,388,608 次观察，两组就绪样本均读到 42。普通组零旧值仅描述实跑。[验收](05-safe-publication/results/acceptance.md) |
 | 06 并发计数与丢失更新 | 为什么线程看得到共享计数，更新仍可能丢失？ | `volatile count++` 与 `AtomicInteger.incrementAndGet()` 对照，核对更新次数与最终值。 |
 | 07 线程池复用与请求上下文 | 上一项任务退出后，工作线程上的上下文会怎样？ | 同一线程连续处理两个任务，对比异常退出时是否在 `finally` 调用 `ThreadLocal.remove()`。 |
 | 08 异步超时与工作线程占用 | 调用方超时后，工作线程何时可以接下一项任务？ | 记录 `CompletableFuture.orTimeout()`、底层任务和队列任务各自的进度。 |

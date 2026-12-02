@@ -11,9 +11,9 @@
 - 用户确认推进 Java 03，加入 Parallel，沿用纯 Java 和 JDK 21。对照 G1、Parallel 与分代 ZGC，详细展示原理、实测比较与日志读法。[预注册设计](03-gc-collectors/design.md)
 - Java 03 已验收。首批分代 ZGC 停顿漏计后修正并重新取证。正式实施和独立审核共六套、18 个 JVM。Parallel 吞吐六套均领先，分代 ZGC 全局停顿最短，批次尾延迟保留排序反例。实验进程与临时目录均已清理。[验收与六套数据](03-gc-collectors/results/acceptance.md) · [独立审核](03-gc-collectors/results/audit-01.md)
 
-## 实验事件
+- 用户已确认按 05 → 09 串行推进，沿用纯 Java 和 Temurin JDK 21。每题由独立实施者实跑，再交由全新的审核员复跑。[05 安全发布已验收](05-safe-publication/results/acceptance.md)
 
-用户已确认按 05 → 09 串行推进，沿用纯 Java 和 Temurin JDK 21。每题由独立实施者实跑，再交由全新的审核员复跑。当前先做 [05 安全发布](05-safe-publication/design.md)。
+## 实验事件
 
 ```lab-events
 01-thread-pool-saturation | PROPOSED | owner | java-01-owner | README.md
@@ -47,6 +47,7 @@
 05-safe-publication | FAILED | executor | java-05-executor | 05-safe-publication/results/executor-01/diagnosis.md,05-safe-publication/results/executor-01/environment.txt,05-safe-publication/results/executor-01/fresh.txt,05-safe-publication/results/executor-01/after-reset.txt,05-safe-publication/results/executor-01/cleanup.txt,05-safe-publication/results/executor-01/cleanup-recovery.txt
 05-safe-publication | EXECUTED | executor | java-05-executor | 05-safe-publication/run.sh,05-safe-publication/SafePublicationLab.java,05-safe-publication/README.md,05-safe-publication/results/executor-02/environment.txt,05-safe-publication/results/executor-02/fresh.txt,05-safe-publication/results/executor-02/after-reset.txt,05-safe-publication/results/executor-02/cleanup.txt,05-safe-publication/results/executor-02/verification.txt
 05-safe-publication | AUDITED | auditor | java-05-auditor | 05-safe-publication/results/audit-01.md,05-safe-publication/results/auditor-01/environment.txt,05-safe-publication/results/auditor-01/fresh.txt,05-safe-publication/results/auditor-01/after-reset.txt,05-safe-publication/results/auditor-01/cleanup.txt,05-safe-publication/results/auditor-01/verification.txt
+05-safe-publication | ACCEPTED | coordinator | java-05-coordinator | 05-safe-publication/results/acceptance.md
 ```
 
 ## 待协调

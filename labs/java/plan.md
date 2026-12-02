@@ -52,6 +52,7 @@
 06-atomic-counter | EXECUTED | executor | java-06-executor | 06-atomic-counter/run.sh,06-atomic-counter/AtomicCounterLab.java,06-atomic-counter/README.md,06-atomic-counter/results/executor-01/environment.txt,06-atomic-counter/results/executor-01/fresh.txt,06-atomic-counter/results/executor-01/after-reset.txt,06-atomic-counter/results/executor-01/bytecode.txt,06-atomic-counter/results/executor-01/cleanup.txt,06-atomic-counter/results/executor-01/verification.txt
 06-atomic-counter | AUDITED | auditor | java-06-auditor | 06-atomic-counter/results/audit-01.md,06-atomic-counter/results/auditor-01/environment.txt,06-atomic-counter/results/auditor-01/fresh.txt,06-atomic-counter/results/auditor-01/after-reset.txt,06-atomic-counter/results/auditor-01/bytecode.txt,06-atomic-counter/results/auditor-01/cleanup.txt,06-atomic-counter/results/auditor-01/verification.txt
 06-atomic-counter | ACCEPTED | coordinator | java-06-coordinator | 06-atomic-counter/results/acceptance.md
+07-threadlocal-cleanup | CONFIRMED | owner | java-07-owner | 07-threadlocal-cleanup/design.md
 ```
 
 ## 待协调

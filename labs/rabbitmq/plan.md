@@ -20,8 +20,10 @@
 02-publisher-routing | EXECUTED | executor | rabbitmq-02-executor | 02-publisher-routing/run.sh,02-publisher-routing/README.md,02-publisher-routing/results/executor-01/environment.txt,02-publisher-routing/results/executor-01/fresh.txt,02-publisher-routing/results/executor-01/after-reset.txt,02-publisher-routing/results/executor-01/cleanup.txt
 02-publisher-routing | AUDITED | auditor | rabbitmq-02-auditor | 02-publisher-routing/results/audit-01.md,02-publisher-routing/results/auditor-01/preflight.txt,02-publisher-routing/results/auditor-01/environment.txt,02-publisher-routing/results/auditor-01/fresh.txt,02-publisher-routing/results/auditor-01/after-reset.txt,02-publisher-routing/results/auditor-01/comparison.txt,02-publisher-routing/results/auditor-01/cleanup.txt
 02-publisher-routing | ACCEPTED | coordinator | rabbitmq-02-coordinator | 02-publisher-routing/results/acceptance.md
+03-retry-dead-letter | PROPOSED | owner | rabbitmq-03-owner | HANDOFF.md
+03-retry-dead-letter | CONFIRMED | owner | rabbitmq-03-owner | 03-retry-dead-letter/design.md
 ```
 
 ## 待协调
 
-02 已交还方向工作树与 `lab-rabbitmq` 资源。03 待启动，PHP 对照、分支、隔离配置与验收口径见[接手指南](HANDOFF.md)。
+03 已确认，在 `lab/rabbitmq-03-retry-dead-letter` 分支串行实施与独立审核。PHP 对照、隔离配置与验收口径见[实验设计](03-retry-dead-letter/design.md)。

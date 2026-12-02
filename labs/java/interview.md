@@ -16,3 +16,4 @@
 | 为什么 `volatile count++` 仍会丢失更新？ | [06 原始字节码与对照数据](06-atomic-counter/README.md#原理分析) | 已验收。其他线程可以插入字段读写之间，`AtomicInteger.incrementAndGet()` 将读改写作为一个原子操作。 |
 | 为什么 `ThreadLocal` 可能让复用的工作线程把上个请求的值带给下个请求？ | [07 异常路径复跑](07-threadlocal-cleanup/results/auditor-01/fresh.txt) | 已验收。A 的 Future 异常结束后，同一线程仍运行 B；是否执行 `remove()` 决定 B 首次读取的结果。 |
 | 调用 `CompletableFuture.orTimeout()` 后，线程池为什么还可能满载？ | [08 队列与底层任务现场](08-future-timeout/results/auditor-01/fresh.txt) | 已验收。超时让 Future 异常完成；本次底层任务仍占用线程，直到闩锁放行。 |
+| 两个线程都处于 `BLOCKED`，怎样判断是否死锁？ | [09 独立审核与现场](09-lock-order/results/audit-01.md) | 已验收。按等待锁和持有者恢复等待边，形成循环才构成本实验的监视器死锁。 |

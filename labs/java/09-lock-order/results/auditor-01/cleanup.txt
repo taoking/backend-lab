@@ -1,0 +1,42 @@
+# 运行期间，每 5 ms 采样已知工作 JVM PID 对应的本地 attach 路径
+attach_socket_observed worker_pid=61277 path=/private/var/folders/r3/9pqvqrmd2pn29zqqszbm3k940000gn/T/.java_pid61277
+attach_socket_observed worker_pid=61286 path=/private/var/folders/r3/9pqvqrmd2pn29zqqszbm3k940000gn/T/.java_pid61286
+attach_socket_observed worker_pid=61288 path=/private/var/folders/r3/9pqvqrmd2pn29zqqszbm3k940000gn/T/.java_pid61288
+attach_socket_observed worker_pid=61302 path=/private/var/folders/r3/9pqvqrmd2pn29zqqszbm3k940000gn/T/.java_pid61302
+attach_socket_observed worker_pid=61304 path=/private/var/folders/r3/9pqvqrmd2pn29zqqszbm3k940000gn/T/.java_pid61304
+$ ./run.sh down
+DOWN state=.lab-data removed
+exit_status=0
+$ test '!' -e .lab-data
+exit_status=0
+attach_paths_checked=.java_pid<PID>,.attach_pid<PID> in /Users/tao/workspace/backend-lab-java/labs/java/09-lock-order, /private/tmp, /private/var/folders/r3/9pqvqrmd2pn29zqqszbm3k940000gn/T
+$ ps -p 61276 -o pid=
+pid=61276 type=controller ps_exit=1 output='' attach_paths_present=0
+$ ps -p 61277 -o pid=
+pid=61277 type=worker ps_exit=1 output='' attach_paths_present=0
+$ ps -p 61278 -o pid=
+pid=61278 type=jcmd ps_exit=1 output='' attach_paths_present=0
+$ ps -p 61285 -o pid=
+pid=61285 type=controller ps_exit=1 output='' attach_paths_present=0
+$ ps -p 61286 -o pid=
+pid=61286 type=worker ps_exit=1 output='' attach_paths_present=0
+$ ps -p 61287 -o pid=
+pid=61287 type=jcmd ps_exit=1 output='' attach_paths_present=0
+$ ps -p 61288 -o pid=
+pid=61288 type=worker ps_exit=1 output='' attach_paths_present=0
+$ ps -p 61289 -o pid=
+pid=61289 type=jcmd ps_exit=1 output='' attach_paths_present=0
+$ ps -p 61301 -o pid=
+pid=61301 type=controller ps_exit=1 output='' attach_paths_present=0
+$ ps -p 61302 -o pid=
+pid=61302 type=worker ps_exit=1 output='' attach_paths_present=0
+$ ps -p 61303 -o pid=
+pid=61303 type=jcmd ps_exit=1 output='' attach_paths_present=0
+$ ps -p 61304 -o pid=
+pid=61304 type=worker ps_exit=1 output='' attach_paths_present=0
+$ ps -p 61305 -o pid=
+pid=61305 type=jcmd ps_exit=1 output='' attach_paths_present=0
+$ ps -axo pid=,comm=,args=  # Java 的入口参数精确匹配 LockOrderLab / LockOrderControl
+lab_jvm_count=0
+checked_pid_count=13 attach_sockets_observed=5
+result=pass

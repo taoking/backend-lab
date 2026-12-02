@@ -1,0 +1,458 @@
+SEED_SHA256 before_reset=45cadab7a406eaa4a47641ef95554f975dc995cb938010714197817ed789ac4a
+CLASS_SHA256 before_reset
+7f81ac89b393901060872eb63c4864e0a664538cb155927ce4ba7d6bc4ee13c5  .lab-data/classes/LockOrderLab.class
+dc2dcfd9b6ef99d31650d3427fa9b4775254c2511cd1ee986039338811cce790  .lab-data/classes/LockOrderControl.class
+$ ./run.sh reset
+RESET seed=.lab-data/workers.txt removed
+POST_RESET seed=absent compiled_classes=unchanged
+$ ./run.sh seed
+SEED file=.lab-data/workers.txt workers=java09-worker-A,java09-worker-B
+SEED_SHA256 after_seed=45cadab7a406eaa4a47641ef95554f975dc995cb938010714197817ed789ac4a
+$ ./run.sh run
+CONTROLLER pid=59825
+GROUP opposite
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -Xms64m -Xmx64m -XX:+UseG1GC -cp .lab-data/classes LockOrderLab opposite .lab-data/workers.txt
+READY pid=59826 runtime=21.0.10+7-LTS vendor=Eclipse Adoptium
+> START
+LOCKS L=LockOrderLab$LeftMonitor@5a10411 R=LockOrderLab$RightMonitor@2ef1e4fa worker_a=20 worker_b=21
+MX_DETECTION phase=BEFORE_RELEASE ids=null completed=0
+MX_THREAD id=20 name=java09-worker-A state=WAITING waiting=java.util.concurrent.CountDownLatch$Sync@1a86f2f1 owner_id=-1 owner=null
+MX_HELD thread_id=20 monitor=LockOrderLab$LeftMonitor@5a10411 depth=5 frame=app//LockOrderLab.lockBoth(LockOrderLab.java:103)
+    at java.base@21.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+    at java.base@21.0.10/java.util.concurrent.locks.LockSupport.park(LockSupport.java:221)
+    at java.base@21.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(AbstractQueuedSynchronizer.java:788)
+    at java.base@21.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireSharedInterruptibly(AbstractQueuedSynchronizer.java:1133)
+    at java.base@21.0.10/java.util.concurrent.CountDownLatch.await(CountDownLatch.java:230)
+    at app//LockOrderLab.lockBoth(LockOrderLab.java:103)
+    at app//LockOrderLab.lambda$run$0(LockOrderLab.java:62)
+    at app//LockOrderLab$$Lambda/0x000000c801006c00.run(Unknown Source)
+    at java.base@21.0.10/java.lang.Thread.runWith(Thread.java:1596)
+    at java.base@21.0.10/java.lang.Thread.run(Thread.java:1583)
+MX_THREAD id=21 name=java09-worker-B state=WAITING waiting=java.util.concurrent.CountDownLatch$Sync@1a86f2f1 owner_id=-1 owner=null
+MX_HELD thread_id=21 monitor=LockOrderLab$RightMonitor@2ef1e4fa depth=5 frame=app//LockOrderLab.lockBoth(LockOrderLab.java:103)
+    at java.base@21.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+    at java.base@21.0.10/java.util.concurrent.locks.LockSupport.park(LockSupport.java:221)
+    at java.base@21.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(AbstractQueuedSynchronizer.java:788)
+    at java.base@21.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireSharedInterruptibly(AbstractQueuedSynchronizer.java:1133)
+    at java.base@21.0.10/java.util.concurrent.CountDownLatch.await(CountDownLatch.java:230)
+    at app//LockOrderLab.lockBoth(LockOrderLab.java:103)
+    at app//LockOrderLab.lambda$run$2(LockOrderLab.java:64)
+    at app//LockOrderLab$$Lambda/0x000000c801007800.run(Unknown Source)
+    at java.base@21.0.10/java.lang.Thread.runWith(Thread.java:1596)
+    at java.base@21.0.10/java.lang.Thread.run(Thread.java:1583)
+PHASE BEFORE_RELEASE
+> RELEASE
+MX_DETECTION phase=AFTER_RELEASE ids=[20, 21] completed=0
+MX_THREAD id=20 name=java09-worker-A state=BLOCKED waiting=LockOrderLab$RightMonitor@2ef1e4fa owner_id=21 owner=java09-worker-B
+MX_HELD thread_id=20 monitor=LockOrderLab$LeftMonitor@5a10411 depth=0 frame=app//LockOrderLab.lockBoth(LockOrderLab.java:109)
+    at app//LockOrderLab.lockBoth(LockOrderLab.java:109)
+    at app//LockOrderLab.lambda$run$0(LockOrderLab.java:62)
+    at app//LockOrderLab$$Lambda/0x000000c801006c00.run(Unknown Source)
+    at java.base@21.0.10/java.lang.Thread.runWith(Thread.java:1596)
+    at java.base@21.0.10/java.lang.Thread.run(Thread.java:1583)
+MX_THREAD id=21 name=java09-worker-B state=BLOCKED waiting=LockOrderLab$LeftMonitor@5a10411 owner_id=20 owner=java09-worker-A
+MX_HELD thread_id=21 monitor=LockOrderLab$RightMonitor@2ef1e4fa depth=0 frame=app//LockOrderLab.lockBoth(LockOrderLab.java:109)
+    at app//LockOrderLab.lockBoth(LockOrderLab.java:109)
+    at app//LockOrderLab.lambda$run$2(LockOrderLab.java:64)
+    at app//LockOrderLab$$Lambda/0x000000c801007800.run(Unknown Source)
+    at java.base@21.0.10/java.lang.Thread.runWith(Thread.java:1596)
+    at java.base@21.0.10/java.lang.Thread.run(Thread.java:1583)
+PHASE AFTER_RELEASE
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 59826 Thread.print -l
+59826:
+2026-12-02 16:44:57
+Full thread dump OpenJDK 64-Bit Server VM (21.0.10+7-LTS mixed mode, sharing):
+
+Threads class SMR info:
+_java_thread_list=0x0000007720fa5700, length=13, elements={
+0x0000000103516df0, 0x0000000103532170, 0x0000007720d54000, 0x0000007720d54700,
+0x0000007720d54e00, 0x0000007720d55500, 0x0000000103532870, 0x0000000103533070,
+0x0000007720d55c00, 0x0000007720d56300, 0x0000007720d57100, 0x0000007720d57800,
+0x0000007720fb0000
+}
+
+"main" #1 [5123] prio=5 os_prio=31 cpu=37.16ms elapsed=0.21s tid=0x0000000103516df0 nid=5123 runnable  [0x000000016d376000]
+   java.lang.Thread.State: RUNNABLE
+	at java.io.FileInputStream.readBytes(java.base@21.0.10/Native Method)
+	at java.io.FileInputStream.read(java.base@21.0.10/FileInputStream.java:287)
+	at java.io.BufferedInputStream.read1(java.base@21.0.10/BufferedInputStream.java:345)
+	at java.io.BufferedInputStream.implRead(java.base@21.0.10/BufferedInputStream.java:420)
+	at java.io.BufferedInputStream.read(java.base@21.0.10/BufferedInputStream.java:399)
+	at sun.nio.cs.StreamDecoder.readBytes(java.base@21.0.10/StreamDecoder.java:350)
+	at sun.nio.cs.StreamDecoder.implRead(java.base@21.0.10/StreamDecoder.java:393)
+	at sun.nio.cs.StreamDecoder.lockedRead(java.base@21.0.10/StreamDecoder.java:217)
+	at sun.nio.cs.StreamDecoder.read(java.base@21.0.10/StreamDecoder.java:171)
+	at java.io.InputStreamReader.read(java.base@21.0.10/InputStreamReader.java:188)
+	at java.io.BufferedReader.fill(java.base@21.0.10/BufferedReader.java:160)
+	at java.io.BufferedReader.implReadLine(java.base@21.0.10/BufferedReader.java:370)
+	at java.io.BufferedReader.readLine(java.base@21.0.10/BufferedReader.java:347)
+	at java.io.BufferedReader.readLine(java.base@21.0.10/BufferedReader.java:436)
+	at LockOrderLab.run(LockOrderLab.java:87)
+	at LockOrderLab.main(LockOrderLab.java:56)
+
+   Locked ownable synchronizers:
+	- <0x0000000125b8de30> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- <0x0000000125b90178> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- <0x0000000125d05bf0> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+
+"Reference Handler" #9 [24579] daemon prio=10 os_prio=31 cpu=0.04ms elapsed=0.20s tid=0x0000000103532170 nid=24579 waiting on condition  [0x000000016e4ee000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@21.0.10/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@21.0.10/Reference.java:246)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@21.0.10/Reference.java:208)
+
+   Locked ownable synchronizers:
+	- None
+
+"Finalizer" #10 [29699] daemon prio=8 os_prio=31 cpu=0.04ms elapsed=0.20s tid=0x0000007720d54000 nid=29699 in Object.wait()  [0x000000016e6fa000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.10/Native Method)
+	- waiting on <0x0000000125d025f0> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@21.0.10/Object.java:366)
+	at java.lang.Object.wait(java.base@21.0.10/Object.java:339)
+	at java.lang.ref.NativeReferenceQueue.await(java.base@21.0.10/NativeReferenceQueue.java:48)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.10/ReferenceQueue.java:158)
+	at java.lang.ref.NativeReferenceQueue.remove(java.base@21.0.10/NativeReferenceQueue.java:89)
+	- locked <0x0000000125d025f0> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@21.0.10/Finalizer.java:173)
+
+   Locked ownable synchronizers:
+	- None
+
+"Signal Dispatcher" #11 [25347] daemon prio=9 os_prio=31 cpu=0.10ms elapsed=0.20s tid=0x0000007720d54700 nid=25347 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Service Thread" #12 [25603] daemon prio=9 os_prio=31 cpu=0.01ms elapsed=0.20s tid=0x0000007720d54e00 nid=25603 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Monitor Deflation Thread" #13 [25859] daemon prio=9 os_prio=31 cpu=0.02ms elapsed=0.20s tid=0x0000007720d55500 nid=25859 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"C2 CompilerThread0" #14 [28675] daemon prio=9 os_prio=31 cpu=8.30ms elapsed=0.20s tid=0x0000000103532870 nid=28675 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+   Locked ownable synchronizers:
+	- None
+
+"C1 CompilerThread0" #17 [26371] daemon prio=9 os_prio=31 cpu=14.31ms elapsed=0.20s tid=0x0000000103533070 nid=26371 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+   Locked ownable synchronizers:
+	- None
+
+"Notification Thread" #18 [28419] daemon prio=9 os_prio=31 cpu=0.01ms elapsed=0.20s tid=0x0000007720d55c00 nid=28419 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Common-Cleaner" #19 [26883] daemon prio=8 os_prio=31 cpu=0.09ms elapsed=0.20s tid=0x0000007720d56300 nid=26883 waiting on condition  [0x000000016f54e000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.10/Native Method)
+	- parking to wait for  <0x0000000125d12b10> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.10/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.10/AbstractQueuedSynchronizer.java:1886)
+	at java.lang.ref.ReferenceQueue.await(java.base@21.0.10/ReferenceQueue.java:71)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.10/ReferenceQueue.java:143)
+	at java.lang.ref.ReferenceQueue.remove(java.base@21.0.10/ReferenceQueue.java:218)
+	at jdk.internal.ref.CleanerImpl.run(java.base@21.0.10/CleanerImpl.java:140)
+	at java.lang.Thread.runWith(java.base@21.0.10/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.10/Thread.java:1583)
+	at jdk.internal.misc.InnocuousThread.run(java.base@21.0.10/InnocuousThread.java:186)
+
+   Locked ownable synchronizers:
+	- None
+
+"java09-worker-A" #20 [27651] daemon prio=5 os_prio=31 cpu=0.29ms elapsed=0.17s tid=0x0000007720d57100 nid=27651 waiting for monitor entry  [0x000000016f75a000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at LockOrderLab.lockBoth(LockOrderLab.java:109)
+	- waiting to lock <0x0000000125ba2f88> (a LockOrderLab$RightMonitor)
+	- locked <0x0000000125ba24c8> (a LockOrderLab$LeftMonitor)
+	at LockOrderLab.lambda$run$0(LockOrderLab.java:62)
+	at LockOrderLab$$Lambda/0x000000c801006c00.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@21.0.10/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.10/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"java09-worker-B" #21 [27395] daemon prio=5 os_prio=31 cpu=0.15ms elapsed=0.17s tid=0x0000007720d57800 nid=27395 waiting for monitor entry  [0x000000016f966000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at LockOrderLab.lockBoth(LockOrderLab.java:109)
+	- waiting to lock <0x0000000125ba24c8> (a LockOrderLab$LeftMonitor)
+	- locked <0x0000000125ba2f88> (a LockOrderLab$RightMonitor)
+	at LockOrderLab.lambda$run$2(LockOrderLab.java:64)
+	at LockOrderLab$$Lambda/0x000000c801007800.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@21.0.10/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.10/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"Attach Listener" #22 [43267] daemon prio=9 os_prio=31 cpu=0.30ms elapsed=0.11s tid=0x0000007720fb0000 nid=43267 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"VM Thread" os_prio=31 cpu=1.35ms elapsed=0.20s tid=0x0000007721091800 nid=20227 runnable
+
+"VM Periodic Task Thread" os_prio=31 cpu=0.15ms elapsed=0.20s tid=0x0000000103527ed0 nid=21251 waiting on condition
+
+"G1 Service" os_prio=31 cpu=0.01ms elapsed=0.21s tid=0x0000007721090400 nid=16643 runnable
+
+"G1 Refine#0" os_prio=31 cpu=0.01ms elapsed=0.21s tid=0x000000772108c000 nid=13571 runnable
+
+"G1 Conc#0" os_prio=31 cpu=0.01ms elapsed=0.21s tid=0x00000001035207b0 nid=14083 runnable
+
+"G1 Main Marker" os_prio=31 cpu=0.02ms elapsed=0.21s tid=0x000000010351fd10 nid=14339 runnable
+
+"GC Thread#0" os_prio=31 cpu=0.01ms elapsed=0.21s tid=0x000000010351e6f0 nid=12547 runnable
+
+JNI global refs: 9, weak refs: 0
+
+
+Found one Java-level deadlock:
+=============================
+"java09-worker-A":
+  waiting to lock monitor 0x00000077210b63e0 (object 0x0000000125ba2f88, a LockOrderLab$RightMonitor),
+  which is held by "java09-worker-B"
+
+"java09-worker-B":
+  waiting to lock monitor 0x00000077210b6300 (object 0x0000000125ba24c8, a LockOrderLab$LeftMonitor),
+  which is held by "java09-worker-A"
+
+Java stack information for the threads listed above:
+===================================================
+"java09-worker-A":
+	at LockOrderLab.lockBoth(LockOrderLab.java:109)
+	- waiting to lock <0x0000000125ba2f88> (a LockOrderLab$RightMonitor)
+	- locked <0x0000000125ba24c8> (a LockOrderLab$LeftMonitor)
+	at LockOrderLab.lambda$run$0(LockOrderLab.java:62)
+	at LockOrderLab$$Lambda/0x000000c801006c00.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@21.0.10/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.10/Thread.java:1583)
+"java09-worker-B":
+	at LockOrderLab.lockBoth(LockOrderLab.java:109)
+	- waiting to lock <0x0000000125ba24c8> (a LockOrderLab$LeftMonitor)
+	- locked <0x0000000125ba2f88> (a LockOrderLab$RightMonitor)
+	at LockOrderLab.lambda$run$2(LockOrderLab.java:64)
+	at LockOrderLab$$Lambda/0x000000c801007800.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@21.0.10/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.10/Thread.java:1583)
+
+Found 1 deadlock.
+
+JCMD_EXIT pid=59827 code=0 action=reaped
+TERMINATE pid=59826 reason=deadlock_scene_captured
+JVM_EXIT pid=59826 code=0 action=terminate
+GROUP ordered
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -Xms64m -Xmx64m -XX:+UseG1GC -cp .lab-data/classes LockOrderLab ordered .lab-data/workers.txt
+READY pid=59828 runtime=21.0.10+7-LTS vendor=Eclipse Adoptium
+> START
+LOCKS L=LockOrderLab$LeftMonitor@5a10411 R=LockOrderLab$RightMonitor@2ef1e4fa worker_a=20 worker_b=21
+MX_DETECTION phase=BEFORE_RELEASE ids=null completed=0
+MX_THREAD id=20 name=java09-worker-A state=WAITING waiting=java.util.concurrent.CountDownLatch$Sync@1a86f2f1 owner_id=-1 owner=null
+MX_HELD thread_id=20 monitor=LockOrderLab$LeftMonitor@5a10411 depth=5 frame=app//LockOrderLab.lockBoth(LockOrderLab.java:103)
+    at java.base@21.0.10/jdk.internal.misc.Unsafe.park(Native Method)
+    at java.base@21.0.10/java.util.concurrent.locks.LockSupport.park(LockSupport.java:221)
+    at java.base@21.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(AbstractQueuedSynchronizer.java:788)
+    at java.base@21.0.10/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireSharedInterruptibly(AbstractQueuedSynchronizer.java:1133)
+    at java.base@21.0.10/java.util.concurrent.CountDownLatch.await(CountDownLatch.java:230)
+    at app//LockOrderLab.lockBoth(LockOrderLab.java:103)
+    at app//LockOrderLab.lambda$run$0(LockOrderLab.java:62)
+    at app//LockOrderLab$$Lambda/0x0000007001006c00.run(Unknown Source)
+    at java.base@21.0.10/java.lang.Thread.runWith(Thread.java:1596)
+    at java.base@21.0.10/java.lang.Thread.run(Thread.java:1583)
+MX_THREAD id=21 name=java09-worker-B state=BLOCKED waiting=LockOrderLab$LeftMonitor@5a10411 owner_id=20 owner=java09-worker-A
+    at app//LockOrderLab.lockBoth(LockOrderLab.java:101)
+    at app//LockOrderLab.lambda$run$2(LockOrderLab.java:64)
+    at app//LockOrderLab$$Lambda/0x0000007001007800.run(Unknown Source)
+    at java.base@21.0.10/java.lang.Thread.runWith(Thread.java:1596)
+    at java.base@21.0.10/java.lang.Thread.run(Thread.java:1583)
+PHASE BEFORE_RELEASE
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/jcmd 59828 Thread.print -l
+59828:
+2026-12-02 16:44:57
+Full thread dump OpenJDK 64-Bit Server VM (21.0.10+7-LTS mixed mode, sharing):
+
+Threads class SMR info:
+_java_thread_list=0x0000007bfd384a60, length=13, elements={
+0x00000001044b75b0, 0x00000001044d0f70, 0x0000007bfd104000, 0x0000007bfd104700,
+0x0000007bfd104e00, 0x0000007bfd105500, 0x0000007bfd0f4800, 0x0000007bfd0f5000,
+0x0000007bfd105c00, 0x0000007bfd106300, 0x0000007bfd107100, 0x0000007bfd107800,
+0x0000007bfd38c000
+}
+
+"main" #1 [4867] prio=5 os_prio=31 cpu=38.30ms elapsed=0.19s tid=0x00000001044b75b0 nid=4867 runnable  [0x000000016bc6e000]
+   java.lang.Thread.State: RUNNABLE
+	at java.io.FileInputStream.readBytes(java.base@21.0.10/Native Method)
+	at java.io.FileInputStream.read(java.base@21.0.10/FileInputStream.java:287)
+	at java.io.BufferedInputStream.read1(java.base@21.0.10/BufferedInputStream.java:345)
+	at java.io.BufferedInputStream.implRead(java.base@21.0.10/BufferedInputStream.java:420)
+	at java.io.BufferedInputStream.read(java.base@21.0.10/BufferedInputStream.java:399)
+	at sun.nio.cs.StreamDecoder.readBytes(java.base@21.0.10/StreamDecoder.java:350)
+	at sun.nio.cs.StreamDecoder.implRead(java.base@21.0.10/StreamDecoder.java:393)
+	at sun.nio.cs.StreamDecoder.lockedRead(java.base@21.0.10/StreamDecoder.java:217)
+	at sun.nio.cs.StreamDecoder.read(java.base@21.0.10/StreamDecoder.java:171)
+	at java.io.InputStreamReader.read(java.base@21.0.10/InputStreamReader.java:188)
+	at java.io.BufferedReader.fill(java.base@21.0.10/BufferedReader.java:160)
+	at java.io.BufferedReader.implReadLine(java.base@21.0.10/BufferedReader.java:370)
+	at java.io.BufferedReader.readLine(java.base@21.0.10/BufferedReader.java:347)
+	at java.io.BufferedReader.readLine(java.base@21.0.10/BufferedReader.java:436)
+	at LockOrderLab.expect(LockOrderLab.java:172)
+	at LockOrderLab.run(LockOrderLab.java:78)
+	at LockOrderLab.main(LockOrderLab.java:56)
+
+   Locked ownable synchronizers:
+	- <0x0000000126b2c4f0> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- <0x0000000126b2e838> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- <0x0000000126d05bf0> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+
+"Reference Handler" #9 [24835] daemon prio=10 os_prio=31 cpu=0.07ms elapsed=0.18s tid=0x00000001044d0f70 nid=24835 waiting on condition  [0x000000016cde6000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@21.0.10/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@21.0.10/Reference.java:246)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@21.0.10/Reference.java:208)
+
+   Locked ownable synchronizers:
+	- None
+
+"Finalizer" #10 [25091] daemon prio=8 os_prio=31 cpu=0.05ms elapsed=0.18s tid=0x0000007bfd104000 nid=25091 in Object.wait()  [0x000000016cff2000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.10/Native Method)
+	- waiting on <0x0000000126d025f0> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@21.0.10/Object.java:366)
+	at java.lang.Object.wait(java.base@21.0.10/Object.java:339)
+	at java.lang.ref.NativeReferenceQueue.await(java.base@21.0.10/NativeReferenceQueue.java:48)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.10/ReferenceQueue.java:158)
+	at java.lang.ref.NativeReferenceQueue.remove(java.base@21.0.10/NativeReferenceQueue.java:89)
+	- locked <0x0000000126d025f0> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@21.0.10/Finalizer.java:173)
+
+   Locked ownable synchronizers:
+	- None
+
+"Signal Dispatcher" #11 [29699] daemon prio=9 os_prio=31 cpu=0.07ms elapsed=0.18s tid=0x0000007bfd104700 nid=29699 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Service Thread" #12 [25603] daemon prio=9 os_prio=31 cpu=0.01ms elapsed=0.18s tid=0x0000007bfd104e00 nid=25603 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Monitor Deflation Thread" #13 [26115] daemon prio=9 os_prio=31 cpu=0.02ms elapsed=0.18s tid=0x0000007bfd105500 nid=26115 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"C2 CompilerThread0" #14 [26371] daemon prio=9 os_prio=31 cpu=8.02ms elapsed=0.18s tid=0x0000007bfd0f4800 nid=26371 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+   Locked ownable synchronizers:
+	- None
+
+"C1 CompilerThread0" #17 [28931] daemon prio=9 os_prio=31 cpu=13.97ms elapsed=0.18s tid=0x0000007bfd0f5000 nid=28931 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+   Locked ownable synchronizers:
+	- None
+
+"Notification Thread" #18 [28675] daemon prio=9 os_prio=31 cpu=0.02ms elapsed=0.18s tid=0x0000007bfd105c00 nid=28675 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Common-Cleaner" #19 [27139] daemon prio=8 os_prio=31 cpu=0.12ms elapsed=0.18s tid=0x0000007bfd106300 nid=27139 waiting on condition  [0x000000016de46000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.10/Native Method)
+	- parking to wait for  <0x0000000126d12b10> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.10/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.10/AbstractQueuedSynchronizer.java:1886)
+	at java.lang.ref.ReferenceQueue.await(java.base@21.0.10/ReferenceQueue.java:71)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.10/ReferenceQueue.java:143)
+	at java.lang.ref.ReferenceQueue.remove(java.base@21.0.10/ReferenceQueue.java:218)
+	at jdk.internal.ref.CleanerImpl.run(java.base@21.0.10/CleanerImpl.java:140)
+	at java.lang.Thread.runWith(java.base@21.0.10/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.10/Thread.java:1583)
+	at jdk.internal.misc.InnocuousThread.run(java.base@21.0.10/InnocuousThread.java:186)
+
+   Locked ownable synchronizers:
+	- None
+
+"java09-worker-A" #20 [28163] daemon prio=5 os_prio=31 cpu=0.29ms elapsed=0.16s tid=0x0000007bfd107100 nid=28163 waiting on condition  [0x000000016e052000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.10/Native Method)
+	- parking to wait for  <0x0000000126b41880> (a java.util.concurrent.CountDownLatch$Sync)
+	at java.util.concurrent.locks.LockSupport.park(java.base@21.0.10/LockSupport.java:221)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(java.base@21.0.10/AbstractQueuedSynchronizer.java:788)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireSharedInterruptibly(java.base@21.0.10/AbstractQueuedSynchronizer.java:1133)
+	at java.util.concurrent.CountDownLatch.await(java.base@21.0.10/CountDownLatch.java:230)
+	at LockOrderLab.lockBoth(LockOrderLab.java:103)
+	- locked <0x0000000126b40b88> (a LockOrderLab$LeftMonitor)
+	at LockOrderLab.lambda$run$0(LockOrderLab.java:62)
+	at LockOrderLab$$Lambda/0x0000007001006c00.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@21.0.10/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.10/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"java09-worker-B" #21 [27907] daemon prio=5 os_prio=31 cpu=0.18ms elapsed=0.16s tid=0x0000007bfd107800 nid=27907 waiting for monitor entry  [0x000000016e25e000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at LockOrderLab.lockBoth(LockOrderLab.java:101)
+	- waiting to lock <0x0000000126b40b88> (a LockOrderLab$LeftMonitor)
+	at LockOrderLab.lambda$run$2(LockOrderLab.java:64)
+	at LockOrderLab$$Lambda/0x0000007001007800.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@21.0.10/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.10/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"Attach Listener" #22 [43267] daemon prio=9 os_prio=31 cpu=0.29ms elapsed=0.11s tid=0x0000007bfd38c000 nid=43267 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"VM Thread" os_prio=31 cpu=0.92ms elapsed=0.19s tid=0x0000007bfcc75c00 nid=20739 runnable
+
+"VM Periodic Task Thread" os_prio=31 cpu=0.15ms elapsed=0.19s tid=0x00000001044c9ec0 nid=17411 waiting on condition
+
+"G1 Service" os_prio=31 cpu=0.02ms elapsed=0.19s tid=0x0000007bfcc74800 nid=16643 runnable
+
+"G1 Refine#0" os_prio=31 cpu=0.02ms elapsed=0.19s tid=0x00000001044c4c40 nid=14083 runnable
+
+"G1 Conc#0" os_prio=31 cpu=0.01ms elapsed=0.19s tid=0x00000001044c2100 nid=13571 runnable
+
+"G1 Main Marker" os_prio=31 cpu=0.01ms elapsed=0.19s tid=0x00000001044c1660 nid=12803 runnable
+
+"GC Thread#0" os_prio=31 cpu=0.02ms elapsed=0.19s tid=0x00000001044bffd0 nid=12547 runnable
+
+JNI global refs: 9, weak refs: 0
+
+JCMD_EXIT pid=59829 code=0 action=reaped
+> RELEASE
+COMPLETE a=TERMINATED b=TERMINATED joined_a=true joined_b=true completed=2
+PHASE COMPLETE
+JVM_EXIT pid=59828 code=0 action=reaped

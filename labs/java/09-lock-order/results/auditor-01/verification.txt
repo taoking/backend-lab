@@ -1,0 +1,62 @@
+$ python3 results/auditor-01/reconstruct.py
+auditor-01/fresh.txt
+  group=opposite worker_pid=61286
+    MXBean: A holds L; B holds R; both wait on the same release latch
+    phase=BEFORE_RELEASE states={'A': 'WAITING', 'B': 'WAITING'} monitor_owners={'L': 'A', 'R': 'B'} deadlocked=null completed=0
+    MXBean A/B: A -> R LockOrderLab$RightMonitor@306a30c7 -> B
+    MXBean A/B: B -> L LockOrderLab$LeftMonitor@2ef1e4fa -> A
+    phase=AFTER_RELEASE states={'A': 'BLOCKED', 'B': 'BLOCKED'} monitor_owners={'L': 'A', 'R': 'B'} deadlocked=[20, 21] completed=0
+    jcmd   A/B: A -> R 0x00000001253a2f88 -> B
+    jcmd   A/B: B -> L 0x00000001253a24c8 -> A
+    outcome=cycle A->B->A; controlled JVM termination
+  group=ordered worker_pid=61288
+    MXBean A/B: B -> L LockOrderLab$LeftMonitor@2ef1e4fa -> A
+    phase=BEFORE_RELEASE states={'A': 'WAITING', 'B': 'BLOCKED'} monitor_owners={'L': 'A'} deadlocked=null completed=0
+    jcmd   A/B: B -> L 0x0000000123340b98 -> A
+    outcome=single edge B->A; two tasks joined after release
+auditor-01/after-reset.txt
+  group=opposite worker_pid=61302
+    MXBean: A holds L; B holds R; both wait on the same release latch
+    phase=BEFORE_RELEASE states={'A': 'WAITING', 'B': 'WAITING'} monitor_owners={'L': 'A', 'R': 'B'} deadlocked=null completed=0
+    MXBean A/B: A -> R LockOrderLab$RightMonitor@306a30c7 -> B
+    MXBean A/B: B -> L LockOrderLab$LeftMonitor@2ef1e4fa -> A
+    phase=AFTER_RELEASE states={'A': 'BLOCKED', 'B': 'BLOCKED'} monitor_owners={'L': 'A', 'R': 'B'} deadlocked=[20, 21] completed=0
+    jcmd   A/B: A -> R 0x00000001253a2f88 -> B
+    jcmd   A/B: B -> L 0x00000001253a24c8 -> A
+    outcome=cycle A->B->A; controlled JVM termination
+  group=ordered worker_pid=61304
+    MXBean A/B: B -> L LockOrderLab$LeftMonitor@2ef1e4fa -> A
+    phase=BEFORE_RELEASE states={'A': 'WAITING', 'B': 'BLOCKED'} monitor_owners={'L': 'A'} deadlocked=null completed=0
+    jcmd   A/B: B -> L 0x0000000122ba24c8 -> A
+    outcome=single edge B->A; two tasks joined after release
+executor-01/fresh.txt
+  group=opposite worker_pid=59745
+    MXBean: A holds L; B holds R; both wait on the same release latch
+    phase=BEFORE_RELEASE states={'A': 'WAITING', 'B': 'WAITING'} monitor_owners={'L': 'A', 'R': 'B'} deadlocked=null completed=0
+    MXBean A/B: A -> R LockOrderLab$RightMonitor@2ef1e4fa -> B
+    MXBean A/B: B -> L LockOrderLab$LeftMonitor@5a10411 -> A
+    phase=AFTER_RELEASE states={'A': 'BLOCKED', 'B': 'BLOCKED'} monitor_owners={'L': 'A', 'R': 'B'} deadlocked=[20, 21] completed=0
+    jcmd   A/B: A -> R 0x00000001253a2f88 -> B
+    jcmd   A/B: B -> L 0x00000001253a24c8 -> A
+    outcome=cycle A->B->A; controlled JVM termination
+  group=ordered worker_pid=59747
+    MXBean A/B: B -> L LockOrderLab$LeftMonitor@5a10411 -> A
+    phase=BEFORE_RELEASE states={'A': 'WAITING', 'B': 'BLOCKED'} monitor_owners={'L': 'A'} deadlocked=null completed=0
+    jcmd   A/B: B -> L 0x00000001233a24c8 -> A
+    outcome=single edge B->A; two tasks joined after release
+executor-01/after-reset.txt
+  group=opposite worker_pid=59826
+    MXBean: A holds L; B holds R; both wait on the same release latch
+    phase=BEFORE_RELEASE states={'A': 'WAITING', 'B': 'WAITING'} monitor_owners={'L': 'A', 'R': 'B'} deadlocked=null completed=0
+    MXBean A/B: A -> R LockOrderLab$RightMonitor@2ef1e4fa -> B
+    MXBean A/B: B -> L LockOrderLab$LeftMonitor@5a10411 -> A
+    phase=AFTER_RELEASE states={'A': 'BLOCKED', 'B': 'BLOCKED'} monitor_owners={'L': 'A', 'R': 'B'} deadlocked=[20, 21] completed=0
+    jcmd   A/B: A -> R 0x0000000125ba2f88 -> B
+    jcmd   A/B: B -> L 0x0000000125ba24c8 -> A
+    outcome=cycle A->B->A; controlled JVM termination
+  group=ordered worker_pid=59828
+    MXBean A/B: B -> L LockOrderLab$LeftMonitor@5a10411 -> A
+    phase=BEFORE_RELEASE states={'A': 'WAITING', 'B': 'BLOCKED'} monitor_owners={'L': 'A'} deadlocked=null completed=0
+    jcmd   A/B: B -> L 0x0000000126b40b88 -> A
+    outcome=single edge B->A; two tasks joined after release
+result=pass; both independent audit runs match both executor runs; 13 distinct PIDs per actor, no overlap

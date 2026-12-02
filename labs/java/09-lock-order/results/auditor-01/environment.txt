@@ -1,0 +1,35 @@
+actor=java-09-auditor
+$ date +%Y-%m-%dT%H:%M:%S%z
+2026-12-02T16:49:34+0800
+exit_status=0
+$ git rev-parse HEAD
+7c05265fc4b318a162c63add26d9c28cee81e710
+exit_status=0
+$ git branch --show-current
+lab/java-09-lock-order
+exit_status=0
+$ uname -sm
+Darwin arm64
+exit_status=0
+$ sw_vers -productVersion
+27.3
+exit_status=0
+$ /usr/libexec/java_home -v 21
+/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+exit_status=0
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -version
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
+exit_status=0
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/javac -version
+javac 21.0.10
+exit_status=0
+$ sh -c 'command -v timeout'
+/usr/bin/timeout
+exit_status=0
+attach_search_roots=/Users/tao/workspace/backend-lab-java/labs/java/09-lock-order,/private/tmp,/private/var/folders/r3/9pqvqrmd2pn29zqqszbm3k940000gn/T
+$ ps -axo pid=,comm=,args=  # Java 的入口参数精确匹配 LockOrderLab / LockOrderControl
+lab_jvm_count=0
+$ test ! -e .lab-data
+state_exists=False

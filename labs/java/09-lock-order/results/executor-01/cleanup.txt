@@ -1,0 +1,31 @@
+$ ./run.sh down
+DOWN state=.lab-data removed
+$ test ! -e .lab-data
+STATE .lab-data=absent
+$ ps -p 59737 -o pid=
+CLEAN pid=59737 process=absent attach_sockets=absent
+$ ps -p 59739 -o pid=
+CLEAN pid=59739 process=absent attach_sockets=absent
+$ ps -p 59738 -o pid=
+CLEAN pid=59738 process=absent attach_sockets=absent
+$ ps -p 59744 -o pid=
+CLEAN pid=59744 process=absent attach_sockets=absent
+$ ps -p 59746 -o pid=
+CLEAN pid=59746 process=absent attach_sockets=absent
+$ ps -p 59745 -o pid=
+CLEAN pid=59745 process=absent attach_sockets=absent
+$ ps -p 59748 -o pid=
+CLEAN pid=59748 process=absent attach_sockets=absent
+$ ps -p 59747 -o pid=
+CLEAN pid=59747 process=absent attach_sockets=absent
+$ ps -p 59825 -o pid=
+CLEAN pid=59825 process=absent attach_sockets=absent
+$ ps -p 59827 -o pid=
+CLEAN pid=59827 process=absent attach_sockets=absent
+$ ps -p 59826 -o pid=
+CLEAN pid=59826 process=absent attach_sockets=absent
+$ ps -p 59829 -o pid=
+CLEAN pid=59829 process=absent attach_sockets=absent
+$ ps -p 59828 -o pid=
+CLEAN pid=59828 process=absent attach_sockets=absent
+CLEANUP result=pass

@@ -1,0 +1,26 @@
+$ python3 results/executor-01/verify.py results/executor-01/fresh.txt results/executor-01/after-reset.txt
+fresh.txt opposite pid=59745 phase=AFTER_RELEASE
+  MXBean java09-worker-A -> LockOrderLab$RightMonitor@2ef1e4fa -> java09-worker-B
+  MXBean java09-worker-B -> LockOrderLab$LeftMonitor@5a10411 -> java09-worker-A
+  jcmd   java09-worker-A -> Right 0x00000001253a2f88 -> java09-worker-B
+  jcmd   java09-worker-B -> Left 0x00000001253a24c8 -> java09-worker-A
+  result=cycle A→B→A, completed=0
+fresh.txt ordered pid=59747 phase=BEFORE_RELEASE
+  MXBean java09-worker-B -> LockOrderLab$LeftMonitor@5a10411 -> java09-worker-A
+  jcmd   java09-worker-B -> Left 0x00000001233a24c8 -> java09-worker-A
+  result=one edge B→A, completed=2 after release
+after-reset.txt opposite pid=59826 phase=AFTER_RELEASE
+  MXBean java09-worker-A -> LockOrderLab$RightMonitor@2ef1e4fa -> java09-worker-B
+  MXBean java09-worker-B -> LockOrderLab$LeftMonitor@5a10411 -> java09-worker-A
+  jcmd   java09-worker-A -> Right 0x0000000125ba2f88 -> java09-worker-B
+  jcmd   java09-worker-B -> Left 0x0000000125ba24c8 -> java09-worker-A
+  result=cycle A→B→A, completed=0
+after-reset.txt ordered pid=59828 phase=BEFORE_RELEASE
+  MXBean java09-worker-B -> LockOrderLab$LeftMonitor@5a10411 -> java09-worker-A
+  jcmd   java09-worker-B -> Left 0x0000000126b40b88 -> java09-worker-A
+  result=one edge B→A, completed=2 after release
+$ sh -n run.sh
+shell_syntax=pass
+$ ./run.sh run  # down 后没有种子
+请先运行 seed。
+missing_seed_exit=2

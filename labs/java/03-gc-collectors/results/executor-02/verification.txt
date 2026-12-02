@@ -1,0 +1,10 @@
+Separate cross-check of complete raw JVM stdout against archived rows and reported summary formulas, before reset or down.
+PASS raw-to-archive order=g1,parallel,zgc collector=g1 pid=25980 pause_rows=69 stall_rows=0 batch_rows=1024 zgc_prefixes={} file=.lab-data/runs/run-uqydh__d/g1.txt
+PASS raw-to-archive order=g1,parallel,zgc collector=parallel pid=25982 pause_rows=103 stall_rows=0 batch_rows=1024 zgc_prefixes={} file=.lab-data/runs/run-uqydh__d/parallel.txt
+PASS raw-to-archive order=g1,parallel,zgc collector=zgc pid=25984 pause_rows=268 stall_rows=466 batch_rows=1024 zgc_prefixes={'y:': 243, 'Y:': 15, 'O:': 10} file=.lab-data/runs/run-uqydh__d/zgc.txt
+PASS raw-to-archive order=parallel,zgc,g1 collector=parallel pid=25989 pause_rows=103 stall_rows=0 batch_rows=1024 zgc_prefixes={} file=.lab-data/runs/run-ps9j4b4s/parallel.txt
+PASS raw-to-archive order=parallel,zgc,g1 collector=zgc pid=25990 pause_rows=257 stall_rows=444 batch_rows=1024 zgc_prefixes={'y:': 235, 'O:': 10, 'Y:': 12} file=.lab-data/runs/run-ps9j4b4s/zgc.txt
+PASS raw-to-archive order=parallel,zgc,g1 collector=g1 pid=25991 pause_rows=71 stall_rows=0 batch_rows=1024 zgc_prefixes={} file=.lab-data/runs/run-ps9j4b4s/g1.txt
+PASS raw-to-archive order=zgc,g1,parallel collector=zgc pid=26003 pause_rows=266 stall_rows=450 batch_rows=1024 zgc_prefixes={'O:': 9, 'y:': 245, 'Y:': 12} file=.lab-data/runs/run-clhx0irq/zgc.txt
+PASS raw-to-archive order=zgc,g1,parallel collector=g1 pid=26006 pause_rows=70 stall_rows=0 batch_rows=1024 zgc_prefixes={} file=.lab-data/runs/run-clhx0irq/g1.txt
+PASS raw-to-archive order=zgc,g1,parallel collector=parallel pid=26008 pause_rows=103 stall_rows=0 batch_rows=1024 zgc_prefixes={} file=.lab-data/runs/run-clhx0irq/parallel.txt

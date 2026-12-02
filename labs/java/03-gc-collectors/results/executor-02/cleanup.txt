@@ -1,0 +1,29 @@
+Post-run host snapshot:
+2026-12-02T14:55:37+0800
+14:55  up 14 days, 13:30, 13 users, load averages: 2.47 2.58 2.28
+%CPU COMM
+73.1 com.apple.Virtualization.VirtualMachine
+33.0 iTerm2
+27.6 WindowServer
+16.9 com.docker.backend
+16.2 mdworker_shared
+Running containers, global count: 5
+Running container set SHA-256: 075bec5eac509c44c74fba1433d9beff1f65d0c1e7069d5035d7def6311fe231
+Backend-lab containers currently running:
+$ ./run.sh down
+DOWN .lab-data removed
+No .lab-data directory
+Experiment JVM pid 25972 is gone
+Experiment JVM pid 25973 is gone
+Experiment JVM pid 25974 is gone
+Experiment JVM pid 25980 is gone
+Experiment JVM pid 25982 is gone
+Experiment JVM pid 25984 is gone
+Experiment JVM pid 25989 is gone
+Experiment JVM pid 25990 is gone
+Experiment JVM pid 25991 is gone
+Experiment JVM pid 26003 is gone
+Experiment JVM pid 26006 is gone
+Experiment JVM pid 26008 is gone
+No lab-java containers, networks or volumes (checked using Compose project label)
+Native workload used no listening ports

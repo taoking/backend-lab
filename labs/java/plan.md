@@ -32,6 +32,7 @@
 04-heap-retention | ACCEPTED | coordinator | java-04-coordinator | 04-heap-retention/results/acceptance.md
 03-gc-collectors | CONFIRMED | owner | java-03-owner | 03-gc-collectors/design.md
 03-gc-collectors | FAILED | executor | java-03-executor | 03-gc-collectors/results/executor-01/diagnosis.md,03-gc-collectors/results/executor-01/diagnostic-zgc-pause.txt
+03-gc-collectors | EXECUTED | executor | java-03-executor | 03-gc-collectors/run.sh,03-gc-collectors/run.py,03-gc-collectors/GcCollectorsLab.java,03-gc-collectors/README.md,03-gc-collectors/results/executor-02/environment.txt,03-gc-collectors/results/executor-02/fresh.txt,03-gc-collectors/results/executor-02/after-reset.txt,03-gc-collectors/results/executor-02/verification.txt,03-gc-collectors/results/executor-02/cleanup.txt
 ```
 
 ## 待协调

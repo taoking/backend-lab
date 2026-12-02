@@ -1,0 +1,127 @@
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 4 minutes
+exit=0 time=2026-12-02T17:56:11.262771+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 4 minutes
+exit=0 time=2026-12-02T17:56:14.320724+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 1 second (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:17.369307+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-7d030d329904|lab-redis||Up Less than a second
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 4 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:20.404737+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-7d030d329904|lab-redis||Up 3 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 7 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:23.456325+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-7d030d329904|lab-redis||Up 6 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 10 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:26.513819+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-7d030d329904|lab-redis||Up 9 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 13 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:29.554134+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-7d030d329904|lab-redis||Up 12 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 16 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:32.606283+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-7d030d329904|lab-redis||Up 15 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 19 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:35.661049+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-7d030d329904|lab-redis||Up 18 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 22 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:38.726310+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-7d030d329904|lab-redis||Up 21 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 25 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:41.784222+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-7d030d329904|lab-redis||Up 24 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 28 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:44.833757+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-7d030d329904|lab-redis||Up 27 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 31 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:47.884418+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-7d030d329904|lab-redis||Up 30 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 34 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:50.936361+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 36 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:52.702917+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 37 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:53.993352+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-b4833125cdf2|lab-redis||Up 2 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 40 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:56:57.043769+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-b4833125cdf2|lab-redis||Up 5 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 43 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:57:00.104114+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-b4833125cdf2|lab-redis||Up 8 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 46 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:57:03.158815+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-b4833125cdf2|lab-redis||Up 11 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 50 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:57:06.211207+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-b4833125cdf2|lab-redis||Up 14 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 53 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:57:09.280139+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-b4833125cdf2|lab-redis||Up 17 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 56 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:57:12.335864+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-b4833125cdf2|lab-redis||Up 20 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up 59 seconds (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 5 minutes
+exit=0 time=2026-12-02T17:57:15.459693+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-b4833125cdf2|lab-redis||Up 23 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up About a minute (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 6 minutes
+exit=0 time=2026-12-02T17:57:18.516740+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-b4833125cdf2|lab-redis||Up 26 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up About a minute (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 6 minutes
+exit=0 time=2026-12-02T17:57:21.565559+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-client-run-b4833125cdf2|lab-redis||Up 29 seconds
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up About a minute (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 6 minutes
+exit=0 time=2026-12-02T17:57:24.627182+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-redis-redis-1|lab-redis|127.0.0.1:13481->6379/tcp|Up About a minute (healthy)
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 6 minutes
+exit=0 time=2026-12-02T17:57:27.664142+00:00

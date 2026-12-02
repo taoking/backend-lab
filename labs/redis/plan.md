@@ -10,6 +10,7 @@
 - Redis 02 已确认用 Python 与模拟回源比较 LRU 和 LFU。三种访问模式、固定资源预算、有效性判据与复跑口径见[预注册设计](02-eviction-policy/design.md)。
 - Redis 02 已验收。完整作者补跑和独立复跑共 12 组策略配对、24 个实验臂，全部有效。[验收](02-eviction-policy/results/acceptance.md)
 - Redis 04 优先对比 TTL 同时到期与打散到期，使用 Python 和限并发模拟回源。回环端口为 13481，与 RabbitMQ 端口隔离。[预注册设计](04-ttl-jitter/design.md)
+- Redis 04 作者首跑与反序复位均完成。两轮同时到期与打散到期的回源峰值均为 500 与 92 次/秒，打散组两轮零失败。Redis 与 RabbitMQ 的端口并存已取证，Redis 资源已释放，待独立审核。[现场重算](04-ttl-jitter/results/executor-01/verification.txt)
 - Redis 03 的实施和独立复跑尝试材料位于 `lab/redis-03-persistence-cow` 的提交 `6b537fc`，状态为 `EXECUTED`，等适合持久化性能采样的窗口继续审核。
 - 热键分片倾斜与故障切换保留为后续候选。
 
@@ -32,6 +33,7 @@
 02-eviction-policy | ACCEPTED | coordinator | redis-02-coordinator | 02-eviction-policy/results/acceptance.md
 04-ttl-jitter | PROPOSED | owner | redis-04-owner | README.md
 04-ttl-jitter | CONFIRMED | owner | redis-04-owner | 04-ttl-jitter/design.md
+04-ttl-jitter | EXECUTED | executor | redis-04-executor | 04-ttl-jitter/run.sh,04-ttl-jitter/ttl_bench.py,04-ttl-jitter/compose.yaml,04-ttl-jitter/README.md,04-ttl-jitter/results/executor-01/environment.txt,04-ttl-jitter/results/executor-01/fresh.txt,04-ttl-jitter/results/executor-01/after-reset.txt,04-ttl-jitter/results/executor-01/cleanup.txt,04-ttl-jitter/results/executor-01/docker-ps.txt,04-ttl-jitter/results/executor-01/docker-events.txt,04-ttl-jitter/results/executor-01/docker-event-replay.txt,04-ttl-jitter/results/executor-01/verification.txt
 ```
 
 ## 待协调

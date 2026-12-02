@@ -1,0 +1,12 @@
+fresh.txt simultaneous terminal 7000 peak 500 attempts 734 failed 222 success_p99_ms 156.546
+fresh.txt staggered terminal 7000 peak 92 attempts 512 failed 0 success_p99_ms 12.634
+fresh.txt pair ratio 0.184
+after-reset.txt staggered terminal 7000 peak 92 attempts 512 failed 0 success_p99_ms 13.425
+after-reset.txt simultaneous terminal 7000 peak 500 attempts 709 failed 197 success_p99_ms 157.925
+after-reset.txt pair ratio 0.184
+same run_id in both rounds f6d821bb618853b943427498adb9ca250b3e1265
+request SHA-256 0cff10299a5b29be7508a98a67dfa8eded39b318dd85dd3c2509dfac8517dbe7
+Redis 02 reused bench SHA-256 ed430ea551a829bf946ecb83fbc7324ed79001df3ec637e2677da42692a92394
+real-time and replay start/die events match 18
+snapshots 27 joint Redis 13481 / RabbitMQ 13656+13672 25
+PASS

@@ -1,0 +1,19 @@
+$ ./run.sh down
+ Container lab-redis-redis-1 Stopping
+ Container lab-redis-redis-1 Stopped
+ Container lab-redis-redis-1 Removing
+ Container lab-redis-redis-1 Removed
+ Network lab-redis_default Removing
+ Network lab-redis_default Removed
+exit=0 time=2026-12-02T17:57:28.194694+00:00
+$ docker ps -aq --filter label=com.docker.compose.project=lab-redis
+exit=0 time=2026-12-02T17:57:28.218167+00:00
+$ docker network ls -q --filter label=com.docker.compose.project=lab-redis
+exit=0 time=2026-12-02T17:57:28.236909+00:00
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-redis
+exit=0 time=2026-12-02T17:57:28.250202+00:00
+$ lsof -nP -iTCP:13481 -sTCP:LISTEN
+exit=1 time=2026-12-02T17:57:28.264344+00:00
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Ports}}|{{.Status}}'
+lab-rabbitmq-rabbitmq-1|lab-rabbitmq|127.0.0.1:13656->5672/tcp, 127.0.0.1:13672->15672/tcp|Up 6 minutes
+exit=0 time=2026-12-02T17:57:28.283129+00:00

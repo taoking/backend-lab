@@ -7,6 +7,8 @@
 | FIFO 队列能保证整个线程池按提交顺序启动任务吗？ | [01 放行前任务集合](01-thread-pool-saturation/results/auditor-01/after-reset.txt) | 已验收。后提交的第 5、6 个任务由新增线程接手，较早提交的第 3、4 个任务仍在队列 |
 | 固定下游容量时，虚拟线程会怎样改变吞吐、P99 和线程占用？ | [02 实验与面试要点](02-virtual-threads-io/README.md#面试要点) | 已验收。128 并发下，客户端 OS 线程峰值样本从 154 降到 33，两组吞吐与 P99 区间重叠 |
 | JDK 21 怎样判断是否发生虚拟线程 pinning？ | [02 独立持锁事件](02-virtual-threads-io/results/auditor-01/fresh-jfr-monitor.txt) | 已验收。私有 monitor 内睡眠时，JFR 事件堆栈定位到持锁阻塞点 |
-| 怎样用停顿、吞吐和 CPU 开销评估 GC？ | [研究路线](README.md) | 候选 |
+| 怎样用停顿、吞吐和 CPU 开销评估 GC？ | [03 六套对照](03-gc-collectors/results/acceptance.md#实施与独立复跑汇总) | 已验收。同一负载同时比较吞吐、单位工作 CPU、全局停顿 P99 和最大值、工作批次 P99。Parallel 本次最高吞吐伴随每轮一次 Full GC。 |
+| 为什么全局停顿更短，工作批次仍可能更慢？ | [03 分代 ZGC 日志读法](03-gc-collectors/README.md#分代-zgc-把标记和搬迁的主要工作放在并发阶段) | 已验收。分代 ZGC 本次全局停顿 P99 为 3–6 μs，单次分配等待最长 8.783 ms，批次 P99 高于 G1。 |
+| 为什么看了 GC P99 还要核对最大值和事件类型？ | [03 Parallel 日志计算示例](03-gc-collectors/README.md#从原始数值算出吞吐p99-和-cpu) | 已验收。首套的 103 次暂停中，P99 为 0.652 ms，同时有 6.239 ms 的 Full GC。 |
 | 怎样区分短期分配高峰和持续对象保留？ | [04 四轮诊断复算](04-heap-retention/results/auditor-01/verification.txt) | 已验收。相同写入量下，有界组 GC 后计数保持 128，无界组增长至 2,048 |
 | 类直方图发现存活对象增长后，怎样定位保留它们的字段？ | [04 独立审核](04-heap-retention/results/audit-01.md) | 已验收。沿堆转储中的对象 ID 和引用边追到静态 `CACHE`，清空后复测目标类计数 |

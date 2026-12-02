@@ -1,0 +1,28 @@
++zsh:62> ./run.sh reset
+reset seed=.lab-data/batches.txt removed
++zsh:63> test ! -e .lab-data/batches.txt
++zsh:64> test -f .lab-data/classes/SafePublicationLab.class
++zsh:65> missing_seed_rc=0
++zsh:66> ./run.sh run
+请先运行 seed。
++zsh:66> missing_seed_rc=2
++zsh:67> test 2 -eq 2
++zsh:68> ./run.sh seed
+seed batches=8192 path=.lab-data/batches.txt
++zsh:69> cat .lab-data/batches.txt
++zsh:69> test 8192 '=' 8192
++zsh:70> ./run.sh run
+jvm pid=37184 vendor=Eclipse Adoptium version=21.0.10+7-LTS vm_args=[-Xms128m, -Xmx128m, -XX:+UseG1GC]
+input group=plain batches=8192 trials_per_batch=128 trials=1048576 platform_workers=2
+result group=plain expected=1048576 observed=1048576 not_ready=524288 ready_42=524288 ready_0=0 other=0
+other_payload_counts group=plain values={}
+jvm pid=37185 vendor=Eclipse Adoptium version=21.0.10+7-LTS vm_args=[-Xms128m, -Xmx128m, -XX:+UseG1GC]
+input group=volatile batches=8192 trials_per_batch=128 trials=1048576 platform_workers=2
+result group=volatile expected=1048576 observed=1048576 not_ready=524453 ready_42=524123 ready_0=0 other=0
+other_payload_counts group=volatile values={}
++zsh:71> lab_processes
++lab_processes:1> ps -axo 'pid=,comm=,args='
++lab_processes:1> awk $'\n        $2 ~ /(^|\\/)java$/ && /(^|[[:space:]])SafePublicationLab([[:space:]]|$)/ {\n            print\n            found = 1\n        }\n        END { if (found) exit 1; print "lab_jvms=0" }\n    '
+lab_jvms=0
++zsh:72> printf '%s\n' 'after-reset completed'
+after-reset completed

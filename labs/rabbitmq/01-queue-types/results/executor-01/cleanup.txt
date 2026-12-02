@@ -1,0 +1,22 @@
++ ./run.sh down
+ Container lab-rabbitmq-rabbitmq-1 Stopping
+ Container lab-rabbitmq-rabbitmq-1 Stopped
+ Container lab-rabbitmq-rabbitmq-1 Removing
+ Container lab-rabbitmq-rabbitmq-1 Removed
+ Network lab-rabbitmq_default Removing
+ Network lab-rabbitmq_default Removed
++ docker compose -f ../_env/compose.yaml -p lab-rabbitmq ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+++ docker compose -f ../_env/compose.yaml -p lab-rabbitmq ps -aq
++ test -z ''
+++ docker network ls -q --filter label=com.docker.compose.project=lab-rabbitmq
++ test -z ''
+++ docker volume ls -q --filter label=com.docker.compose.project=lab-rabbitmq
++ test -z ''
++ test '!' -e ../.lab-data/queue-types
++ lsof_rc=0
++ lsof -nP -iTCP:13656 -iTCP:13672 -sTCP:LISTEN
++ lsof_rc=1
++ test 1 -eq 1
++ set +x
+cleanup=pass

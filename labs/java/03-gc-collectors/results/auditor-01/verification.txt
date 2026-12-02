@@ -1,0 +1,11 @@
+PASS pid=27276 started_ms=1796194825190 collector=g1 pause=69 stall=0 batch=1024 pause_prefixes={'top': 69} full_cycles=4 archived_cycle_examples=1 full_subphases=305 source=.lab-data/runs/run-b9shrnph/g1.txt
+PASS pid=27277 started_ms=1796194825793 collector=parallel pause=103 stall=0 batch=1024 pause_prefixes={'top': 103} full_cycles=0 archived_cycle_examples=0 full_subphases=5 source=.lab-data/runs/run-b9shrnph/parallel.txt
+PASS pid=27279 started_ms=1796194826266 collector=zgc pause=260 stall=443 batch=1024 pause_prefixes={'O': 9, 'y': 239, 'Y': 12} full_cycles=84 archived_cycle_examples=2 full_subphases=0 source=.lab-data/runs/run-b9shrnph/zgc.txt
+PASS pid=27284 started_ms=1796194826896 collector=parallel pause=103 stall=0 batch=1024 pause_prefixes={'top': 103} full_cycles=0 archived_cycle_examples=0 full_subphases=5 source=.lab-data/runs/run-8qcqvksf/parallel.txt
+PASS pid=27285 started_ms=1796194827311 collector=zgc pause=261 stall=403 batch=1024 pause_prefixes={'Y': 12, 'y': 241, 'O': 8} full_cycles=84 archived_cycle_examples=2 full_subphases=0 source=.lab-data/runs/run-8qcqvksf/zgc.txt
+PASS pid=27288 started_ms=1796194827893 collector=g1 pause=69 stall=0 batch=1024 pause_prefixes={'top': 69} full_cycles=4 archived_cycle_examples=1 full_subphases=305 source=.lab-data/runs/run-8qcqvksf/g1.txt
+PASS fresh.txt orders=['g1,parallel,zgc', 'parallel,zgc,g1'] unique_JVMs=6
+PASS pid=27452 started_ms=1796194925108 collector=zgc pause=267 stall=484 batch=1024 pause_prefixes={'Y': 15, 'y': 242, 'O': 10} full_cycles=85 archived_cycle_examples=2 full_subphases=0 source=.lab-data/runs/run-poj13xb2/zgc.txt
+PASS pid=27453 started_ms=1796194925717 collector=g1 pause=70 stall=0 batch=1024 pause_prefixes={'top': 70} full_cycles=4 archived_cycle_examples=1 full_subphases=310 source=.lab-data/runs/run-poj13xb2/g1.txt
+PASS pid=27454 started_ms=1796194926213 collector=parallel pause=103 stall=0 batch=1024 pause_prefixes={'top': 103} full_cycles=0 archived_cycle_examples=0 full_subphases=5 source=.lab-data/runs/run-poj13xb2/parallel.txt
+PASS after-reset.txt orders=['zgc,g1,parallel'] unique_JVMs=3

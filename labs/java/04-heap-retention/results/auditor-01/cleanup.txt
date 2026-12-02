@@ -1,0 +1,24 @@
+$ ./run.sh down
+DOWN state=.lab-data removed
+exit=0
+$ test ! -e .lab-data
+exit=0
+$ jps -l
+7797 jdk.jcmd/sun.tools.jps.Jps
+experiment_jvms=0
+$ ps -p 7674 -o pid=,comm=
+exit=1
+$ ps -p 7680 -o pid=,comm=
+exit=1
+$ ps -p 7700 -o pid=,comm=
+exit=1
+$ ps -p 7730 -o pid=,comm=
+exit=1
+$ ps -p 7776 -o pid=,comm=
+exit=1
+$ docker ps -aq --filter label=com.docker.compose.project=lab-java
+exit=0
+$ docker network ls -q --filter label=com.docker.compose.project=lab-java
+exit=0
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-java
+exit=0

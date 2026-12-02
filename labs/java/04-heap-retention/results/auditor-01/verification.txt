@@ -1,0 +1,9 @@
+executor-02/fresh.txt bounded pid=5297 start_ms=1796180256210 histogram=[128, 128, 128, 128, 0] heap_used_kib=[2035, 2035, 2035, 2035, 1512] snapshot_count=128 snapshot_bytes=4734471 root_kind=sticky class
+executor-02/fresh.txt unbounded pid=5319 start_ms=1796180257618 histogram=[512, 1024, 1536, 2048, 0] heap_used_kib=[3621, 5759, 7889, 10035, 1527] snapshot_count=2048 snapshot_bytes=13056519 root_kind=sticky class
+executor-02/after-reset.txt bounded pid=5346 start_ms=1796180259158 histogram=[128, 128, 128, 128, 0] heap_used_kib=[2035, 2035, 2035, 2035, 1512] snapshot_count=128 snapshot_bytes=4734471 root_kind=sticky class
+executor-02/after-reset.txt unbounded pid=5369 start_ms=1796180260605 histogram=[512, 1024, 1536, 2048, 0] heap_used_kib=[3621, 5759, 7889, 10035, 1527] snapshot_count=2048 snapshot_bytes=13056519 root_kind=sticky class
+auditor-01/fresh.txt bounded pid=7680 start_ms=1796180495522 histogram=[128, 128, 128, 128, 0] heap_used_kib=[2035, 2035, 2035, 2035, 1512] snapshot_count=128 snapshot_bytes=4734471 root_kind=sticky class
+auditor-01/fresh.txt unbounded pid=7700 start_ms=1796180496923 histogram=[512, 1024, 1536, 2048, 0] heap_used_kib=[3621, 5759, 7889, 10035, 1527] snapshot_count=2048 snapshot_bytes=13056519 root_kind=sticky class
+auditor-01/after-reset.txt bounded pid=7730 start_ms=1796180498466 histogram=[128, 128, 128, 128, 0] heap_used_kib=[2035, 2035, 2035, 2035, 1512] snapshot_count=128 snapshot_bytes=4734471 root_kind=sticky class
+auditor-01/after-reset.txt unbounded pid=7776 start_ms=1796180499864 histogram=[512, 1024, 1536, 2048, 0] heap_used_kib=[3621, 5759, 7889, 10035, 1527] snapshot_count=2048 snapshot_bytes=13056519 root_kind=sticky class
+PASS workloads=8 distinct_pid_start_pairs=8 samples=40 snapshots=8 auditor_snapshot_sha256=4

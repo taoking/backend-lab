@@ -29,6 +29,7 @@
 04-heap-retention | CONFIRMED | owner | java-04-owner | 04-heap-retention/design.md
 04-heap-retention | FAILED | executor | java-04-executor | 04-heap-retention/results/executor-01/diagnosis.md
 04-heap-retention | EXECUTED | executor | java-04-executor | 04-heap-retention/run.sh,04-heap-retention/run.py,04-heap-retention/HeapRetentionLab.java,04-heap-retention/HeapDumpReader.java,04-heap-retention/README.md,04-heap-retention/results/executor-02/environment.txt,04-heap-retention/results/executor-02/fresh.txt,04-heap-retention/results/executor-02/after-reset.txt,04-heap-retention/results/executor-02/cleanup.txt,04-heap-retention/results/executor-02/verification.txt
+04-heap-retention | AUDITED | auditor | java-04-auditor | 04-heap-retention/results/audit-01.md,04-heap-retention/results/auditor-01/environment.txt,04-heap-retention/results/auditor-01/fresh.txt,04-heap-retention/results/auditor-01/after-reset.txt,04-heap-retention/results/auditor-01/cleanup.txt,04-heap-retention/results/auditor-01/verification.txt
 ```
 
 ## 待协调

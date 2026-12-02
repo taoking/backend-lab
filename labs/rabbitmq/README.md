@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | [01 Classic、Quorum、Stream 在 ACK 后还能重读吗](01-queue-types/README.md) | AMQP 0-9-1 发布、订阅与 ACK | 比较工作队列的消费确认与 Stream 的保留、按偏移重读 | [确认](https://www.rabbitmq.com/docs/confirms) · [Streams](https://www.rabbitmq.com/docs/streams) | 已验收。四轮第二个订阅者均分别收到 0、0、100 条，Stream 从 `first` 读回相同 ID。[验收](01-queue-types/results/acceptance.md) |
 | [02 发布端收到 Confirm 后，消息一定进队列了吗](02-publisher-routing/README.md) | 01、交换机绑定与路由键 | 对同一条无法路由的消息切换 `mandatory`，记录 Confirm、Return 和队列实际交付 | [发布确认时机](https://www.rabbitmq.com/docs/confirms#when-will-published-messages-be-confirmed-by-the-broker) | 已验收。四轮无法路由的消息均收到发布 ACK，开启 `mandatory` 时先收到 312 退回。[验收](02-publisher-routing/results/acceptance.md) |
-| [03 失败消息怎样停止反复重投](03-retry-dead-letter/design.md) | 02、拒绝与重新入队 | 在 Quorum 上对照 `basic.nack` 和 `basic.reject`，核对交付次数与死信去向 | [Quorum 4.3 投递计数](https://www.rabbitmq.com/docs/4.3/quorum-queues#when-is-delivery-count-incremented) | 已确认，待实施 |
+| [03 失败消息怎样停止反复重投](03-retry-dead-letter/README.md) | 02、拒绝与重新入队 | 在 Quorum 上对照 `basic.nack` 和 `basic.reject`，核对交付次数与死信去向 | [Quorum 4.3 投递计数](https://www.rabbitmq.com/docs/4.3/quorum-queues#when-is-delivery-count-incremented) | 已验收。四轮中 `nack` 组到第 9 次交付由 ACK 收尾，`reject` 组第 4 次拒绝后实际收取 1 条死信。[验收](03-retry-dead-letter/results/acceptance.md) |
 | 04 预取量怎样影响积压 | 01、消费者处理速度 | 固定负载和处理耗时，对照预取量，观测未确认数、积压与排空时间 | [消费者预取](https://www.rabbitmq.com/docs/consumer-prefetch) | 后续候选 |
 | 05 Quorum 队列在节点故障时何时还能服务 | 01、集群成员和多数派 | 三节点下控制存活成员数量，观测可用性和已确认消息 ID | [Quorum Queues](https://www.rabbitmq.com/docs/quorum-queues) | 后续候选 |
 

@@ -3,7 +3,7 @@
 ## 当前状态
 
 - [01 队列类型实验](01-queue-types/README.md) 和 [02 发布确认与路由退回实验](02-publisher-routing/README.md) 均已验收。02 的 [验收书](02-publisher-routing/results/acceptance.md) 链接实施与独立复跑证据。
-- 03 是下一题，当前为候选。新窗口收到「开始 03」或「按交接继续」后，以本页的 PHP 对照为选题确认依据，将方案写入 03 的 `design.md`，再向独立实施者交接。相同范围直接进入立项。
+- 03 已验收。下文保留立项前交接范围与开工顺序，实验命令见 [03 实验说明](03-retry-dead-letter/README.md)，四轮实测和清理证据见 [03 验收书](03-retry-dead-letter/results/acceptance.md)。
 - 仓库入口为 `/Users/tao/workspace/backend-lab`。方向工作树为 `/Users/tao/workspace/backend-lab-rabbitmq`。在本机从已含 02 验收的本地 `main` 开始。
 
 ## 03 预备方案
@@ -16,7 +16,7 @@
 - 给两组相同的时间上限与最多 8 次重投操作。若收到第 9 次交付，记录证据后 ACK 退出。随后在有限窗口内独立观测死信队列，以原始消息 ID、`x-death` 原因、源队列名和实际条数作为证据。前置确认拓扑中存在 DLX、绑定和目标队列，空轮询、协议超时与清理 ACK 分开记。
 - **预期**　A 的获取计数增长而失败投递计数不增长，同 ID 可超过配置上限继续交付，死信为 0。B 的失败投递计数随 reject 增长，达到 Broker 的上限语义后停止重投，目标队列得到 1 条原始 ID，`x-death.reason=delivery_limit`。以实测确定最后一次交付序号。留存有效反例和版本边界。 [Quorum 投递计数](https://www.rabbitmq.com/docs/4.3/quorum-queues#when-is-delivery-count-incremented) · [死信头字段](https://www.rabbitmq.com/docs/dlx#dead-lettered-effects-on-messages)
 
-## 从新窗口开工
+## 开工交接记录
 
 1. 在根仓库依次读 [AGENTS.md](../../AGENTS.md)、[README.md](../../README.md)、[根计划](../../plan.md)，再读 [RabbitMQ 路线](README.md)、[方向计划](plan.md) 和本页。用 `python3 scripts/lab.py` 核对 02 为 `ACCEPTED`。查 `git worktree list`、方向工作树状态、项目容器/网络/卷和 13656、13672 的监听；确认该方向和项目已交还。
 2. 工作树干净且 03 分支未建时，在现有方向工作树执行 `git -C /Users/tao/workspace/backend-lab-rabbitmq switch -c lab/rabbitmq-03-retry-dead-letter main`。已有 03 分支时先按方向计划确认阶段和写者，再续用该分支。

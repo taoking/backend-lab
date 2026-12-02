@@ -7,3 +7,5 @@
 | 怎样验证 Quorum 的积压实际已经清空？ | [01 统计诊断](01-queue-types/results/executor-01/diagnosis.md) · [四轮对照](01-queue-types/results/auditor-02/comparison.txt) | 已验收。四轮初始计数均尚未归零，需在限定时间内重复采样并核对新订阅的实际交付 |
 | 发布者收到 Confirm ACK，怎样确认是否路由到队列？ | [02 独立复跑](02-publisher-routing/results/auditor-01/fresh.txt) | 已验收。无匹配绑定时两组都收到发布 ACK，开启 `mandatory` 的一组先收到 `312 NO_ROUTE`，两组实际取消息均为空 |
 | 如何区分发布确认、路由退回和消费确认？ | [02 原理分析](02-publisher-routing/README.md#原理分析) · [四轮比对](02-publisher-routing/results/auditor-01/comparison.txt) | 已验收。记录 Publish ACK、Return 和队列交付，匹配路由的消息交付后再由消费者 ACK |
+| 为什么两种消费响应都使用 `requeue=true`，却只有一组触发 Quorum 的投递上限？ | [03 原理与应用](03-retry-dead-letter/README.md#原理与应用) · [独立首跑](03-retry-dead-letter/results/auditor-01/fresh.txt) | 已验收。4.3.4 Quorum 用失败投递计数判定上限，`nack` 只增加获取计数，`reject` 同时增加两项 |
+| 怎样证实触发投递上限后，原消息已进入死信队列？ | [03 独立复位](03-retry-dead-letter/results/auditor-01/after-reset.txt) · [四轮比对](03-retry-dead-letter/results/auditor-01/comparison.txt) | 已验收。读出同 ID、同载荷的消息，核对 `x-death` 中的原因 `delivery_limit`、源队列名与死信次数 |

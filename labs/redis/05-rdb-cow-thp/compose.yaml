@@ -1,0 +1,58 @@
+name: lab-redis
+
+services:
+  rdb:
+    image: redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+    cpus: 2.0
+    mem_limit: 768m
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - "0"
+      - --protected-mode
+      - "no"
+      - --dir
+      - /data
+      - --rdb-key-save-delay
+      - "200"
+      - --disable-thp
+      - "${REDIS05_DISABLE_THP:-yes}"
+    healthcheck:
+      test: [CMD, redis-cli, PING]
+      interval: 1h
+      timeout: 2s
+      retries: 12
+      start_period: 30s
+      start_interval: 1s
+    ports:
+      - "127.0.0.1:13479:6379"
+    volumes:
+      - ../../../.lab-data/redis-05/rdb:/data
+    labels:
+      org.backend-lab.experiment: redis-05-rdb-cow-thp
+
+  client:
+    image: python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0
+    entrypoint: [python3, -B, -u, /lab/cow.py]
+    cpus: 2.0
+    mem_limit: 256m
+    # Match the Redis Alpine user for read-only /proc inspection without extra capabilities.
+    user: "999:1000"
+    pid: service:rdb
+    environment:
+      PYTHONPATH: /redis03
+    volumes:
+      - .:/lab:ro
+      - ../../../.lab-data/redis-05/inputs:/inputs:ro
+      - ../03-persistence-cow:/redis03:ro
+    labels:
+      org.backend-lab.experiment: redis-05-rdb-cow-thp
+
+networks:
+  default:
+    labels:
+      org.backend-lab.experiment: redis-05-rdb-cow-thp

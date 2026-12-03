@@ -1,0 +1,21 @@
+$ ./run.sh down  utc=2026-12-03T06:20:28.013602+00:00
+ Container lab-redis-rdb-1 Stopping
+ Container lab-redis-rdb-1 Stopped
+ Container lab-redis-rdb-1 Removing
+ Container lab-redis-rdb-1 Removed
+ Network lab-redis_default Removing
+ Network lab-redis_default Removed
+exit=0  utc=2026-12-03T06:20:28.561942+00:00
+$ docker compose -p lab-redis -f compose.yaml ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+exit=0
+$ docker ps -aq --filter label=com.docker.compose.project=lab-redis
+exit=0
+$ docker network ls -q --filter label=com.docker.compose.project=lab-redis
+exit=0
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-redis
+exit=0
+data_directory_exists=False
+tcp_bind=127.0.0.1:13479 free
+$ docker ps --no-trunc --format '{{.ID}} {{.Image}} {{.Names}} {{.Label "org.backend-lab.experiment"}}'
+exit=0

@@ -13,6 +13,7 @@
 - Redis 04 作者首跑与反序复位均完成。两轮同时到期与打散到期的回源峰值均为 500 与 92 次/秒，打散组两轮零失败。Redis 与 RabbitMQ 的端口并存已取证，Redis 资源已释放。[现场重算](04-ttl-jitter/results/executor-01/verification.txt)
 - Redis 03 已验收。正式作者批次及独立第五批共验证 48 次自然 Fork、16 个 COW 条件和 8 次重启恢复。[审核](03-persistence-cow/results/audit-05.md) · [验收](03-persistence-cow/results/acceptance.md)
 - Redis 05 已确认，使用 Redis 7.4.7 与 Python。先做零写入、集中写和分散写的 RDB 对照，再做同轨迹的 THP 配对。正式矩阵由实施者与独立审核员分别在无共载时段验证。[预注册设计](05-rdb-cow-thp/design.md)
+- Redis 05 已完成首轮正序与复位反序，10 个 RDB 窗口全部满足设计判据。两轮分散写最终 COW 比集中写高约 15.4 MiB，THP 允许臂分别高 188 KiB、108 KiB。项目资源已释放，待独立审核。[实验说明](05-rdb-cow-thp/README.md) · [逐批重算](05-rdb-cow-thp/results/executor-01/verification.txt)
 - 热键分片倾斜与故障切换保留为后续候选。
 
 ## 实验事件
@@ -45,6 +46,7 @@
 03-persistence-cow | ACCEPTED | coordinator | redis-03-coordinator | 03-persistence-cow/results/acceptance.md
 05-rdb-cow-thp | PROPOSED | owner | redis-05-owner | README.md
 05-rdb-cow-thp | CONFIRMED | owner | redis-05-owner | 05-rdb-cow-thp/design.md
+05-rdb-cow-thp | EXECUTED | executor | redis-05-executor | 05-rdb-cow-thp/run.sh,05-rdb-cow-thp/compose.yaml,05-rdb-cow-thp/cow.py,05-rdb-cow-thp/record.py,05-rdb-cow-thp/README.md,05-rdb-cow-thp/results/executor-01/preflight.txt,05-rdb-cow-thp/results/executor-01/environment.txt,05-rdb-cow-thp/results/executor-01/fresh.txt,05-rdb-cow-thp/results/executor-01/after-reset.txt,05-rdb-cow-thp/results/executor-01/docker-events.txt,05-rdb-cow-thp/results/executor-01/docker-event-replay.txt,05-rdb-cow-thp/results/executor-01/host-load.txt,05-rdb-cow-thp/results/executor-01/verification.txt,05-rdb-cow-thp/results/executor-01/cleanup.txt
 ```
 
 ## 待协调

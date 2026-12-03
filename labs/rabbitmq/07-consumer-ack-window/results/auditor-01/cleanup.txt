@@ -1,0 +1,17 @@
+$ ./run.sh down
+ Container lab-rabbitmq-rabbitmq-1 Stopping
+ Container lab-rabbitmq-rabbitmq-1 Stopped
+ Container lab-rabbitmq-rabbitmq-1 Removing
+ Container lab-rabbitmq-rabbitmq-1 Removed
+ Network lab-rabbitmq_default Removing
+ Network lab-rabbitmq_default Removed
+$ docker compose -p lab-rabbitmq ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+$ docker ps -aq --filter label=com.docker.compose.project=lab-rabbitmq
+$ docker network ls -q --filter label=com.docker.compose.project=lab-rabbitmq
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-rabbitmq
+$ lsof -nP -iTCP:13656 -iTCP:13672 -sTCP:LISTEN
+$ test ! -e ../.lab-data/consumer-ack-window
+project_resources=0 listening_ports=0 experiment_data=absent
+$ python3 os.kill(pid, 0) for the eight audit child PIDs
+all absent: 89341, 89417, 89563, 89709, 89849, 89922, 90023, 90170

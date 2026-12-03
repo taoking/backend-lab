@@ -1,0 +1,25 @@
+$ bash -n run.sh
+exit=0
+$ php -l experiment.php
+No syntax errors detected in experiment.php
+exit=0
+$ docker compose -p lab-rabbitmq -f ../_env/compose.yaml -f compose.override.yaml config -q
+exit=0
+$ docker compose -p lab-rabbitmq -f ../_env/compose.yaml -f compose.override.yaml config --format json (selected fields)
+{"image": "rabbitmq:4.3.4-management-alpine@sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef", "cpus": 2, "mem_limit": "1073741824", "ports": [{"mode": "ingress", "host_ip": "127.0.0.1", "target": 5672, "published": "13656", "protocol": "tcp"}, {"mode": "ingress", "host_ip": "127.0.0.1", "target": 15672, "published": "13672", "protocol": "tcp"}], "volumes": [{"type": "bind", "source": "/Users/tao/workspace/backend-lab-rabbitmq/labs/rabbitmq/.lab-data/consumer-ack-window/broker", "target": "/var/lib/rabbitmq", "bind": {}}]}
+exit=0
+$ composer validate --no-interaction
+./composer.json is valid, but with a few warnings
+See https://getcomposer.org/doc/04-schema.md for details on the schema
+# General warnings
+- require.php-amqplib/php-amqplib : exact version constraints (3.7.5) should be avoided if the package follows semantic versioning
+exit=0
+$ composer check-platform-reqs --no-interaction
+Checking platform requirements for packages in the vendor dir
+ext-mbstring   8.4.26   success
+ext-pdo_sqlite 8.4.26   success
+ext-sockets    8.4.26   success
+php            8.4.26   success
+exit=0
+$ git diff --exit-code bcb932e f842adb -- ../_env design.md
+exit=0

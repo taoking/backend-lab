@@ -1,0 +1,10 @@
+executor-02/fresh.txt group=A publish_ack=1 before_ack=0/1 before_kill=0/1 worker_pid=86798 termsig=9 replacement_pid=86890 window=3s deliveries=[{"message_id": "order-001", "redelivered": true, "business_count": 2, "ack_sent": true}] SQLite=2 final=0/0
+executor-02/fresh.txt group=B publish_ack=1 before_ack=0/1 before_kill=0/0 worker_pid=86999 termsig=9 replacement_pid=87143 window=3s deliveries=[] SQLite=1 final=0/0
+executor-02/after-reset.txt group=A publish_ack=1 before_ack=0/1 before_kill=0/1 worker_pid=87294 termsig=9 replacement_pid=87369 window=3s deliveries=[{"message_id": "order-001", "redelivered": true, "business_count": 2, "ack_sent": true}] SQLite=2 final=0/0
+executor-02/after-reset.txt group=B publish_ack=1 before_ack=0/1 before_kill=0/0 worker_pid=87470 termsig=9 replacement_pid=87619 window=3s deliveries=[] SQLite=1 final=0/0
+auditor-01/fresh.txt group=A publish_ack=1 before_ack=0/1 before_kill=0/1 worker_pid=89341 termsig=9 replacement_pid=89417 window=3s deliveries=[{"message_id": "order-001", "redelivered": true, "business_count": 2, "ack_sent": true}] SQLite=2 final=0/0
+auditor-01/fresh.txt group=B publish_ack=1 before_ack=0/1 before_kill=0/0 worker_pid=89563 termsig=9 replacement_pid=89709 window=3s deliveries=[] SQLite=1 final=0/0
+auditor-01/after-reset.txt group=A publish_ack=1 before_ack=0/1 before_kill=0/1 worker_pid=89849 termsig=9 replacement_pid=89922 window=3s deliveries=[{"message_id": "order-001", "redelivered": true, "business_count": 2, "ack_sent": true}] SQLite=2 final=0/0
+auditor-01/after-reset.txt group=B publish_ack=1 before_ack=0/1 before_kill=0/0 worker_pid=90023 termsig=9 replacement_pid=90170 window=3s deliveries=[] SQLite=1 final=0/0
+instances={'executor-02': '75ab61b6987ed5468a09dcec877e0e2773e0d6a8a9d2d96bcaee7cd25081fa81', 'auditor-01': 'baad61afd2ba115a4fc8a328daf3722f0b3c965737d74db444121033b1f854bc'}
+rounds=4 group_runs=8 distinct_worker_pids=16 publish_ack=8 no_returns=8 kills=8 qualifying_redeliveries=4

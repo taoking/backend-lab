@@ -56,6 +56,7 @@
 07-consumer-ack-window | CONFIRMED | owner | rabbitmq-07-owner | 07-consumer-ack-window/design.md
 07-consumer-ack-window | FAILED | executor | rabbitmq-07-executor | 07-consumer-ack-window/results/executor-01/fresh.txt,07-consumer-ack-window/results/executor-01/after-reset.txt,07-consumer-ack-window/results/executor-01/cleanup.txt,07-consumer-ack-window/results/executor-01/stdio-diagnostic.txt,07-consumer-ack-window/results/executor-01/diagnosis.md
 07-consumer-ack-window | EXECUTED | executor | rabbitmq-07-executor | 07-consumer-ack-window/run.sh,07-consumer-ack-window/README.md,07-consumer-ack-window/results/executor-02/preflight.txt,07-consumer-ack-window/results/executor-02/environment.txt,07-consumer-ack-window/results/executor-02/fresh.txt,07-consumer-ack-window/results/executor-02/after-reset.txt,07-consumer-ack-window/results/executor-02/comparison.txt,07-consumer-ack-window/results/executor-02/cleanup.txt
+07-consumer-ack-window | AUDITED | auditor | rabbitmq-07-auditor | 07-consumer-ack-window/results/audit-01.md,07-consumer-ack-window/results/auditor-01/preflight.txt,07-consumer-ack-window/results/auditor-01/up.txt,07-consumer-ack-window/results/auditor-01/environment.txt,07-consumer-ack-window/results/auditor-01/fresh.txt,07-consumer-ack-window/results/auditor-01/after-reset.txt,07-consumer-ack-window/results/auditor-01/comparison.txt,07-consumer-ack-window/results/auditor-01/cleanup.txt,07-consumer-ack-window/results/auditor-01/checks.txt
 ```
 
 ## 待协调

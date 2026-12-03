@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | 01 | [复合索引与执行计划](01-composite-index/README.md) | 固定数据和索引，分别按首列、非首列、两列及覆盖投影查询，MySQL 会如何访问数据？ | 记录查询条件和投影，比较访问路径、是否回表、扫描节点的估算行数与实际行数 |
 | 02 | [隐式类型转换与索引访问](02-index-conversion/README.md) | 有索引的 `VARCHAR` 订单号分别与字符串和整数比较，返回同一订单时会怎样访问数据？ | 字符串覆盖查找 1 行，整数覆盖扫描 10,000 行再过滤至 1 行。[独立审核](02-index-conversion/results/audit-01.md) · [验收](02-index-conversion/results/acceptance.md) |
-| 03 | [选择性与索引选择](03-selectivity/README.md) | 固定查询、投影和索引结构，改变命中比例时优化器选择什么访问路径？ | 八档均使用非覆盖索引查找，99.9% 档另有优化器跟踪。[独立审核](03-selectivity/results/audit-01.md) · [验收](03-selectivity/results/acceptance.md) |
+| 03 | [选择性与索引选择](03-selectivity/README.md) | 固定查询、投影和索引结构，改变命中比例时优化器选择什么访问路径？ | 八档都走非覆盖索引查找。99.9% 档实际命中 99,900 行，优化器估算 49,104 行。最终选路中，`ref` 比表扫描的估算成本低 `10,293.9 − 6,329.4 = 3,964.5`。[作者 optimizer_trace](03-selectivity/results/executor-01/diagnostic-99900.txt) · [独立审核](03-selectivity/results/audit-01.md#999-档独立诊断) |
 | 04 | [MVCC 与事务可见性](04-mvcc/README.md) | 在同一事务的两次普通查询之间，由另一会话更新并提交，第二次能看到哪个版本？ | 四轮均观察到 RR `0 → 0`、RC `0 → 1`，A 提交后两组均读 `1`。[独立审核](04-mvcc/results/audit-01.md) · [验收](04-mvcc/results/acceptance.md) |
 | 05 | [锁等待与死锁](05-locks/README.md) | 两个事务更新同一行时谁在等谁？逆序更新两行又会发生什么？ | 四轮均观察到同序等待后双提交，逆序触发 `1213` 并回滚一个事务。[独立审核](05-locks/results/audit-01.md) · [验收](05-locks/results/acceptance.md) |
 | 06 | [间隙锁与范围插入阻塞](06-gap-locks/README.md) | 事务锁定读取主键范围后，另一个事务能否插入范围内的新主键？ | 四轮均观察到 RR 下插入 115 等待 A，RC 下 B 在 A 提交前插入并提交。[独立审核](06-gap-locks/results/audit-01.md) · [验收](06-gap-locks/results/acceptance.md) |

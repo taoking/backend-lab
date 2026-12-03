@@ -49,3 +49,9 @@
 Redis 02 第一批的复位轮有 MySQL 容器重叠，第二批只归档首轮。两批历史证据均保留。正式结果采用第三批和独立审核批次，项目及端口已释放。
 
 Redis 03 作者和独立审核均已释放 Compose 项目、专用数据目录及 13479、13480。前四次审核尝试保留供追溯，第五批用于正式签收。[作者清理](03-persistence-cow/results/executor-04/cleanup.txt) · [第五批审核清理](03-persistence-cow/results/auditor-05/cleanup.txt)
+
+### Redis 03 补测候选（L2）
+
+待用户确认补测范围。先在同一 RDB 数据集和同样的保存窗口中，加入零业务写入基线，沿用集中更新和分散更新两组；记录实际写入数、子进程重叠窗口和 `rdb_last_cow_size`。零写入组测量后台保存本身的 COW 基线。THP 对照另作一组配对，两臂使用相同写入轨迹，只改变 Redis 启动参数 `disable-thp yes/no`，以 `/proc/<pid>/status` 的 `THP_enabled` 和 `smaps` 的 `AnonHugePages` 核实实际内存条件。
+
+**环境探针已通过。** 当前 Docker Desktop Linux arm64 上，以[原实验的 Redis 7.4.7 镜像](03-persistence-cow/compose.yaml)运行一次性 Compose 容器，使用 `network_mode: none`、临时文件系统和 Unix socket。每臂启动新进程，禁用持久化，执行 `redis-benchmark -s "$sock" -n 4096 -c 4 -P 16 -r 100000000 -d 4096 -t set -q`，1 秒后读进程状态。模式 `yes` / `no` 对应 `THP_enabled=0` / `1`，`AnonHugePages` 分别为 4,096 / 30,720 KiB，VM 策略前后均为 `[always] madvise never`。探针退出 0，项目容器、网络、卷均为空。正式 COW 对照待跑。[Redis 7.4.7 配置](https://github.com/redis/redis/blob/7.4.7/redis.conf#L1270-L1278) · [Linux 进程 THP 说明](https://docs.kernel.org/admin-guide/mm/transhuge.html#process-thp-controls)

@@ -59,10 +59,7 @@ scenarios/<场景名>/            跨多个方向的综合实验，如缓存一�
 
 ## 新增实验
 
-1. **选题确认（`CONFIRMED`）**：技术负责人按用户确认的范围与对照方案落盘 `design.md`（写明假设、固定/改变变量与预期判据），切出单题分支 `lab/<产品>-<序号>-<英文短名>`。
-2. **独立实施（`EXECUTED`）**：派发独立的[实验实施者](.agents/skills/lab-executor/SKILL.md)子会话，将[实验模板](templates/experiment/README.md)复制为实验 README，实现直观易读的测试代码与五步入口（`up / seed / run / reset / down`），真实运行基线组和对照组，将原始输出存入 `results/executor-XX/`。
-3. **独立审核（`AUDITED`）**：派发全新的[独立审核员](.agents/skills/lab-auditor/SKILL.md)子会话，动静合一审查代码控制变量与原理解析，并亲自从干净环境复跑留存 `results/auditor-XX/` 日志与 `results/audit-XX.md` 报告。
-4. **统筹验收（`ACCEPTED`）**：统筹者核验质量门禁与材料指纹，写入 `results/acceptance.md` 签收后合并回 `main`，同步方向与面试索引并向用户复盘关键结论。
+从[方向计划](plan.md)选择已有题目或登记候选题，按[实验流转](governance/workflow.md)推进，并用[实验模板](templates/experiment/README.md)组织学习材料。
 
 ## 治理入口
 
@@ -75,4 +72,4 @@ scenarios/<场景名>/            跨多个方向的综合实验，如缓存一�
 
 首次开展跨产品实验时，由协调者在根看板登记场景、分支和独立端口段，将入口加入首页。负责人在 `scenarios/<场景名>/` 维护路线、计划和面试索引，按实验模板组织测试。引用产品编排时使用场景自己的项目名、端口和数据目录，确保场景可以独立清理。
 
-协作与提交规则见 [AGENTS.md](AGENTS.md)，结构决策见[演进记录](history.md)。
+协作规程索引见 [AGENTS.md](AGENTS.md)，结构决策见[演进记录](history.md)。

@@ -11,5 +11,26 @@
 
 ## 当前活跃分支与资源状态
 
-- **重型环境占用**：当前空闲（无活跃容器或集群占用）。
-- **治理分支 `lab/governance-03-role-prompts`**：收敛为“用户拍板选题 + 四角色分工（统筹者 / 技术实验负责人 / 实施者 / 独立审核员）”与单题单分支模型，落地 `.agents/skills/` 可执行规程并升级 `scripts/lab.py`。详见[演进记录](history.md#2026-12-01--四角色协同精简与可执行提示词skills落地)。
+- 已验收 27 道实验，MySQL 6 道、Redis 5 道、Java 9 道、RabbitMQ 7 道。上阶段 GitHub 基线为 `65d59b9`。
+- Redis 05 已签收。实施与审核各实跑两轮，项目容器、卷、网络、专用数据目录和回环端口 `13479` 均已释放。[Redis 05 验收](labs/redis/05-rdb-cow-thp/results/acceptance.md)
+- 暂无活跃实验分支和已预留的重型采样窗口。新实验分配资源前复查宿主机占用。
+
+## 下一阶段立项确认单
+
+Java 两项待确认。复用已验收实验作为基线，新增验证范围单独编号、独立签收。MySQL 与 RabbitMQ 本轮暂无待协调题目。
+
+### 1. Java 10 · 虚拟线程的并发容量（L2）
+
+- **工程问题与最小对照**。并发上升时，客户端 OS 线程和文件描述符、服务端接纳能力分别何时成为瓶颈？沿用纯 Java 和 Temurin 21，使用相同异步回包端、等待时间及请求轨迹，以 128、1,000、10,000 在途请求为候选档位。每档只更换客户端每请求一个平台线程或虚拟线程的线程工厂。
+- **机制证据与判据**。对齐客户端实际在途数、OS 线程峰值、JFR 事件、文件描述符用量和服务端接纳、排队及回包时序。同档达到相当完成率且虚拟线程组使用更少 OS 线程，支持节省线程的预期。服务端先饱和或达不到目标在途数时，报告最后有效档位及最先触发的限制。[Java 方向计划](labs/java/plan.md#待协调) · [原实验设计](labs/java/02-virtual-threads-io/design.md) · [JDK 21 虚拟线程观测](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html)
+- **拟用资源**。`lab/java-10-virtual-thread-capacity`，回环端口 `13520`。为正式负载采样安排独占窗口。
+
+### 2. Java 11 · 安全发布与 C2 自旋（L3）
+
+- **工程问题与最小对照**。定位就绪标记偶发旧读和自旋迟迟不退出的原因。沿用 Java 与 Temurin 21，消息传递使用 jcstress，自旋使用独立 JVM 和外部期限。两项分别只改变 `ready` 是否为 `volatile`。
+- **机制证据与判据**。消息传递记录全部组合的频次、样本量和实际编译的标记读写指令。`ready=1` 且读到旧载荷在 `volatile` 组触发复核，普通组零命中只代表本批未观察到。自旋把写线程完成时刻、退出状态和实际运行的 C2 或 OSR 机器码对齐，检查字段读取位于循环回边内还是循环外。L3 可行性先以能取到并识别实际命中版本的机器码为准。[Java 方向计划](labs/java/plan.md#待协调) · [原实验设计](labs/java/05-safe-publication/design.md) · [JLS 17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5)
+- **拟用资源**。`lab/java-11-safe-publication-c2`，无网络端口。jcstress 版本、样本预算和反汇编能力在定稿时确认。
+
+### 确认后的交接
+
+实施与审核分别交给独立子会话，依序交接，由统筹者核验证据和资源释放后签收。[实验流转与验收](governance/workflow.md)

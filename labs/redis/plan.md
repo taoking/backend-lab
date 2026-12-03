@@ -47,6 +47,7 @@
 05-rdb-cow-thp | PROPOSED | owner | redis-05-owner | README.md
 05-rdb-cow-thp | CONFIRMED | owner | redis-05-owner | 05-rdb-cow-thp/design.md
 05-rdb-cow-thp | EXECUTED | executor | redis-05-executor | 05-rdb-cow-thp/run.sh,05-rdb-cow-thp/compose.yaml,05-rdb-cow-thp/cow.py,05-rdb-cow-thp/record.py,05-rdb-cow-thp/README.md,05-rdb-cow-thp/results/executor-01/preflight.txt,05-rdb-cow-thp/results/executor-01/environment.txt,05-rdb-cow-thp/results/executor-01/fresh.txt,05-rdb-cow-thp/results/executor-01/after-reset.txt,05-rdb-cow-thp/results/executor-01/docker-events.txt,05-rdb-cow-thp/results/executor-01/docker-event-replay.txt,05-rdb-cow-thp/results/executor-01/host-load.txt,05-rdb-cow-thp/results/executor-01/verification.txt,05-rdb-cow-thp/results/executor-01/cleanup.txt
+05-rdb-cow-thp | AUDITED | auditor | redis-05-auditor | 05-rdb-cow-thp/results/audit-01.md,05-rdb-cow-thp/results/auditor-01/author-recompute.txt,05-rdb-cow-thp/results/auditor-02/environment.txt,05-rdb-cow-thp/results/auditor-02/fresh.txt,05-rdb-cow-thp/results/auditor-02/after-reset.txt,05-rdb-cow-thp/results/auditor-02/docker-events.txt,05-rdb-cow-thp/results/auditor-02/docker-event-replay.txt,05-rdb-cow-thp/results/auditor-02/host-load.txt,05-rdb-cow-thp/results/auditor-02/verification.txt,05-rdb-cow-thp/results/auditor-02/cleanup.txt
 ```
 
 ## 待协调

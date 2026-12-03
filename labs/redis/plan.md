@@ -12,6 +12,7 @@
 - Redis 04 已通过独立首轮、复位和最终验收。使用回环端口 13481，已观察到与 RabbitMQ 13656/13672 并行运行。试验结果与采样条件见[独立审核](04-ttl-jitter/results/audit-01.md)和[验收书](04-ttl-jitter/results/acceptance.md)。
 - Redis 04 作者首跑与反序复位均完成。两轮同时到期与打散到期的回源峰值均为 500 与 92 次/秒，打散组两轮零失败。Redis 与 RabbitMQ 的端口并存已取证，Redis 资源已释放。[现场重算](04-ttl-jitter/results/executor-01/verification.txt)
 - Redis 03 已验收。正式作者批次及独立第五批共验证 48 次自然 Fork、16 个 COW 条件和 8 次重启恢复。[审核](03-persistence-cow/results/audit-05.md) · [验收](03-persistence-cow/results/acceptance.md)
+- Redis 05 已确认，使用 Redis 7.4.7 与 Python。先做零写入、集中写和分散写的 RDB 对照，再做同轨迹的 THP 配对。正式矩阵由实施者与独立审核员分别在无共载时段验证。[预注册设计](05-rdb-cow-thp/design.md)
 - 热键分片倾斜与故障切换保留为后续候选。
 
 ## 实验事件
@@ -42,6 +43,8 @@
 03-persistence-cow | EXECUTED | executor | redis-03-executor | 03-persistence-cow/run.sh,03-persistence-cow/bench.py,03-persistence-cow/compose.yaml,03-persistence-cow/sample-memory.sh,03-persistence-cow/README.md,03-persistence-cow/results/executor-04/environment.txt,03-persistence-cow/results/executor-04/fresh.txt,03-persistence-cow/results/executor-04/after-reset.txt,03-persistence-cow/results/executor-04/verification.txt,03-persistence-cow/results/executor-04/redis-server.txt,03-persistence-cow/results/executor-04/docker-events.txt,03-persistence-cow/results/executor-04/docker-ps.txt,03-persistence-cow/results/executor-04/docker-event-replay.txt,03-persistence-cow/results/executor-04/cleanup.txt
 03-persistence-cow | AUDITED | auditor | redis-03-auditor | 03-persistence-cow/results/audit-05.md,03-persistence-cow/results/auditor-05/environment.txt,03-persistence-cow/results/auditor-05/fresh.txt,03-persistence-cow/results/auditor-05/after-reset.txt,03-persistence-cow/results/auditor-05/verification.txt,03-persistence-cow/results/auditor-05/redis-server.txt,03-persistence-cow/results/auditor-05/docker-events.txt,03-persistence-cow/results/auditor-05/docker-event-replay.txt,03-persistence-cow/results/auditor-05/docker-ps.txt,03-persistence-cow/results/auditor-05/preflight-wait.txt,03-persistence-cow/results/auditor-05/background-stats.txt,03-persistence-cow/results/auditor-05/cleanup.txt
 03-persistence-cow | ACCEPTED | coordinator | redis-03-coordinator | 03-persistence-cow/results/acceptance.md
+05-rdb-cow-thp | PROPOSED | owner | redis-05-owner | README.md
+05-rdb-cow-thp | CONFIRMED | owner | redis-05-owner | 05-rdb-cow-thp/design.md
 ```
 
 ## 待协调
@@ -52,6 +55,6 @@ Redis 03 作者和独立审核均已释放 Compose 项目、专用数据目录�
 
 ### Redis 03 补测候选（L2）
 
-待用户确认补测范围。先在同一 RDB 数据集和同样的保存窗口中，加入零业务写入基线，沿用集中更新和分散更新两组；记录实际写入数、子进程重叠窗口和 `rdb_last_cow_size`。零写入组测量后台保存本身的 COW 基线。THP 对照另作一组配对，两臂使用相同写入轨迹，只改变 Redis 启动参数 `disable-thp yes/no`，以 `/proc/<pid>/status` 的 `THP_enabled` 和 `smaps` 的 `AnonHugePages` 核实实际内存条件。
+补测范围已确认并单独立项为 [Redis 05](05-rdb-cow-thp/design.md)。下列环境探针为 THP 对照提供了可行性证据。
 
 **环境探针已通过。** 当前 Docker Desktop Linux arm64 上，以[原实验的 Redis 7.4.7 镜像](03-persistence-cow/compose.yaml)运行一次性 Compose 容器，使用 `network_mode: none`、临时文件系统和 Unix socket。每臂启动新进程，禁用持久化，执行 `redis-benchmark -s "$sock" -n 4096 -c 4 -P 16 -r 100000000 -d 4096 -t set -q`，1 秒后读进程状态。模式 `yes` / `no` 对应 `THP_enabled=0` / `1`，`AnonHugePages` 分别为 4,096 / 30,720 KiB，VM 策略前后均为 `[always] madvise never`。探针退出 0，项目容器、网络、卷均为空。正式 COW 对照待跑。[Redis 7.4.7 配置](https://github.com/redis/redis/blob/7.4.7/redis.conf#L1270-L1278) · [Linux 进程 THP 说明](https://docs.kernel.org/admin-guide/mm/transhuge.html#process-thp-controls)

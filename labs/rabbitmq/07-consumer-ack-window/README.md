@@ -34,10 +34,6 @@ A 组在业务提交后、发送 ACK 前终止，预期替代进程收到相同 
 
 ## 真实运行结果
 
-待正式归档比对。
-
-## 真实运行结果
-
 2026-12-03 的空容器首跑和同容器复位重跑结果一致。每轮两个测试队列各有 1 次正向发布确认，Return 为 0。两组均独立读到第一次 SQLite 提交后计数为 1，第一消费者真实收到 SIGKILL 并退出。替代消费者均观察 3 秒。
 
 | 组别 | 终止前 Ready/Unacked | 替代消费者 | 最终 SQLite 计数 |
@@ -45,7 +41,7 @@ A 组在业务提交后、发送 ACK 前终止，预期替代进程收到相同 
 | A，ACK 前 | 两轮均 0/1 | 两轮均交付 1 条相同的 `order-001`，`redelivered=true`，替代消费者发送 ACK | 2 |
 | B，观察到 ACK 处理后 | 两轮均 0/0 | 两轮均交付 0 条 | 1 |
 
-每次结束时两个计数均为 0，复位前后 Broker 容器 ID 相同。[首跑](results/executor-02/fresh.txt) · [复位重跑](results/executor-02/after-reset.txt) · [逐项对账](results/executor-02/comparison.txt)
+每个组运行结束时，Broker 的 Ready 和 Unacked 均为 0，复位前后 Broker 容器 ID 相同。[首跑](results/executor-02/fresh.txt) · [复位重跑](results/executor-02/after-reset.txt) · [逐项对账](results/executor-02/comparison.txt)
 
 首批运行的重定向文件有观测行被覆盖。已归档最小复现及原始输出，表中结论来自第二批完整取证。[首批诊断](results/executor-01/diagnosis.md)
 

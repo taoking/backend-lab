@@ -1,0 +1,42 @@
+2026-12-01T11:14:44.194515+00:00
+ps_exit=0 quiet_seconds=0.1
+2026-12-01T11:14:47.230840+00:00
+ps_exit=0 quiet_seconds=3.1
+2026-12-01T11:14:50.257277+00:00
+ps_exit=0 quiet_seconds=6.1
+2026-12-01T11:14:53.291651+00:00
+ps_exit=0 quiet_seconds=9.2
+2026-12-01T11:14:56.326263+00:00
+ps_exit=0 quiet_seconds=12.2
+2026-12-01T11:14:59.359372+00:00
+ps_exit=0 quiet_seconds=15.2
+2026-12-01T11:15:02.412228+00:00
+ps_exit=0 quiet_seconds=18.3
+2026-12-01T11:15:05.447298+00:00
+ps_exit=0 quiet_seconds=21.3
+2026-12-01T11:15:08.485989+00:00
+ps_exit=0 quiet_seconds=24.4
+2026-12-01T11:15:11.542117+00:00
+ps_exit=0 quiet_seconds=27.4
+2026-12-01T11:15:14.583748+00:00
+ps_exit=0 quiet_seconds=30.5
+2026-12-01T11:15:17.616935+00:00
+ps_exit=0 quiet_seconds=33.5
+2026-12-01T11:15:20.652086+00:00
+ps_exit=0 quiet_seconds=36.5
+2026-12-01T11:15:23.695066+00:00
+ps_exit=0 quiet_seconds=39.6
+2026-12-01T11:15:26.741034+00:00
+ps_exit=0 quiet_seconds=42.6
+2026-12-01T11:15:29.770538+00:00
+ps_exit=0 quiet_seconds=45.6
+2026-12-01T11:15:32.802911+00:00
+ps_exit=0 quiet_seconds=48.7
+2026-12-01T11:15:35.834872+00:00
+ps_exit=0 quiet_seconds=51.7
+2026-12-01T11:15:38.870148+00:00
+ps_exit=0 quiet_seconds=54.7
+2026-12-01T11:15:41.901580+00:00
+ps_exit=0 quiet_seconds=57.8
+2026-12-01T11:15:44.935349+00:00
+ps_exit=0 quiet_seconds=60.8

@@ -1,0 +1,20 @@
+2026-12-01T11:06:11.289930+00:00
+postgres:18.7||Up 24 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_checks=0
+2026-12-01T11:06:14.335312+00:00
+postgres:18.7||Up 27 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_checks=0
+2026-12-01T11:06:17.365018+00:00
+ps_exit=0 quiet_checks=1
+2026-12-01T11:06:20.397092+00:00
+ps_exit=0 quiet_checks=2
+2026-12-01T11:06:23.431164+00:00
+ps_exit=0 quiet_checks=3
+2026-12-01T11:06:26.461148+00:00
+ps_exit=0 quiet_checks=4
+2026-12-01T11:06:29.495657+00:00
+ps_exit=0 quiet_checks=5

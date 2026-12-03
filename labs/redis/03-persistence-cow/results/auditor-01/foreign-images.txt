@@ -1,0 +1,10 @@
+1796123517821599804|start||testcontainers/ryuk:0.14.0|testcontainers-ryuk-6fbf1385-41f5-4062-b711-86a391a7e49e
+1796123518042151554|start||postgres:18.7|cool_ishizaka
+1796123522940143251|die||postgres:18.7|cool_ishizaka
+1796123533476497297|die||testcontainers/ryuk:0.14.0|testcontainers-ryuk-6fbf1385-41f5-4062-b711-86a391a7e49e
+1796123540402509134|start||testcontainers/ryuk:0.14.0|testcontainers-ryuk-0bcb64bc-34ea-487f-b6b4-46b4689ac829
+1796123540617272634|start||postgres:18.7|sad_liskov
+1796123544989282678|die||postgres:18.7|sad_liskov
+1796123549371271263|die|lab-redis|python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0|lab-redis-client-run-ccce8488fd41
+1796123549640736013|start|lab-redis|python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0|lab-redis-client-run-369b7b70b502
+1796123549896619389|die|lab-redis|python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0|lab-redis-client-run-369b7b70b502

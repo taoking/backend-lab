@@ -1,0 +1,577 @@
+2026-12-01T16:16:07.238423+00:00
+postgres:18.7||Up 2 seconds
+postgres:18.7||Up 3 seconds
+postgres:18.7||Up 4 seconds
+postgres:18.7||Up 12 seconds
+postgres:18.7||Up 14 seconds
+postgres:18.7||Up 17 seconds
+postgres:18.7||Up 34 seconds
+postgres:18.7||Up 36 seconds
+testcontainers/ryuk:0.14.0||Up 36 seconds
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 1 second (health: starting)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:10.316854+00:00
+postgres:18.7||Up 5 seconds
+postgres:18.7||Up 6 seconds
+postgres:18.7||Up 8 seconds
+postgres:18.7||Up 15 seconds
+postgres:18.7||Up 17 seconds
+postgres:18.7||Up 21 seconds
+postgres:18.7||Up 37 seconds
+postgres:18.7||Up 39 seconds
+testcontainers/ryuk:0.14.0||Up 39 seconds
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:13.381420+00:00
+postgres:18.7||Up 8 seconds
+postgres:18.7||Up 9 seconds
+postgres:18.7||Up 11 seconds
+postgres:18.7||Up 18 seconds
+postgres:18.7||Up 20 seconds
+postgres:18.7||Up 24 seconds
+postgres:18.7||Up 40 seconds
+postgres:18.7||Up 42 seconds
+testcontainers/ryuk:0.14.0||Up 42 seconds
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 3 seconds (health: starting)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:16.467900+00:00
+postgres:18.7||Up 2 seconds
+postgres:18.7||Up 12 seconds
+postgres:18.7||Up 14 seconds
+postgres:18.7||Up 22 seconds
+postgres:18.7||Up 23 seconds
+postgres:18.7||Up 27 seconds
+postgres:18.7||Up 43 seconds
+postgres:18.7||Up 45 seconds
+testcontainers/ryuk:0.14.0||Up 45 seconds
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 6 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:19.538065+00:00
+postgres:18.7||Up 5 seconds
+postgres:18.7||Up 15 seconds
+postgres:18.7||Up 17 seconds
+postgres:18.7||Up 25 seconds
+postgres:18.7||Up 26 seconds
+postgres:18.7||Up 30 seconds
+postgres:18.7||Up 46 seconds
+postgres:18.7||Up 48 seconds
+testcontainers/ryuk:0.14.0||Up 48 seconds
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 9 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:22.630334+00:00
+postgres:18.7||Up 8 seconds
+postgres:18.7||Up 18 seconds
+postgres:18.7||Up 20 seconds
+postgres:18.7||Up 28 seconds
+postgres:18.7||Up 29 seconds
+postgres:18.7||Up 33 seconds
+postgres:18.7||Up 49 seconds
+postgres:18.7||Up 51 seconds
+testcontainers/ryuk:0.14.0||Up 52 seconds
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 12 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:25.721051+00:00
+postgres:18.7||Up 11 seconds
+postgres:18.7||Up 22 seconds
+postgres:18.7||Up 23 seconds
+postgres:18.7||Up 31 seconds
+postgres:18.7||Up 33 seconds
+postgres:18.7||Up 36 seconds
+postgres:18.7||Up 52 seconds
+postgres:18.7||Up 54 seconds
+testcontainers/ryuk:0.14.0||Up 55 seconds
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 15 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:28.790856+00:00
+postgres:18.7||Up Less than a second
+postgres:18.7||Up 15 seconds
+postgres:18.7||Up 25 seconds
+postgres:18.7||Up 26 seconds
+postgres:18.7||Up 34 seconds
+postgres:18.7||Up 36 seconds
+postgres:18.7||Up 39 seconds
+postgres:18.7||Up 55 seconds
+postgres:18.7||Up 57 seconds
+testcontainers/ryuk:0.14.0||Up 58 seconds
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 18 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:31.880595+00:00
+postgres:18.7||Up Less than a second
+postgres:18.7||Up 1 second
+postgres:18.7||Up 3 seconds
+postgres:18.7||Up 18 seconds
+postgres:18.7||Up 28 seconds
+postgres:18.7||Up 29 seconds
+postgres:18.7||Up 37 seconds
+postgres:18.7||Up 39 seconds
+postgres:18.7||Up 42 seconds
+postgres:18.7||Up 59 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 21 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:35.042349+00:00
+postgres:18.7||Up 3 seconds
+postgres:18.7||Up 4 seconds
+postgres:18.7||Up 6 seconds
+postgres:18.7||Up 21 seconds
+postgres:18.7||Up 31 seconds
+postgres:18.7||Up 32 seconds
+postgres:18.7||Up 40 seconds
+postgres:18.7||Up 42 seconds
+postgres:18.7||Up 45 seconds
+postgres:18.7||Up About a minute
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 24 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:38.111748+00:00
+postgres:18.7||Up 6 seconds
+postgres:18.7||Up 7 seconds
+postgres:18.7||Up 10 seconds
+postgres:18.7||Up 24 seconds
+postgres:18.7||Up 34 seconds
+postgres:18.7||Up 35 seconds
+postgres:18.7||Up 43 seconds
+postgres:18.7||Up 45 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 27 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:41.206926+00:00
+postgres:18.7||Up 9 seconds
+postgres:18.7||Up 10 seconds
+postgres:18.7||Up 13 seconds
+postgres:18.7||Up 27 seconds
+postgres:18.7||Up 37 seconds
+postgres:18.7||Up 38 seconds
+postgres:18.7||Up 46 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 30 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:44.254755+00:00
+postgres:18.7||Up 12 seconds
+postgres:18.7||Up 13 seconds
+postgres:18.7||Up 16 seconds
+postgres:18.7||Up 30 seconds
+postgres:18.7||Up 40 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 33 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:47.333403+00:00
+postgres:18.7||Up 15 seconds
+postgres:18.7||Up 16 seconds
+postgres:18.7||Up 19 seconds
+postgres:18.7||Up 33 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 37 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:50.410150+00:00
+postgres:18.7||Up 18 seconds
+postgres:18.7||Up 19 seconds
+postgres:18.7||Up 22 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 40 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:53.471180+00:00
+postgres:18.7||Up 21 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+aibi-e2e-local-frontend|aibi-e2e-local|Up 5 hours (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 43 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+postgres:18.7|aibi-e2e-local|Up 5 hours (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 5 hours (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:56.543660+00:00
+postgres:18.7||Up 24 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:16:59.587941+00:00
+postgres:18.7|aibi-e2e-local|Up 2 seconds (health: starting)
+postgres:18.7|aibi-e2e-local|Up 2 seconds (health: starting)
+mysql:8.4.13|aibi-e2e-local|Up 2 seconds (health: starting)
+postgres:18.7||Up 27 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:17:02.632084+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up Less than a second (health: starting)
+aibi-e2e-local-backend|aibi-e2e-local|Up Less than a second (health: starting)
+postgres:18.7|aibi-e2e-local|Up 6 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 6 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 6 seconds (healthy)
+postgres:18.7||Up 30 seconds
+postgres:18.7||Up About a minute
+testcontainers/ryuk:0.14.0||Up About a minute
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:17:05.702879+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 3 seconds (health: starting)
+aibi-e2e-local-backend|aibi-e2e-local|Up 3 seconds (health: starting)
+postgres:18.7|aibi-e2e-local|Up 9 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 9 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 9 seconds (healthy)
+ps_exit=0 quiet_seconds=3.1
+2026-12-01T16:17:08.769754+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 6 seconds (health: starting)
+aibi-e2e-local-backend|aibi-e2e-local|Up 6 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 12 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 12 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 12 seconds (healthy)
+ps_exit=0 quiet_seconds=6.1
+2026-12-01T16:17:11.844534+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 9 seconds (health: starting)
+aibi-e2e-local-backend|aibi-e2e-local|Up 9 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 15 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 15 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 15 seconds (healthy)
+ps_exit=0 quiet_seconds=9.2
+2026-12-01T16:17:14.886461+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 12 seconds (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 12 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 18 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 18 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 18 seconds (healthy)
+ps_exit=0 quiet_seconds=12.3
+2026-12-01T16:17:17.925432+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 15 seconds (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 15 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 21 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 21 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 21 seconds (healthy)
+ps_exit=0 quiet_seconds=15.3
+2026-12-01T16:17:20.963225+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 18 seconds (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 18 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 24 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 24 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 24 seconds (healthy)
+ps_exit=0 quiet_seconds=18.3
+2026-12-01T16:17:24.011935+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 21 seconds (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 21 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 27 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 27 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 27 seconds (healthy)
+ps_exit=0 quiet_seconds=21.4
+2026-12-01T16:17:27.051409+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 24 seconds (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 24 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 30 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 30 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 30 seconds (healthy)
+ps_exit=0 quiet_seconds=24.4
+2026-12-01T16:17:30.093219+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 27 seconds (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 27 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 33 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 33 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 33 seconds (healthy)
+ps_exit=0 quiet_seconds=27.5
+2026-12-01T16:17:33.141747+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 30 seconds (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 1 second (health: starting)
+postgres:18.7|aibi-e2e-local|Up 36 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 36 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 36 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:17:36.188744+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 33 seconds (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 4 seconds (health: starting)
+postgres:18.7|aibi-e2e-local|Up 39 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 39 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 39 seconds (healthy)
+ps_exit=0 quiet_seconds=3.0
+2026-12-01T16:17:39.232264+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 36 seconds (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 2 seconds (health: starting)
+postgres:18.7|aibi-e2e-local|Up 42 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 42 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 42 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:17:42.258003+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 39 seconds (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 5 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 45 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 45 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 45 seconds (healthy)
+ps_exit=0 quiet_seconds=3.0
+2026-12-01T16:17:45.308360+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 42 seconds (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 8 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 48 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 48 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 48 seconds (healthy)
+ps_exit=0 quiet_seconds=6.1
+2026-12-01T16:17:48.373374+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 46 seconds (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 11 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 51 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 51 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 51 seconds (healthy)
+ps_exit=0 quiet_seconds=9.1
+2026-12-01T16:17:51.445272+00:00
+aibi-e2e-local-frontend|aibi-e2e-local|Up 49 seconds (healthy)
+aibi-e2e-local-backend|aibi-e2e-local|Up 14 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 54 seconds (healthy)
+postgres:18.7|aibi-e2e-local|Up 54 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 54 seconds (healthy)
+ps_exit=0 quiet_seconds=12.2
+2026-12-01T16:17:54.488873+00:00
+postgres:18.7|aibi-e2e-local|Up 57 seconds (healthy)
+mysql:8.4.13|aibi-e2e-local|Up 57 seconds (healthy)
+ps_exit=0 quiet_seconds=15.3
+2026-12-01T16:17:57.526330+00:00
+ps_exit=0 quiet_seconds=18.3
+2026-12-01T16:18:00.580504+00:00
+ps_exit=0 quiet_seconds=21.3
+2026-12-01T16:18:03.632109+00:00
+ps_exit=0 quiet_seconds=24.4
+2026-12-01T16:18:06.697998+00:00
+postgres:18.7|aibi-e2e-x|Up 1 second (health: starting)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:09.755749+00:00
+postgres:18.7|aibi-e2e-x|Up 4 seconds (health: starting)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:12.827515+00:00
+postgres:18.7|aibi-e2e-a|Up Less than a second (health: starting)
+postgres:18.7|aibi-e2e-a|Up Less than a second (health: starting)
+mysql:8.4.13|aibi-e2e-a|Up Less than a second (health: starting)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:15.873153+00:00
+postgres:18.7|aibi-e2e-a|Up 3 seconds (health: starting)
+postgres:18.7|aibi-e2e-a|Up 3 seconds (health: starting)
+mysql:8.4.13|aibi-e2e-a|Up 3 seconds (health: starting)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:18.914917+00:00
+aibi-e2e-a-frontend|aibi-e2e-a|Up Less than a second (health: starting)
+aibi-e2e-a-backend|aibi-e2e-a|Up Less than a second (health: starting)
+postgres:18.7|aibi-e2e-a|Up 6 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 6 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 6 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:21.976181+00:00
+aibi-e2e-a-frontend|aibi-e2e-a|Up 3 seconds (health: starting)
+aibi-e2e-a-backend|aibi-e2e-a|Up 3 seconds (health: starting)
+postgres:18.7|aibi-e2e-a|Up 9 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 9 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 9 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:25.028596+00:00
+aibi-e2e-a-frontend|aibi-e2e-a|Up 6 seconds (health: starting)
+aibi-e2e-a-backend|aibi-e2e-a|Up 7 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 12 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 12 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 12 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:28.088169+00:00
+aibi-e2e-a-frontend|aibi-e2e-a|Up 9 seconds (health: starting)
+aibi-e2e-a-backend|aibi-e2e-a|Up 10 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 15 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 15 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 15 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:31.157947+00:00
+postgres:18.7|aibi-e2e-b|Up 1 second (health: starting)
+postgres:18.7|aibi-e2e-b|Up 1 second (health: starting)
+mysql:8.4.13|aibi-e2e-b|Up 1 second (health: starting)
+aibi-e2e-a-frontend|aibi-e2e-a|Up 13 seconds (healthy)
+aibi-e2e-a-backend|aibi-e2e-a|Up 13 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 18 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 18 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 18 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:34.231617+00:00
+postgres:18.7|aibi-e2e-b|Up 4 seconds (health: starting)
+postgres:18.7|aibi-e2e-b|Up 4 seconds (health: starting)
+mysql:8.4.13|aibi-e2e-b|Up 4 seconds (health: starting)
+aibi-e2e-a-frontend|aibi-e2e-a|Up 16 seconds (healthy)
+aibi-e2e-a-backend|aibi-e2e-a|Up 16 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 21 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 21 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 21 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:37.286090+00:00
+aibi-e2e-b-frontend|aibi-e2e-b|Up 1 second (health: starting)
+aibi-e2e-b-backend|aibi-e2e-b|Up 1 second (health: starting)
+postgres:18.7|aibi-e2e-b|Up 7 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 7 seconds (healthy)
+mysql:8.4.13|aibi-e2e-b|Up 7 seconds (healthy)
+aibi-e2e-a-frontend|aibi-e2e-a|Up 19 seconds (healthy)
+aibi-e2e-a-backend|aibi-e2e-a|Up 19 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 24 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 24 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 24 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:40.361604+00:00
+aibi-e2e-b-frontend|aibi-e2e-b|Up 4 seconds (health: starting)
+aibi-e2e-b-backend|aibi-e2e-b|Up 4 seconds (health: starting)
+postgres:18.7|aibi-e2e-b|Up 10 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 10 seconds (healthy)
+mysql:8.4.13|aibi-e2e-b|Up 10 seconds (healthy)
+aibi-e2e-a-frontend|aibi-e2e-a|Up 22 seconds (healthy)
+aibi-e2e-a-backend|aibi-e2e-a|Up 22 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 27 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 27 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 27 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:43.422949+00:00
+aibi-e2e-b-frontend|aibi-e2e-b|Up 7 seconds (health: starting)
+aibi-e2e-b-backend|aibi-e2e-b|Up 7 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 13 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 13 seconds (healthy)
+mysql:8.4.13|aibi-e2e-b|Up 13 seconds (healthy)
+aibi-e2e-a-frontend|aibi-e2e-a|Up 25 seconds (healthy)
+aibi-e2e-a-backend|aibi-e2e-a|Up 25 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 31 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 31 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 31 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:46.490310+00:00
+aibi-e2e-b-frontend|aibi-e2e-b|Up 10 seconds (healthy)
+aibi-e2e-b-backend|aibi-e2e-b|Up 10 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 16 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 16 seconds (healthy)
+mysql:8.4.13|aibi-e2e-b|Up 16 seconds (healthy)
+aibi-e2e-a-frontend|aibi-e2e-a|Up 28 seconds (healthy)
+aibi-e2e-a-backend|aibi-e2e-a|Up 28 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 34 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 34 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 34 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:49.557937+00:00
+aibi-e2e-b-frontend|aibi-e2e-b|Up 13 seconds (healthy)
+aibi-e2e-b-backend|aibi-e2e-b|Up 13 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 19 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 19 seconds (healthy)
+mysql:8.4.13|aibi-e2e-b|Up 19 seconds (healthy)
+aibi-e2e-a-frontend|aibi-e2e-a|Up 31 seconds (healthy)
+aibi-e2e-a-backend|aibi-e2e-a|Up 31 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 37 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 37 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 37 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:52.617904+00:00
+aibi-e2e-b-frontend|aibi-e2e-b|Up 16 seconds (healthy)
+aibi-e2e-b-backend|aibi-e2e-b|Up 16 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 22 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 22 seconds (healthy)
+mysql:8.4.13|aibi-e2e-b|Up 22 seconds (healthy)
+aibi-e2e-a-frontend|aibi-e2e-a|Up 34 seconds (healthy)
+aibi-e2e-a-backend|aibi-e2e-a|Up 34 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 40 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 40 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 40 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:55.700785+00:00
+aibi-e2e-b-frontend|aibi-e2e-b|Up 19 seconds (healthy)
+aibi-e2e-b-backend|aibi-e2e-b|Up 19 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 25 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 25 seconds (healthy)
+mysql:8.4.13|aibi-e2e-b|Up 25 seconds (healthy)
+aibi-e2e-a-frontend|aibi-e2e-a|Up 37 seconds (healthy)
+aibi-e2e-a-backend|aibi-e2e-a|Up 37 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 43 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 43 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 43 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:18:58.743222+00:00
+aibi-e2e-b-frontend|aibi-e2e-b|Up 22 seconds (healthy)
+aibi-e2e-b-backend|aibi-e2e-b|Up 23 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 28 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 28 seconds (healthy)
+mysql:8.4.13|aibi-e2e-b|Up 28 seconds (healthy)
+aibi-e2e-a-frontend|aibi-e2e-a|Up 40 seconds (healthy)
+aibi-e2e-a-backend|aibi-e2e-a|Up 40 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 46 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 46 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 46 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:19:01.826622+00:00
+aibi-e2e-b-frontend|aibi-e2e-b|Up 25 seconds (healthy)
+aibi-e2e-b-backend|aibi-e2e-b|Up 26 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 31 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 31 seconds (healthy)
+mysql:8.4.13|aibi-e2e-b|Up 31 seconds (healthy)
+aibi-e2e-a-frontend|aibi-e2e-a|Up 43 seconds (healthy)
+aibi-e2e-a-backend|aibi-e2e-a|Up 43 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 49 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 49 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 49 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0
+2026-12-01T16:19:04.879838+00:00
+aibi-e2e-b-frontend|aibi-e2e-b|Up 29 seconds (healthy)
+aibi-e2e-b-backend|aibi-e2e-b|Up 29 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 34 seconds (healthy)
+postgres:18.7|aibi-e2e-b|Up 34 seconds (healthy)
+mysql:8.4.13|aibi-e2e-b|Up 34 seconds (healthy)
+aibi-e2e-a-frontend|aibi-e2e-a|Up 46 seconds (healthy)
+aibi-e2e-a-backend|aibi-e2e-a|Up 46 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 52 seconds (healthy)
+postgres:18.7|aibi-e2e-a|Up 52 seconds (healthy)
+mysql:8.4.13|aibi-e2e-a|Up 52 seconds (healthy)
+ps_exit=0 quiet_seconds=0.0

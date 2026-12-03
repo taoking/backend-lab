@@ -1,0 +1,49 @@
+operator=redis-03-auditor
+start_utc=2026-12-01T11:05:01.311332+00:00
+
+$ git rev-parse HEAD
+4ec44c75913a6ab07adb6ec20de0ce6c0877299f
+exit=0
+
+$ shasum -a 256 bench.py run.sh sample-memory.sh compose.yaml
+818918d0a1bfe30346108b363e88a11a3937b7c0c46d30f33ddc4ab03687d4b2  bench.py
+1587eb53d9c107adcf32c739df7bffd6c03d956b03d3afa563dd61d0a8574df0  run.sh
+11fbdec275a9f9046dbf8aa5f669d0d95868b7d50ce509a487a418186ec0b801  sample-memory.sh
+75c4a4cc98369f8f9af7dd24c6128b8225ccc751780224c98aba266e5b58677d  compose.yaml
+exit=0
+
+$ docker version --format 'Docker {{.Server.Version}} {{.Server.Os}}/{{.Server.Arch}}'
+Docker 29.4.2 linux/arm64
+exit=0
+
+$ docker compose version
+Docker Compose version v5.1.3
+exit=0
+
+$ docker info --format 'VM CPUs={{.NCPU}} memory_bytes={{.MemTotal}}'
+VM CPUs=10 memory_bytes=8321712128
+exit=0
+
+$ docker compose -f compose.yaml -p lab-redis config --images
+redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0
+redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+exit=0
+
+$ docker compose -f compose.yaml -p lab-redis ps -a --format json
+exit=0
+
+$ docker ps -aq --filter label=com.docker.compose.project=lab-redis
+exit=0
+
+$ docker network ls -q --filter label=com.docker.compose.project=lab-redis
+exit=0
+
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-redis
+exit=0
+
+$ docker ps --format '{{.Names}}|{{.Label "com.docker.compose.project"}}|{{.Status}}'
+elated_galileo||Up 1 second
+testcontainers-ryuk-46fa23bc-d91a-4d83-b1c3-0e97428b624e||Up 1 second
+testcontainers-ryuk-890d5a34-fdcc-4e48-8830-d5ed136033e9||Up 9 seconds
+exit=0

@@ -10,8 +10,8 @@
 - Redis 02 已确认用 Python 与模拟回源比较 LRU 和 LFU。三种访问模式、固定资源预算、有效性判据与复跑口径见[预注册设计](02-eviction-policy/design.md)。
 - Redis 02 已验收。完整作者补跑和独立复跑共 12 组策略配对、24 个实验臂，全部有效。[验收](02-eviction-policy/results/acceptance.md)
 - Redis 04 已通过独立首轮、复位和最终验收。使用回环端口 13481，已观察到与 RabbitMQ 13656/13672 并行运行。试验结果与采样条件见[独立审核](04-ttl-jitter/results/audit-01.md)和[验收书](04-ttl-jitter/results/acceptance.md)。
-- Redis 04 作者首跑与反序复位均完成。两轮同时到期与打散到期的回源峰值均为 500 与 92 次/秒，打散组两轮零失败。Redis 与 RabbitMQ 的端口并存已取证，Redis 资源已释放，待独立审核。[现场重算](04-ttl-jitter/results/executor-01/verification.txt)
-- Redis 03 的实施和独立复跑尝试材料位于 `lab/redis-03-persistence-cow` 的提交 `6b537fc`，状态为 `EXECUTED`，等适合持久化性能采样的窗口继续审核。
+- Redis 04 作者首跑与反序复位均完成。两轮同时到期与打散到期的回源峰值均为 500 与 92 次/秒，打散组两轮零失败。Redis 与 RabbitMQ 的端口并存已取证，Redis 资源已释放。[现场重算](04-ttl-jitter/results/executor-01/verification.txt)
+- Redis 03 已验收。正式作者批次及独立第五批共验证 48 次自然 Fork、16 个 COW 条件和 8 次重启恢复。[审核](03-persistence-cow/results/audit-05.md) · [验收](03-persistence-cow/results/acceptance.md)
 - 热键分片倾斜与故障切换保留为后续候选。
 
 ## 实验事件
@@ -36,8 +36,16 @@
 04-ttl-jitter | EXECUTED | executor | redis-04-executor | 04-ttl-jitter/run.sh,04-ttl-jitter/ttl_bench.py,04-ttl-jitter/compose.yaml,04-ttl-jitter/README.md,04-ttl-jitter/results/executor-01/environment.txt,04-ttl-jitter/results/executor-01/fresh.txt,04-ttl-jitter/results/executor-01/after-reset.txt,04-ttl-jitter/results/executor-01/cleanup.txt,04-ttl-jitter/results/executor-01/docker-ps.txt,04-ttl-jitter/results/executor-01/docker-events.txt,04-ttl-jitter/results/executor-01/docker-event-replay.txt,04-ttl-jitter/results/executor-01/verification.txt
 04-ttl-jitter | AUDITED | auditor | redis-04-auditor | 04-ttl-jitter/results/audit-01.md,04-ttl-jitter/results/auditor-01/environment.txt,04-ttl-jitter/results/auditor-01/compose-config.txt,04-ttl-jitter/results/auditor-01/preflight.txt,04-ttl-jitter/results/auditor-01/fresh.txt,04-ttl-jitter/results/auditor-01/after-reset.txt,04-ttl-jitter/results/auditor-01/docker-ps.txt,04-ttl-jitter/results/auditor-01/docker-events-recovered.txt,04-ttl-jitter/results/auditor-01/docker-event-replay-recovered.txt,04-ttl-jitter/results/auditor-01/cleanup.txt,04-ttl-jitter/results/auditor-01/verification.txt
 04-ttl-jitter | ACCEPTED | coordinator | redis-04-coordinator | 04-ttl-jitter/results/acceptance.md
+03-persistence-cow | PROPOSED | owner | redis-03-owner | README.md
+03-persistence-cow | CONFIRMED | owner | redis-03-owner | 03-persistence-cow/design.md
+03-persistence-cow | FAILED | executor | redis-03-executor | 03-persistence-cow/results/executor-01/diagnosis.md,03-persistence-cow/results/executor-01/fresh.txt,03-persistence-cow/results/executor-01/environment.txt,03-persistence-cow/results/executor-01/cleanup.txt
+03-persistence-cow | EXECUTED | executor | redis-03-executor | 03-persistence-cow/run.sh,03-persistence-cow/bench.py,03-persistence-cow/compose.yaml,03-persistence-cow/sample-memory.sh,03-persistence-cow/README.md,03-persistence-cow/results/executor-04/environment.txt,03-persistence-cow/results/executor-04/fresh.txt,03-persistence-cow/results/executor-04/after-reset.txt,03-persistence-cow/results/executor-04/verification.txt,03-persistence-cow/results/executor-04/redis-server.txt,03-persistence-cow/results/executor-04/docker-events.txt,03-persistence-cow/results/executor-04/docker-ps.txt,03-persistence-cow/results/executor-04/docker-event-replay.txt,03-persistence-cow/results/executor-04/cleanup.txt
+03-persistence-cow | AUDITED | auditor | redis-03-auditor | 03-persistence-cow/results/audit-05.md,03-persistence-cow/results/auditor-05/environment.txt,03-persistence-cow/results/auditor-05/fresh.txt,03-persistence-cow/results/auditor-05/after-reset.txt,03-persistence-cow/results/auditor-05/verification.txt,03-persistence-cow/results/auditor-05/redis-server.txt,03-persistence-cow/results/auditor-05/docker-events.txt,03-persistence-cow/results/auditor-05/docker-event-replay.txt,03-persistence-cow/results/auditor-05/docker-ps.txt,03-persistence-cow/results/auditor-05/preflight-wait.txt,03-persistence-cow/results/auditor-05/background-stats.txt,03-persistence-cow/results/auditor-05/cleanup.txt
+03-persistence-cow | ACCEPTED | coordinator | redis-03-coordinator | 03-persistence-cow/results/acceptance.md
 ```
 
 ## 待协调
 
 Redis 02 第一批的复位轮有 MySQL 容器重叠，第二批只归档首轮。两批历史证据均保留。正式结果采用第三批和独立审核批次，项目及端口已释放。
+
+Redis 03 作者和独立审核均已释放 Compose 项目、专用数据目录及 13479、13480。前四次审核尝试保留供追溯，第五批用于正式签收。[作者清理](03-persistence-cow/results/executor-04/cleanup.txt) · [第五批审核清理](03-persistence-cow/results/auditor-05/cleanup.txt)

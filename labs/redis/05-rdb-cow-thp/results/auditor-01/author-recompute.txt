@@ -1,0 +1,35 @@
+Redis 05 静态审查与作者原始证据独立重算
+审核员 redis-05-auditor。版本 a58754aeaff6d46609c1c11d1fa4d548b3197383。
+已读根 AGENTS.md、README.md、plan.md 及 Redis 方向文件、审核规程和预注册设计。
+
+静态判断：无阻断问题，独立复跑尚未开始。run.sh 的五步入口完整，每臂重建 Redis 与空数据目录，两轮按设计反转 A、B 的内部顺序，复位验证同一 run_id、逻辑库和 RDB 清理。cow.py 的模式与写轨迹相互独立，分散和集中臂使用固定种子、相同写长与偏移。/proc/1 按 run_id 与父进程启动刻度核对，同一子进程 PID/启动刻度覆盖 2 秒窗首尾。Redis 7.4.7 以子进程 Private_Dirty 采样峰值解释 COW，cgroup anon/file 用于区分匿名内存与 RDB 文件缓存。THP 记录进程标记、三个时点的 PMD 映射大页和全局策略，不推断逐页内核事件。
+已核对 Redis 7.4.7 childinfo.c:59-101、server.c:5746-5775 与 Linux 内核的 Process THP Controls 和 Monitoring Usage。
+现有 record.py:93-96 只在运行容器列表无外部条目时开跑。当前两只外部 MySQL 在运行，继续等独占采样窗口，尚未触碰外部资源。
+
+静态命令实录（退出 0）：
+$ sh -n run.sh
+$ docker compose -p lab-redis -f compose.yaml config --quiet
+$ git diff --check
+$ python3 scripts/lab.py --base a58754a
+当时 Redis 05 = EXECUTED；26 项 ACCEPTED。
+
+重算使用临时 Python 标准库脚本，仅解析作者日志，未导入 cow.py、record.py 或使用实施者汇总作计算输入。计划目标和载荷哈希独立由 seed 推得，窗内写入由批次 ack 时间与窗口端点相交计算，真实 COW 以探针与 rdb_done 为源。汇总仅用于核对重算结果。
+
+$ python3 -B /tmp/redis05-audit.adCcka/recompute.py results/executor-01
+registry executor-01: Docker live=74, replay_suffix=59, start/die=37/37, unrelated=0; host snapshots=367, host load_1m=2.82..4.29, max snapshot interval=1.097s; preflight and cleanup empty with TCP bind
+executor-01/fresh.txt: A-zero -> A-focused -> A-spread -> B-yes -> B-no
+A-zero    run_id=9b5c2397083b2b74c96012ac5e2b47c51f65d2a7 pid=1/116032 child=40/116396 utc_ns=[1796278453134497969,1796278455134497969) child_endpoint_margins_ms=0.333/2.910 probes=41 success=0 unique=0 calls=0 peak=1208320 final_cow=1495040 save_s=33 thp=0 anon_huge_kib=(4096, 4096, 2048) cgroup_current_anon_file_thp=(182300672, 179994624, 0, 2097152)->(187146240, 180723712, 3743744, 2097152) settle_ms=1010.124 max_send_late_ms=0.000
+A-focused run_id=3fd08cea40b92a9462c5c00b7c164f1b78fc3f34 pid=1/119798 child=40/120163 utc_ns=[1796278490805085125,1796278492805085125) child_endpoint_margins_ms=0.307/1.921 probes=41 success=4000 unique=32 calls=4000 peak=1458176 final_cow=1703936 save_s=34 thp=0 anon_huge_kib=(4096, 4096, 0) cgroup_current_anon_file_thp=(182382592, 180031488, 0, 2097152)->(187269120, 180989952, 3485696, 0) settle_ms=1005.656 max_send_late_ms=2.837
+A-spread  run_id=bb386b44689cb524a0fd7629adcac6b43893bf77 pid=1/123575 child=40/123943 utc_ns=[1796278528607327545,1796278530607327545) child_endpoint_margins_ms=0.349/2.030 probes=41 success=4000 unique=4000 calls=4000 peak=10211328 final_cow=17907712 save_s=33 thp=0 anon_huge_kib=(4096, 4096, 0) cgroup_current_anon_file_thp=(182562816, 180109312, 0, 2097152)->(203665408, 197115904, 3706880, 0) settle_ms=1004.215 max_send_late_ms=2.711
+B-yes     run_id=a0941bfe3d7f774985471ef989b5ad58010642a5 pid=1/127343 child=39/127709 utc_ns=[1796278566268763174,1796278568268763174) child_endpoint_margins_ms=0.324/1.152 probes=41 success=4000 unique=4000 calls=4000 peak=10244096 final_cow=17866752 save_s=33 thp=0 anon_huge_kib=(4096, 4096, 0) cgroup_current_anon_file_thp=(182566912, 179900416, 0, 2097152)->(203485184, 196980736, 3678208, 0) settle_ms=1005.409 max_send_late_ms=3.374
+B-no      run_id=36f11e4da373de4a25319baa8d192f5d74742204 pid=1/131108 child=39/131471 utc_ns=[1796278603885952719,1796278605885952719) child_endpoint_margins_ms=0.409/1.177 probes=41 success=4000 unique=4000 calls=4000 peak=10264576 final_cow=18059264 save_s=34 thp=1 anon_huge_kib=(174080, 174080, 4096) cgroup_current_anon_file_thp=(191483904, 189046784, 0, 174063616)->(212451328, 205844480, 3727360, 4194304) settle_ms=1002.795 max_send_late_ms=2.642
+paired deltas={'focused_minus_zero_bytes': 208896, 'spread_minus_zero_bytes': 16412672, 'spread_minus_focused_bytes': 16203776, 'thp_no_minus_yes_bytes': 192512, 'thp_anon_huge_delta_bytes': 174063616, 'pmd_bytes': 2097152, 'thp_matched_batches': 200} base_page=4096 THP policy=[always] madvise never; anon_huge_delta/PMD=83.00
+executor-01/after-reset.txt: A-spread -> A-focused -> A-zero -> B-no -> B-yes
+A-spread  run_id=2ff1e14b04c0765e1e4444261c70b55e1b157540 pid=1/135036 child=40/135405 utc_ns=[1796278643232217043,1796278645232217043) child_endpoint_margins_ms=0.374/1.664 probes=41 success=4000 unique=4000 calls=4000 peak=10346496 final_cow=17874944 save_s=33 thp=0 anon_huge_kib=(4096, 4096, 0) cgroup_current_anon_file_thp=(182591488, 180420608, 0, 2097152)->(203538432, 197017600, 3637248, 0) settle_ms=1003.963 max_send_late_ms=2.763
+A-focused run_id=9912196399e87749eb922b90c6b02310eb5ec74d pid=1/138807 child=40/139170 utc_ns=[1796278680883650880,1796278682883650880) child_endpoint_margins_ms=0.350/1.653 probes=41 success=4000 unique=32 calls=4000 peak=1458176 final_cow=1720320 save_s=34 thp=0 anon_huge_kib=(4096, 4096, 0) cgroup_current_anon_file_thp=(182026240, 179822592, 0, 2097152)->(187510784, 180994048, 3715072, 0) settle_ms=1009.724 max_send_late_ms=2.826
+A-zero    run_id=0f6704a931c576b4f98129578f88a39f8303f4ed pid=1/142581 child=40/142942 utc_ns=[1796278718595674384,1796278720595674384) child_endpoint_margins_ms=0.370/0.853 probes=41 success=0 unique=0 calls=0 peak=1200128 final_cow=1474560 save_s=33 thp=0 anon_huge_kib=(4096, 4096, 2048) cgroup_current_anon_file_thp=(182566912, 180105216, 0, 2097152)->(186892288, 180711424, 3661824, 2097152) settle_ms=1008.510 max_send_late_ms=0.000
+B-no      run_id=9594f33f61162977117c893eb426eae5f3ac697c pid=1/146345 child=39/146710 utc_ns=[1796278756275275887,1796278758275275887) child_endpoint_margins_ms=0.443/1.954 probes=41 success=4000 unique=4000 calls=4000 peak=10461184 final_cow=18010112 save_s=33 thp=1 anon_huge_kib=(174080, 174080, 4096) cgroup_current_anon_file_thp=(191746048, 188936192, 0, 174063616)->(212525056, 205807616, 3624960, 4194304) settle_ms=1004.200 max_send_late_ms=7.271
+B-yes     run_id=3ec8f0cec175c2f0fcc9b32848200ffbacfdeb35 pid=1/150122 child=40/150487 utc_ns=[1796278794046658168,1796278796046658168) child_endpoint_margins_ms=0.380/1.873 probes=41 success=4000 unique=4000 calls=4000 peak=10272768 final_cow=17899520 save_s=33 thp=0 anon_huge_kib=(4096, 4096, 0) cgroup_current_anon_file_thp=(182493184, 180355072, 0, 2097152)->(203476992, 197021696, 3674112, 0) settle_ms=1009.052 max_send_late_ms=2.984
+paired deltas={'focused_minus_zero_bytes': 245760, 'spread_minus_zero_bytes': 16400384, 'spread_minus_focused_bytes': 16154624, 'thp_no_minus_yes_bytes': 110592, 'thp_anon_huge_delta_bytes': 174063616, 'pmd_bytes': 2097152, 'thp_matched_batches': 200} base_page=4096 THP policy=[always] madvise never; anon_huge_delta/PMD=83.00
+reset kept final fresh Redis run_id=36f11e4da373de4a25319baa8d192f5d74742204, keys 32768->0 and dump.rdb removed
+executor-01: independent checks PASS, 10 windows and exactly one successful RDB fork per arm

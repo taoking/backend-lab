@@ -1,0 +1,31 @@
+2026-12-03 UTC，正式批次前的权限预检。Redis 7.4.7 镜像内 id redis 返回 uid=999(redis) gid=1000(redis)。
+
+首次试用将复用模块直接挂载为 /lab/redis03.py，同时 /lab 为只读挂载。客户端无法在只读挂载内创建子挂载点，未进入数据装载或正式采样。Docker 返回的错误尾段如下。
+create mountpoint for /lab/redis03.py: mountpoint "/lab/redis03.py": read-only file system
+
+改为把 Redis 03 目录单独挂载至 /redis03，并用同 UID Python 容器加入 Redis PID namespace。下列为读权限与两边 cgroup 的预检实录，取值单位为字节。
+
+client $ id
+uid=999 gid=1000 groups=1000
+client $ head -n 3 /proc/1/smaps_rollup
+aaaae4fe0000-ffffe41cc000 ---p 00000000 00:00 0                          [rollup]
+Rss:               13804 kB
+Pss:               13800 kB
+client $ cat /proc/1/root/sys/fs/cgroup/memory.current
+21798912
+client $ cat /sys/fs/cgroup/memory.current
+3436544
+client $ cat /sys/kernel/mm/transparent_hugepage/enabled /sys/kernel/mm/transparent_hugepage/hpage_pmd_size
+[always] madvise never
+2097152
+server $ getconf PAGESIZE
+4096
+server $ cat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max
+200000 100000
+805306368
+server $ grep THP_enabled /proc/1/status
+THP_enabled:	0
+
+初次空库权限检查前曾观察到两只 Testcontainers Ryuk 短时存续，检查后快照只见本题 Redis。随后观察到一批 PostgreSQL 18.7 与 Ryuk，未在该时段启动正式矩阵。等外部容器结束后，从 environment.txt 所记录的空项目、空端口、空专用目录起步。
+
+权限探针结束后仅执行本题 Compose down，成功停止并移除 lab-redis-rdb-1 和 lab-redis_default，另清理本题探针使用的空数据目录。未写入 THP 策略。

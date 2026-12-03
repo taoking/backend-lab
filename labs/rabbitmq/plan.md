@@ -14,6 +14,8 @@
 
 06 已验收。恢复绑定前，两种策略实际交付均为 0。恢复后 10 秒内 at-most-once 四轮均无旧 ID，at-least-once 四轮均补投 1 条，两组的新正向对照均送达。[实验](06-dlx-recovery/README.md) · [验收书](06-dlx-recovery/results/acceptance.md)
 
+07 已验收。ACK 前终止四轮均收到相同消息 ID 且 redelivered=true，SQLite 累计写入 2 次。Broker 处理 ACK 后终止四轮均在 3 秒内无交付，写入 1 次。所有队列最终归零。[实验](07-consumer-ack-window/README.md) · [验收书](07-consumer-ack-window/results/acceptance.md)
+
 ## 实验事件
 
 ```lab-events
@@ -57,8 +59,9 @@
 07-consumer-ack-window | FAILED | executor | rabbitmq-07-executor | 07-consumer-ack-window/results/executor-01/fresh.txt,07-consumer-ack-window/results/executor-01/after-reset.txt,07-consumer-ack-window/results/executor-01/cleanup.txt,07-consumer-ack-window/results/executor-01/stdio-diagnostic.txt,07-consumer-ack-window/results/executor-01/diagnosis.md
 07-consumer-ack-window | EXECUTED | executor | rabbitmq-07-executor | 07-consumer-ack-window/run.sh,07-consumer-ack-window/README.md,07-consumer-ack-window/results/executor-02/preflight.txt,07-consumer-ack-window/results/executor-02/environment.txt,07-consumer-ack-window/results/executor-02/fresh.txt,07-consumer-ack-window/results/executor-02/after-reset.txt,07-consumer-ack-window/results/executor-02/comparison.txt,07-consumer-ack-window/results/executor-02/cleanup.txt
 07-consumer-ack-window | AUDITED | auditor | rabbitmq-07-auditor | 07-consumer-ack-window/results/audit-01.md,07-consumer-ack-window/results/auditor-01/preflight.txt,07-consumer-ack-window/results/auditor-01/up.txt,07-consumer-ack-window/results/auditor-01/environment.txt,07-consumer-ack-window/results/auditor-01/fresh.txt,07-consumer-ack-window/results/auditor-01/after-reset.txt,07-consumer-ack-window/results/auditor-01/comparison.txt,07-consumer-ack-window/results/auditor-01/cleanup.txt,07-consumer-ack-window/results/auditor-01/checks.txt
+07-consumer-ack-window | ACCEPTED | coordinator | rabbitmq-07-coordinator | 07-consumer-ack-window/results/acceptance.md
 ```
 
 ## 待协调
 
-07 已完成设计预注册，待独立实施、独立复跑和统筹验收。
+本轮确认的 05、06、07 均已签收，RabbitMQ 01–07 均已验收。方向工作树、Compose 项目与预留端口均已归还。

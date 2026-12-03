@@ -13,3 +13,4 @@
 | 生产里既然 `prefetch=1` 排空最快，为何还要对照 `prefetch=10` 这类有界窗口？ | [04 面试要点](04-prefetch-backlog/README.md#面试要点) · [独立审核](04-prefetch-backlog/results/audit-01.md) | 已验收。本地低 RTT 下 `prefetch=10` 在途 `<= 20` 仅比 `prefetch=1` 慢约 `0.6 s`（末尾慢消费者最多多囤 10 条），而在跨机房较高网络 RTT 下适度有界预取可掩盖 ACK 往返空窗，兼顾吞吐与隔离 |
 | 三副本 Quorum 只剩一个节点，握手成功时怎样核对队列可用？ | [05 四轮对账](05-quorum-failover/results/auditor-01/comparison.txt) · [验收](05-quorum-failover/results/acceptance.md) | 已验收。两个副本可正向确认和交付。一个副本时握手成功，10 秒内无正向确认，消费返回 541。恢复后四轮读回未获确认的同 ID 探针。 |
 | 死信目标暂时没有绑定，恢复后旧消息能否补投？ | [06 四轮对账](06-dlx-recovery/results/auditor-01/comparison.txt) · [验收](06-dlx-recovery/results/acceptance.md) | 已验收。固定缺失绑定，在 10 秒恢复窗口内 at-most-once 四轮旧 ID 为 0，at-least-once 均为 1。两组新正向对照均送达。 |
+| 业务事务提交后，消费者在 ACK 前退出为什么会执行两次同一更新？ | [07 四轮对账](07-consumer-ack-window/results/auditor-01/comparison.txt) · [验收](07-consumer-ack-window/results/acceptance.md) | 已验收。ACK 前终止四轮同 ID 重投，SQLite 计数 2。Broker 处理 ACK 后终止四轮 3 秒内均无交付，计数 1。 |

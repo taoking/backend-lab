@@ -1,0 +1,26 @@
+$ date +%Y-%m-%dT%H:%M:%S%z
+2026-12-03T07:56:41+0800
+$ docker compose version
+Docker Compose version v5.1.3
+$ docker info (architecture and resources)
+architecture=aarch64 cpus=10 memory_bytes=8321712128
+$ php --version
+PHP 8.4.26 (cli) (built: Sep 22 2026 15:00:02) (NTS)
+Copyright (c) The PHP Group
+Built by Homebrew
+Zend Engine v4.4.26, Copyright (c) Zend Technologies
+    with Zend OPcache v8.4.26, Copyright (c), by Zend Technologies
+$ composer --version
+Composer version 2.9.7 2026-04-14 13:31:52
+PHP version 8.4.26 (/opt/homebrew/Cellar/php@8.4/8.4.26/bin/php)
+Run the "diagnose" command to get more detailed diagnostics output.
+$ php SQLite runtime
+sqlite 3.53.4
+$ docker compose ps -q rabbitmq
+container_id=75ab61b6987ed5468a09dcec877e0e2773e0d6a8a9d2d96bcaee7cd25081fa81
+$ docker inspect (image and limits)
+image=rabbitmq:4.3.4-management-alpine@sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef local_image_id=sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef nano_cpus=2000000000 memory_bytes=1073741824
+$ rabbitmq-diagnostics server_version
+4.3.4
+$ composer show php-amqplib/php-amqplib --format json (version)
+v3.7.5

@@ -1,0 +1,9 @@
+mode=explicit
+shell header
+parent after: child line
+shell footer
+mode=inherit
+shell header
+parent before
+parent after: child line
+shell footer

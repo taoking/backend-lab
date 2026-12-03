@@ -1,0 +1,6 @@
+services:
+  rabbitmq:
+    environment:
+      RABBITMQ_DEFAULT_VHOST: consumer-ack-window
+    volumes:
+      - ../.lab-data/consumer-ack-window/broker:/var/lib/rabbitmq

@@ -12,8 +12,7 @@
 - Redis 04 已通过独立首轮、复位和最终验收。使用回环端口 13481，已观察到与 RabbitMQ 13656/13672 并行运行。试验结果与采样条件见[独立审核](04-ttl-jitter/results/audit-01.md)和[验收书](04-ttl-jitter/results/acceptance.md)。
 - Redis 04 作者首跑与反序复位均完成。两轮同时到期与打散到期的回源峰值均为 500 与 92 次/秒，打散组两轮零失败。Redis 与 RabbitMQ 的端口并存已取证，Redis 资源已释放。[现场重算](04-ttl-jitter/results/executor-01/verification.txt)
 - Redis 03 已验收。正式作者批次及独立第五批共验证 48 次自然 Fork、16 个 COW 条件和 8 次重启恢复。[审核](03-persistence-cow/results/audit-05.md) · [验收](03-persistence-cow/results/acceptance.md)
-- Redis 05 已确认，使用 Redis 7.4.7 与 Python。先做零写入、集中写和分散写的 RDB 对照，再做同轨迹的 THP 配对。正式矩阵由实施者与独立审核员分别在无共载时段验证。[预注册设计](05-rdb-cow-thp/design.md)
-- Redis 05 已完成首轮正序与复位反序，10 个 RDB 窗口全部满足设计判据。两轮分散写最终 COW 比集中写高约 15.4 MiB，THP 允许臂分别高 188 KiB、108 KiB。项目资源已释放，待独立审核。[实验说明](05-rdb-cow-thp/README.md) · [逐批重算](05-rdb-cow-thp/results/executor-01/verification.txt)
+- Redis 05 已验收。实施与独立审核各完成正序和反序复位，共 20 个有效 RDB 窗口。四轮分散写比集中写多约 15.4 MiB COW。THP 允许臂的整次保存 COW 估计峰值高 64–188 KiB，2 秒窗内采样峰值的差异方向未一致复现。项目和端口已释放。[预注册设计](05-rdb-cow-thp/design.md) · [独立审核](05-rdb-cow-thp/results/audit-01.md) · [验收](05-rdb-cow-thp/results/acceptance.md)
 - 热键分片倾斜与故障切换保留为后续候选。
 
 ## 实验事件
@@ -48,6 +47,7 @@
 05-rdb-cow-thp | CONFIRMED | owner | redis-05-owner | 05-rdb-cow-thp/design.md
 05-rdb-cow-thp | EXECUTED | executor | redis-05-executor | 05-rdb-cow-thp/run.sh,05-rdb-cow-thp/compose.yaml,05-rdb-cow-thp/cow.py,05-rdb-cow-thp/record.py,05-rdb-cow-thp/README.md,05-rdb-cow-thp/results/executor-01/preflight.txt,05-rdb-cow-thp/results/executor-01/environment.txt,05-rdb-cow-thp/results/executor-01/fresh.txt,05-rdb-cow-thp/results/executor-01/after-reset.txt,05-rdb-cow-thp/results/executor-01/docker-events.txt,05-rdb-cow-thp/results/executor-01/docker-event-replay.txt,05-rdb-cow-thp/results/executor-01/host-load.txt,05-rdb-cow-thp/results/executor-01/verification.txt,05-rdb-cow-thp/results/executor-01/cleanup.txt
 05-rdb-cow-thp | AUDITED | auditor | redis-05-auditor | 05-rdb-cow-thp/results/audit-01.md,05-rdb-cow-thp/results/auditor-01/author-recompute.txt,05-rdb-cow-thp/results/auditor-02/environment.txt,05-rdb-cow-thp/results/auditor-02/fresh.txt,05-rdb-cow-thp/results/auditor-02/after-reset.txt,05-rdb-cow-thp/results/auditor-02/docker-events.txt,05-rdb-cow-thp/results/auditor-02/docker-event-replay.txt,05-rdb-cow-thp/results/auditor-02/host-load.txt,05-rdb-cow-thp/results/auditor-02/verification.txt,05-rdb-cow-thp/results/auditor-02/cleanup.txt
+05-rdb-cow-thp | ACCEPTED | coordinator | redis-05-coordinator | 05-rdb-cow-thp/results/acceptance.md
 ```
 
 ## 待协调
@@ -56,8 +56,8 @@ Redis 02 第一批的复位轮有 MySQL 容器重叠，第二批只归档首轮�
 
 Redis 03 作者和独立审核均已释放 Compose 项目、专用数据目录及 13479、13480。前四次审核尝试保留供追溯，第五批用于正式签收。[作者清理](03-persistence-cow/results/executor-04/cleanup.txt) · [第五批审核清理](03-persistence-cow/results/auditor-05/cleanup.txt)
 
-### Redis 03 补测候选（L2）
+### Redis 05 前置环境探针
 
 补测范围已确认并单独立项为 [Redis 05](05-rdb-cow-thp/design.md)。下列环境探针为 THP 对照提供了可行性证据。
 
-**环境探针已通过。** 当前 Docker Desktop Linux arm64 上，以[原实验的 Redis 7.4.7 镜像](03-persistence-cow/compose.yaml)运行一次性 Compose 容器，使用 `network_mode: none`、临时文件系统和 Unix socket。每臂启动新进程，禁用持久化，执行 `redis-benchmark -s "$sock" -n 4096 -c 4 -P 16 -r 100000000 -d 4096 -t set -q`，1 秒后读进程状态。模式 `yes` / `no` 对应 `THP_enabled=0` / `1`，`AnonHugePages` 分别为 4,096 / 30,720 KiB，VM 策略前后均为 `[always] madvise never`。探针退出 0，项目容器、网络、卷均为空。正式 COW 对照待跑。[Redis 7.4.7 配置](https://github.com/redis/redis/blob/7.4.7/redis.conf#L1270-L1278) · [Linux 进程 THP 说明](https://docs.kernel.org/admin-guide/mm/transhuge.html#process-thp-controls)
+**环境探针已通过。** 当前 Docker Desktop Linux arm64 上，以[原实验的 Redis 7.4.7 镜像](03-persistence-cow/compose.yaml)运行一次性 Compose 容器，使用 `network_mode: none`、临时文件系统和 Unix socket。每臂启动新进程，禁用持久化，执行 `redis-benchmark -s "$sock" -n 4096 -c 4 -P 16 -r 100000000 -d 4096 -t set -q`，1 秒后读进程状态。模式 `yes` / `no` 对应 `THP_enabled=0` / `1`，`AnonHugePages` 分别为 4,096 / 30,720 KiB，VM 策略前后均为 `[always] madvise never`。探针退出 0，项目容器、网络、卷均为空。[Redis 7.4.7 配置](https://github.com/redis/redis/blob/7.4.7/redis.conf#L1270-L1278) · [Linux 进程 THP 说明](https://docs.kernel.org/admin-guide/mm/transhuge.html#process-thp-controls)

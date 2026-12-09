@@ -13,7 +13,8 @@
 
 - 已验收 29 道实验，MySQL 6 道、Redis 5 道、Java 11 道、RabbitMQ 7 道。上阶段 GitHub 基线为 `65d59b9`。
 - Redis 05 已签收。实施与审核各实跑两轮，项目容器、卷、网络、专用数据目录和回环端口 `13479` 均已释放。[Redis 05 验收](labs/redis/05-rdb-cow-thp/results/acceptance.md)
-- Java 10 已签收，回环端口 `13520` 及运行资源已释放。Java 11 已签收。jcstress 动态回环端口、实验 JVM 和运行目录均已释放。暂无活跃实验或预留采样窗口。[验收](labs/java/11-safe-publication-c2/results/acceptance.md)
+- Java 10 已签收，回环端口 `13520` 及运行资源已释放。Java 11 已签收。jcstress 动态回环端口、实验 JVM 和运行目录均已释放。[验收](labs/java/11-safe-publication-c2/results/acceptance.md)
+- Redis 06 在 `lab/redis-06-sentinel-failover` 推进，Compose 项目 `lab-redis`，使用项目私网，无宿主端口。结论按确定性状态与逐键结果验收，耗时作为诊断记录，暂无预留性能采样窗口。[预注册设计](labs/redis/06-sentinel-failover/design.md)
 
 ## 本轮已验收的两项扩展
 

@@ -13,19 +13,20 @@
 - Redis 04 作者首跑与反序复位均完成。两轮同时到期与打散到期的回源峰值均为 500 与 92 次/秒，打散组两轮零失败。Redis 与 RabbitMQ 的端口并存已取证，Redis 资源已释放。[现场重算](04-ttl-jitter/results/executor-01/verification.txt)
 - Redis 03 已验收。正式作者批次及独立第五批共验证 48 次自然 Fork、16 个 COW 条件和 8 次重启恢复。[审核](03-persistence-cow/results/audit-05.md) · [验收](03-persistence-cow/results/acceptance.md)
 - Redis 05 已验收。实施与独立审核各完成正序和反序复位，共 20 个有效 RDB 窗口。四轮分散写比集中写多约 15.4 MiB COW。THP 允许臂的整次保存 COW 估计峰值高 64–188 KiB，2 秒窗内采样峰值的差异方向未一致复现。项目和端口已释放。[预注册设计](05-rdb-cow-thp/design.md) · [独立审核](05-rdb-cow-thp/results/audit-01.md) · [验收](05-rdb-cow-thp/results/acceptance.md)
-- 热键与分片倾斜仍为后续候选。用户已确认按下方首题的完整对照推进，客户端仅由 Python 改为 PHP。[Redis 06 预注册设计](06-sentinel-failover/design.md)
+- Redis 06 已验收。用户确认完整对照，客户端仅由 Python 改为 PHP。两轮实施和一轮独立复跑共 12 臂，复制通畅六臂均保留目标键，阻断六臂均缺失，`WAIT` 分别返回 1 和 0。两个无效实施批次保留，项目资源已释放。[预注册设计](06-sentinel-failover/design.md) · [审核](06-sentinel-failover/results/audit-01.md) · [验收](06-sentinel-failover/results/acceptance.md)
+- 热键与分片倾斜仍为后续候选。
 
-## 复制与故障切换立项草案
+## 复制与故障切换路线
 
 | 顺序 | 实验 | 需要回答的问题与证据 |
 | --- | --- | --- |
-| 1 | Redis 06 · Sentinel 切换与写入确认（L2，已确认） | 主节点确认写入后发生故障，切换后为何有的键能读到、有的丢失？对齐客户端应答、复制偏移与副本读值、Sentinel 切换事件和新主首次读写。 |
+| 1 | [Redis 06 · Sentinel 切换与写入确认](06-sentinel-failover/README.md)（L2，已验收） | 主节点确认写入后发生故障，切换后为何有的键能读到、有的丢失？对齐客户端应答、复制偏移与副本读值、Sentinel 切换事件和新主首次读写。 |
 | 2 | 复制积压与 `PSYNC`（L2，后续候选） | 同样是副本恢复，何时能补发增量、何时要重新传快照？固定主从及写入轨迹，改变 backlog 能否覆盖缺口，核对 `PSYNC`、backlog 区间及全量、部分同步计数。 |
 | 3 | Sentinel 的故障判断与切换授权（L2，后续候选） | 为什么已有 Sentinel 判断主节点下线，仍可能没有完成切换？固定三节点 Sentinel 编制和 quorum，改变可用 Sentinel 数，核对 `CKQUORUM`、主观/客观下线事件、选举和晋升。 |
 
 - 首题使用一主一从、三个 Sentinel（quorum 2）、Redis 7.4.7 与 PHP。保持同一写入和故障流程，分别在复制通畅和仅复制链路阻断时，对照客户端以 `SET` 成功为准或要求同连接 `WAIT 1 500` 返回至少 1。所有组由独立控制流程在固定窗口终止旧主，通过 Sentinel 发现新主并逐键核对数据，分别记录命令应答、切主和恢复读写。
 - 采样先核对共同基线已复制，再记录干预起止、目标写入前后的复制偏移、副本直接读值、Sentinel 下线及切主事件、`ROLE` 与新主读写。预期在有效阻断组看到旧主返回 `OK` 但目标键缺失，同时 `WAIT` 返回 0。通畅且 `WAIT` 返回 1 时，若同一副本成功晋升但目标键缺失，则推翻本拓扑内的预期。干预未生效、连接身份错配或切换未得到证实时，保留原始输出并判为证据不足。[Redis 复制](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/) · [Sentinel](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/) · [WAIT](https://redis.io/docs/latest/commands/wait/)
-- 分支 `lab/redis-06-sentinel-failover`。沿用 `lab-redis` Compose 项目，拟在项目私网运行客户端、数据节点和 Sentinel。如需从宿主机访问，使用本方向端口段并绑定回环地址。主要结论按状态转换和逐键核对验收，耗时只记录现场诊断值。
+- 分支 `lab/redis-06-sentinel-failover`。实施和独立审核分别由空白子会话承担。实验使用 `lab-redis` 项目私网，无宿主端口。耗时作为现场诊断记录。
 
 ## 实验事件
 
@@ -67,6 +68,7 @@
 06-sentinel-failover | FAILED | executor | redis-06-executor | 06-sentinel-failover/results/executor-02/diagnosis.md,06-sentinel-failover/results/executor-02/environment.txt,06-sentinel-failover/results/executor-02/fresh.txt,06-sentinel-failover/results/executor-02/docker-events.txt,06-sentinel-failover/results/executor-02/cleanup.txt
 06-sentinel-failover | EXECUTED | executor | redis-06-executor | 06-sentinel-failover/run.sh,06-sentinel-failover/compose.yaml,06-sentinel-failover/README.md,06-sentinel-failover/results/executor-03/environment.txt,06-sentinel-failover/results/executor-03/fresh.txt,06-sentinel-failover/results/executor-03/after-reset.txt,06-sentinel-failover/results/executor-03/docker-events.txt,06-sentinel-failover/results/executor-03/verification.txt,06-sentinel-failover/results/executor-03/cleanup.txt
 06-sentinel-failover | AUDITED | auditor | redis-06-auditor | 06-sentinel-failover/results/audit-01.md,06-sentinel-failover/results/auditor-01/environment.txt,06-sentinel-failover/results/auditor-01/replay.txt,06-sentinel-failover/results/auditor-01/docker-events.txt,06-sentinel-failover/results/auditor-01/container-activity.txt,06-sentinel-failover/results/auditor-01/verification.txt,06-sentinel-failover/results/auditor-01/cleanup.txt
+06-sentinel-failover | ACCEPTED | coordinator | redis-06-coordinator | 06-sentinel-failover/results/acceptance.md
 ```
 
 ## 待协调

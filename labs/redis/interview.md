@@ -10,7 +10,7 @@
 | RDB 快照和 AOF 重写时，怎样区分 Fork 暂停、后台耗时与客户端尾延迟？ | [03 自然 Fork](03-persistence-cow/README.md#自然-fork) | 已验收。分别对照单次 Fork 和探针窗口 |
 | 为什么相同写量会造成不同的 COW，怎样读取容器内存？ | [03 写时复制](03-persistence-cow/README.md#写时复制) | 已验收。对照目标键覆盖范围和匿名内存、文件缓存 |
 | RDB 与 AOF 重启各能恢复哪个时点的写入？ | [03 重启恢复](03-persistence-cow/README.md#重启恢复) | 已验收。以 Fork 前后标记和 AOF 刷盘应答核对 |
-| 复制延迟和故障切换怎样影响恢复？ | [方向路线](README.md) | 待选题 |
+| 旧主 `SET OK` 后为什么仍可能丢写入？`WAIT` 对应用确认有什么影响？ | [06 面试要点](06-sentinel-failover/README.md#面试要点) · [独立复算](06-sentinel-failover/results/auditor-01/verification.txt) | 已验收。按同连接读应答、复制偏移、晋升身份和新主键值核对 |
 | 大量缓存键同时到期时，为什么命中率和总回源量不足以描述风险？ | [04 独立审核](04-ttl-jitter/results/audit-01.md) | 已验收。结合逐秒回源峰值、排队、失败和成功延迟 |
 | RDB 保存时，零业务写入还有多少 COW？等量写入覆盖不同会怎样？ | [05 独立复跑](05-rdb-cow-thp/results/audit-01.md#独立复跑) | 已验收。四轮零写入约 1.4 MiB，等量分散写比集中写多约 15.4 MiB |
 | 怎样确认 Redis 的 THP 对照生效，并解读 COW 变化？ | [05 大页证据与边界](05-rdb-cow-thp/results/audit-01.md#教学有效性l2) | 已验收。核对进程标记与实际大页，区分整次保存的估计峰值和写入窗内采样 |

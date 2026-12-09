@@ -12,6 +12,8 @@
 - Java 03 已验收。首批分代 ZGC 停顿漏计后修正并重新取证。正式实施和独立审核共六套、18 个 JVM。Parallel 吞吐六套均领先，分代 ZGC 全局停顿最短，批次尾延迟保留排序反例。实验进程与临时目录均已清理。[验收与六套数据](03-gc-collectors/results/acceptance.md) · [独立审核](03-gc-collectors/results/audit-01.md)
 - Java 05～09 已按用户确认的顺序验收。各题以纯 Java 和 Temurin JDK 21 实施，分别完成首跑、复位重跑、独立审核及清理。[05 安全发布](05-safe-publication/results/acceptance.md) · [06 并发计数](06-atomic-counter/results/acceptance.md) · [07 上下文清理](07-threadlocal-cleanup/results/acceptance.md) · [08 异步超时](08-future-timeout/results/acceptance.md) · [09 死锁诊断](09-lock-order/results/acceptance.md)
 
+- 用户确认依序开展 Java 10 和 Java 11。Java 10 进入实施准备，Java 11 在同方向写权释放后开展 L3 取证预检。
+
 ## 实验事件
 
 ```lab-events
@@ -64,13 +66,10 @@
 09-lock-order | EXECUTED | executor | java-09-executor | 09-lock-order/run.sh,09-lock-order/LockOrderLab.java,09-lock-order/LockOrderControl.java,09-lock-order/README.md,09-lock-order/results/executor-01/environment.txt,09-lock-order/results/executor-01/fresh.txt,09-lock-order/results/executor-01/after-reset.txt,09-lock-order/results/executor-01/cleanup.txt,09-lock-order/results/executor-01/verify.py,09-lock-order/results/executor-01/verification.txt
 09-lock-order | AUDITED | auditor | java-09-auditor | 09-lock-order/results/audit-01.md,09-lock-order/results/auditor-01/environment.txt,09-lock-order/results/auditor-01/fresh.txt,09-lock-order/results/auditor-01/after-reset.txt,09-lock-order/results/auditor-01/cleanup.txt,09-lock-order/results/auditor-01/reconstruct.py,09-lock-order/results/auditor-01/verification.txt
 09-lock-order | ACCEPTED | coordinator | java-09-coordinator | 09-lock-order/results/acceptance.md
+10-virtual-thread-capacity | PROPOSED | owner | java-10-owner | 10-virtual-thread-capacity/design.md
+10-virtual-thread-capacity | CONFIRMED | owner | java-10-owner | 10-virtual-thread-capacity/design.md
 ```
 
 ## 待协调
 
-Java 01～09 均已验收。以下补测方案待用户确认范围和顺序。
-
-- **05 安全发布（L3）**。将消息传递和 C2 自旋拆成两个对照。消息传递用 jcstress 固定 JDK、架构和采样预算，对照普通与 `volatile` 的 `ready`。`ready=1, payload=0` 在普通组按允许但值得关注的结果计数，在 `volatile` 组属于反例。报告全部结果频次和样本量，另采集两组实际编译的标记读写及相关内存序指令，结合 JMM 解释差异。零命中只说明本次未观察到。自旋组仅改变标记是否为 `volatile`，用两个独立 JVM 和外部限时收尾，确认写线程已完成，再定位实际运行的 C2（包括可能的 OSR）版本中字段读取是否位于循环回边内。需要能同时看到写入、退出状态与机器码证据，超时本身不足以归因于读外提。ARM 旧值命中率和本机 C2 对照的复现率待实测。[原验收](05-safe-publication/results/acceptance.md) · [OpenJDK jcstress](https://github.com/openjdk/jcstress) · [JLS 17.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.3)
-- **02 虚拟线程并发容量（L2）**。保留原 32 工作者实验作为下游饱和案例。补测使用能独立处理大量挂起连接的异步回包端，保持同一等待时间和请求轨迹，以 128、1,000、10,000 个在途请求作为候选梯度。比较每请求一个平台线程或虚拟线程时的 OS 线程、JFR 阻塞事件、完成率和资源上限。同步观测服务端接纳、排队和回包延迟，区分客户端线程上限、文件描述符限制及下游先饱和。未达到万级时报告最后有效档位和首先触发的限制。[原验收](02-virtual-threads-io/results/acceptance.md) · [JEP 444](https://openjdk.org/jeps/444)
-
-方向端口段见[研究路线](README.md)。
+Java 10 已获确认，见[预注册设计](10-virtual-thread-capacity/design.md)。Java 11 已获确认，待 Java 10 交回写权后冻结 jcstress 样本预算及实际运行的 C2/OSR 机器码取证方案。[两题范围](../../plan.md#已确认的下一阶段)

@@ -12,7 +12,7 @@
 - Java 03 已验收。首批分代 ZGC 停顿漏计后修正并重新取证。正式实施和独立审核共六套、18 个 JVM。Parallel 吞吐六套均领先，分代 ZGC 全局停顿最短，批次尾延迟保留排序反例。实验进程与临时目录均已清理。[验收与六套数据](03-gc-collectors/results/acceptance.md) · [独立审核](03-gc-collectors/results/audit-01.md)
 - Java 05～09 已按用户确认的顺序验收。各题以纯 Java 和 Temurin JDK 21 实施，分别完成首跑、复位重跑、独立审核及清理。[05 安全发布](05-safe-publication/results/acceptance.md) · [06 并发计数](06-atomic-counter/results/acceptance.md) · [07 上下文清理](07-threadlocal-cleanup/results/acceptance.md) · [08 异步超时](08-future-timeout/results/acceptance.md) · [09 死锁诊断](09-lock-order/results/acceptance.md)
 
-- 用户确认依序开展 Java 10 和 Java 11。Java 10 已签收，Java 11 按顺序进入实施。
+- 用户确认依序开展 Java 10 和 Java 11。Java 10 已签收，Java 11 已在独立审核后签收。
 
 ## 实验事件
 
@@ -77,10 +77,13 @@
 11-safe-publication-c2 | FAILED | executor | java-11-executor | 11-safe-publication-c2/results/executor-01/diagnosis.md,11-safe-publication-c2/results/executor-01/fresh.txt,11-safe-publication-c2/results/executor-01/diagnostic.txt,11-safe-publication-c2/results/executor-01/cleanup.txt
 11-safe-publication-c2 | EXECUTED | executor | java-11-executor | 11-safe-publication-c2/run.sh,11-safe-publication-c2/README.md,11-safe-publication-c2/results/executor-02/after-reset-actors.txt,11-safe-publication-c2/results/executor-02/after-reset-callers.txt,11-safe-publication-c2/results/executor-02/after-reset-spin.txt,11-safe-publication-c2/results/executor-02/after-reset.txt,11-safe-publication-c2/results/executor-02/call-sites.txt,11-safe-publication-c2/results/executor-02/cleanup.txt,11-safe-publication-c2/results/executor-02/environment.txt,11-safe-publication-c2/results/executor-02/fresh-actors.txt,11-safe-publication-c2/results/executor-02/fresh-callers.txt,11-safe-publication-c2/results/executor-02/fresh-spin.txt,11-safe-publication-c2/results/executor-02/fresh.txt,11-safe-publication-c2/results/executor-02/verification.txt
 11-safe-publication-c2 | AUDITED | auditor | java-11-auditor | 11-safe-publication-c2/results/audit-01.md,11-safe-publication-c2/results/auditor-01/jcstress.txt,11-safe-publication-c2/results/auditor-01/actor-code.txt,11-safe-publication-c2/results/auditor-01/call-sites.txt,11-safe-publication-c2/results/auditor-01/spin-code.txt,11-safe-publication-c2/results/auditor-01/fresh.txt,11-safe-publication-c2/results/auditor-01/verification.txt,11-safe-publication-c2/results/auditor-01/listeners.txt,11-safe-publication-c2/results/auditor-01/cleanup.txt
+11-safe-publication-c2 | ACCEPTED | coordinator | java-11-coordinator | 11-safe-publication-c2/results/acceptance.md
 ```
 
 ## 待协调
 
-Java 10 已验收。万级虚拟线程组达到 10,000 在途，平台线程组到达本机原生线程限制。[验收](10-virtual-thread-capacity/results/acceptance.md) Java 11 已冻结[预注册设计](11-safe-publication-c2/design.md)，开展 jcstress 与 C2 取证。[两题范围](../../plan.md#已确认的下一阶段)
+Java 10 已验收。万级虚拟线程组达到 10,000 在途，平台线程组到达本机原生线程限制。[验收](10-virtual-thread-capacity/results/acceptance.md) Java 11 已验收。三轮普通组共命中 423 次旧载荷，volatile 组零命中，机器码解释见[验收](11-safe-publication-c2/results/acceptance.md)。[两题范围](../../plan.md#已确认的下一阶段)
 
 Java 10 派工采用空白实施与审核会话，各派发一次，实施保留首批采样失败并自行修正。两条已完成子线程索引合计 2,780,305 token，含缓存输入，主会话用量未计入。
+
+Java 11 派工采用空白实施与审核会话，各派发一次。实施保留首批取证脚本错误和修复证据。两条已完成子线程索引合计 4,489,243 token，含缓存输入，主会话用量未计入。

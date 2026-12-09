@@ -11,11 +11,11 @@
 
 ## 当前活跃分支与资源状态
 
-- 已验收 28 道实验，MySQL 6 道、Redis 5 道、Java 10 道、RabbitMQ 7 道。上阶段 GitHub 基线为 `65d59b9`。
+- 已验收 29 道实验，MySQL 6 道、Redis 5 道、Java 11 道、RabbitMQ 7 道。上阶段 GitHub 基线为 `65d59b9`。
 - Redis 05 已签收。实施与审核各实跑两轮，项目容器、卷、网络、专用数据目录和回环端口 `13479` 均已释放。[Redis 05 验收](labs/redis/05-rdb-cow-thp/results/acceptance.md)
-- Java 10 已签收，回环端口 `13520` 及运行资源已释放。Java 11 在 `lab/java-11-safe-publication-c2` 实施，共享本机 JVM 采样窗口，不占用服务监听端口。[设计](labs/java/11-safe-publication-c2/design.md)
+- Java 10 已签收，回环端口 `13520` 及运行资源已释放。Java 11 已签收。jcstress 动态回环端口、实验 JVM 和运行目录均已释放。暂无活跃实验或预留采样窗口。[验收](labs/java/11-safe-publication-c2/results/acceptance.md)
 
-## 已确认的下一阶段
+## 本轮已验收的两项扩展
 
 用户已确认按 Java 10、Java 11 的顺序开展。复用已验收实验作为基线，新增验证范围单独编号、独立签收。MySQL 与 RabbitMQ 本轮暂无待协调题目。
 

@@ -18,3 +18,4 @@
 | 调用 `CompletableFuture.orTimeout()` 后，线程池为什么还可能满载？ | [08 队列与底层任务现场](08-future-timeout/results/auditor-01/fresh.txt) | 已验收。超时让 Future 异常完成；本次底层任务仍占用线程，直到闩锁放行。 |
 | 两个线程都处于 `BLOCKED`，怎样判断是否死锁？ | [09 独立审核与现场](09-lock-order/results/audit-01.md) | 已验收。按等待锁和持有者恢复等待边，形成循环才构成本实验的监视器死锁。 |
 | 如何区分虚拟线程的并发容量和线程峰值？ | [10 独立审核与逐波计数](10-virtual-thread-capacity/results/audit-01.md) | 同看在途量、波前基线和绝对 OS 线程峰值。通过报错时点、FD 和服务端读数识别先触及的限制。 |
+| 如何区分写线程没有执行和 C2 自旋不再读取字段？ | [11 机器码与独立复跑](11-safe-publication-c2/results/audit-01.md) | 对齐写者完成、读取字段的指令、回边目标和子进程退出状态。 |

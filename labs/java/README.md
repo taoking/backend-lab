@@ -18,8 +18,8 @@
 | [07 线程池复用与请求上下文](07-threadlocal-cleanup/README.md) | 上一项任务退出后，工作线程上的上下文会怎样？ | 已验收。同一工作线程在基线组继续读到 A 的值，`finally` 清理组读到 `null`。[验收](07-threadlocal-cleanup/results/acceptance.md) |
 | [08 异步超时与工作线程占用](08-future-timeout/README.md) | 调用方超时后，工作线程何时可以接下一项任务？ | 已验收。`orTimeout()` 完成 Future 时 A 仍占用线程、B 仍在队列。放行 A 后 B 才启动。[验收](08-future-timeout/results/acceptance.md) |
 | [09 锁顺序与死锁诊断](09-lock-order/README.md) | 怎样从线程现场找出持锁等待环？ | 已验收。相反顺序四轮均诊断出死锁；一致顺序四轮均捕捉到单向等待，放行后两线程完成。[验收](09-lock-order/results/acceptance.md) |
-
 | [10 虚拟线程的并发容量](10-virtual-thread-capacity/README.md) | 同一回环负载下最先遇到线程、FD 还是服务端限制？ | 已验收。万级虚拟组全部完成，平台组在 4,069–4,071 个在途请求触及原生线程限制。[验收](10-virtual-thread-capacity/results/acceptance.md) |
+| [11 安全发布与 C2 自旋](11-safe-publication-c2/README.md) | 旧载荷和自旋超时分别如何从实际机器码解释？ | 已验收。普通组复现旧载荷与自旋超时，volatile 组命中 acquire/release 访问。[验收](11-safe-publication-c2/results/acceptance.md) |
 
 ## 共享环境
 

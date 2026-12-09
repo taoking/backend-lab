@@ -74,6 +74,8 @@
 10-virtual-thread-capacity | ACCEPTED | coordinator | java-10-coordinator | 10-virtual-thread-capacity/results/acceptance.md
 11-safe-publication-c2 | PROPOSED | owner | java-11-owner | 11-safe-publication-c2/design.md
 11-safe-publication-c2 | CONFIRMED | owner | java-11-owner | 11-safe-publication-c2/design.md
+11-safe-publication-c2 | FAILED | executor | java-11-executor | 11-safe-publication-c2/results/executor-01/diagnosis.md,11-safe-publication-c2/results/executor-01/fresh.txt,11-safe-publication-c2/results/executor-01/diagnostic.txt,11-safe-publication-c2/results/executor-01/cleanup.txt
+11-safe-publication-c2 | EXECUTED | executor | java-11-executor | 11-safe-publication-c2/run.sh,11-safe-publication-c2/README.md,11-safe-publication-c2/results/executor-02/after-reset-actors.txt,11-safe-publication-c2/results/executor-02/after-reset-callers.txt,11-safe-publication-c2/results/executor-02/after-reset-spin.txt,11-safe-publication-c2/results/executor-02/after-reset.txt,11-safe-publication-c2/results/executor-02/call-sites.txt,11-safe-publication-c2/results/executor-02/cleanup.txt,11-safe-publication-c2/results/executor-02/environment.txt,11-safe-publication-c2/results/executor-02/fresh-actors.txt,11-safe-publication-c2/results/executor-02/fresh-callers.txt,11-safe-publication-c2/results/executor-02/fresh-spin.txt,11-safe-publication-c2/results/executor-02/fresh.txt,11-safe-publication-c2/results/executor-02/verification.txt
 ```
 
 ## 待协调

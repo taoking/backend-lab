@@ -1,0 +1,28 @@
+workspace_removed=True
+workspace_absent=true
+bytecode_cache_absent=true
+pid=65385 absent
+pid=65386 absent
+pid=65404 absent
+pid=65411 absent
+pid=65454 absent
+pid=65473 absent
+pid=65478 absent
+pid=65483 absent
+pid=65488 absent
+pid=65503 absent
+pid=65554 absent
+pid=65555 absent
+pid=65556 absent
+pid=65558 absent
+pid=65615 absent
+pid=65641 absent
+pid=65646 absent
+pid=65651 absent
+pid=65656 absent
+pid=65669 absent
+jcstress_loopback_port=63249 no_listener
+jcstress_loopback_port=63279 no_listener
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+NETWORK ID   NAME      DRIVER    SCOPE
+DRIVER    VOLUME NAME

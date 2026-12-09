@@ -1,0 +1,14 @@
+fresh lab.PlainMessage::writer: expected instruction positions in 2/2 versions
+fresh lab.PlainMessage::reader: expected instruction positions in 2/2 versions
+fresh lab.VolatileMessage::writer: expected instruction positions in 2/2 versions
+fresh lab.VolatileMessage::reader: expected instruction positions in 2/2 versions
+fresh lab.Spin$Plain::await: expected instruction positions in 3/3 versions
+fresh lab.Spin$Volatile::await: expected instruction positions in 3/3 versions
+fresh: no target deoptimization or version changes recorded, all 6 writers completed
+after-reset lab.PlainMessage::writer: expected instruction positions in 2/2 versions
+after-reset lab.PlainMessage::reader: expected instruction positions in 2/2 versions
+after-reset lab.VolatileMessage::writer: expected instruction positions in 2/2 versions
+after-reset lab.VolatileMessage::reader: expected instruction positions in 2/2 versions
+after-reset lab.Spin$Plain::await: expected instruction positions in 3/3 versions
+after-reset lab.Spin$Volatile::await: expected instruction positions in 3/3 versions
+after-reset: no target deoptimization or version changes recorded, all 6 writers completed

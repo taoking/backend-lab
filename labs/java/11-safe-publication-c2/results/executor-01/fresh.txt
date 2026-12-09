@@ -1,0 +1,76 @@
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
+$ xcrun clang --version
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin27.3.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+$ xcrun llvm-objdump --version
+Apple LLVM version 21.0.0
+  Optimized build.
+
+
+  Registered Targets:
+    aarch64    - AArch64 (little endian)
+    aarch64_32 - AArch64 (little endian ILP32)
+    aarch64_be - AArch64 (big endian)
+    arm        - ARM
+    arm64      - ARM64 (little endian)
+    arm64_32   - ARM64 (little endian ILP32)
+    armeb      - ARM (big endian)
+    thumb      - Thumb
+    thumbeb    - Thumb (big endian)
+    wasm32     - WebAssembly 32-bit
+    wasm64     - WebAssembly 64-bit
+    x86        - 32-bit X86: Pentium-Pro and above
+    x86-64     - 64-bit X86: EM64T and AMD64
+$ mvn -v
+Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)
+Maven home: /opt/homebrew/Cellar/maven/3.10.0/libexec
+Java version: 21.0.10, vendor: Eclipse Adoptium, runtime: /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+Default locale: zh_SG_#Hans, platform encoding: UTF-8, time zone: Asia/Singapore
+OS name: "mac os x", version: "27.3", arch: "aarch64", family: "mac"
+$ mvn -B -Dmaven.repo.local=<experiment>/.lab-data/m2 clean compile org.apache.maven.plugins:maven-dependency-plugin:3.7.1:build-classpath -Dmdep.outputFile=classpath.txt org.apache.maven.plugins:maven-dependency-plugin:3.7.1:tree -DoutputFile=dependency-tree.txt
+lab:safe-publication-c2:jar:1
+\- org.openjdk.jcstress:jcstress-core:jar:0.16:compile
+   +- net.sf.jopt-simple:jopt-simple:jar:4.6:compile
+   +- net.java.dev.jna:jna:jar:5.8.0:compile
+   \- net.java.dev.jna:jna-platform:jar:5.8.0:compile
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -cp <experiment>/.lab-data/build/target/classes:<experiment>/.lab-data/m2/org/openjdk/jcstress/jcstress-core/0.16/jcstress-core-0.16.jar:<experiment>/.lab-data/m2/net/sf/jopt-simple/jopt-simple/4.6/jopt-simple-4.6.jar:<experiment>/.lab-data/m2/net/java/dev/jna/jna/5.8.0/jna-5.8.0.jar:<experiment>/.lab-data/m2/net/java/dev/jna/jna-platform/5.8.0/jna-platform-5.8.0.jar org.openjdk.jcstress.Main -l -t '^lab\.(Plain|Volatile)Message$'
+Java Concurrency Stress Tests
+---------------------------------------------------------------------------------
+Rev: 1120d412dd0a09d0, built by shade with 11.0.18 at 2023-02-27T10:17:22Z
+
+Burning up to figure out the exact CPU count....... done!
+
+lab.PlainMessage
+lab.VolatileMessage
+build_instance=a40b5e75-fc39-4da0-a3c4-7cbb21778582
+build_instance=a40b5e75-fc39-4da0-a3c4-7cbb21778582 empty_round=true
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -cp <experiment>/.lab-data/build/target/classes:<experiment>/.lab-data/m2/org/openjdk/jcstress/jcstress-core/0.16/jcstress-core-0.16.jar:<experiment>/.lab-data/m2/net/sf/jopt-simple/jopt-simple/4.6/jopt-simple-4.6.jar:<experiment>/.lab-data/m2/net/java/dev/jna/jna/5.8.0/jna-5.8.0.jar:<experiment>/.lab-data/m2/net/java/dev/jna/jna-platform/5.8.0/jna-platform-5.8.0.jar lab.FieldOffsets
+int lab.PlainMessage.payload @ 12
+boolean lab.PlainMessage.ready @ 16
+int lab.VolatileMessage.payload @ 12
+volatile boolean lab.VolatileMessage.ready @ 16
+boolean lab.Spin$Plain.ready @ 12
+volatile boolean lab.Spin$Volatile.ready @ 12
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -cp <experiment>/.lab-data/build/target/classes:<experiment>/.lab-data/m2/org/openjdk/jcstress/jcstress-core/0.16/jcstress-core-0.16.jar:<experiment>/.lab-data/m2/net/sf/jopt-simple/jopt-simple/4.6/jopt-simple-4.6.jar:<experiment>/.lab-data/m2/net/java/dev/jna/jna/5.8.0/jna-5.8.0.jar:<experiment>/.lab-data/m2/net/java/dev/jna/jna-platform/5.8.0/jna-platform-5.8.0.jar org.openjdk.jcstress.Main -t '^lab\.(Plain|Volatile)Message$' -af NONE -sc false -c 2 -f 2 -fsm 1 -iters 3 -time 500 -jvmArgs '-Xcomp -Xbatch -XX:-TieredCompilation -XX:-UseOnStackReplacement -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:+LogVMOutput -Xlog:deoptimization=debug:file=deopt-%p.txt -XX:LogFile=actor-%p.xml -XX:CompileCommand=compileonly,lab.PlainMessage::writer -XX:CompileCommand=dontinline,lab.PlainMessage::writer -XX:CompileCommand=print,lab.PlainMessage::writer -XX:CompileCommand=compileonly,lab.PlainMessage::reader -XX:CompileCommand=dontinline,lab.PlainMessage::reader -XX:CompileCommand=print,lab.PlainMessage::reader -XX:CompileCommand=compileonly,lab.VolatileMessage::writer -XX:CompileCommand=dontinline,lab.VolatileMessage::writer -XX:CompileCommand=print,lab.VolatileMessage::writer -XX:CompileCommand=compileonly,lab.VolatileMessage::reader -XX:CompileCommand=dontinline,lab.VolatileMessage::reader -XX:CompileCommand=print,lab.VolatileMessage::reader' -vv -r report
+jcstress_exit=0
+Traceback (most recent call last):
+  File "<experiment>/runner.py", line 223, in <module>
+    ACTIONS[sys.argv[1]]()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "<experiment>/runner.py", line 204, in measure
+    message()
+    ~~~~~~~^^
+  File "<experiment>/runner.py", line 134, in message
+    relevant = [line for line in deopt.read_text().splitlines()
+                                 ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<experiment>/.lab-data/round/message/deopt-pid63310.txt'

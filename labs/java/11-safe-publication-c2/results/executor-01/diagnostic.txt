@@ -1,0 +1,55 @@
+.......... [OK] lab.VolatileMessage
+  Fork: #2
+  RESULT    SAMPLES     FREQ      EXPECT  DESCRIPTION
+   0, -1  3,203,255   61.60%  Acceptable  Flag was false.
+    1, 0          0    0.00%   Forbidden  Flag observed with default payload.
+   1, 42  1,996,636   38.40%  Acceptable  Payload observed.
+(Results: 4 planned; 1 passed, 0 failed, 0 soft errs, 0 hard errs)
+.......... [OK] lab.PlainMessage
+  Fork: #2
+  RESULT    SAMPLES     FREQ       EXPECT  DESCRIPTION
+   0, -1  2,198,171   40.90%   Acceptable  Flag was false.
+    1, 0         74   <0.01%  Interesting  Flag observed with default payload.
+   1, 42  3,175,726   59.09%   Acceptable  Payload observed.
+(Results: 4 planned; 2 passed, 0 failed, 0 soft errs, 0 hard errs)
+.......... [OK] lab.PlainMessage
+  Fork: #1
+  RESULT    SAMPLES     FREQ       EXPECT  DESCRIPTION
+   0, -1  2,156,441   39.60%   Acceptable  Flag was false.
+    1, 0         70   <0.01%  Interesting  Flag observed with default payload.
+   1, 42  3,289,140   60.40%   Acceptable  Payload observed.
+(Results: 4 planned; 3 passed, 0 failed, 0 soft errs, 0 hard errs)
+.......... [OK] lab.VolatileMessage
+  Fork: #1
+  RESULT    SAMPLES     FREQ      EXPECT  DESCRIPTION
+   0, -1  2,950,662   57.65%  Acceptable  Flag was false.
+    1, 0          0    0.00%   Forbidden  Flag observed with default payload.
+   1, 42  2,167,309   42.35%  Acceptable  Payload observed.
+(Results: 4 planned; 4 passed, 0 failed, 0 soft errs, 0 hard errs)
+(Results: 4 planned; 4 passed, 0 failed, 0 soft errs, 0 hard errs)
+.......... [OK] lab.PlainMessage
+  RESULT    SAMPLES     FREQ       EXPECT  DESCRIPTION
+   0, -1  4,354,612   40.25%   Acceptable  Flag was false.
+    1, 0        144   <0.01%  Interesting  Flag observed with default payload.
+   1, 42  6,464,866   59.75%   Acceptable  Payload observed.
+.......... [OK] lab.VolatileMessage
+  RESULT    SAMPLES     FREQ      EXPECT  DESCRIPTION
+   0, -1  6,153,917   59.64%  Acceptable  Flag was false.
+    1, 0          0    0.00%   Forbidden  Flag observed with default payload.
+   1, 42  4,163,945   40.36%  Acceptable  Payload observed.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from runner import spin; spin()
+                             ~~~~^^
+  File "<experiment>/runner.py", line 192, in spin
+    describe_version((trial / "jit.xml").read_text(), output, method, trial)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<experiment>/runner.py", line 79, in describe_version
+    compile_id, entry, assembly = decode(output, method, directory)
+                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<experiment>/decode.py", line 41, in decode
+    raise ValueError(f"objdump offset/word mismatch for {method}")
+ValueError: objdump offset/word mismatch for lab.Spin$Plain::await
+trial=1 arm=Plain pid=63384 timeout=True exit=-9 elapsed=4.006s reaped=true
+SPIN_START pid=63384 nanoTime=98426982299666
+WRITER_DONE nanoTime=98427593270416

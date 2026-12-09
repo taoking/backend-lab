@@ -1,0 +1,15 @@
+2026-12-10T01:06:51+08:00
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C5047e
+Darwin arm64
+Xcode 27.0
+Build version 27A266a
+Mac17,3
+10
+ 1:06  up 1 day,  3:21, 8 users, load averages: 2.08 2.16 2.32
+preflight_workspace_absent=true
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+NETWORK ID   NAME      DRIVER    SCOPE
+DRIVER    VOLUME NAME
+[0.052s][warning][os] Loading hsdis library failed

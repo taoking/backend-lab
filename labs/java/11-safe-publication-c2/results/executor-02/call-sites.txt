@@ -1,0 +1,24 @@
+
+lab.PlainMessage_jcstress$JcstressThread_writer
+      97: invokevirtual #81                 // Method jcstress_stride_writer:(II)V
+  private void jcstress_stride_writer(int, int);
+      28: invokevirtual #124                // Method lab/PlainMessage.writer:()V
+
+lab.PlainMessage_jcstress$JcstressThread_reader
+      97: invokevirtual #81                 // Method jcstress_stride_reader:(II)V
+  private void jcstress_stride_reader(int, int);
+      44: invokevirtual #129                // Method lab/PlainMessage.reader:(Lorg/openjdk/jcstress/infra/results/II_Result;)V
+
+lab.VolatileMessage_jcstress$JcstressThread_writer
+      97: invokevirtual #81                 // Method jcstress_stride_writer:(II)V
+  private void jcstress_stride_writer(int, int);
+      28: invokevirtual #124                // Method lab/VolatileMessage.writer:()V
+
+lab.VolatileMessage_jcstress$JcstressThread_reader
+      97: invokevirtual #81                 // Method jcstress_stride_reader:(II)V
+  private void jcstress_stride_reader(int, int);
+      44: invokevirtual #129                // Method lab/VolatileMessage.reader:(Lorg/openjdk/jcstress/infra/results/II_Result;)V
+
+lab.Spin
+      87: invokevirtual #74                 // Method lab/Spin$Volatile.await:()V
+      94: invokevirtual #77                 // Method lab/Spin$Plain.await:()V

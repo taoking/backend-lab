@@ -1,0 +1,2 @@
+workspace_removed=True
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES

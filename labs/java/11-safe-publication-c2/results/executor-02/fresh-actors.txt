@@ -1,0 +1,919 @@
+actor-pid65385.xml arm=Volatile
+<hotspot_log version='160 1' process='65385' time_ms='1796836115815'>
+<args>
+-XX:+UnlockDiagnosticVMOptions -XX:-UsePerfData -Xms256M -Xmx256M -XX:+AlwaysPreTouch -XX:ParallelGCThreads=2 -XX:ConcGCThreads=2 -XX:G1ConcRefinementThreads=2 -XX:CICompilerCount=2 -XX:-RestrictContended -XX:+DebugNonSafepoints -Djava.io.tmpdir=<experiment>/.lab-data/round/message/tmp -Xcomp -Xbatch -XX:-TieredCompilation -XX:-UseOnStackReplacement -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:+LogVMOutput -Xlog:deoptimization=debug:file=deopt-%p.txt -XX:LogFile=actor-%p.xml -XX:CompileCommand=compileonly,lab.PlainMessage::writer -XX:CompileCommand=dontinline,lab.PlainMessage::writer -XX:CompileCommand=print,lab.PlainMessage::writer -XX:CompileCommand=compileonly,lab.PlainMessage::reader -XX:CompileCommand=dontinline,lab.PlainMessage::reader -XX:CompileCommand=print,lab.PlainMessage::reader -XX:CompileCommand=compileonly,lab.VolatileMessage::writer -XX:CompileCommand=dontinline,lab.VolatileMessage::writer -XX:CompileCommand=print,lab.VolatileMessage::writer -XX:CompileCommand=compileonly,lab.VolatileMessage::reader -XX:CompileCommand=dontinline,lab.VolatileMessage::reader -XX:CompileCommand=print,lab.VolatileMessage::reader -XX:CompilerDirectivesFile=<experiment>/.lab-data/round/message/tmp/jcstress17266091776971294830directives </args>
+<command>
+org.openjdk.jcstress.ForkedMain false 127.0.0.1 63249 1
+</command>
+<hotspot_log_done stamp='1.775'/>
+target_unified_deoptimization_log: []
+<task_queued compile_id='34' method='lab.VolatileMessage writer ()V' bytes='12' count='0' iicount='0' blocking='1' stamp='0.051' comment='must_be_compiled'/>
+<nmethod compile_id='34' compiler='c2' entry='0x0000000112083900' size='616' address='0x0000000112083790' relocation_offset='336' insts_offset='368' stub_offset='496' scopes_data_offset='528' scopes_pcs_offset='544' dependencies_offset='608' oops_offset='512' metadata_offset='520' method='lab.VolatileMessage writer ()V' bytes='12' count='0' iicount='0' stamp='0.051'/>
+runtime_version_changes: []
+Compiled method (c2) 51   34             lab.VolatileMessage::writer (12 bytes)
+ total in heap  [0x0000000112083790,0x00000001120839f8] = 616
+ relocation     [0x00000001120838e0,0x00000001120838f8] = 24
+ main code      [0x0000000112083900,0x0000000112083980] = 128
+ stub code      [0x0000000112083980,0x0000000112083990] = 16
+ oops           [0x0000000112083990,0x0000000112083998] = 8
+ metadata       [0x0000000112083998,0x00000001120839a0] = 8
+ scopes data    [0x00000001120839a0,0x00000001120839b0] = 16
+ scopes pcs     [0x00000001120839b0,0x00000001120839f0] = 64
+ dependencies   [0x00000001120839f0,0x00000001120839f8] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x0000000128415298} &apos;writer&apos; &apos;()V&apos; in &apos;lab/VolatileMessage&apos;
+  #           [sp+0x20]  (sp of caller)
+  0x0000000112083900: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x000000011208390c: ;   {runtime_call ic_miss_stub}
+  0x000000011208390c: 5d31 fe17
+[Verified Entry Point]
+  0x0000000112083910: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | e802 0018 | 8923 40b9 | 1f01 09eb
+
+  0x0000000112083928: ;*synchronization entry
+                      ; - lab.VolatileMessage::writer@-1 (line 18)
+  0x0000000112083928: e101 0054 | 4b05 8052 | 2b0c 00b9 | eb03 0032 | 2a40 0091
+
+  0x000000011208393c: ;*putfield ready {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.VolatileMessage::writer@8 (line 19)
+  0x000000011208393c: 4bfd 9f08 | fd7b 41a9 | ff83 0091
+
+  0x0000000112083948: ;   {poll_return}
+  0x0000000112083948: 882b 42f9 | ff63 28eb | 4800 0054 | c003 5fd6
+
+  0x0000000112083958: ;   {internal_word}
+  0x0000000112083958: 88ff ff10 | 8837 02f9
+
+  0x0000000112083960: ;   {runtime_call SafepointBlob}
+  0x0000000112083960: e84b fe17 | 0830 93d2 | 2840 a2f2 | 2800 c0f2 | 0001 3fd6 | eeff ff17
+
+  0x0000000112083978: ;   {other}
+  0x0000000112083978: 0000 0000 | 0000 0000
+[Exception Handler]
+  0x0000000112083980: ;   {no_reloc}
+  0x0000000112083980: a04a ff17
+[Deopt Handler Code]
+  0x0000000112083984: 1e00 0010
+
+  0x0000000112083988: ;   {runtime_call DeoptimizationBlob}
+  0x0000000112083988: ae4c fe17 | 0000 0000
+[/MachCode]
+runtime PC        object offset  word      instruction (targets are object offsets)
+0000000112083900  +0x000         b9400828  ldr	w8, [x1, #0x8]
+0000000112083904  +0x004         6b08013f  cmp	w9, w8
+0000000112083908  +0x008         54000040  b.eq	0x10 <ltmp0+0x10>
+000000011208390c  +0x00c         17fe315d  b	0xfffffffffff8c580 <ltmp0+0xfffffffffff8c580>
+0000000112083910  +0x010         d503201f  nop
+0000000112083914  +0x014         d10083ff  sub	sp, sp, #0x20
+0000000112083918  +0x018         a9017bfd  stp	x29, x30, [sp, #0x10]
+000000011208391c  +0x01c         180002e8  ldr	w8, 0x78 <ltmp0+0x78>
+0000000112083920  +0x020         b9402389  ldr	w9, [x28, #0x20]
+0000000112083924  +0x024         eb09011f  cmp	x8, x9
+0000000112083928  +0x028         540001e1  b.ne	0x64 <ltmp0+0x64>
+000000011208392c  +0x02c         5280054b  mov	w11, #0x2a              ; =42
+0000000112083930  +0x030         b9000c2b  str	w11, [x1, #0xc]
+0000000112083934  +0x034         320003eb  orr	w11, wzr, #0x1
+0000000112083938  +0x038         9100402a  add	x10, x1, #0x10
+000000011208393c  +0x03c         089ffd4b  stlrb	w11, [x10]
+0000000112083940  +0x040         a9417bfd  ldp	x29, x30, [sp, #0x10]
+0000000112083944  +0x044         910083ff  add	sp, sp, #0x20
+0000000112083948  +0x048         f9422b88  ldr	x8, [x28, #0x450]
+000000011208394c  +0x04c         eb2863ff  cmp	sp, x8
+0000000112083950  +0x050         54000048  b.hi	0x58 <ltmp0+0x58>
+0000000112083954  +0x054         d65f03c0  ret
+0000000112083958  +0x058         10ffff88  adr	x8, 0x48 <ltmp0+0x48>
+000000011208395c  +0x05c         f9023788  str	x8, [x28, #0x468]
+0000000112083960  +0x060         17fe4be8  b	0xfffffffffff93000 <ltmp0+0xfffffffffff93000>
+0000000112083964  +0x064         d2933008  mov	x8, #0x9980             ; =39296
+0000000112083968  +0x068         f2a24028  movk	x8, #0x1201, lsl #16
+000000011208396c  +0x06c         f2c00028  movk	x8, #0x1, lsl #32
+0000000112083970  +0x070         d63f0100  blr	x8
+0000000112083974  +0x074         17ffffee  b	0x2c <ltmp0+0x2c>
+0000000112083978  +0x078         00000000  udf	#0x0
+000000011208397c  +0x07c         00000000  udf	#0x0
+<task_queued compile_id='35' method='lab.VolatileMessage reader (Lorg/openjdk/jcstress/infra/results/II_Result;)V' bytes='35' count='0' iicount='0' blocking='1' stamp='0.051' comment='must_be_compiled'/>
+<nmethod compile_id='35' compiler='c2' entry='0x0000000112083c00' size='800' address='0x0000000112083a90' relocation_offset='336' insts_offset='368' stub_offset='544' scopes_data_offset='576' scopes_pcs_offset='632' dependencies_offset='792' oops_offset='560' metadata_offset='568' method='lab.VolatileMessage reader (Lorg/openjdk/jcstress/infra/results/II_Result;)V' bytes='35' count='0' iicount='0' stamp='0.052'/>
+runtime_version_changes: []
+Compiled method (c2) 52   35             lab.VolatileMessage::reader (35 bytes)
+ total in heap  [0x0000000112083a90,0x0000000112083db0] = 800
+ relocation     [0x0000000112083be0,0x0000000112083bf8] = 24
+ main code      [0x0000000112083c00,0x0000000112083cb0] = 176
+ stub code      [0x0000000112083cb0,0x0000000112083cc0] = 16
+ oops           [0x0000000112083cc0,0x0000000112083cc8] = 8
+ metadata       [0x0000000112083cc8,0x0000000112083cd0] = 8
+ scopes data    [0x0000000112083cd0,0x0000000112083d08] = 56
+ scopes pcs     [0x0000000112083d08,0x0000000112083da8] = 160
+ dependencies   [0x0000000112083da8,0x0000000112083db0] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x0000000128415390} &apos;reader&apos; &apos;(Lorg/openjdk/jcstress/infra/results/II_Result;)V&apos; in &apos;lab/VolatileMessage&apos;
+  # this:     c_rarg1:c_rarg1
+                        = &apos;lab/VolatileMessage&apos;
+  # parm0:    c_rarg2:c_rarg2
+                        = &apos;org/openjdk/jcstress/infra/results/II_Result&apos;
+  #           [sp+0x20]  (sp of caller)
+  0x0000000112083c00: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x0000000112083c0c: ;   {runtime_call ic_miss_stub}
+  0x0000000112083c0c: 9d30 fe17
+[Verified Entry Point]
+  0x0000000112083c10: 1f20 03d5 | e953 40d1 | 3f01 00f9 | ff83 00d1 | fd7b 01a9 | 2804 0018 | 8923 40b9 | 1f01 09eb
+  0x0000000112083c30: ;*synchronization entry
+                      ; - lab.VolatileMessage::reader@-1 (line 24)
+  0x0000000112083c30: 2103 0054 | 2a40 0091
+
+  0x0000000112083c38: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.VolatileMessage::reader@1 (line 24)
+  0x0000000112083c38: 4bfd df08
+
+  0x0000000112083c3c: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.VolatileMessage::reader@15 (line 25)
+  0x0000000112083c3c: a201 00b4
+
+  0x0000000112083c40: ;*ifeq {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.VolatileMessage::reader@20 (line 26)
+  0x0000000112083c40: 4b01 0034 | 2a0c 40b9
+
+  0x0000000112083c48: ;*putfield r2 {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.VolatileMessage::reader@31 (line 26)
+  0x0000000112083c48: 4a10 01b9
+
+  0x0000000112083c4c: ;*synchronization entry
+                      ; - lab.VolatileMessage::reader@-1 (line 24)
+  0x0000000112083c4c: 4b8c 00b9 | fd7b 41a9 | ff83 0091
+
+  0x0000000112083c58: ;   {poll_return}
+  0x0000000112083c58: 882b 42f9 | ff63 28eb | 4801 0054 | c003 5fd6 | 0a00 a012 | f7ff ff17 | 2101 8012 | fd03 0b2a
+  0x0000000112083c78: ; ImmutableOopMap {}
+                      ;*putfield r1 {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.VolatileMessage::reader@15 (line 25)
+                      ;   {runtime_call UncommonTrapBlob}
+  0x0000000112083c78: c24c fe97
+
+  0x0000000112083c7c: ;   {other}
+  0x0000000112083c7c: 1f20 03d5 | 9f3d 80f2
+
+  0x0000000112083c84: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.VolatileMessage::reader@15 (line 25)
+  0x0000000112083c84: 1f00 80f2
+
+  0x0000000112083c88: ;   {internal_word}
+  0x0000000112083c88: 88fe ff10 | 8837 02f9
+
+  0x0000000112083c90: ;   {runtime_call SafepointBlob}
+  0x0000000112083c90: 1c4b fe17 | 0830 93d2 | 2840 a2f2 | 2800 c0f2 | 0001 3fd6 | e4ff ff17
+
+  0x0000000112083ca8: ;   {other}
+  0x0000000112083ca8: 0000 0000 | 0000 0000
+[Exception Handler]
+  0x0000000112083cb0: ;   {no_reloc}
+  0x0000000112083cb0: d449 ff17
+[Deopt Handler Code]
+  0x0000000112083cb4: 1e00 0010
+
+  0x0000000112083cb8: ;   {runtime_call DeoptimizationBlob}
+  0x0000000112083cb8: e24b fe17 | 0000 0000
+[/MachCode]
+runtime PC        object offset  word      instruction (targets are object offsets)
+0000000112083c00  +0x000         b9400828  ldr	w8, [x1, #0x8]
+0000000112083c04  +0x004         6b08013f  cmp	w9, w8
+0000000112083c08  +0x008         54000040  b.eq	0x10 <ltmp0+0x10>
+0000000112083c0c  +0x00c         17fe309d  b	0xfffffffffff8c280 <ltmp0+0xfffffffffff8c280>
+0000000112083c10  +0x010         d503201f  nop
+0000000112083c14  +0x014         d14053e9  sub	x9, sp, #0x14, lsl #12  ; =0x14000
+0000000112083c18  +0x018         f900013f  str	xzr, [x9]
+0000000112083c1c  +0x01c         d10083ff  sub	sp, sp, #0x20
+0000000112083c20  +0x020         a9017bfd  stp	x29, x30, [sp, #0x10]
+0000000112083c24  +0x024         18000428  ldr	w8, 0xa8 <ltmp0+0xa8>
+0000000112083c28  +0x028         b9402389  ldr	w9, [x28, #0x20]
+0000000112083c2c  +0x02c         eb09011f  cmp	x8, x9
+0000000112083c30  +0x030         54000321  b.ne	0x94 <ltmp0+0x94>
+0000000112083c34  +0x034         9100402a  add	x10, x1, #0x10
+0000000112083c38  +0x038         08dffd4b  ldarb	w11, [x10]
+0000000112083c3c  +0x03c         b40001a2  cbz	x2, 0x70 <ltmp0+0x70>
+0000000112083c40  +0x040         3400014b  cbz	w11, 0x68 <ltmp0+0x68>
+0000000112083c44  +0x044         b9400c2a  ldr	w10, [x1, #0xc]
+0000000112083c48  +0x048         b901104a  str	w10, [x2, #0x110]
+0000000112083c4c  +0x04c         b9008c4b  str	w11, [x2, #0x8c]
+0000000112083c50  +0x050         a9417bfd  ldp	x29, x30, [sp, #0x10]
+0000000112083c54  +0x054         910083ff  add	sp, sp, #0x20
+0000000112083c58  +0x058         f9422b88  ldr	x8, [x28, #0x450]
+0000000112083c5c  +0x05c         eb2863ff  cmp	sp, x8
+0000000112083c60  +0x060         54000148  b.hi	0x88 <ltmp0+0x88>
+0000000112083c64  +0x064         d65f03c0  ret
+0000000112083c68  +0x068         12a0000a  movn	w10, #0x0, lsl #16
+0000000112083c6c  +0x06c         17fffff7  b	0x48 <ltmp0+0x48>
+0000000112083c70  +0x070         12800121  mov	w1, #-0xa               ; =-10
+0000000112083c74  +0x074         2a0b03fd  mov	w29, w11
+0000000112083c78  +0x078         97fe4cc2  bl	0xfffffffffff93380 <ltmp0+0xfffffffffff93380>
+0000000112083c7c  +0x07c         d503201f  nop
+0000000112083c80  +0x080         f2803d9f  movk	xzr, #0x1ec
+0000000112083c84  +0x084         f280001f  movk	xzr, #0x0
+0000000112083c88  +0x088         10fffe88  adr	x8, 0x58 <ltmp0+0x58>
+0000000112083c8c  +0x08c         f9023788  str	x8, [x28, #0x468]
+0000000112083c90  +0x090         17fe4b1c  b	0xfffffffffff92d00 <ltmp0+0xfffffffffff92d00>
+0000000112083c94  +0x094         d2933008  mov	x8, #0x9980             ; =39296
+0000000112083c98  +0x098         f2a24028  movk	x8, #0x1201, lsl #16
+0000000112083c9c  +0x09c         f2c00028  movk	x8, #0x1, lsl #32
+0000000112083ca0  +0x0a0         d63f0100  blr	x8
+0000000112083ca4  +0x0a4         17ffffe4  b	0x34 <ltmp0+0x34>
+0000000112083ca8  +0x0a8         00000000  udf	#0x0
+0000000112083cac  +0x0ac         00000000  udf	#0x0
+Matched native code ranges in jcstress per-fork VM output: ('Volatile', '2')
+
+actor-pid65386.xml arm=Plain
+<hotspot_log version='160 1' process='65386' time_ms='1796836117598'>
+<args>
+-XX:+UnlockDiagnosticVMOptions -XX:-UsePerfData -Xms256M -Xmx256M -XX:+AlwaysPreTouch -XX:ParallelGCThreads=2 -XX:ConcGCThreads=2 -XX:G1ConcRefinementThreads=2 -XX:CICompilerCount=2 -XX:-RestrictContended -XX:+DebugNonSafepoints -Djava.io.tmpdir=<experiment>/.lab-data/round/message/tmp -Xcomp -Xbatch -XX:-TieredCompilation -XX:-UseOnStackReplacement -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:+LogVMOutput -Xlog:deoptimization=debug:file=deopt-%p.txt -XX:LogFile=actor-%p.xml -XX:CompileCommand=compileonly,lab.PlainMessage::writer -XX:CompileCommand=dontinline,lab.PlainMessage::writer -XX:CompileCommand=print,lab.PlainMessage::writer -XX:CompileCommand=compileonly,lab.PlainMessage::reader -XX:CompileCommand=dontinline,lab.PlainMessage::reader -XX:CompileCommand=print,lab.PlainMessage::reader -XX:CompileCommand=compileonly,lab.VolatileMessage::writer -XX:CompileCommand=dontinline,lab.VolatileMessage::writer -XX:CompileCommand=print,lab.VolatileMessage::writer -XX:CompileCommand=compileonly,lab.VolatileMessage::reader -XX:CompileCommand=dontinline,lab.VolatileMessage::reader -XX:CompileCommand=print,lab.VolatileMessage::reader -XX:CompilerDirectivesFile=<experiment>/.lab-data/round/message/tmp/jcstress9430240561174083157directives </args>
+<command>
+org.openjdk.jcstress.ForkedMain false 127.0.0.1 63249 2
+</command>
+<hotspot_log_done stamp='1.778'/>
+target_unified_deoptimization_log: []
+<task_queued compile_id='34' method='lab.PlainMessage writer ()V' bytes='12' count='0' iicount='0' blocking='1' stamp='0.053' comment='must_be_compiled'/>
+<nmethod compile_id='34' compiler='c2' entry='0x0000000113fbb880' size='632' address='0x0000000113fbb710' relocation_offset='336' insts_offset='368' stub_offset='488' scopes_data_offset='520' scopes_pcs_offset='544' dependencies_offset='624' oops_offset='504' metadata_offset='512' method='lab.PlainMessage writer ()V' bytes='12' count='0' iicount='0' stamp='0.053'/>
+runtime_version_changes: []
+Compiled method (c2) 53   34             lab.PlainMessage::writer (12 bytes)
+ total in heap  [0x0000000113fbb710,0x0000000113fbb988] = 632
+ relocation     [0x0000000113fbb860,0x0000000113fbb878] = 24
+ main code      [0x0000000113fbb880,0x0000000113fbb8f8] = 120
+ stub code      [0x0000000113fbb8f8,0x0000000113fbb908] = 16
+ oops           [0x0000000113fbb908,0x0000000113fbb910] = 8
+ metadata       [0x0000000113fbb910,0x0000000113fbb918] = 8
+ scopes data    [0x0000000113fbb918,0x0000000113fbb930] = 24
+ scopes pcs     [0x0000000113fbb930,0x0000000113fbb980] = 80
+ dependencies   [0x0000000113fbb980,0x0000000113fbb988] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000012a4152a8} &apos;writer&apos; &apos;()V&apos; in &apos;lab/PlainMessage&apos;
+  #           [sp+0x20]  (sp of caller)
+  0x0000000113fbb880: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x0000000113fbb88c: ;   {runtime_call ic_miss_stub}
+  0x0000000113fbb88c: 7d31 fe17
+[Verified Entry Point]
+  0x0000000113fbb890: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | c802 0018 | 8923 40b9 | 1f01 09eb
+
+  0x0000000113fbb8a8: ;*synchronization entry
+                      ; - lab.PlainMessage::writer@-1 (line 18)
+  0x0000000113fbb8a8: c101 0054 | eb03 0032 | 4a05 8052
+
+  0x0000000113fbb8b4: ;*putfield ready {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::writer@8 (line 19)
+  0x0000000113fbb8b4: 2b40 0039
+
+  0x0000000113fbb8b8: ;*putfield payload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::writer@3 (line 18)
+  0x0000000113fbb8b8: 2a0c 00b9 | fd7b 41a9 | ff83 0091
+
+  0x0000000113fbb8c4: ;   {poll_return}
+  0x0000000113fbb8c4: 882b 42f9 | ff63 28eb | 4800 0054 | c003 5fd6
+
+  0x0000000113fbb8d4: ;   {internal_word}
+  0x0000000113fbb8d4: 88ff ff10 | 8837 02f9
+
+  0x0000000113fbb8dc: ;   {runtime_call SafepointBlob}
+  0x0000000113fbb8dc: 094c fe17 | 0830 83d2 | a87e a2f2 | 2800 c0f2 | 0001 3fd6 | efff ff17
+
+  0x0000000113fbb8f4: ;   {other}
+  0x0000000113fbb8f4: 0000 0000
+[Exception Handler]
+  0x0000000113fbb8f8: ;   {no_reloc}
+  0x0000000113fbb8f8: c24a ff17
+[Deopt Handler Code]
+  0x0000000113fbb8fc: 1e00 0010
+
+  0x0000000113fbb900: ;   {runtime_call DeoptimizationBlob}
+  0x0000000113fbb900: d04c fe17 | 0000 0000
+[/MachCode]
+runtime PC        object offset  word      instruction (targets are object offsets)
+0000000113fbb880  +0x000         b9400828  ldr	w8, [x1, #0x8]
+0000000113fbb884  +0x004         6b08013f  cmp	w9, w8
+0000000113fbb888  +0x008         54000040  b.eq	0x10 <ltmp0+0x10>
+0000000113fbb88c  +0x00c         17fe317d  b	0xfffffffffff8c600 <ltmp0+0xfffffffffff8c600>
+0000000113fbb890  +0x010         d503201f  nop
+0000000113fbb894  +0x014         d10083ff  sub	sp, sp, #0x20
+0000000113fbb898  +0x018         a9017bfd  stp	x29, x30, [sp, #0x10]
+0000000113fbb89c  +0x01c         180002c8  ldr	w8, 0x74 <ltmp0+0x74>
+0000000113fbb8a0  +0x020         b9402389  ldr	w9, [x28, #0x20]
+0000000113fbb8a4  +0x024         eb09011f  cmp	x8, x9
+0000000113fbb8a8  +0x028         540001c1  b.ne	0x60 <ltmp0+0x60>
+0000000113fbb8ac  +0x02c         320003eb  orr	w11, wzr, #0x1
+0000000113fbb8b0  +0x030         5280054a  mov	w10, #0x2a              ; =42
+0000000113fbb8b4  +0x034         3900402b  strb	w11, [x1, #0x10]
+0000000113fbb8b8  +0x038         b9000c2a  str	w10, [x1, #0xc]
+0000000113fbb8bc  +0x03c         a9417bfd  ldp	x29, x30, [sp, #0x10]
+0000000113fbb8c0  +0x040         910083ff  add	sp, sp, #0x20
+0000000113fbb8c4  +0x044         f9422b88  ldr	x8, [x28, #0x450]
+0000000113fbb8c8  +0x048         eb2863ff  cmp	sp, x8
+0000000113fbb8cc  +0x04c         54000048  b.hi	0x54 <ltmp0+0x54>
+0000000113fbb8d0  +0x050         d65f03c0  ret
+0000000113fbb8d4  +0x054         10ffff88  adr	x8, 0x44 <ltmp0+0x44>
+0000000113fbb8d8  +0x058         f9023788  str	x8, [x28, #0x468]
+0000000113fbb8dc  +0x05c         17fe4c09  b	0xfffffffffff93080 <ltmp0+0xfffffffffff93080>
+0000000113fbb8e0  +0x060         d2833008  mov	x8, #0x1980             ; =6528
+0000000113fbb8e4  +0x064         f2a27ea8  movk	x8, #0x13f5, lsl #16
+0000000113fbb8e8  +0x068         f2c00028  movk	x8, #0x1, lsl #32
+0000000113fbb8ec  +0x06c         d63f0100  blr	x8
+0000000113fbb8f0  +0x070         17ffffef  b	0x2c <ltmp0+0x2c>
+0000000113fbb8f4  +0x074         00000000  udf	#0x0
+<task_queued compile_id='35' method='lab.PlainMessage reader (Lorg/openjdk/jcstress/infra/results/II_Result;)V' bytes='35' count='0' iicount='0' blocking='1' stamp='0.053' comment='must_be_compiled'/>
+<nmethod compile_id='35' compiler='c2' entry='0x0000000113fb9a80' size='792' address='0x0000000113fb9910' relocation_offset='336' insts_offset='368' stub_offset='536' scopes_data_offset='568' scopes_pcs_offset='624' dependencies_offset='784' oops_offset='552' metadata_offset='560' method='lab.PlainMessage reader (Lorg/openjdk/jcstress/infra/results/II_Result;)V' bytes='35' count='0' iicount='0' stamp='0.054'/>
+runtime_version_changes: []
+Compiled method (c2) 54   35             lab.PlainMessage::reader (35 bytes)
+ total in heap  [0x0000000113fb9910,0x0000000113fb9c28] = 792
+ relocation     [0x0000000113fb9a60,0x0000000113fb9a78] = 24
+ main code      [0x0000000113fb9a80,0x0000000113fb9b28] = 168
+ stub code      [0x0000000113fb9b28,0x0000000113fb9b38] = 16
+ oops           [0x0000000113fb9b38,0x0000000113fb9b40] = 8
+ metadata       [0x0000000113fb9b40,0x0000000113fb9b48] = 8
+ scopes data    [0x0000000113fb9b48,0x0000000113fb9b80] = 56
+ scopes pcs     [0x0000000113fb9b80,0x0000000113fb9c20] = 160
+ dependencies   [0x0000000113fb9c20,0x0000000113fb9c28] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000012a4153a0} &apos;reader&apos; &apos;(Lorg/openjdk/jcstress/infra/results/II_Result;)V&apos; in &apos;lab/PlainMessage&apos;
+  # this:     c_rarg1:c_rarg1
+                        = &apos;lab/PlainMessage&apos;
+  # parm0:    c_rarg2:c_rarg2
+                        = &apos;org/openjdk/jcstress/infra/results/II_Result&apos;
+  #           [sp+0x20]  (sp of caller)
+  0x0000000113fb9a80: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x0000000113fb9a8c: ;   {runtime_call ic_miss_stub}
+  0x0000000113fb9a8c: fd38 fe17
+[Verified Entry Point]
+  0x0000000113fb9a90: 1f20 03d5 | e953 40d1 | 3f01 00f9 | ff83 00d1 | fd7b 01a9 | 0804 0018 | 8923 40b9 | 1f01 09eb
+  0x0000000113fb9ab0: ;*synchronization entry
+                      ; - lab.PlainMessage::reader@-1 (line 24)
+  0x0000000113fb9ab0: 0103 0054
+
+  0x0000000113fb9ab4: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::reader@1 (line 24)
+  0x0000000113fb9ab4: 2b40 4039
+
+  0x0000000113fb9ab8: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::reader@15 (line 25)
+  0x0000000113fb9ab8: a201 00b4
+
+  0x0000000113fb9abc: ;*ifeq {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::reader@20 (line 26)
+  0x0000000113fb9abc: 4b01 0034 | 2a0c 40b9
+
+  0x0000000113fb9ac4: ;*putfield r2 {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::reader@31 (line 26)
+  0x0000000113fb9ac4: 4a10 01b9
+
+  0x0000000113fb9ac8: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::reader@1 (line 24)
+  0x0000000113fb9ac8: 4b8c 00b9 | fd7b 41a9 | ff83 0091
+
+  0x0000000113fb9ad4: ;   {poll_return}
+  0x0000000113fb9ad4: 882b 42f9 | ff63 28eb | 4801 0054 | c003 5fd6 | 0a00 a012 | f7ff ff17 | 2101 8012 | fd03 0b2a
+  0x0000000113fb9af4: ; ImmutableOopMap {}
+                      ;*putfield r1 {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.PlainMessage::reader@15 (line 25)
+                      ;   {runtime_call UncommonTrapBlob}
+  0x0000000113fb9af4: 2355 fe97
+
+  0x0000000113fb9af8: ;   {other}
+  0x0000000113fb9af8: 1f20 03d5 | 1f3d 80f2
+
+  0x0000000113fb9b00: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::reader@15 (line 25)
+  0x0000000113fb9b00: 1f00 80f2
+
+  0x0000000113fb9b04: ;   {internal_word}
+  0x0000000113fb9b04: 88fe ff10 | 8837 02f9
+
+  0x0000000113fb9b0c: ;   {runtime_call SafepointBlob}
+  0x0000000113fb9b0c: 7d53 fe17 | 0830 83d2 | a87e a2f2 | 2800 c0f2 | 0001 3fd6 | e5ff ff17
+
+  0x0000000113fb9b24: ;   {other}
+  0x0000000113fb9b24: 0000 0000
+[Exception Handler]
+  0x0000000113fb9b28: ;   {no_reloc}
+  0x0000000113fb9b28: 3652 ff17
+[Deopt Handler Code]
+  0x0000000113fb9b2c: 1e00 0010
+
+  0x0000000113fb9b30: ;   {runtime_call DeoptimizationBlob}
+  0x0000000113fb9b30: 4454 fe17 | 0000 0000
+[/MachCode]
+runtime PC        object offset  word      instruction (targets are object offsets)
+0000000113fb9a80  +0x000         b9400828  ldr	w8, [x1, #0x8]
+0000000113fb9a84  +0x004         6b08013f  cmp	w9, w8
+0000000113fb9a88  +0x008         54000040  b.eq	0x10 <ltmp0+0x10>
+0000000113fb9a8c  +0x00c         17fe38fd  b	0xfffffffffff8e400 <ltmp0+0xfffffffffff8e400>
+0000000113fb9a90  +0x010         d503201f  nop
+0000000113fb9a94  +0x014         d14053e9  sub	x9, sp, #0x14, lsl #12  ; =0x14000
+0000000113fb9a98  +0x018         f900013f  str	xzr, [x9]
+0000000113fb9a9c  +0x01c         d10083ff  sub	sp, sp, #0x20
+0000000113fb9aa0  +0x020         a9017bfd  stp	x29, x30, [sp, #0x10]
+0000000113fb9aa4  +0x024         18000408  ldr	w8, 0xa4 <ltmp0+0xa4>
+0000000113fb9aa8  +0x028         b9402389  ldr	w9, [x28, #0x20]
+0000000113fb9aac  +0x02c         eb09011f  cmp	x8, x9
+0000000113fb9ab0  +0x030         54000301  b.ne	0x90 <ltmp0+0x90>
+0000000113fb9ab4  +0x034         3940402b  ldrb	w11, [x1, #0x10]
+0000000113fb9ab8  +0x038         b40001a2  cbz	x2, 0x6c <ltmp0+0x6c>
+0000000113fb9abc  +0x03c         3400014b  cbz	w11, 0x64 <ltmp0+0x64>
+0000000113fb9ac0  +0x040         b9400c2a  ldr	w10, [x1, #0xc]
+0000000113fb9ac4  +0x044         b901104a  str	w10, [x2, #0x110]
+0000000113fb9ac8  +0x048         b9008c4b  str	w11, [x2, #0x8c]
+0000000113fb9acc  +0x04c         a9417bfd  ldp	x29, x30, [sp, #0x10]
+0000000113fb9ad0  +0x050         910083ff  add	sp, sp, #0x20
+0000000113fb9ad4  +0x054         f9422b88  ldr	x8, [x28, #0x450]
+0000000113fb9ad8  +0x058         eb2863ff  cmp	sp, x8
+0000000113fb9adc  +0x05c         54000148  b.hi	0x84 <ltmp0+0x84>
+0000000113fb9ae0  +0x060         d65f03c0  ret
+0000000113fb9ae4  +0x064         12a0000a  movn	w10, #0x0, lsl #16
+0000000113fb9ae8  +0x068         17fffff7  b	0x44 <ltmp0+0x44>
+0000000113fb9aec  +0x06c         12800121  mov	w1, #-0xa               ; =-10
+0000000113fb9af0  +0x070         2a0b03fd  mov	w29, w11
+0000000113fb9af4  +0x074         97fe5523  bl	0xfffffffffff95500 <ltmp0+0xfffffffffff95500>
+0000000113fb9af8  +0x078         d503201f  nop
+0000000113fb9afc  +0x07c         f2803d1f  movk	xzr, #0x1e8
+0000000113fb9b00  +0x080         f280001f  movk	xzr, #0x0
+0000000113fb9b04  +0x084         10fffe88  adr	x8, 0x54 <ltmp0+0x54>
+0000000113fb9b08  +0x088         f9023788  str	x8, [x28, #0x468]
+0000000113fb9b0c  +0x08c         17fe537d  b	0xfffffffffff94e80 <ltmp0+0xfffffffffff94e80>
+0000000113fb9b10  +0x090         d2833008  mov	x8, #0x1980             ; =6528
+0000000113fb9b14  +0x094         f2a27ea8  movk	x8, #0x13f5, lsl #16
+0000000113fb9b18  +0x098         f2c00028  movk	x8, #0x1, lsl #32
+0000000113fb9b1c  +0x09c         d63f0100  blr	x8
+0000000113fb9b20  +0x0a0         17ffffe5  b	0x34 <ltmp0+0x34>
+0000000113fb9b24  +0x0a4         00000000  udf	#0x0
+Matched native code ranges in jcstress per-fork VM output: ('Plain', '2')
+
+actor-pid65404.xml arm=Plain
+<hotspot_log version='160 1' process='65404' time_ms='1796836119383'>
+<args>
+-XX:+UnlockDiagnosticVMOptions -XX:-UsePerfData -Xms256M -Xmx256M -XX:+AlwaysPreTouch -XX:ParallelGCThreads=2 -XX:ConcGCThreads=2 -XX:G1ConcRefinementThreads=2 -XX:CICompilerCount=2 -XX:-RestrictContended -XX:+DebugNonSafepoints -Djava.io.tmpdir=<experiment>/.lab-data/round/message/tmp -Xcomp -Xbatch -XX:-TieredCompilation -XX:-UseOnStackReplacement -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:+LogVMOutput -Xlog:deoptimization=debug:file=deopt-%p.txt -XX:LogFile=actor-%p.xml -XX:CompileCommand=compileonly,lab.PlainMessage::writer -XX:CompileCommand=dontinline,lab.PlainMessage::writer -XX:CompileCommand=print,lab.PlainMessage::writer -XX:CompileCommand=compileonly,lab.PlainMessage::reader -XX:CompileCommand=dontinline,lab.PlainMessage::reader -XX:CompileCommand=print,lab.PlainMessage::reader -XX:CompileCommand=compileonly,lab.VolatileMessage::writer -XX:CompileCommand=dontinline,lab.VolatileMessage::writer -XX:CompileCommand=print,lab.VolatileMessage::writer -XX:CompileCommand=compileonly,lab.VolatileMessage::reader -XX:CompileCommand=dontinline,lab.VolatileMessage::reader -XX:CompileCommand=print,lab.VolatileMessage::reader -XX:CompilerDirectivesFile=<experiment>/.lab-data/round/message/tmp/jcstress6391890406728296596directives </args>
+<command>
+org.openjdk.jcstress.ForkedMain false 127.0.0.1 63249 3
+</command>
+<hotspot_log_done stamp='1.789'/>
+target_unified_deoptimization_log: []
+<task_queued compile_id='34' method='lab.PlainMessage writer ()V' bytes='12' count='0' iicount='0' blocking='1' stamp='0.056' comment='must_be_compiled'/>
+<nmethod compile_id='34' compiler='c2' entry='0x0000000113a30600' size='632' address='0x0000000113a30490' relocation_offset='336' insts_offset='368' stub_offset='488' scopes_data_offset='520' scopes_pcs_offset='544' dependencies_offset='624' oops_offset='504' metadata_offset='512' method='lab.PlainMessage writer ()V' bytes='12' count='0' iicount='0' stamp='0.056'/>
+runtime_version_changes: []
+Compiled method (c2) 56   34             lab.PlainMessage::writer (12 bytes)
+ total in heap  [0x0000000113a30490,0x0000000113a30708] = 632
+ relocation     [0x0000000113a305e0,0x0000000113a305f8] = 24
+ main code      [0x0000000113a30600,0x0000000113a30678] = 120
+ stub code      [0x0000000113a30678,0x0000000113a30688] = 16
+ oops           [0x0000000113a30688,0x0000000113a30690] = 8
+ metadata       [0x0000000113a30690,0x0000000113a30698] = 8
+ scopes data    [0x0000000113a30698,0x0000000113a306b0] = 24
+ scopes pcs     [0x0000000113a306b0,0x0000000113a30700] = 80
+ dependencies   [0x0000000113a30700,0x0000000113a30708] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000012a40f298} &apos;writer&apos; &apos;()V&apos; in &apos;lab/PlainMessage&apos;
+  #           [sp+0x20]  (sp of caller)
+  0x0000000113a30600: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x0000000113a3060c: ;   {runtime_call ic_miss_stub}
+  0x0000000113a3060c: 1d2e fe17
+[Verified Entry Point]
+  0x0000000113a30610: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | c802 0018 | 8923 40b9 | 1f01 09eb
+
+  0x0000000113a30628: ;*synchronization entry
+                      ; - lab.PlainMessage::writer@-1 (line 18)
+  0x0000000113a30628: c101 0054 | eb03 0032 | 4a05 8052
+
+  0x0000000113a30634: ;*putfield ready {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::writer@8 (line 19)
+  0x0000000113a30634: 2b40 0039
+
+  0x0000000113a30638: ;*putfield payload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::writer@3 (line 18)
+  0x0000000113a30638: 2a0c 00b9 | fd7b 41a9 | ff83 0091
+
+  0x0000000113a30644: ;   {poll_return}
+  0x0000000113a30644: 882b 42f9 | ff63 28eb | 4800 0054 | c003 5fd6
+
+  0x0000000113a30654: ;   {internal_word}
+  0x0000000113a30654: 88ff ff10 | 8837 02f9
+
+  0x0000000113a3065c: ;   {runtime_call SafepointBlob}
+  0x0000000113a3065c: a948 fe17 | 0830 8bd2 | 8873 a2f2 | 2800 c0f2 | 0001 3fd6 | efff ff17
+
+  0x0000000113a30674: ;   {other}
+  0x0000000113a30674: 0000 0000
+[Exception Handler]
+  0x0000000113a30678: ;   {no_reloc}
+  0x0000000113a30678: 6247 ff17
+[Deopt Handler Code]
+  0x0000000113a3067c: 1e00 0010
+
+  0x0000000113a30680: ;   {runtime_call DeoptimizationBlob}
+  0x0000000113a30680: 7049 fe17 | 0000 0000
+[/MachCode]
+runtime PC        object offset  word      instruction (targets are object offsets)
+0000000113a30600  +0x000         b9400828  ldr	w8, [x1, #0x8]
+0000000113a30604  +0x004         6b08013f  cmp	w9, w8
+0000000113a30608  +0x008         54000040  b.eq	0x10 <ltmp0+0x10>
+0000000113a3060c  +0x00c         17fe2e1d  b	0xfffffffffff8b880 <ltmp0+0xfffffffffff8b880>
+0000000113a30610  +0x010         d503201f  nop
+0000000113a30614  +0x014         d10083ff  sub	sp, sp, #0x20
+0000000113a30618  +0x018         a9017bfd  stp	x29, x30, [sp, #0x10]
+0000000113a3061c  +0x01c         180002c8  ldr	w8, 0x74 <ltmp0+0x74>
+0000000113a30620  +0x020         b9402389  ldr	w9, [x28, #0x20]
+0000000113a30624  +0x024         eb09011f  cmp	x8, x9
+0000000113a30628  +0x028         540001c1  b.ne	0x60 <ltmp0+0x60>
+0000000113a3062c  +0x02c         320003eb  orr	w11, wzr, #0x1
+0000000113a30630  +0x030         5280054a  mov	w10, #0x2a              ; =42
+0000000113a30634  +0x034         3900402b  strb	w11, [x1, #0x10]
+0000000113a30638  +0x038         b9000c2a  str	w10, [x1, #0xc]
+0000000113a3063c  +0x03c         a9417bfd  ldp	x29, x30, [sp, #0x10]
+0000000113a30640  +0x040         910083ff  add	sp, sp, #0x20
+0000000113a30644  +0x044         f9422b88  ldr	x8, [x28, #0x450]
+0000000113a30648  +0x048         eb2863ff  cmp	sp, x8
+0000000113a3064c  +0x04c         54000048  b.hi	0x54 <ltmp0+0x54>
+0000000113a30650  +0x050         d65f03c0  ret
+0000000113a30654  +0x054         10ffff88  adr	x8, 0x44 <ltmp0+0x44>
+0000000113a30658  +0x058         f9023788  str	x8, [x28, #0x468]
+0000000113a3065c  +0x05c         17fe48a9  b	0xfffffffffff92300 <ltmp0+0xfffffffffff92300>
+0000000113a30660  +0x060         d28b3008  mov	x8, #0x5980             ; =22912
+0000000113a30664  +0x064         f2a27388  movk	x8, #0x139c, lsl #16
+0000000113a30668  +0x068         f2c00028  movk	x8, #0x1, lsl #32
+0000000113a3066c  +0x06c         d63f0100  blr	x8
+0000000113a30670  +0x070         17ffffef  b	0x2c <ltmp0+0x2c>
+0000000113a30674  +0x074         00000000  udf	#0x0
+<task_queued compile_id='35' method='lab.PlainMessage reader (Lorg/openjdk/jcstress/infra/results/II_Result;)V' bytes='35' count='0' iicount='0' blocking='1' stamp='0.056' comment='must_be_compiled'/>
+<nmethod compile_id='35' compiler='c2' entry='0x0000000113a2e800' size='792' address='0x0000000113a2e690' relocation_offset='336' insts_offset='368' stub_offset='536' scopes_data_offset='568' scopes_pcs_offset='624' dependencies_offset='784' oops_offset='552' metadata_offset='560' method='lab.PlainMessage reader (Lorg/openjdk/jcstress/infra/results/II_Result;)V' bytes='35' count='0' iicount='0' stamp='0.057'/>
+runtime_version_changes: []
+Compiled method (c2) 57   35             lab.PlainMessage::reader (35 bytes)
+ total in heap  [0x0000000113a2e690,0x0000000113a2e9a8] = 792
+ relocation     [0x0000000113a2e7e0,0x0000000113a2e7f8] = 24
+ main code      [0x0000000113a2e800,0x0000000113a2e8a8] = 168
+ stub code      [0x0000000113a2e8a8,0x0000000113a2e8b8] = 16
+ oops           [0x0000000113a2e8b8,0x0000000113a2e8c0] = 8
+ metadata       [0x0000000113a2e8c0,0x0000000113a2e8c8] = 8
+ scopes data    [0x0000000113a2e8c8,0x0000000113a2e900] = 56
+ scopes pcs     [0x0000000113a2e900,0x0000000113a2e9a0] = 160
+ dependencies   [0x0000000113a2e9a0,0x0000000113a2e9a8] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000012a40f390} &apos;reader&apos; &apos;(Lorg/openjdk/jcstress/infra/results/II_Result;)V&apos; in &apos;lab/PlainMessage&apos;
+  # this:     c_rarg1:c_rarg1
+                        = &apos;lab/PlainMessage&apos;
+  # parm0:    c_rarg2:c_rarg2
+                        = &apos;org/openjdk/jcstress/infra/results/II_Result&apos;
+  #           [sp+0x20]  (sp of caller)
+  0x0000000113a2e800: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x0000000113a2e80c: ;   {runtime_call ic_miss_stub}
+  0x0000000113a2e80c: 9d35 fe17
+[Verified Entry Point]
+  0x0000000113a2e810: 1f20 03d5 | e953 40d1 | 3f01 00f9 | ff83 00d1 | fd7b 01a9 | 0804 0018 | 8923 40b9 | 1f01 09eb
+  0x0000000113a2e830: ;*synchronization entry
+                      ; - lab.PlainMessage::reader@-1 (line 24)
+  0x0000000113a2e830: 0103 0054
+
+  0x0000000113a2e834: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::reader@1 (line 24)
+  0x0000000113a2e834: 2b40 4039
+
+  0x0000000113a2e838: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::reader@15 (line 25)
+  0x0000000113a2e838: a201 00b4
+
+  0x0000000113a2e83c: ;*ifeq {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::reader@20 (line 26)
+  0x0000000113a2e83c: 4b01 0034 | 2a0c 40b9
+
+  0x0000000113a2e844: ;*putfield r2 {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::reader@31 (line 26)
+  0x0000000113a2e844: 4a10 01b9
+
+  0x0000000113a2e848: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::reader@1 (line 24)
+  0x0000000113a2e848: 4b8c 00b9 | fd7b 41a9 | ff83 0091
+
+  0x0000000113a2e854: ;   {poll_return}
+  0x0000000113a2e854: 882b 42f9 | ff63 28eb | 4801 0054 | c003 5fd6 | 0a00 a012 | f7ff ff17 | 2101 8012 | fd03 0b2a
+  0x0000000113a2e874: ; ImmutableOopMap {}
+                      ;*putfield r1 {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.PlainMessage::reader@15 (line 25)
+                      ;   {runtime_call UncommonTrapBlob}
+  0x0000000113a2e874: c351 fe97
+
+  0x0000000113a2e878: ;   {other}
+  0x0000000113a2e878: 1f20 03d5 | 1f3d 80f2
+
+  0x0000000113a2e880: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.PlainMessage::reader@15 (line 25)
+  0x0000000113a2e880: 1f00 80f2
+
+  0x0000000113a2e884: ;   {internal_word}
+  0x0000000113a2e884: 88fe ff10 | 8837 02f9
+
+  0x0000000113a2e88c: ;   {runtime_call SafepointBlob}
+  0x0000000113a2e88c: 1d50 fe17 | 0830 8bd2 | 8873 a2f2 | 2800 c0f2 | 0001 3fd6 | e5ff ff17
+
+  0x0000000113a2e8a4: ;   {other}
+  0x0000000113a2e8a4: 0000 0000
+[Exception Handler]
+  0x0000000113a2e8a8: ;   {no_reloc}
+  0x0000000113a2e8a8: d64e ff17
+[Deopt Handler Code]
+  0x0000000113a2e8ac: 1e00 0010
+
+  0x0000000113a2e8b0: ;   {runtime_call DeoptimizationBlob}
+  0x0000000113a2e8b0: e450 fe17 | 0000 0000
+[/MachCode]
+runtime PC        object offset  word      instruction (targets are object offsets)
+0000000113a2e800  +0x000         b9400828  ldr	w8, [x1, #0x8]
+0000000113a2e804  +0x004         6b08013f  cmp	w9, w8
+0000000113a2e808  +0x008         54000040  b.eq	0x10 <ltmp0+0x10>
+0000000113a2e80c  +0x00c         17fe359d  b	0xfffffffffff8d680 <ltmp0+0xfffffffffff8d680>
+0000000113a2e810  +0x010         d503201f  nop
+0000000113a2e814  +0x014         d14053e9  sub	x9, sp, #0x14, lsl #12  ; =0x14000
+0000000113a2e818  +0x018         f900013f  str	xzr, [x9]
+0000000113a2e81c  +0x01c         d10083ff  sub	sp, sp, #0x20
+0000000113a2e820  +0x020         a9017bfd  stp	x29, x30, [sp, #0x10]
+0000000113a2e824  +0x024         18000408  ldr	w8, 0xa4 <ltmp0+0xa4>
+0000000113a2e828  +0x028         b9402389  ldr	w9, [x28, #0x20]
+0000000113a2e82c  +0x02c         eb09011f  cmp	x8, x9
+0000000113a2e830  +0x030         54000301  b.ne	0x90 <ltmp0+0x90>
+0000000113a2e834  +0x034         3940402b  ldrb	w11, [x1, #0x10]
+0000000113a2e838  +0x038         b40001a2  cbz	x2, 0x6c <ltmp0+0x6c>
+0000000113a2e83c  +0x03c         3400014b  cbz	w11, 0x64 <ltmp0+0x64>
+0000000113a2e840  +0x040         b9400c2a  ldr	w10, [x1, #0xc]
+0000000113a2e844  +0x044         b901104a  str	w10, [x2, #0x110]
+0000000113a2e848  +0x048         b9008c4b  str	w11, [x2, #0x8c]
+0000000113a2e84c  +0x04c         a9417bfd  ldp	x29, x30, [sp, #0x10]
+0000000113a2e850  +0x050         910083ff  add	sp, sp, #0x20
+0000000113a2e854  +0x054         f9422b88  ldr	x8, [x28, #0x450]
+0000000113a2e858  +0x058         eb2863ff  cmp	sp, x8
+0000000113a2e85c  +0x05c         54000148  b.hi	0x84 <ltmp0+0x84>
+0000000113a2e860  +0x060         d65f03c0  ret
+0000000113a2e864  +0x064         12a0000a  movn	w10, #0x0, lsl #16
+0000000113a2e868  +0x068         17fffff7  b	0x44 <ltmp0+0x44>
+0000000113a2e86c  +0x06c         12800121  mov	w1, #-0xa               ; =-10
+0000000113a2e870  +0x070         2a0b03fd  mov	w29, w11
+0000000113a2e874  +0x074         97fe51c3  bl	0xfffffffffff94780 <ltmp0+0xfffffffffff94780>
+0000000113a2e878  +0x078         d503201f  nop
+0000000113a2e87c  +0x07c         f2803d1f  movk	xzr, #0x1e8
+0000000113a2e880  +0x080         f280001f  movk	xzr, #0x0
+0000000113a2e884  +0x084         10fffe88  adr	x8, 0x54 <ltmp0+0x54>
+0000000113a2e888  +0x088         f9023788  str	x8, [x28, #0x468]
+0000000113a2e88c  +0x08c         17fe501d  b	0xfffffffffff94100 <ltmp0+0xfffffffffff94100>
+0000000113a2e890  +0x090         d28b3008  mov	x8, #0x5980             ; =22912
+0000000113a2e894  +0x094         f2a27388  movk	x8, #0x139c, lsl #16
+0000000113a2e898  +0x098         f2c00028  movk	x8, #0x1, lsl #32
+0000000113a2e89c  +0x09c         d63f0100  blr	x8
+0000000113a2e8a0  +0x0a0         17ffffe5  b	0x34 <ltmp0+0x34>
+0000000113a2e8a4  +0x0a4         00000000  udf	#0x0
+Matched native code ranges in jcstress per-fork VM output: ('Plain', '1')
+
+actor-pid65411.xml arm=Volatile
+<hotspot_log version='160 1' process='65411' time_ms='1796836121180'>
+<args>
+-XX:+UnlockDiagnosticVMOptions -XX:-UsePerfData -Xms256M -Xmx256M -XX:+AlwaysPreTouch -XX:ParallelGCThreads=2 -XX:ConcGCThreads=2 -XX:G1ConcRefinementThreads=2 -XX:CICompilerCount=2 -XX:-RestrictContended -XX:+DebugNonSafepoints -Djava.io.tmpdir=<experiment>/.lab-data/round/message/tmp -Xcomp -Xbatch -XX:-TieredCompilation -XX:-UseOnStackReplacement -XX:+UnlockDiagnosticVMOptions -XX:+LogCompilation -XX:+LogVMOutput -Xlog:deoptimization=debug:file=deopt-%p.txt -XX:LogFile=actor-%p.xml -XX:CompileCommand=compileonly,lab.PlainMessage::writer -XX:CompileCommand=dontinline,lab.PlainMessage::writer -XX:CompileCommand=print,lab.PlainMessage::writer -XX:CompileCommand=compileonly,lab.PlainMessage::reader -XX:CompileCommand=dontinline,lab.PlainMessage::reader -XX:CompileCommand=print,lab.PlainMessage::reader -XX:CompileCommand=compileonly,lab.VolatileMessage::writer -XX:CompileCommand=dontinline,lab.VolatileMessage::writer -XX:CompileCommand=print,lab.VolatileMessage::writer -XX:CompileCommand=compileonly,lab.VolatileMessage::reader -XX:CompileCommand=dontinline,lab.VolatileMessage::reader -XX:CompileCommand=print,lab.VolatileMessage::reader -XX:CompilerDirectivesFile=<experiment>/.lab-data/round/message/tmp/jcstress13874631521619601586directives </args>
+<command>
+org.openjdk.jcstress.ForkedMain false 127.0.0.1 63249 4
+</command>
+<hotspot_log_done stamp='1.778'/>
+target_unified_deoptimization_log: []
+<task_queued compile_id='34' method='lab.VolatileMessage writer ()V' bytes='12' count='0' iicount='0' blocking='1' stamp='0.053' comment='must_be_compiled'/>
+<nmethod compile_id='34' compiler='c2' entry='0x000000011390b600' size='616' address='0x000000011390b490' relocation_offset='336' insts_offset='368' stub_offset='496' scopes_data_offset='528' scopes_pcs_offset='544' dependencies_offset='608' oops_offset='512' metadata_offset='520' method='lab.VolatileMessage writer ()V' bytes='12' count='0' iicount='0' stamp='0.054'/>
+runtime_version_changes: []
+Compiled method (c2) 53   34             lab.VolatileMessage::writer (12 bytes)
+ total in heap  [0x000000011390b490,0x000000011390b6f8] = 616
+ relocation     [0x000000011390b5e0,0x000000011390b5f8] = 24
+ main code      [0x000000011390b600,0x000000011390b680] = 128
+ stub code      [0x000000011390b680,0x000000011390b690] = 16
+ oops           [0x000000011390b690,0x000000011390b698] = 8
+ metadata       [0x000000011390b698,0x000000011390b6a0] = 8
+ scopes data    [0x000000011390b6a0,0x000000011390b6b0] = 16
+ scopes pcs     [0x000000011390b6b0,0x000000011390b6f0] = 64
+ dependencies   [0x000000011390b6f0,0x000000011390b6f8] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000012a415298} &apos;writer&apos; &apos;()V&apos; in &apos;lab/VolatileMessage&apos;
+  #           [sp+0x20]  (sp of caller)
+  0x000000011390b600: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x000000011390b60c: ;   {runtime_call ic_miss_stub}
+  0x000000011390b60c: 1d32 fe17
+[Verified Entry Point]
+  0x000000011390b610: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | e802 0018 | 8923 40b9 | 1f01 09eb
+
+  0x000000011390b628: ;*synchronization entry
+                      ; - lab.VolatileMessage::writer@-1 (line 18)
+  0x000000011390b628: e101 0054 | 4b05 8052 | 2b0c 00b9 | eb03 0032 | 2a40 0091
+
+  0x000000011390b63c: ;*putfield ready {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.VolatileMessage::writer@8 (line 19)
+  0x000000011390b63c: 4bfd 9f08 | fd7b 41a9 | ff83 0091
+
+  0x000000011390b648: ;   {poll_return}
+  0x000000011390b648: 882b 42f9 | ff63 28eb | 4800 0054 | c003 5fd6
+
+  0x000000011390b658: ;   {internal_word}
+  0x000000011390b658: 88ff ff10 | 8837 02f9
+
+  0x000000011390b660: ;   {runtime_call SafepointBlob}
+  0x000000011390b660: a84c fe17 | 0830 83d2 | 4871 a2f2 | 2800 c0f2 | 0001 3fd6 | eeff ff17
+
+  0x000000011390b678: ;   {other}
+  0x000000011390b678: 0000 0000 | 0000 0000
+[Exception Handler]
+  0x000000011390b680: ;   {no_reloc}
+  0x000000011390b680: 604b ff17
+[Deopt Handler Code]
+  0x000000011390b684: 1e00 0010
+
+  0x000000011390b688: ;   {runtime_call DeoptimizationBlob}
+  0x000000011390b688: 6e4d fe17 | 0000 0000
+[/MachCode]
+runtime PC        object offset  word      instruction (targets are object offsets)
+000000011390b600  +0x000         b9400828  ldr	w8, [x1, #0x8]
+000000011390b604  +0x004         6b08013f  cmp	w9, w8
+000000011390b608  +0x008         54000040  b.eq	0x10 <ltmp0+0x10>
+000000011390b60c  +0x00c         17fe321d  b	0xfffffffffff8c880 <ltmp0+0xfffffffffff8c880>
+000000011390b610  +0x010         d503201f  nop
+000000011390b614  +0x014         d10083ff  sub	sp, sp, #0x20
+000000011390b618  +0x018         a9017bfd  stp	x29, x30, [sp, #0x10]
+000000011390b61c  +0x01c         180002e8  ldr	w8, 0x78 <ltmp0+0x78>
+000000011390b620  +0x020         b9402389  ldr	w9, [x28, #0x20]
+000000011390b624  +0x024         eb09011f  cmp	x8, x9
+000000011390b628  +0x028         540001e1  b.ne	0x64 <ltmp0+0x64>
+000000011390b62c  +0x02c         5280054b  mov	w11, #0x2a              ; =42
+000000011390b630  +0x030         b9000c2b  str	w11, [x1, #0xc]
+000000011390b634  +0x034         320003eb  orr	w11, wzr, #0x1
+000000011390b638  +0x038         9100402a  add	x10, x1, #0x10
+000000011390b63c  +0x03c         089ffd4b  stlrb	w11, [x10]
+000000011390b640  +0x040         a9417bfd  ldp	x29, x30, [sp, #0x10]
+000000011390b644  +0x044         910083ff  add	sp, sp, #0x20
+000000011390b648  +0x048         f9422b88  ldr	x8, [x28, #0x450]
+000000011390b64c  +0x04c         eb2863ff  cmp	sp, x8
+000000011390b650  +0x050         54000048  b.hi	0x58 <ltmp0+0x58>
+000000011390b654  +0x054         d65f03c0  ret
+000000011390b658  +0x058         10ffff88  adr	x8, 0x48 <ltmp0+0x48>
+000000011390b65c  +0x05c         f9023788  str	x8, [x28, #0x468]
+000000011390b660  +0x060         17fe4ca8  b	0xfffffffffff93300 <ltmp0+0xfffffffffff93300>
+000000011390b664  +0x064         d2833008  mov	x8, #0x1980             ; =6528
+000000011390b668  +0x068         f2a27148  movk	x8, #0x138a, lsl #16
+000000011390b66c  +0x06c         f2c00028  movk	x8, #0x1, lsl #32
+000000011390b670  +0x070         d63f0100  blr	x8
+000000011390b674  +0x074         17ffffee  b	0x2c <ltmp0+0x2c>
+000000011390b678  +0x078         00000000  udf	#0x0
+000000011390b67c  +0x07c         00000000  udf	#0x0
+<task_queued compile_id='35' method='lab.VolatileMessage reader (Lorg/openjdk/jcstress/infra/results/II_Result;)V' bytes='35' count='0' iicount='0' blocking='1' stamp='0.053' comment='must_be_compiled'/>
+<nmethod compile_id='35' compiler='c2' entry='0x0000000113909500' size='800' address='0x0000000113909390' relocation_offset='336' insts_offset='368' stub_offset='544' scopes_data_offset='576' scopes_pcs_offset='632' dependencies_offset='792' oops_offset='560' metadata_offset='568' method='lab.VolatileMessage reader (Lorg/openjdk/jcstress/infra/results/II_Result;)V' bytes='35' count='0' iicount='0' stamp='0.055'/>
+runtime_version_changes: []
+Compiled method (c2) 54   35             lab.VolatileMessage::reader (35 bytes)
+ total in heap  [0x0000000113909390,0x00000001139096b0] = 800
+ relocation     [0x00000001139094e0,0x00000001139094f8] = 24
+ main code      [0x0000000113909500,0x00000001139095b0] = 176
+ stub code      [0x00000001139095b0,0x00000001139095c0] = 16
+ oops           [0x00000001139095c0,0x00000001139095c8] = 8
+ metadata       [0x00000001139095c8,0x00000001139095d0] = 8
+ scopes data    [0x00000001139095d0,0x0000000113909608] = 56
+ scopes pcs     [0x0000000113909608,0x00000001139096a8] = 160
+ dependencies   [0x00000001139096a8,0x00000001139096b0] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000012a415390} &apos;reader&apos; &apos;(Lorg/openjdk/jcstress/infra/results/II_Result;)V&apos; in &apos;lab/VolatileMessage&apos;
+  # this:     c_rarg1:c_rarg1
+                        = &apos;lab/VolatileMessage&apos;
+  # parm0:    c_rarg2:c_rarg2
+                        = &apos;org/openjdk/jcstress/infra/results/II_Result&apos;
+  #           [sp+0x20]  (sp of caller)
+  0x0000000113909500: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x000000011390950c: ;   {runtime_call ic_miss_stub}
+  0x000000011390950c: 5d3a fe17
+[Verified Entry Point]
+  0x0000000113909510: 1f20 03d5 | e953 40d1 | 3f01 00f9 | ff83 00d1 | fd7b 01a9 | 2804 0018 | 8923 40b9 | 1f01 09eb
+  0x0000000113909530: ;*synchronization entry
+                      ; - lab.VolatileMessage::reader@-1 (line 24)
+  0x0000000113909530: 2103 0054 | 2a40 0091
+
+  0x0000000113909538: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.VolatileMessage::reader@1 (line 24)
+  0x0000000113909538: 4bfd df08
+
+  0x000000011390953c: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.VolatileMessage::reader@15 (line 25)
+  0x000000011390953c: a201 00b4
+
+  0x0000000113909540: ;*ifeq {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.VolatileMessage::reader@20 (line 26)
+  0x0000000113909540: 4b01 0034 | 2a0c 40b9
+
+  0x0000000113909548: ;*putfield r2 {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.VolatileMessage::reader@31 (line 26)
+  0x0000000113909548: 4a10 01b9
+
+  0x000000011390954c: ;*synchronization entry
+                      ; - lab.VolatileMessage::reader@-1 (line 24)
+  0x000000011390954c: 4b8c 00b9 | fd7b 41a9 | ff83 0091
+
+  0x0000000113909558: ;   {poll_return}
+  0x0000000113909558: 882b 42f9 | ff63 28eb | 4801 0054 | c003 5fd6 | 0a00 a012 | f7ff ff17 | 2101 8012 | fd03 0b2a
+  0x0000000113909578: ; ImmutableOopMap {}
+                      ;*putfield r1 {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.VolatileMessage::reader@15 (line 25)
+                      ;   {runtime_call UncommonTrapBlob}
+  0x0000000113909578: 8256 fe97
+
+  0x000000011390957c: ;   {other}
+  0x000000011390957c: 1f20 03d5 | 9f3d 80f2
+
+  0x0000000113909584: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                      ; - lab.VolatileMessage::reader@15 (line 25)
+  0x0000000113909584: 1f00 80f2
+
+  0x0000000113909588: ;   {internal_word}
+  0x0000000113909588: 88fe ff10 | 8837 02f9
+
+  0x0000000113909590: ;   {runtime_call SafepointBlob}
+  0x0000000113909590: dc54 fe17 | 0830 83d2 | 4871 a2f2 | 2800 c0f2 | 0001 3fd6 | e4ff ff17
+
+  0x00000001139095a8: ;   {other}
+  0x00000001139095a8: 0000 0000 | 0000 0000
+[Exception Handler]
+  0x00000001139095b0: ;   {no_reloc}
+  0x00000001139095b0: 9453 ff17
+[Deopt Handler Code]
+  0x00000001139095b4: 1e00 0010
+
+  0x00000001139095b8: ;   {runtime_call DeoptimizationBlob}
+  0x00000001139095b8: a255 fe17 | 0000 0000
+[/MachCode]
+runtime PC        object offset  word      instruction (targets are object offsets)
+0000000113909500  +0x000         b9400828  ldr	w8, [x1, #0x8]
+0000000113909504  +0x004         6b08013f  cmp	w9, w8
+0000000113909508  +0x008         54000040  b.eq	0x10 <ltmp0+0x10>
+000000011390950c  +0x00c         17fe3a5d  b	0xfffffffffff8e980 <ltmp0+0xfffffffffff8e980>
+0000000113909510  +0x010         d503201f  nop
+0000000113909514  +0x014         d14053e9  sub	x9, sp, #0x14, lsl #12  ; =0x14000
+0000000113909518  +0x018         f900013f  str	xzr, [x9]
+000000011390951c  +0x01c         d10083ff  sub	sp, sp, #0x20
+0000000113909520  +0x020         a9017bfd  stp	x29, x30, [sp, #0x10]
+0000000113909524  +0x024         18000428  ldr	w8, 0xa8 <ltmp0+0xa8>
+0000000113909528  +0x028         b9402389  ldr	w9, [x28, #0x20]
+000000011390952c  +0x02c         eb09011f  cmp	x8, x9
+0000000113909530  +0x030         54000321  b.ne	0x94 <ltmp0+0x94>
+0000000113909534  +0x034         9100402a  add	x10, x1, #0x10
+0000000113909538  +0x038         08dffd4b  ldarb	w11, [x10]
+000000011390953c  +0x03c         b40001a2  cbz	x2, 0x70 <ltmp0+0x70>
+0000000113909540  +0x040         3400014b  cbz	w11, 0x68 <ltmp0+0x68>
+0000000113909544  +0x044         b9400c2a  ldr	w10, [x1, #0xc]
+0000000113909548  +0x048         b901104a  str	w10, [x2, #0x110]
+000000011390954c  +0x04c         b9008c4b  str	w11, [x2, #0x8c]
+0000000113909550  +0x050         a9417bfd  ldp	x29, x30, [sp, #0x10]
+0000000113909554  +0x054         910083ff  add	sp, sp, #0x20
+0000000113909558  +0x058         f9422b88  ldr	x8, [x28, #0x450]
+000000011390955c  +0x05c         eb2863ff  cmp	sp, x8
+0000000113909560  +0x060         54000148  b.hi	0x88 <ltmp0+0x88>
+0000000113909564  +0x064         d65f03c0  ret
+0000000113909568  +0x068         12a0000a  movn	w10, #0x0, lsl #16
+000000011390956c  +0x06c         17fffff7  b	0x48 <ltmp0+0x48>
+0000000113909570  +0x070         12800121  mov	w1, #-0xa               ; =-10
+0000000113909574  +0x074         2a0b03fd  mov	w29, w11
+0000000113909578  +0x078         97fe5682  bl	0xfffffffffff95a80 <ltmp0+0xfffffffffff95a80>
+000000011390957c  +0x07c         d503201f  nop
+0000000113909580  +0x080         f2803d9f  movk	xzr, #0x1ec
+0000000113909584  +0x084         f280001f  movk	xzr, #0x0
+0000000113909588  +0x088         10fffe88  adr	x8, 0x58 <ltmp0+0x58>
+000000011390958c  +0x08c         f9023788  str	x8, [x28, #0x468]
+0000000113909590  +0x090         17fe54dc  b	0xfffffffffff95400 <ltmp0+0xfffffffffff95400>
+0000000113909594  +0x094         d2833008  mov	x8, #0x1980             ; =6528
+0000000113909598  +0x098         f2a27148  movk	x8, #0x138a, lsl #16
+000000011390959c  +0x09c         f2c00028  movk	x8, #0x1, lsl #32
+00000001139095a0  +0x0a0         d63f0100  blr	x8
+00000001139095a4  +0x0a4         17ffffe4  b	0x34 <ltmp0+0x34>
+00000001139095a8  +0x0a8         00000000  udf	#0x0
+00000001139095ac  +0x0ac         00000000  udf	#0x0
+Matched native code ranges in jcstress per-fork VM output: ('Volatile', '1')

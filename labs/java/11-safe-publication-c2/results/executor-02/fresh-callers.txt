@@ -1,0 +1,24 @@
+actor-pid65385.xml
+<make_not_compilable thread='26931' osr='0' level='4' reason='excluded by CompileCommand' method='lab.VolatileMessage_jcstress$JcstressThread_writer jcstress_stride_writer (II)V' bytes='38' count='0' iicount='0' stamp='0.243'/>
+<make_not_compilable thread='26175' osr='0' level='4' reason='excluded by CompileCommand' method='lab.VolatileMessage_jcstress$JcstressThread_reader jcstress_stride_reader (II)V' bytes='54' count='0' iicount='0' stamp='0.243'/>
+actor-pid65386.xml
+<make_not_compilable thread='32831' osr='0' level='4' reason='excluded by CompileCommand' method='lab.PlainMessage_jcstress$JcstressThread_reader jcstress_stride_reader (II)V' bytes='54' count='0' iicount='0' stamp='0.246'/>
+<make_not_compilable thread='33135' osr='0' level='4' reason='excluded by CompileCommand' method='lab.PlainMessage_jcstress$JcstressThread_writer jcstress_stride_writer (II)V' bytes='38' count='0' iicount='0' stamp='0.246'/>
+actor-pid65404.xml
+<make_not_compilable thread='27795' osr='0' level='4' reason='excluded by CompileCommand' method='lab.PlainMessage_jcstress$JcstressThread_writer jcstress_stride_writer (II)V' bytes='38' count='0' iicount='0' stamp='0.254'/>
+<make_not_compilable thread='32923' osr='0' level='4' reason='excluded by CompileCommand' method='lab.PlainMessage_jcstress$JcstressThread_reader jcstress_stride_reader (II)V' bytes='54' count='0' iicount='0' stamp='0.255'/>
+actor-pid65411.xml
+<make_not_compilable thread='43507' osr='0' level='4' reason='excluded by CompileCommand' method='lab.VolatileMessage_jcstress$JcstressThread_writer jcstress_stride_writer (II)V' bytes='38' count='0' iicount='0' stamp='0.248'/>
+<make_not_compilable thread='32979' osr='0' level='4' reason='excluded by CompileCommand' method='lab.VolatileMessage_jcstress$JcstressThread_reader jcstress_stride_reader (II)V' bytes='54' count='0' iicount='0' stamp='0.248'/>
+1-plain
+<make_not_compilable thread='5635' osr='0' level='4' reason='excluded by CompileCommand' method='lab.Spin main ([Ljava/lang/String;)V' bytes='121' count='0' iicount='0' stamp='0.014'/>
+2-volatile
+<make_not_compilable thread='4611' osr='0' level='4' reason='excluded by CompileCommand' method='lab.Spin main ([Ljava/lang/String;)V' bytes='121' count='0' iicount='0' stamp='0.014'/>
+3-plain
+<make_not_compilable thread='5635' osr='0' level='4' reason='excluded by CompileCommand' method='lab.Spin main ([Ljava/lang/String;)V' bytes='121' count='0' iicount='0' stamp='0.014'/>
+4-volatile
+<make_not_compilable thread='6659' osr='0' level='4' reason='excluded by CompileCommand' method='lab.Spin main ([Ljava/lang/String;)V' bytes='121' count='0' iicount='0' stamp='0.014'/>
+5-plain
+<make_not_compilable thread='4611' osr='0' level='4' reason='excluded by CompileCommand' method='lab.Spin main ([Ljava/lang/String;)V' bytes='121' count='0' iicount='0' stamp='0.014'/>
+6-volatile
+<make_not_compilable thread='5635' osr='0' level='4' reason='excluded by CompileCommand' method='lab.Spin main ([Ljava/lang/String;)V' bytes='121' count='0' iicount='0' stamp='0.014'/>

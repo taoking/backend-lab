@@ -1,0 +1,572 @@
+trial=1 arm=Plain pid=65615
+target_unified_deoptimization_log: []
+<task_queued compile_id='41' method='lab.Spin$Plain await ()V' bytes='11' count='0' iicount='0' blocking='1' stamp='0.029' comment='must_be_compiled'/>
+<nmethod compile_id='41' compiler='c2' entry='0x0000000113d05b00' size='600' address='0x0000000113d05990' relocation_offset='336' insts_offset='368' stub_offset='496' scopes_data_offset='528' scopes_pcs_offset='544' dependencies_offset='592' oops_offset='512' metadata_offset='520' method='lab.Spin$Plain await ()V' bytes='11' count='0' iicount='0' stamp='0.029'/>
+runtime_version_changes: []
+Compiled method (c2) 29   41             lab.Spin$Plain::await (11 bytes)
+ total in heap  [0x0000000113d05990,0x0000000113d05be8] = 600
+ relocation     [0x0000000113d05ae0,0x0000000113d05af8] = 24
+ main code      [0x0000000113d05b00,0x0000000113d05b80] = 128
+ stub code      [0x0000000113d05b80,0x0000000113d05b90] = 16
+ oops           [0x0000000113d05b90,0x0000000113d05b98] = 8
+ metadata       [0x0000000113d05b98,0x0000000113d05ba0] = 8
+ scopes data    [0x0000000113d05ba0,0x0000000113d05bb0] = 16
+ scopes pcs     [0x0000000113d05bb0,0x0000000113d05be0] = 48
+ dependencies   [0x0000000113d05be0,0x0000000113d05be8] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000011d401198} 'await' '()V' in 'lab/Spin$Plain'
+  #           [sp+0x20]  (sp of caller)
+  0x0000000113d05b00: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x0000000113d05b0c: ;   {runtime_call ic_miss_stub}
+  0x0000000113d05b0c: dd48 fe17
+[Verified Entry Point]
+  0x0000000113d05b10: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | e802 0018 | 8923 40b9 | 1f01 09eb | e101 0054 | 2b30 4039
+  0x0000000113d05b30: eb00 0034 | fd7b 41a9 | ff83 0091
+
+  0x0000000113d05b3c: ;   {poll_return}
+  0x0000000113d05b3c: 882b 42f9 | ff63 28eb | a800 0054 | c003 5fd6
+
+  0x0000000113d05b4c: ; ImmutableOopMap {c_rarg1=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.Spin$Plain::await@7 (line 10)
+  0x0000000113d05b4c: 8a2f 42f9
+
+  0x0000000113d05b50: ;   {poll}
+  0x0000000113d05b50: 5f01 40b9 | feff ff17
+
+  0x0000000113d05b58: ;   {internal_word}
+  0x0000000113d05b58: 28ff ff10 | 8837 02f9
+
+  0x0000000113d05b60: ;   {runtime_call SafepointBlob}
+  0x0000000113d05b60: 6863 fe17 | 0830 83d2 | 4879 a2f2 | 2800 c0f2 | 0001 3fd6 | eeff ff17
+
+  0x0000000113d05b78: ;   {other}
+  0x0000000113d05b78: 0000 0000 | 0000 0000
+[Exception Handler]
+  0x0000000113d05b80: ;   {no_reloc}
+  0x0000000113d05b80: 2062 ff17
+[Deopt Handler Code]
+  0x0000000113d05b84: 1e00 0010
+
+  0x0000000113d05b88: ;   {runtime_call DeoptimizationBlob}
+  0x0000000113d05b88: 2e64 fe17 | 0000 0000
+[/MachCode]
+runtime PC        object offset  word      instruction (targets are object offsets)
+0000000113d05b00  +0x000         b9400828  ldr	w8, [x1, #0x8]
+0000000113d05b04  +0x004         6b08013f  cmp	w9, w8
+0000000113d05b08  +0x008         54000040  b.eq	0x10 <ltmp0+0x10>
+0000000113d05b0c  +0x00c         17fe48dd  b	0xfffffffffff92380 <ltmp0+0xfffffffffff92380>
+0000000113d05b10  +0x010         d503201f  nop
+0000000113d05b14  +0x014         d10083ff  sub	sp, sp, #0x20
+0000000113d05b18  +0x018         a9017bfd  stp	x29, x30, [sp, #0x10]
+0000000113d05b1c  +0x01c         180002e8  ldr	w8, 0x78 <ltmp0+0x78>
+0000000113d05b20  +0x020         b9402389  ldr	w9, [x28, #0x20]
+0000000113d05b24  +0x024         eb09011f  cmp	x8, x9
+0000000113d05b28  +0x028         540001e1  b.ne	0x64 <ltmp0+0x64>
+0000000113d05b2c  +0x02c         3940302b  ldrb	w11, [x1, #0xc]
+0000000113d05b30  +0x030         340000eb  cbz	w11, 0x4c <ltmp0+0x4c>
+0000000113d05b34  +0x034         a9417bfd  ldp	x29, x30, [sp, #0x10]
+0000000113d05b38  +0x038         910083ff  add	sp, sp, #0x20
+0000000113d05b3c  +0x03c         f9422b88  ldr	x8, [x28, #0x450]
+0000000113d05b40  +0x040         eb2863ff  cmp	sp, x8
+0000000113d05b44  +0x044         540000a8  b.hi	0x58 <ltmp0+0x58>
+0000000113d05b48  +0x048         d65f03c0  ret
+0000000113d05b4c  +0x04c         f9422f8a  ldr	x10, [x28, #0x458]
+0000000113d05b50  +0x050         b940015f  ldr	wzr, [x10]
+0000000113d05b54  +0x054         17fffffe  b	0x4c <ltmp0+0x4c>
+0000000113d05b58  +0x058         10ffff28  adr	x8, 0x3c <ltmp0+0x3c>
+0000000113d05b5c  +0x05c         f9023788  str	x8, [x28, #0x468]
+0000000113d05b60  +0x060         17fe6368  b	0xfffffffffff98e00 <ltmp0+0xfffffffffff98e00>
+0000000113d05b64  +0x064         d2833008  mov	x8, #0x1980             ; =6528
+0000000113d05b68  +0x068         f2a27948  movk	x8, #0x13ca, lsl #16
+0000000113d05b6c  +0x06c         f2c00028  movk	x8, #0x1, lsl #32
+0000000113d05b70  +0x070         d63f0100  blr	x8
+0000000113d05b74  +0x074         17ffffee  b	0x2c <ltmp0+0x2c>
+0000000113d05b78  +0x078         00000000  udf	#0x0
+0000000113d05b7c  +0x07c         00000000  udf	#0x0
+
+trial=2 arm=Volatile pid=65641
+target_unified_deoptimization_log: []
+<task_queued compile_id='41' method='lab.Spin$Volatile await ()V' bytes='11' count='0' iicount='0' blocking='1' stamp='0.029' comment='must_be_compiled'/>
+<nmethod compile_id='41' compiler='c2' entry='0x000000010f6d5b00' size='624' address='0x000000010f6d5990' relocation_offset='336' insts_offset='368' stub_offset='520' scopes_data_offset='552' scopes_pcs_offset='568' dependencies_offset='616' oops_offset='536' metadata_offset='544' method='lab.Spin$Volatile await ()V' bytes='11' count='0' iicount='0' stamp='0.029'/>
+runtime_version_changes: []
+Compiled method (c2) 29   41             lab.Spin$Volatile::await (11 bytes)
+ total in heap  [0x000000010f6d5990,0x000000010f6d5c00] = 624
+ relocation     [0x000000010f6d5ae0,0x000000010f6d5af8] = 24
+ main code      [0x000000010f6d5b00,0x000000010f6d5b98] = 152
+ stub code      [0x000000010f6d5b98,0x000000010f6d5ba8] = 16
+ oops           [0x000000010f6d5ba8,0x000000010f6d5bb0] = 8
+ metadata       [0x000000010f6d5bb0,0x000000010f6d5bb8] = 8
+ scopes data    [0x000000010f6d5bb8,0x000000010f6d5bc8] = 16
+ scopes pcs     [0x000000010f6d5bc8,0x000000010f6d5bf8] = 48
+ dependencies   [0x000000010f6d5bf8,0x000000010f6d5c00] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x0000000119401560} 'await' '()V' in 'lab/Spin$Volatile'
+  #           [sp+0x20]  (sp of caller)
+  0x000000010f6d5b00: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x000000010f6d5b0c: ;   {runtime_call ic_miss_stub}
+  0x000000010f6d5b0c: dd48 fe17
+[Verified Entry Point]
+  0x000000010f6d5b10: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | c803 0018 | 8923 40b9 | 1f01 09eb | c102 0054 | 2a30 0091
+  0x000000010f6d5b30: 4bfd df08 | eb00 0034 | fd7b 41a9 | ff83 0091
+
+  0x000000010f6d5b40: ;   {poll_return}
+  0x000000010f6d5b40: 882b 42f9 | ff63 28eb | 6801 0054 | c003 5fd6 | 2a30 0091 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5
+  0x000000010f6d5b60: 8b2f 42f9
+
+  0x000000010f6d5b64: ; ImmutableOopMap {c_rarg1=Oop r10=Derived_oop_c_rarg1 }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.Spin$Volatile::await@7 (line 19)
+  0x000000010f6d5b64: 4cfd df08
+
+  0x000000010f6d5b68: ;   {poll}
+  0x000000010f6d5b68: 7f01 40b9 | acff ff34 | f2ff ff17
+
+  0x000000010f6d5b74: ;   {internal_word}
+  0x000000010f6d5b74: 68fe ff10 | 8837 02f9
+
+  0x000000010f6d5b7c: ;   {runtime_call SafepointBlob}
+  0x000000010f6d5b7c: 6163 fe17 | 0830 83d2 | e8ec a1f2 | 2800 c0f2 | 0001 3fd6 | e7ff ff17
+
+  0x000000010f6d5b94: ;   {other}
+  0x000000010f6d5b94: 0000 0000
+[Exception Handler]
+  0x000000010f6d5b98: ;   {no_reloc}
+  0x000000010f6d5b98: 3a61 ff17
+[Deopt Handler Code]
+  0x000000010f6d5b9c: 1e00 0010
+
+  0x000000010f6d5ba0: ;   {runtime_call DeoptimizationBlob}
+  0x000000010f6d5ba0: 2864 fe17 | 0000 0000
+[/MachCode]
+runtime PC        object offset  word      instruction (targets are object offsets)
+000000010f6d5b00  +0x000         b9400828  ldr	w8, [x1, #0x8]
+000000010f6d5b04  +0x004         6b08013f  cmp	w9, w8
+000000010f6d5b08  +0x008         54000040  b.eq	0x10 <ltmp0+0x10>
+000000010f6d5b0c  +0x00c         17fe48dd  b	0xfffffffffff92380 <ltmp0+0xfffffffffff92380>
+000000010f6d5b10  +0x010         d503201f  nop
+000000010f6d5b14  +0x014         d10083ff  sub	sp, sp, #0x20
+000000010f6d5b18  +0x018         a9017bfd  stp	x29, x30, [sp, #0x10]
+000000010f6d5b1c  +0x01c         180003c8  ldr	w8, 0x94 <ltmp0+0x94>
+000000010f6d5b20  +0x020         b9402389  ldr	w9, [x28, #0x20]
+000000010f6d5b24  +0x024         eb09011f  cmp	x8, x9
+000000010f6d5b28  +0x028         540002c1  b.ne	0x80 <ltmp0+0x80>
+000000010f6d5b2c  +0x02c         9100302a  add	x10, x1, #0xc
+000000010f6d5b30  +0x030         08dffd4b  ldarb	w11, [x10]
+000000010f6d5b34  +0x034         340000eb  cbz	w11, 0x50 <ltmp0+0x50>
+000000010f6d5b38  +0x038         a9417bfd  ldp	x29, x30, [sp, #0x10]
+000000010f6d5b3c  +0x03c         910083ff  add	sp, sp, #0x20
+000000010f6d5b40  +0x040         f9422b88  ldr	x8, [x28, #0x450]
+000000010f6d5b44  +0x044         eb2863ff  cmp	sp, x8
+000000010f6d5b48  +0x048         54000168  b.hi	0x74 <ltmp0+0x74>
+000000010f6d5b4c  +0x04c         d65f03c0  ret
+000000010f6d5b50  +0x050         9100302a  add	x10, x1, #0xc
+000000010f6d5b54  +0x054         d503201f  nop
+000000010f6d5b58  +0x058         d503201f  nop
+000000010f6d5b5c  +0x05c         d503201f  nop
+000000010f6d5b60  +0x060         f9422f8b  ldr	x11, [x28, #0x458]
+000000010f6d5b64  +0x064         08dffd4c  ldarb	w12, [x10]
+000000010f6d5b68  +0x068         b940017f  ldr	wzr, [x11]
+000000010f6d5b6c  +0x06c         34ffffac  cbz	w12, 0x60 <ltmp0+0x60>
+000000010f6d5b70  +0x070         17fffff2  b	0x38 <ltmp0+0x38>
+000000010f6d5b74  +0x074         10fffe68  adr	x8, 0x40 <ltmp0+0x40>
+000000010f6d5b78  +0x078         f9023788  str	x8, [x28, #0x468]
+000000010f6d5b7c  +0x07c         17fe6361  b	0xfffffffffff98e00 <ltmp0+0xfffffffffff98e00>
+000000010f6d5b80  +0x080         d2833008  mov	x8, #0x1980             ; =6528
+000000010f6d5b84  +0x084         f2a1ece8  movk	x8, #0xf67, lsl #16
+000000010f6d5b88  +0x088         f2c00028  movk	x8, #0x1, lsl #32
+000000010f6d5b8c  +0x08c         d63f0100  blr	x8
+000000010f6d5b90  +0x090         17ffffe7  b	0x2c <ltmp0+0x2c>
+000000010f6d5b94  +0x094         00000000  udf	#0x0
+
+trial=3 arm=Plain pid=65646
+target_unified_deoptimization_log: []
+<task_queued compile_id='41' method='lab.Spin$Plain await ()V' bytes='11' count='0' iicount='0' blocking='1' stamp='0.031' comment='must_be_compiled'/>
+<nmethod compile_id='41' compiler='c2' entry='0x0000000113585d80' size='600' address='0x0000000113585c10' relocation_offset='336' insts_offset='368' stub_offset='496' scopes_data_offset='528' scopes_pcs_offset='544' dependencies_offset='592' oops_offset='512' metadata_offset='520' method='lab.Spin$Plain await ()V' bytes='11' count='0' iicount='0' stamp='0.031'/>
+runtime_version_changes: []
+Compiled method (c2) 31   41             lab.Spin$Plain::await (11 bytes)
+ total in heap  [0x0000000113585c10,0x0000000113585e68] = 600
+ relocation     [0x0000000113585d60,0x0000000113585d78] = 24
+ main code      [0x0000000113585d80,0x0000000113585e00] = 128
+ stub code      [0x0000000113585e00,0x0000000113585e10] = 16
+ oops           [0x0000000113585e10,0x0000000113585e18] = 8
+ metadata       [0x0000000113585e18,0x0000000113585e20] = 8
+ scopes data    [0x0000000113585e20,0x0000000113585e30] = 16
+ scopes pcs     [0x0000000113585e30,0x0000000113585e60] = 48
+ dependencies   [0x0000000113585e60,0x0000000113585e68] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000011d401198} 'await' '()V' in 'lab/Spin$Plain'
+  #           [sp+0x20]  (sp of caller)
+  0x0000000113585d80: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x0000000113585d8c: ;   {runtime_call ic_miss_stub}
+  0x0000000113585d8c: 3d48 fe17
+[Verified Entry Point]
+  0x0000000113585d90: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | e802 0018 | 8923 40b9 | 1f01 09eb | e101 0054 | 2b30 4039
+  0x0000000113585db0: eb00 0034 | fd7b 41a9 | ff83 0091
+
+  0x0000000113585dbc: ;   {poll_return}
+  0x0000000113585dbc: 882b 42f9 | ff63 28eb | a800 0054 | c003 5fd6
+
+  0x0000000113585dcc: ; ImmutableOopMap {c_rarg1=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.Spin$Plain::await@7 (line 10)
+  0x0000000113585dcc: 8a2f 42f9
+
+  0x0000000113585dd0: ;   {poll}
+  0x0000000113585dd0: 5f01 40b9 | feff ff17
+
+  0x0000000113585dd8: ;   {internal_word}
+  0x0000000113585dd8: 28ff ff10 | 8837 02f9
+
+  0x0000000113585de0: ;   {runtime_call SafepointBlob}
+  0x0000000113585de0: c862 fe17 | 0830 83d2 | 486a a2f2 | 2800 c0f2 | 0001 3fd6 | eeff ff17
+
+  0x0000000113585df8: ;   {other}
+  0x0000000113585df8: 0000 0000 | 0000 0000
+[Exception Handler]
+  0x0000000113585e00: ;   {no_reloc}
+  0x0000000113585e00: c05f ff17
+[Deopt Handler Code]
+  0x0000000113585e04: 1e00 0010
+
+  0x0000000113585e08: ;   {runtime_call DeoptimizationBlob}
+  0x0000000113585e08: 8e63 fe17 | 0000 0000
+[/MachCode]
+runtime PC        object offset  word      instruction (targets are object offsets)
+0000000113585d80  +0x000         b9400828  ldr	w8, [x1, #0x8]
+0000000113585d84  +0x004         6b08013f  cmp	w9, w8
+0000000113585d88  +0x008         54000040  b.eq	0x10 <ltmp0+0x10>
+0000000113585d8c  +0x00c         17fe483d  b	0xfffffffffff92100 <ltmp0+0xfffffffffff92100>
+0000000113585d90  +0x010         d503201f  nop
+0000000113585d94  +0x014         d10083ff  sub	sp, sp, #0x20
+0000000113585d98  +0x018         a9017bfd  stp	x29, x30, [sp, #0x10]
+0000000113585d9c  +0x01c         180002e8  ldr	w8, 0x78 <ltmp0+0x78>
+0000000113585da0  +0x020         b9402389  ldr	w9, [x28, #0x20]
+0000000113585da4  +0x024         eb09011f  cmp	x8, x9
+0000000113585da8  +0x028         540001e1  b.ne	0x64 <ltmp0+0x64>
+0000000113585dac  +0x02c         3940302b  ldrb	w11, [x1, #0xc]
+0000000113585db0  +0x030         340000eb  cbz	w11, 0x4c <ltmp0+0x4c>
+0000000113585db4  +0x034         a9417bfd  ldp	x29, x30, [sp, #0x10]
+0000000113585db8  +0x038         910083ff  add	sp, sp, #0x20
+0000000113585dbc  +0x03c         f9422b88  ldr	x8, [x28, #0x450]
+0000000113585dc0  +0x040         eb2863ff  cmp	sp, x8
+0000000113585dc4  +0x044         540000a8  b.hi	0x58 <ltmp0+0x58>
+0000000113585dc8  +0x048         d65f03c0  ret
+0000000113585dcc  +0x04c         f9422f8a  ldr	x10, [x28, #0x458]
+0000000113585dd0  +0x050         b940015f  ldr	wzr, [x10]
+0000000113585dd4  +0x054         17fffffe  b	0x4c <ltmp0+0x4c>
+0000000113585dd8  +0x058         10ffff28  adr	x8, 0x3c <ltmp0+0x3c>
+0000000113585ddc  +0x05c         f9023788  str	x8, [x28, #0x468]
+0000000113585de0  +0x060         17fe62c8  b	0xfffffffffff98b80 <ltmp0+0xfffffffffff98b80>
+0000000113585de4  +0x064         d2833008  mov	x8, #0x1980             ; =6528
+0000000113585de8  +0x068         f2a26a48  movk	x8, #0x1352, lsl #16
+0000000113585dec  +0x06c         f2c00028  movk	x8, #0x1, lsl #32
+0000000113585df0  +0x070         d63f0100  blr	x8
+0000000113585df4  +0x074         17ffffee  b	0x2c <ltmp0+0x2c>
+0000000113585df8  +0x078         00000000  udf	#0x0
+0000000113585dfc  +0x07c         00000000  udf	#0x0
+
+trial=4 arm=Volatile pid=65651
+target_unified_deoptimization_log: []
+<task_queued compile_id='41' method='lab.Spin$Volatile await ()V' bytes='11' count='0' iicount='0' blocking='1' stamp='0.029' comment='must_be_compiled'/>
+<nmethod compile_id='41' compiler='c2' entry='0x000000011055db00' size='624' address='0x000000011055d990' relocation_offset='336' insts_offset='368' stub_offset='520' scopes_data_offset='552' scopes_pcs_offset='568' dependencies_offset='616' oops_offset='536' metadata_offset='544' method='lab.Spin$Volatile await ()V' bytes='11' count='0' iicount='0' stamp='0.029'/>
+runtime_version_changes: []
+Compiled method (c2) 29   41             lab.Spin$Volatile::await (11 bytes)
+ total in heap  [0x000000011055d990,0x000000011055dc00] = 624
+ relocation     [0x000000011055dae0,0x000000011055daf8] = 24
+ main code      [0x000000011055db00,0x000000011055db98] = 152
+ stub code      [0x000000011055db98,0x000000011055dba8] = 16
+ oops           [0x000000011055dba8,0x000000011055dbb0] = 8
+ metadata       [0x000000011055dbb0,0x000000011055dbb8] = 8
+ scopes data    [0x000000011055dbb8,0x000000011055dbc8] = 16
+ scopes pcs     [0x000000011055dbc8,0x000000011055dbf8] = 48
+ dependencies   [0x000000011055dbf8,0x000000011055dc00] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000011a401560} 'await' '()V' in 'lab/Spin$Volatile'
+  #           [sp+0x20]  (sp of caller)
+  0x000000011055db00: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x000000011055db0c: ;   {runtime_call ic_miss_stub}
+  0x000000011055db0c: dd48 fe17
+[Verified Entry Point]
+  0x000000011055db10: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | c803 0018 | 8923 40b9 | 1f01 09eb | c102 0054 | 2a30 0091
+  0x000000011055db30: 4bfd df08 | eb00 0034 | fd7b 41a9 | ff83 0091
+
+  0x000000011055db40: ;   {poll_return}
+  0x000000011055db40: 882b 42f9 | ff63 28eb | 6801 0054 | c003 5fd6 | 2a30 0091 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5
+  0x000000011055db60: 8b2f 42f9
+
+  0x000000011055db64: ; ImmutableOopMap {c_rarg1=Oop r10=Derived_oop_c_rarg1 }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.Spin$Volatile::await@7 (line 19)
+  0x000000011055db64: 4cfd df08
+
+  0x000000011055db68: ;   {poll}
+  0x000000011055db68: 7f01 40b9 | acff ff34 | f2ff ff17
+
+  0x000000011055db74: ;   {internal_word}
+  0x000000011055db74: 68fe ff10 | 8837 02f9
+
+  0x000000011055db7c: ;   {runtime_call SafepointBlob}
+  0x000000011055db7c: 6163 fe17 | 0830 93d2 | e809 a2f2 | 2800 c0f2 | 0001 3fd6 | e7ff ff17
+
+  0x000000011055db94: ;   {other}
+  0x000000011055db94: 0000 0000
+[Exception Handler]
+  0x000000011055db98: ;   {no_reloc}
+  0x000000011055db98: 5a60 ff17
+[Deopt Handler Code]
+  0x000000011055db9c: 1e00 0010
+
+  0x000000011055dba0: ;   {runtime_call DeoptimizationBlob}
+  0x000000011055dba0: 2864 fe17 | 0000 0000
+[/MachCode]
+runtime PC        object offset  word      instruction (targets are object offsets)
+000000011055db00  +0x000         b9400828  ldr	w8, [x1, #0x8]
+000000011055db04  +0x004         6b08013f  cmp	w9, w8
+000000011055db08  +0x008         54000040  b.eq	0x10 <ltmp0+0x10>
+000000011055db0c  +0x00c         17fe48dd  b	0xfffffffffff92380 <ltmp0+0xfffffffffff92380>
+000000011055db10  +0x010         d503201f  nop
+000000011055db14  +0x014         d10083ff  sub	sp, sp, #0x20
+000000011055db18  +0x018         a9017bfd  stp	x29, x30, [sp, #0x10]
+000000011055db1c  +0x01c         180003c8  ldr	w8, 0x94 <ltmp0+0x94>
+000000011055db20  +0x020         b9402389  ldr	w9, [x28, #0x20]
+000000011055db24  +0x024         eb09011f  cmp	x8, x9
+000000011055db28  +0x028         540002c1  b.ne	0x80 <ltmp0+0x80>
+000000011055db2c  +0x02c         9100302a  add	x10, x1, #0xc
+000000011055db30  +0x030         08dffd4b  ldarb	w11, [x10]
+000000011055db34  +0x034         340000eb  cbz	w11, 0x50 <ltmp0+0x50>
+000000011055db38  +0x038         a9417bfd  ldp	x29, x30, [sp, #0x10]
+000000011055db3c  +0x03c         910083ff  add	sp, sp, #0x20
+000000011055db40  +0x040         f9422b88  ldr	x8, [x28, #0x450]
+000000011055db44  +0x044         eb2863ff  cmp	sp, x8
+000000011055db48  +0x048         54000168  b.hi	0x74 <ltmp0+0x74>
+000000011055db4c  +0x04c         d65f03c0  ret
+000000011055db50  +0x050         9100302a  add	x10, x1, #0xc
+000000011055db54  +0x054         d503201f  nop
+000000011055db58  +0x058         d503201f  nop
+000000011055db5c  +0x05c         d503201f  nop
+000000011055db60  +0x060         f9422f8b  ldr	x11, [x28, #0x458]
+000000011055db64  +0x064         08dffd4c  ldarb	w12, [x10]
+000000011055db68  +0x068         b940017f  ldr	wzr, [x11]
+000000011055db6c  +0x06c         34ffffac  cbz	w12, 0x60 <ltmp0+0x60>
+000000011055db70  +0x070         17fffff2  b	0x38 <ltmp0+0x38>
+000000011055db74  +0x074         10fffe68  adr	x8, 0x40 <ltmp0+0x40>
+000000011055db78  +0x078         f9023788  str	x8, [x28, #0x468]
+000000011055db7c  +0x07c         17fe6361  b	0xfffffffffff98e00 <ltmp0+0xfffffffffff98e00>
+000000011055db80  +0x080         d2933008  mov	x8, #0x9980             ; =39296
+000000011055db84  +0x084         f2a209e8  movk	x8, #0x104f, lsl #16
+000000011055db88  +0x088         f2c00028  movk	x8, #0x1, lsl #32
+000000011055db8c  +0x08c         d63f0100  blr	x8
+000000011055db90  +0x090         17ffffe7  b	0x2c <ltmp0+0x2c>
+000000011055db94  +0x094         00000000  udf	#0x0
+
+trial=5 arm=Plain pid=65656
+target_unified_deoptimization_log: []
+<task_queued compile_id='41' method='lab.Spin$Plain await ()V' bytes='11' count='0' iicount='0' blocking='1' stamp='0.029' comment='must_be_compiled'/>
+<nmethod compile_id='41' compiler='c2' entry='0x0000000113b51b00' size='600' address='0x0000000113b51990' relocation_offset='336' insts_offset='368' stub_offset='496' scopes_data_offset='528' scopes_pcs_offset='544' dependencies_offset='592' oops_offset='512' metadata_offset='520' method='lab.Spin$Plain await ()V' bytes='11' count='0' iicount='0' stamp='0.029'/>
+runtime_version_changes: []
+Compiled method (c2) 29   41             lab.Spin$Plain::await (11 bytes)
+ total in heap  [0x0000000113b51990,0x0000000113b51be8] = 600
+ relocation     [0x0000000113b51ae0,0x0000000113b51af8] = 24
+ main code      [0x0000000113b51b00,0x0000000113b51b80] = 128
+ stub code      [0x0000000113b51b80,0x0000000113b51b90] = 16
+ oops           [0x0000000113b51b90,0x0000000113b51b98] = 8
+ metadata       [0x0000000113b51b98,0x0000000113b51ba0] = 8
+ scopes data    [0x0000000113b51ba0,0x0000000113b51bb0] = 16
+ scopes pcs     [0x0000000113b51bb0,0x0000000113b51be0] = 48
+ dependencies   [0x0000000113b51be0,0x0000000113b51be8] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000011d401198} 'await' '()V' in 'lab/Spin$Plain'
+  #           [sp+0x20]  (sp of caller)
+  0x0000000113b51b00: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x0000000113b51b0c: ;   {runtime_call ic_miss_stub}
+  0x0000000113b51b0c: dd48 fe17
+[Verified Entry Point]
+  0x0000000113b51b10: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | e802 0018 | 8923 40b9 | 1f01 09eb | e101 0054 | 2b30 4039
+  0x0000000113b51b30: eb00 0034 | fd7b 41a9 | ff83 0091
+
+  0x0000000113b51b3c: ;   {poll_return}
+  0x0000000113b51b3c: 882b 42f9 | ff63 28eb | a800 0054 | c003 5fd6
+
+  0x0000000113b51b4c: ; ImmutableOopMap {c_rarg1=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.Spin$Plain::await@7 (line 10)
+  0x0000000113b51b4c: 8a2f 42f9
+
+  0x0000000113b51b50: ;   {poll}
+  0x0000000113b51b50: 5f01 40b9 | feff ff17
+
+  0x0000000113b51b58: ;   {internal_word}
+  0x0000000113b51b58: 28ff ff10 | 8837 02f9
+
+  0x0000000113b51b60: ;   {runtime_call SafepointBlob}
+  0x0000000113b51b60: 6863 fe17 | 0830 9bd2 | c875 a2f2 | 2800 c0f2 | 0001 3fd6 | eeff ff17
+
+  0x0000000113b51b78: ;   {other}
+  0x0000000113b51b78: 0000 0000 | 0000 0000
+[Exception Handler]
+  0x0000000113b51b80: ;   {no_reloc}
+  0x0000000113b51b80: 2062 ff17
+[Deopt Handler Code]
+  0x0000000113b51b84: 1e00 0010
+
+  0x0000000113b51b88: ;   {runtime_call DeoptimizationBlob}
+  0x0000000113b51b88: 2e64 fe17 | 0000 0000
+[/MachCode]
+runtime PC        object offset  word      instruction (targets are object offsets)
+0000000113b51b00  +0x000         b9400828  ldr	w8, [x1, #0x8]
+0000000113b51b04  +0x004         6b08013f  cmp	w9, w8
+0000000113b51b08  +0x008         54000040  b.eq	0x10 <ltmp0+0x10>
+0000000113b51b0c  +0x00c         17fe48dd  b	0xfffffffffff92380 <ltmp0+0xfffffffffff92380>
+0000000113b51b10  +0x010         d503201f  nop
+0000000113b51b14  +0x014         d10083ff  sub	sp, sp, #0x20
+0000000113b51b18  +0x018         a9017bfd  stp	x29, x30, [sp, #0x10]
+0000000113b51b1c  +0x01c         180002e8  ldr	w8, 0x78 <ltmp0+0x78>
+0000000113b51b20  +0x020         b9402389  ldr	w9, [x28, #0x20]
+0000000113b51b24  +0x024         eb09011f  cmp	x8, x9
+0000000113b51b28  +0x028         540001e1  b.ne	0x64 <ltmp0+0x64>
+0000000113b51b2c  +0x02c         3940302b  ldrb	w11, [x1, #0xc]
+0000000113b51b30  +0x030         340000eb  cbz	w11, 0x4c <ltmp0+0x4c>
+0000000113b51b34  +0x034         a9417bfd  ldp	x29, x30, [sp, #0x10]
+0000000113b51b38  +0x038         910083ff  add	sp, sp, #0x20
+0000000113b51b3c  +0x03c         f9422b88  ldr	x8, [x28, #0x450]
+0000000113b51b40  +0x040         eb2863ff  cmp	sp, x8
+0000000113b51b44  +0x044         540000a8  b.hi	0x58 <ltmp0+0x58>
+0000000113b51b48  +0x048         d65f03c0  ret
+0000000113b51b4c  +0x04c         f9422f8a  ldr	x10, [x28, #0x458]
+0000000113b51b50  +0x050         b940015f  ldr	wzr, [x10]
+0000000113b51b54  +0x054         17fffffe  b	0x4c <ltmp0+0x4c>
+0000000113b51b58  +0x058         10ffff28  adr	x8, 0x3c <ltmp0+0x3c>
+0000000113b51b5c  +0x05c         f9023788  str	x8, [x28, #0x468]
+0000000113b51b60  +0x060         17fe6368  b	0xfffffffffff98e00 <ltmp0+0xfffffffffff98e00>
+0000000113b51b64  +0x064         d29b3008  mov	x8, #0xd980             ; =55680
+0000000113b51b68  +0x068         f2a275c8  movk	x8, #0x13ae, lsl #16
+0000000113b51b6c  +0x06c         f2c00028  movk	x8, #0x1, lsl #32
+0000000113b51b70  +0x070         d63f0100  blr	x8
+0000000113b51b74  +0x074         17ffffee  b	0x2c <ltmp0+0x2c>
+0000000113b51b78  +0x078         00000000  udf	#0x0
+0000000113b51b7c  +0x07c         00000000  udf	#0x0
+
+trial=6 arm=Volatile pid=65669
+target_unified_deoptimization_log: []
+<task_queued compile_id='41' method='lab.Spin$Volatile await ()V' bytes='11' count='0' iicount='0' blocking='1' stamp='0.029' comment='must_be_compiled'/>
+<nmethod compile_id='41' compiler='c2' entry='0x0000000113a21b00' size='624' address='0x0000000113a21990' relocation_offset='336' insts_offset='368' stub_offset='520' scopes_data_offset='552' scopes_pcs_offset='568' dependencies_offset='616' oops_offset='536' metadata_offset='544' method='lab.Spin$Volatile await ()V' bytes='11' count='0' iicount='0' stamp='0.029'/>
+runtime_version_changes: []
+Compiled method (c2) 29   41             lab.Spin$Volatile::await (11 bytes)
+ total in heap  [0x0000000113a21990,0x0000000113a21c00] = 624
+ relocation     [0x0000000113a21ae0,0x0000000113a21af8] = 24
+ main code      [0x0000000113a21b00,0x0000000113a21b98] = 152
+ stub code      [0x0000000113a21b98,0x0000000113a21ba8] = 16
+ oops           [0x0000000113a21ba8,0x0000000113a21bb0] = 8
+ metadata       [0x0000000113a21bb0,0x0000000113a21bb8] = 8
+ scopes data    [0x0000000113a21bb8,0x0000000113a21bc8] = 16
+ scopes pcs     [0x0000000113a21bc8,0x0000000113a21bf8] = 48
+ dependencies   [0x0000000113a21bf8,0x0000000113a21c00] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000011d401560} 'await' '()V' in 'lab/Spin$Volatile'
+  #           [sp+0x20]  (sp of caller)
+  0x0000000113a21b00: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x0000000113a21b0c: ;   {runtime_call ic_miss_stub}
+  0x0000000113a21b0c: dd48 fe17
+[Verified Entry Point]
+  0x0000000113a21b10: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | c803 0018 | 8923 40b9 | 1f01 09eb | c102 0054 | 2a30 0091
+  0x0000000113a21b30: 4bfd df08 | eb00 0034 | fd7b 41a9 | ff83 0091
+
+  0x0000000113a21b40: ;   {poll_return}
+  0x0000000113a21b40: 882b 42f9 | ff63 28eb | 6801 0054 | c003 5fd6 | 2a30 0091 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5
+  0x0000000113a21b60: 8b2f 42f9
+
+  0x0000000113a21b64: ; ImmutableOopMap {c_rarg1=Oop r10=Derived_oop_c_rarg1 }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.Spin$Volatile::await@7 (line 19)
+  0x0000000113a21b64: 4cfd df08
+
+  0x0000000113a21b68: ;   {poll}
+  0x0000000113a21b68: 7f01 40b9 | acff ff34 | f2ff ff17
+
+  0x0000000113a21b74: ;   {internal_word}
+  0x0000000113a21b74: 68fe ff10 | 8837 02f9
+
+  0x0000000113a21b7c: ;   {runtime_call SafepointBlob}
+  0x0000000113a21b7c: 6163 fe17 | 0830 9bd2 | 6873 a2f2 | 2800 c0f2 | 0001 3fd6 | e7ff ff17
+
+  0x0000000113a21b94: ;   {other}
+  0x0000000113a21b94: 0000 0000
+[Exception Handler]
+  0x0000000113a21b98: ;   {no_reloc}
+  0x0000000113a21b98: 5a60 ff17
+[Deopt Handler Code]
+  0x0000000113a21b9c: 1e00 0010
+
+  0x0000000113a21ba0: ;   {runtime_call DeoptimizationBlob}
+  0x0000000113a21ba0: 2864 fe17 | 0000 0000
+[/MachCode]
+runtime PC        object offset  word      instruction (targets are object offsets)
+0000000113a21b00  +0x000         b9400828  ldr	w8, [x1, #0x8]
+0000000113a21b04  +0x004         6b08013f  cmp	w9, w8
+0000000113a21b08  +0x008         54000040  b.eq	0x10 <ltmp0+0x10>
+0000000113a21b0c  +0x00c         17fe48dd  b	0xfffffffffff92380 <ltmp0+0xfffffffffff92380>
+0000000113a21b10  +0x010         d503201f  nop
+0000000113a21b14  +0x014         d10083ff  sub	sp, sp, #0x20
+0000000113a21b18  +0x018         a9017bfd  stp	x29, x30, [sp, #0x10]
+0000000113a21b1c  +0x01c         180003c8  ldr	w8, 0x94 <ltmp0+0x94>
+0000000113a21b20  +0x020         b9402389  ldr	w9, [x28, #0x20]
+0000000113a21b24  +0x024         eb09011f  cmp	x8, x9
+0000000113a21b28  +0x028         540002c1  b.ne	0x80 <ltmp0+0x80>
+0000000113a21b2c  +0x02c         9100302a  add	x10, x1, #0xc
+0000000113a21b30  +0x030         08dffd4b  ldarb	w11, [x10]
+0000000113a21b34  +0x034         340000eb  cbz	w11, 0x50 <ltmp0+0x50>
+0000000113a21b38  +0x038         a9417bfd  ldp	x29, x30, [sp, #0x10]
+0000000113a21b3c  +0x03c         910083ff  add	sp, sp, #0x20
+0000000113a21b40  +0x040         f9422b88  ldr	x8, [x28, #0x450]
+0000000113a21b44  +0x044         eb2863ff  cmp	sp, x8
+0000000113a21b48  +0x048         54000168  b.hi	0x74 <ltmp0+0x74>
+0000000113a21b4c  +0x04c         d65f03c0  ret
+0000000113a21b50  +0x050         9100302a  add	x10, x1, #0xc
+0000000113a21b54  +0x054         d503201f  nop
+0000000113a21b58  +0x058         d503201f  nop
+0000000113a21b5c  +0x05c         d503201f  nop
+0000000113a21b60  +0x060         f9422f8b  ldr	x11, [x28, #0x458]
+0000000113a21b64  +0x064         08dffd4c  ldarb	w12, [x10]
+0000000113a21b68  +0x068         b940017f  ldr	wzr, [x11]
+0000000113a21b6c  +0x06c         34ffffac  cbz	w12, 0x60 <ltmp0+0x60>
+0000000113a21b70  +0x070         17fffff2  b	0x38 <ltmp0+0x38>
+0000000113a21b74  +0x074         10fffe68  adr	x8, 0x40 <ltmp0+0x40>
+0000000113a21b78  +0x078         f9023788  str	x8, [x28, #0x468]
+0000000113a21b7c  +0x07c         17fe6361  b	0xfffffffffff98e00 <ltmp0+0xfffffffffff98e00>
+0000000113a21b80  +0x080         d29b3008  mov	x8, #0xd980             ; =55680
+0000000113a21b84  +0x084         f2a27368  movk	x8, #0x139b, lsl #16
+0000000113a21b88  +0x088         f2c00028  movk	x8, #0x1, lsl #32
+0000000113a21b8c  +0x08c         d63f0100  blr	x8
+0000000113a21b90  +0x090         17ffffe7  b	0x2c <ltmp0+0x2c>
+0000000113a21b94  +0x094         00000000  udf	#0x0

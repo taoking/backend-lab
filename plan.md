@@ -13,7 +13,7 @@
 
 - 已验收 28 道实验，MySQL 6 道、Redis 5 道、Java 10 道、RabbitMQ 7 道。上阶段 GitHub 基线为 `65d59b9`。
 - Redis 05 已签收。实施与审核各实跑两轮，项目容器、卷、网络、专用数据目录和回环端口 `13479` 均已释放。[Redis 05 验收](labs/redis/05-rdb-cow-thp/results/acceptance.md)
-- Java 10 已签收，回环端口 `13520` 及运行资源已释放。Java 11 接续，无服务监听端口。
+- Java 10 已签收，回环端口 `13520` 及运行资源已释放。Java 11 在 `lab/java-11-safe-publication-c2` 实施，共享本机 JVM 采样窗口，不占用服务监听端口。[设计](labs/java/11-safe-publication-c2/design.md)
 
 ## 已确认的下一阶段
 

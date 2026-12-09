@@ -72,10 +72,12 @@
 10-virtual-thread-capacity | EXECUTED | executor | java-10-executor | 10-virtual-thread-capacity/run.sh,10-virtual-thread-capacity/runner.py,10-virtual-thread-capacity/Capacity.java,10-virtual-thread-capacity/verify.py,10-virtual-thread-capacity/README.md,10-virtual-thread-capacity/results/executor-02/environment.txt,10-virtual-thread-capacity/results/executor-02/fresh.txt,10-virtual-thread-capacity/results/executor-02/after-reset.txt,10-virtual-thread-capacity/results/executor-02/cleanup.txt,10-virtual-thread-capacity/results/executor-02/verification.txt,10-virtual-thread-capacity/results/executor-02/diagnostic.txt,10-virtual-thread-capacity/results/executor-02/docker-background.txt
 10-virtual-thread-capacity | AUDITED | auditor | java-10-auditor | 10-virtual-thread-capacity/results/audit-01.md,10-virtual-thread-capacity/results/auditor-01/environment.txt,10-virtual-thread-capacity/results/auditor-01/fresh.txt,10-virtual-thread-capacity/results/auditor-01/after-reset.txt,10-virtual-thread-capacity/results/auditor-01/reconstruction.txt,10-virtual-thread-capacity/results/auditor-01/cleanup.txt
 10-virtual-thread-capacity | ACCEPTED | coordinator | java-10-coordinator | 10-virtual-thread-capacity/results/acceptance.md
+11-safe-publication-c2 | PROPOSED | owner | java-11-owner | 11-safe-publication-c2/design.md
+11-safe-publication-c2 | CONFIRMED | owner | java-11-owner | 11-safe-publication-c2/design.md
 ```
 
 ## 待协调
 
-Java 10 已验收。万级虚拟线程组达到 10,000 在途，平台线程组到达本机原生线程限制。[验收](10-virtual-thread-capacity/results/acceptance.md) Java 11 已获确认。[两题范围](../../plan.md#已确认的下一阶段)
+Java 10 已验收。万级虚拟线程组达到 10,000 在途，平台线程组到达本机原生线程限制。[验收](10-virtual-thread-capacity/results/acceptance.md) Java 11 已冻结[预注册设计](11-safe-publication-c2/design.md)，开展 jcstress 与 C2 取证。[两题范围](../../plan.md#已确认的下一阶段)
 
 Java 10 派工采用空白实施与审核会话，各派发一次，实施保留首批采样失败并自行修正。两条已完成子线程索引合计 2,780,305 token，含缓存输入，主会话用量未计入。

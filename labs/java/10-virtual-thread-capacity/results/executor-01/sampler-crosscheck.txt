@@ -1,0 +1,27 @@
+52891 (1796835116925474000, 1796835116929200000, 52891, 2, 3, 'ok')
+native_threads 1
+ps rows 1
+52502 (1796835116931721000, 1796835116934004000, 52502, 42, 42, 'ok')
+native_threads 21
+ps rows 21
+52883 (1796835116936214000, 1796835116938860000, 52883, 108, 37, 'ok')
+native_threads 54
+ps rows 54
+os pid=52502 idle_threads=40 peak_threads=42 thread_delta=2 idle_fd=10 peak_fd=1010 samples=23 valid_fd=23 max_sample_ms=12.962 max_start_gap_ms=102.114
+wave 2 start 2026-12-09T16:51:53.184214+00:00
+wave 2 end 2026-12-09T16:51:55.257978+00:00
+client planned=1000 started=1000 connected=1000 ok=1000 inflight=1000 submit_ms=1.065 errors={}
+server accepted=1000 read=1000 eligible=1000 written=1000 pending=1000 max_accept_to_read_ms=3.971 max_due_to_eligible_ms=7.901 max_due_to_write_ms=15.356 status={'ok': 1000}
+os pid=52759 idle_threads=572 peak_threads=574 thread_delta=2 idle_fd=11 peak_fd=1011 samples=21 valid_fd=21 max_sample_ms=15.704 max_start_gap_ms=104.305
+os pid=52502 idle_threads=42 peak_threads=42 thread_delta=0 idle_fd=10 peak_fd=1010 samples=21 valid_fd=21 max_sample_ms=10.405 max_start_gap_ms=103.932
+background 2026-12-09T16:51:55.982992+00:00 loadavg (2.4990234375, 2.703125, 2.5712890625)
+top 1385 1 66.2 Storage
+top 515 1 44.0 iTerm2
+top 177 1 22.3 WindowServer
+top 898 1 4.8 com.apple.WebKit.WebContent
+top 48669 47814 4.7 codex
+top 137 1 4.0 diskarbitrationd
+top 505 1 3.5 WindowManager
+top 52502 1 2.9 java
+workload_candidate 52502 1 2.9 java
+arm 1000 platform client_pid 52883 server_pid 52502

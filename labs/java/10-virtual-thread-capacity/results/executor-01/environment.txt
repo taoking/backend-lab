@@ -1,0 +1,54 @@
++ date -u
+Wed Dec  9 16:51:30 UTC 2026
++ uname -sm
+Darwin arm64
++ sw_vers
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C5047e
++ sysctl hw.model hw.memsize hw.logicalcpu kern.maxfiles kern.maxfilesperproc kern.num_threads kern.num_taskthreads kern.ipc.somaxconn
+hw.model: Mac17,3
+hw.memsize: 17179869184
+hw.logicalcpu: 10
+kern.maxfiles: 122880
+kern.maxfilesperproc: 61440
+kern.num_threads: 20480
+kern.num_taskthreads: 4096
+kern.ipc.somaxconn: 128
++ launchctl limit maxfiles
+	maxfiles    256            unlimited
++ ulimit -a
+core file size          (blocks, -c) 0
+data seg size           (kbytes, -d) unlimited
+file size               (blocks, -f) unlimited
+max locked memory       (kbytes, -l) unlimited
+max memory size         (kbytes, -m) unlimited
+open files                      (-n) 4096
+pipe size            (512 bytes, -p) 1
+stack size              (kbytes, -s) 8176
+cpu time               (seconds, -t) unlimited
+max user processes              (-u) 2666
+virtual memory          (kbytes, -v) unlimited
+++ /usr/libexec/java_home -v 21
++ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -version
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
++ git rev-parse --short HEAD
+aa2b119
++ docker ps --format '{{.Names}}'
+Cannot connect to the Docker daemon at unix:///Users/tao/.docker/run/docker.sock. Is the docker daemon running?
++ :
++ lsof -nP -iTCP:13520 -sTCP:LISTEN
++ :
++ PYTHONDONTWRITEBYTECODE=1
++ python3 -c 'import runner; runner.background()'
+background 2026-12-09T16:51:30.855886+00:00 loadavg (2.95751953125, 2.80029296875, 2.6015625)
+top 515 1 35.2 iTerm2
+top 177 1 32.5 WindowServer
+top 1385 1 28.3 Storage
+top 41564 41559 14.7 Antigravity Helper
+top 52443 41559 10.3 Antigravity Helper (Renderer)
+top 898 1 7.7 com.apple.WebKit.WebContent
+top 52488 52467 7.2 Python
+top 52419 41559 6.6 Antigravity Helper (Renderer)

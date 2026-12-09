@@ -1,0 +1,8 @@
+Wed Dec  9 16:53:30 UTC 2026
+Docker 容器列表状态计数（仅保留汇总） {'Exited': 52, 'Created': 1}
+正式窗口截至此快照未返回容器生命周期事件。
+Wed Dec  9 16:55:38 UTC 2026
+docker ps --format {{.ID}} | wc -l
+       0
+docker events (type=container; interval 2026-12-09T16:52:46Z..16:54:23Z)
+docker ps/network/volume (Compose project=lab-java)

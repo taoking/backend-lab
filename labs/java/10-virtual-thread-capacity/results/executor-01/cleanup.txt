@@ -1,0 +1,11 @@
++ set -x
++ ./run.sh down
+FD soft/hard before (4096, 9223372036854775807) effective (16384, 9223372036854775807)
+down runtime directory removed
++ test '!' -e .lab-data
++ lsof -nP -iTCP:13520 -sTCP:LISTEN
++ test 1 -eq 1
++ pgrep -fl '[C]apacity (server|client|inspect|probe)'
++ test 1 -eq 1
++ date -u
+Wed Dec  9 16:52:20 UTC 2026

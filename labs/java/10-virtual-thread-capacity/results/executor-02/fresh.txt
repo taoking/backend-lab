@@ -1,0 +1,158 @@
++ set -x
++ ./run.sh up
+FD soft/hard before (4096, 9223372036854775807) effective (16384, 9223372036854775807)
+ready 53492 127.0.0.1:13520 backlog=128 connect_ms=5000 read_ms=10000 ['-XX:+UseG1GC', '-Xms128m', '-Xmx512m', '-XX:ActiveProcessorCount=4', '-Xss512k', '-XX:FlightRecorderOptions=stackdepth=64']
++ ./run.sh seed
+FD soft/hard before (4096, 9223372036854775807) effective (16384, 9223372036854775807)
+seed 53492 IDs 1..10000
++ ./run.sh run results/executor-02/fresh
+FD soft/hard before (4096, 9223372036854775807) effective (16384, 9223372036854775807)
+evidence fresh
+background 2026-12-09T16:52:46.740863+00:00 loadavg (3.38525390625, 2.9677734375, 2.67919921875)
+top 53324 53322 40.7 com.docker.backend
+top 177 1 16.4 WindowServer
+top 515 1 15.1 iTerm2
+top 492 1 14.7 trustd
+top 53492 1 13.5 java
+top 913 373 11.8 verge-mihomo
+top 404 1 11.1 AppleCentauriAlpha
+top 53500 53486 8.2 Python
+workload_candidate 53492 1 13.5 java
+arm 128 platform client_pid 53507 server_pid 53492
+wave 1 start 2026-12-09T16:52:49.089934+00:00
+wave 1 end 2026-12-09T16:52:51.215797+00:00
+client planned=128 started=128 connected=128 ok=128 inflight=128 submit_ms=4.896 errors={}
+server accepted=128 read=128 eligible=128 written=128 pending=128 max_accept_to_read_ms=0.500 max_due_to_eligible_ms=7.577 max_due_to_write_ms=14.613 status={'ok': 128}
+os pid=53507 idle_threads=26 peak_threads=155 thread_delta=129 idle_fd=7 peak_fd=206 samples=27 valid_os=27 max_sample_ms=0.126 max_start_gap_ms=80.365
+os pid=53492 idle_threads=21 peak_threads=21 thread_delta=0 idle_fd=10 peak_fd=138 samples=27 valid_os=27 max_sample_ms=0.027 max_start_gap_ms=80.374
+wave 2 start 2026-12-09T16:52:51.551616+00:00
+wave 2 end 2026-12-09T16:52:53.585859+00:00
+client planned=128 started=128 connected=128 ok=128 inflight=128 submit_ms=2.739 errors={}
+server accepted=128 read=128 eligible=128 written=128 pending=128 max_accept_to_read_ms=0.545 max_due_to_eligible_ms=3.357 max_due_to_write_ms=8.746 status={'ok': 128}
+os pid=53507 idle_threads=26 peak_threads=154 thread_delta=128 idle_fd=9 peak_fd=137 samples=26 valid_os=26 max_sample_ms=0.120 max_start_gap_ms=80.440
+os pid=53492 idle_threads=21 peak_threads=21 thread_delta=0 idle_fd=10 peak_fd=138 samples=26 valid_os=26 max_sample_ms=0.030 max_start_gap_ms=80.380
+background 2026-12-09T16:52:53.768764+00:00 loadavg (3.27392578125, 2.95166015625, 2.6748046875)
+top 53324 53322 28.6 com.docker.backend
+top 515 1 26.3 iTerm2
+top 177 1 18.8 WindowServer
+top 913 373 13.3 verge-mihomo
+top 404 1 13.2 AppleCentauriAlpha
+top 492 1 9.6 trustd
+top 53520 1 7.6 mdworker_shared
+top 53519 1 7.4 mdworker_shared
+workload_candidate 53492 1 4.4 java
+arm 128 virtual client_pid 53531 server_pid 53492
+wave 1 start 2026-12-09T16:52:56.090156+00:00
+wave 1 end 2026-12-09T16:52:58.208484+00:00
+client planned=128 started=128 connected=128 ok=128 inflight=128 submit_ms=0.635 errors={}
+server accepted=128 read=128 eligible=128 written=128 pending=128 max_accept_to_read_ms=0.430 max_due_to_eligible_ms=3.680 max_due_to_write_ms=5.561 status={'ok': 128}
+os pid=53531 idle_threads=36 peak_threads=152 thread_delta=116 idle_fd=9 peak_fd=247 samples=27 valid_os=27 max_sample_ms=0.085 max_start_gap_ms=80.502
+os pid=53492 idle_threads=20 peak_threads=20 thread_delta=0 idle_fd=10 peak_fd=138 samples=27 valid_os=27 max_sample_ms=0.034 max_start_gap_ms=80.515
+wave 2 start 2026-12-09T16:52:58.489300+00:00
+wave 2 end 2026-12-09T16:53:00.546497+00:00
+client planned=128 started=128 connected=128 ok=128 inflight=128 submit_ms=0.218 errors={}
+server accepted=128 read=128 eligible=128 written=128 pending=128 max_accept_to_read_ms=1.554 max_due_to_eligible_ms=3.948 max_due_to_write_ms=5.516 status={'ok': 128}
+os pid=53531 idle_threads=152 peak_threads=152 thread_delta=0 idle_fd=11 peak_fd=139 samples=26 valid_os=26 max_sample_ms=0.121 max_start_gap_ms=80.470
+os pid=53492 idle_threads=20 peak_threads=20 thread_delta=0 idle_fd=10 peak_fd=138 samples=26 valid_os=26 max_sample_ms=0.033 max_start_gap_ms=80.475
+background 2026-12-09T16:53:01.133063+00:00 loadavg (3.171875, 2.935546875, 2.67041015625)
+top 1385 1 58.6 Storage
+top 177 1 21.5 WindowServer
+top 515 1 20.3 iTerm2
+top 898 1 9.5 com.apple.WebKit.WebContent
+top 53517 1 3.5 mdworker_shared
+top 53520 1 3.5 mdworker_shared
+top 137 1 3.3 diskarbitrationd
+top 505 1 2.8 WindowManager
+workload_candidate 53492 1 0.3 java
+arm 1000 virtual client_pid 53549 server_pid 53492
+wave 1 start 2026-12-09T16:53:03.450661+00:00
+wave 1 end 2026-12-09T16:53:05.673487+00:00
+client planned=1000 started=1000 connected=1000 ok=1000 inflight=1000 submit_ms=2.554 errors={}
+server accepted=1000 read=1000 eligible=1000 written=1000 pending=1000 max_accept_to_read_ms=0.701 max_due_to_eligible_ms=7.757 max_due_to_write_ms=14.151 status={'ok': 1000}
+os pid=53549 idle_threads=35 peak_threads=287 thread_delta=252 idle_fd=9 peak_fd=1267 samples=28 valid_os=28 max_sample_ms=0.162 max_start_gap_ms=80.571
+os pid=53492 idle_threads=20 peak_threads=21 thread_delta=1 idle_fd=10 peak_fd=1010 samples=28 valid_os=28 max_sample_ms=0.092 max_start_gap_ms=80.568
+wave 2 start 2026-12-09T16:53:05.984499+00:00
+wave 2 end 2026-12-09T16:53:08.095279+00:00
+client planned=1000 started=1000 connected=1000 ok=1000 inflight=1000 submit_ms=1.017 errors={}
+server accepted=1000 read=1000 eligible=1000 written=1000 pending=1000 max_accept_to_read_ms=6.531 max_due_to_eligible_ms=7.674 max_due_to_write_ms=14.517 status={'ok': 1000}
+os pid=53549 idle_threads=286 peak_threads=287 thread_delta=1 idle_fd=11 peak_fd=1011 samples=27 valid_os=27 max_sample_ms=0.230 max_start_gap_ms=80.561
+os pid=53492 idle_threads=21 peak_threads=21 thread_delta=0 idle_fd=10 peak_fd=1010 samples=27 valid_os=27 max_sample_ms=0.105 max_start_gap_ms=80.564
+background 2026-12-09T16:53:08.771427+00:00 loadavg (2.91748046875, 2.88818359375, 2.65625)
+top 515 1 23.8 iTerm2
+top 177 1 21.4 WindowServer
+top 53500 53486 12.9 Python
+top 288 1 11.1 mds_stores
+top 404 1 5.9 AppleCentauriAlpha
+top 898 1 4.9 com.apple.WebKit.WebContent
+top 53518 1 4.8 mdworker_shared
+top 53324 53322 4.5 com.docker.backend
+workload_candidate 53492 1 1.1 java
+arm 1000 platform client_pid 53566 server_pid 53492
+wave 1 start 2026-12-09T16:53:11.084345+00:00
+wave 1 end 2026-12-09T16:53:13.548489+00:00
+client planned=1000 started=1000 connected=1000 ok=1000 inflight=1000 submit_ms=24.172 errors={}
+server accepted=1000 read=1000 eligible=1000 written=1000 pending=1000 max_accept_to_read_ms=0.269 max_due_to_eligible_ms=8.002 max_due_to_write_ms=13.544 status={'ok': 1000}
+os pid=53566 idle_threads=26 peak_threads=1027 thread_delta=1001 idle_fd=7 peak_fd=1995 samples=31 valid_os=31 max_sample_ms=0.465 max_start_gap_ms=80.705
+os pid=53492 idle_threads=21 peak_threads=23 thread_delta=2 idle_fd=10 peak_fd=1010 samples=31 valid_os=31 max_sample_ms=0.091 max_start_gap_ms=80.696
+wave 2 start 2026-12-09T16:53:13.854584+00:00
+wave 2 end 2026-12-09T16:53:15.982433+00:00
+client planned=1000 started=1000 connected=1000 ok=1000 inflight=1000 submit_ms=22.092 errors={}
+server accepted=1000 read=1000 eligible=1000 written=1000 pending=1000 max_accept_to_read_ms=0.277 max_due_to_eligible_ms=2.253 max_due_to_write_ms=4.189 status={'ok': 1000}
+os pid=53566 idle_threads=26 peak_threads=1026 thread_delta=1000 idle_fd=9 peak_fd=1009 samples=27 valid_os=27 max_sample_ms=0.449 max_start_gap_ms=80.756
+os pid=53492 idle_threads=23 peak_threads=23 thread_delta=0 idle_fd=10 peak_fd=1010 samples=27 valid_os=27 max_sample_ms=0.086 max_start_gap_ms=80.831
+background 2026-12-09T16:53:16.243171+00:00 loadavg (2.68359375, 2.83984375, 2.640625)
+top 515 1 22.1 iTerm2
+top 177 1 17.2 WindowServer
+top 53324 53322 15.2 com.docker.backend
+top 898 1 8.6 com.apple.WebKit.WebContent
+top 53492 1 3.1 java
+top 53500 53486 2.8 Python
+top 48669 47814 2.6 codex
+top 404 1 1.6 AppleCentauriAlpha
+workload_candidate 53492 1 3.1 java
+arm 10000 platform client_pid 53583 server_pid 53492
+wave 1 start 2026-12-09T16:53:18.528301+00:00
+wave 1 end 2026-12-09T16:53:22.930010+00:00
+client planned=10000 started=4070 connected=4070 ok=4070 inflight=4070 submit_ms=333.837 errors={'start: java.lang.OutOfMemoryError: unable to create native thread: possibly out of memory or process/resource limits reached': 5930}
+server accepted=4070 read=4070 eligible=4070 written=4070 pending=4070 max_accept_to_read_ms=1.084 max_due_to_eligible_ms=2.090 max_due_to_write_ms=3.622 status={'ok': 4070}
+os pid=53583 idle_threads=26 peak_threads=4096 thread_delta=4070 idle_fd=7 peak_fd=8090 samples=55 valid_os=55 max_sample_ms=23.547 max_start_gap_ms=103.649
+os pid=53492 idle_threads=22 peak_threads=22 thread_delta=0 idle_fd=10 peak_fd=4080 samples=55 valid_os=55 max_sample_ms=0.324 max_start_gap_ms=100.362
+wave 2 start 2026-12-09T16:53:23.255467+00:00
+wave 2 end 2026-12-09T16:53:25.737791+00:00
+client planned=10000 started=4071 connected=4071 ok=4071 inflight=4071 submit_ms=329.412 errors={'start: java.lang.OutOfMemoryError: unable to create native thread: possibly out of memory or process/resource limits reached': 5929}
+server accepted=4071 read=4071 eligible=4071 written=4071 pending=4071 max_accept_to_read_ms=1.092 max_due_to_eligible_ms=2.918 max_due_to_write_ms=4.956 status={'ok': 4071}
+os pid=53583 idle_threads=25 peak_threads=4096 thread_delta=4071 idle_fd=9 peak_fd=4080 samples=31 valid_os=31 max_sample_ms=1.449 max_start_gap_ms=82.019
+os pid=53492 idle_threads=22 peak_threads=22 thread_delta=0 idle_fd=10 peak_fd=4081 samples=31 valid_os=31 max_sample_ms=0.266 max_start_gap_ms=81.914
+background 2026-12-09T16:53:26.067990+00:00 loadavg (2.95263671875, 2.8935546875, 2.662109375)
+top 53500 53486 37.1 Python
+top 515 1 16.7 iTerm2
+top 177 1 16.6 WindowServer
+top 898 1 5.9 com.apple.WebKit.WebContent
+top 53492 1 5.0 java
+top 48669 47814 2.1 codex
+top 288 1 2.0 mds_stores
+top 505 1 1.8 WindowManager
+workload_candidate 53492 1 5.0 java
+arm 10000 virtual client_pid 53610 server_pid 53492
+wave 1 start 2026-12-09T16:53:28.350193+00:00
+wave 1 end 2026-12-09T16:53:30.806837+00:00
+client planned=10000 started=10000 connected=10000 ok=10000 inflight=10000 submit_ms=16.447 errors={}
+server accepted=10000 read=10000 eligible=10000 written=10000 pending=10000 max_accept_to_read_ms=61.291 max_due_to_eligible_ms=3.094 max_due_to_write_ms=5.173 status={'ok': 10000}
+os pid=53610 idle_threads=35 peak_threads=286 thread_delta=251 idle_fd=9 peak_fd=10267 samples=31 valid_os=31 max_sample_ms=0.947 max_start_gap_ms=81.952
+os pid=53492 idle_threads=22 peak_threads=22 thread_delta=0 idle_fd=10 peak_fd=10010 samples=31 valid_os=31 max_sample_ms=0.764 max_start_gap_ms=81.898
+wave 2 start 2026-12-09T16:53:31.113908+00:00
+wave 2 end 2026-12-09T16:53:33.565858+00:00
+client planned=10000 started=10000 connected=10000 ok=10000 inflight=10000 submit_ms=3.082 errors={}
+server accepted=10000 read=10000 eligible=10000 written=10000 pending=10000 max_accept_to_read_ms=27.695 max_due_to_eligible_ms=3.478 max_due_to_write_ms=6.500 status={'ok': 10000}
+os pid=53610 idle_threads=286 peak_threads=286 thread_delta=0 idle_fd=11 peak_fd=10011 samples=31 valid_os=31 max_sample_ms=1.051 max_start_gap_ms=82.114
+os pid=53492 idle_threads=22 peak_threads=22 thread_delta=0 idle_fd=10 peak_fd=10010 samples=31 valid_os=31 max_sample_ms=0.746 max_start_gap_ms=81.813
+background 2026-12-09T16:53:34.515242+00:00 loadavg (3.60009765625, 3.029296875, 2.712890625)
+top 53500 53486 55.4 Python
+top 177 1 19.1 WindowServer
+top 288 1 15.5 mds_stores
+top 515 1 15.1 iTerm2
+top 898 1 3.7 com.apple.WebKit.WebContent
+top 53521 1 3.1 mdworker_shared
+top 544 1 2.2 Finder
+top 53518 1 2.1 mdworker_shared
+workload_candidate 53492 1 0.6 java

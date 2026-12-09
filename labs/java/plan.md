@@ -68,6 +68,8 @@
 09-lock-order | ACCEPTED | coordinator | java-09-coordinator | 09-lock-order/results/acceptance.md
 10-virtual-thread-capacity | PROPOSED | owner | java-10-owner | 10-virtual-thread-capacity/design.md
 10-virtual-thread-capacity | CONFIRMED | owner | java-10-owner | 10-virtual-thread-capacity/design.md
+10-virtual-thread-capacity | FAILED | executor | java-10-executor | 10-virtual-thread-capacity/results/executor-01/diagnosis.md,10-virtual-thread-capacity/results/executor-01/environment.txt,10-virtual-thread-capacity/results/executor-01/fresh.txt,10-virtual-thread-capacity/results/executor-01/sampler-crosscheck.txt,10-virtual-thread-capacity/results/executor-01/cleanup.txt
+10-virtual-thread-capacity | EXECUTED | executor | java-10-executor | 10-virtual-thread-capacity/run.sh,10-virtual-thread-capacity/runner.py,10-virtual-thread-capacity/Capacity.java,10-virtual-thread-capacity/verify.py,10-virtual-thread-capacity/README.md,10-virtual-thread-capacity/results/executor-02/environment.txt,10-virtual-thread-capacity/results/executor-02/fresh.txt,10-virtual-thread-capacity/results/executor-02/after-reset.txt,10-virtual-thread-capacity/results/executor-02/cleanup.txt,10-virtual-thread-capacity/results/executor-02/verification.txt,10-virtual-thread-capacity/results/executor-02/diagnostic.txt,10-virtual-thread-capacity/results/executor-02/docker-background.txt
 ```
 
 ## 待协调

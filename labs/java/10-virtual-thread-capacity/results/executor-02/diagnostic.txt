@@ -1,0 +1,26 @@
+Darwin thread limit, raw client warnings and request/gate timeline
+kern.num_taskthreads: 4096
+
+fresh/10000-platform
+[2.388s][warning][os,thread] Failed to start thread "Unknown thread" - pthread_create failed (EAGAIN) for attributes: stacksize: 512k, guardsize: 16k, detached.
+[2.388s][warning][os,thread] Failed to start the native thread for java.lang.Thread "Thread-4101"
+11866
+
+after-reset/10000-platform
+[2.404s][warning][os,thread] Failed to start thread "Unknown thread" - pthread_create failed (EAGAIN) for attributes: stacksize: 512k, guardsize: 16k, detached.
+[2.404s][warning][os,thread] Failed to start the native thread for java.lang.Thread "Thread-4101"
+11859
+fresh 1 first_rejected_id 4070 rejected_count 5930 first_rejected_submission_before_gate_ms 156.067541 all_rejected_never_started True
+fresh 2 first_rejected_id 4072 rejected_count 5929 first_rejected_submission_before_gate_ms 155.242208 all_rejected_never_started True
+after-reset 1 first_rejected_id 4070 rejected_count 5930 first_rejected_submission_before_gate_ms 156.969417 all_rejected_never_started True
+after-reset 2 first_rejected_id 4072 rejected_count 5929 first_rejected_submission_before_gate_ms 157.483916 all_rejected_never_started True
+
+Paired per-wave resource counts (client/server tuple = idle threads, peak threads, idle FD, peak FD)
+fresh 10000-platform 1 planned=10000 started=4070 connected=4070 validated=4070 inflight=4070 server_pending=4070 client_OS=(26, 4096, 7, 8090) server_OS=(22, 22, 10, 4080) jfr={'jdk.SocketRead': 4070, 'jdk.VirtualThreadPinned': 0} errors={'start: java.lang.OutOfMemoryError: unable to create native thread: possibly out of memory or process/resource limits reached': 5930}
+fresh 10000-virtual 1 planned=10000 started=10000 connected=10000 validated=10000 inflight=10000 server_pending=10000 client_OS=(35, 286, 9, 10267) server_OS=(22, 22, 10, 10010) jfr={'jdk.SocketRead': 10000, 'jdk.VirtualThreadPinned': 0} errors={}
+fresh 10000-platform 2 planned=10000 started=4071 connected=4071 validated=4071 inflight=4071 server_pending=4071 client_OS=(25, 4096, 9, 4080) server_OS=(22, 22, 10, 4081) jfr={'jdk.SocketRead': 4071, 'jdk.VirtualThreadPinned': 0} errors={'start: java.lang.OutOfMemoryError: unable to create native thread: possibly out of memory or process/resource limits reached': 5929}
+fresh 10000-virtual 2 planned=10000 started=10000 connected=10000 validated=10000 inflight=10000 server_pending=10000 client_OS=(286, 286, 11, 10011) server_OS=(22, 22, 10, 10010) jfr={'jdk.SocketRead': 10000, 'jdk.VirtualThreadPinned': 0} errors={}
+after-reset 10000-platform 1 planned=10000 started=4070 connected=4070 validated=4070 inflight=4070 server_pending=4070 client_OS=(26, 4096, 7, 8077) server_OS=(22, 22, 10, 4080) jfr={'jdk.SocketRead': 4070, 'jdk.VirtualThreadPinned': 0} errors={'start: java.lang.OutOfMemoryError: unable to create native thread: possibly out of memory or process/resource limits reached': 5930}
+after-reset 10000-virtual 1 planned=10000 started=10000 connected=10000 validated=10000 inflight=10000 server_pending=10000 client_OS=(35, 287, 9, 10267) server_OS=(22, 22, 10, 10010) jfr={'jdk.SocketRead': 10000, 'jdk.VirtualThreadPinned': 0} errors={}
+after-reset 10000-platform 2 planned=10000 started=4071 connected=4071 validated=4071 inflight=4071 server_pending=4071 client_OS=(25, 4096, 9, 4080) server_OS=(22, 22, 10, 4081) jfr={'jdk.SocketRead': 4071, 'jdk.VirtualThreadPinned': 0} errors={'start: java.lang.OutOfMemoryError: unable to create native thread: possibly out of memory or process/resource limits reached': 5929}
+after-reset 10000-virtual 2 planned=10000 started=10000 connected=10000 validated=10000 inflight=10000 server_pending=10000 client_OS=(286, 287, 11, 10011) server_OS=(22, 22, 10, 10010) jfr={'jdk.SocketRead': 10000, 'jdk.VirtualThreadPinned': 0} errors={}

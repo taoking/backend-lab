@@ -1,0 +1,25 @@
+jdk.SocketRead {
+  startTime = 00:53:03.463 (2026-12-10)
+  duration = 2.03 s
+  host = "localhost"
+  address = "127.0.0.1"
+  port = 13520
+  timeout = 10.0 s
+  bytesRead = 4 bytes
+  endOfStream = false
+  eventThread = "" (javaThreadId = 113, virtual)
+  stackTrace = [
+    java.net.Socket$SocketInputStream.read(byte[], int, int) line: 67
+    java.io.DataInputStream.readFully(byte[], int, int) line: 208
+    java.io.DataInputStream.readInt() line: 385
+    Capacity$Request.exchange(int) line: 116
+    Capacity.lambda$wave$1(Capacity$Request, CountDownLatch, int) line: 143
+    ...
+  ]
+}
+
+
+jdk.SocketRead request_exchange=true count=1000
+jdk.SocketRead request_exchange=false count=0
+jdk.VirtualThreadPinned request_exchange=true count=0
+jdk.VirtualThreadPinned request_exchange=false count=0

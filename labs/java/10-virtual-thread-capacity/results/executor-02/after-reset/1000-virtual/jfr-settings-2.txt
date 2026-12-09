@@ -1,0 +1,1 @@
+{jdk.SocketRead#enabled=true, jdk.SocketRead#stackTrace=true, jdk.SocketRead#threshold=0 ns, jdk.VirtualThreadPinned#enabled=true, jdk.VirtualThreadPinned#stackTrace=true, jdk.VirtualThreadPinned#threshold=0 ns}

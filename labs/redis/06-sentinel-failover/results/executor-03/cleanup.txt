@@ -1,0 +1,40 @@
+fresh_exit=0 reset_exit=0
+$ ./run.sh down
+ Container lab-redis-sentinel3-1 Stopping
+ Container lab-redis-sentinel2-1 Stopping
+ Container lab-redis-sentinel1-1 Stopping
+ Container lab-redis-replica-1 Stopping
+ Container lab-redis-client-1 Stopping
+ Container lab-redis-sentinel3-1 Stopped
+ Container lab-redis-sentinel3-1 Removing
+ Container lab-redis-sentinel3-1 Removed
+ Container lab-redis-sentinel1-1 Stopped
+ Container lab-redis-sentinel1-1 Removing
+ Container lab-redis-sentinel1-1 Removed
+ Container lab-redis-sentinel2-1 Stopped
+ Container lab-redis-sentinel2-1 Removing
+ Container lab-redis-replica-1 Stopped
+ Container lab-redis-replica-1 Removing
+ Container lab-redis-sentinel2-1 Removed
+ Container lab-redis-replica-1 Removed
+ Container lab-redis-relay-1 Stopping
+ Container lab-redis-relay-1 Stopped
+ Container lab-redis-relay-1 Removing
+ Container lab-redis-relay-1 Removed
+ Container lab-redis-primary-1 Stopping
+ Container lab-redis-primary-1 Stopped
+ Container lab-redis-primary-1 Removing
+ Container lab-redis-primary-1 Removed
+ Container lab-redis-client-1 Stopped
+ Container lab-redis-client-1 Removing
+ Container lab-redis-client-1 Removed
+ Network lab-redis_default Removing
+ Network lab-redis_default Removed
+down_exit=0
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+NETWORK ID   NAME      DRIVER    SCOPE
+DRIVER    VOLUME NAME
+temp_data_absent_exit=0
+TCP listeners in the Redis direction range (13400-13499)
+UDP sockets in the Redis direction range (13400-13499)

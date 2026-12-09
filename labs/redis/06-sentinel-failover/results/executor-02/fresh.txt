@@ -1,0 +1,21 @@
+$ ./run.sh up
+ Network lab-redis_default Creating
+ Network lab-redis_default Created
+ Container lab-redis-client-1 Creating
+ Container lab-redis-primary-1 Creating
+ Container lab-redis-primary-1 Created
+ Container lab-redis-sentinel1-1 Creating
+ Container lab-redis-sentinel2-1 Creating
+ Container lab-redis-relay-1 Creating
+ Container lab-redis-sentinel3-1 Creating
+ Container lab-redis-client-1 Created
+ Container lab-redis-sentinel2-1 Created
+ Container lab-redis-relay-1 Created
+ Container lab-redis-replica-1 Creating
+ Container lab-redis-sentinel3-1 Created
+ Container lab-redis-sentinel1-1 Created
+ Container lab-redis-replica-1 Created
+ Container lab-redis-client-1 Starting
+ Container lab-redis-primary-1 Starting
+ Container lab-redis-client-1 Started
+Error response from daemon: failed to set up container networking: Address already in use

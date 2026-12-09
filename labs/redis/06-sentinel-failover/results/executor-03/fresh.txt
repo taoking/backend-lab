@@ -1,0 +1,1073 @@
+$ ./run.sh up
+ Network lab-redis_default Creating
+ Network lab-redis_default Created
+ Container lab-redis-client-1 Creating
+ Container lab-redis-primary-1 Creating
+ Container lab-redis-client-1 Created
+ Container lab-redis-primary-1 Created
+ Container lab-redis-relay-1 Creating
+ Container lab-redis-sentinel3-1 Creating
+ Container lab-redis-sentinel2-1 Creating
+ Container lab-redis-sentinel1-1 Creating
+ Container lab-redis-relay-1 Created
+ Container lab-redis-replica-1 Creating
+ Container lab-redis-sentinel1-1 Created
+ Container lab-redis-sentinel2-1 Created
+ Container lab-redis-sentinel3-1 Created
+ Container lab-redis-replica-1 Created
+ Container lab-redis-primary-1 Starting
+ Container lab-redis-client-1 Starting
+ Container lab-redis-primary-1 Started
+ Container lab-redis-sentinel2-1 Starting
+ Container lab-redis-sentinel3-1 Starting
+ Container lab-redis-sentinel1-1 Starting
+ Container lab-redis-relay-1 Starting
+ Container lab-redis-client-1 Started
+ Container lab-redis-sentinel2-1 Started
+ Container lab-redis-sentinel3-1 Started
+ Container lab-redis-relay-1 Started
+ Container lab-redis-replica-1 Starting
+ Container lab-redis-sentinel1-1 Started
+ Container lab-redis-replica-1 Started
+{"event":"ready","unix_s":1796838406.316666,"mono_ns":1007261989875,"php_version":"8.5.13","pings":{"primary:6379":"PONG","replica:6379":"PONG","sentinel1:26379":"PONG","sentinel2:26379":"PONG","sentinel3:26379":"PONG"}}
+$ ./run.sh seed
+{"event":"data_identity","unix_s":1796838406.586079,"mono_ns":1007531402708,"node":"primary","address":"primary:6379","redis_version":"7.4.7","redis_mode":"standalone","process_id":"1","run_id":"771de37ae69a979a030a723b19ed4c72596df337"}
+{"event":"data_identity","unix_s":1796838406.586187,"mono_ns":1007531510208,"node":"replica","address":"replica:6379","redis_version":"7.4.7","redis_mode":"standalone","process_id":"1","run_id":"7392120ba32865376b2871feaa8f379220188fed"}
+{"event":"initial_roles","unix_s":1796838411.281169,"mono_ns":1012226493794,"primary":["master",839,[["172.30.106.4","6379","839"]]],"replica":["slave","172.30.106.3",6380,"connected",839]}
+{"event":"send","unix_s":1796838411.281242,"mono_ns":1012226565919,"at":"empty_before_seed","address":"primary:6379","client_id":null,"command":["DBSIZE"]}
+{"event":"reply","unix_s":1796838411.281393,"mono_ns":1012226717210,"at":"empty_before_seed","address":"primary:6379","client_id":null,"command":["DBSIZE"],"reply_type":"int","reply":0}
+{"event":"send","unix_s":1796838411.281419,"mono_ns":1012226742210,"at":"empty_before_seed","address":"replica:6379","client_id":null,"command":["DBSIZE"]}
+{"event":"reply","unix_s":1796838411.281608,"mono_ns":1012226931377,"at":"empty_before_seed","address":"replica:6379","client_id":null,"command":["DBSIZE"],"reply_type":"int","reply":0}
+{"event":"send","unix_s":1796838411.281633,"mono_ns":1012226956502,"at":"seed","address":"primary:6379","client_id":null,"command":["SET","lab:seed","ready"]}
+{"event":"reply","unix_s":1796838411.281895,"mono_ns":1012227218585,"at":"seed","address":"primary:6379","client_id":null,"command":["SET","lab:seed","ready"],"reply_type":"string","reply":"OK","resp":"+OK\r\n"}
+{"event":"send","unix_s":1796838411.281915,"mono_ns":1012227238377,"at":"seed","address":"primary:6379","client_id":null,"command":["WAIT","1","500"]}
+{"event":"reply","unix_s":1796838411.324212,"mono_ns":1012269537210,"at":"seed","address":"primary:6379","client_id":null,"command":["WAIT","1","500"],"reply_type":"int","reply":1,"resp":":1\r\n"}
+{"event":"send","unix_s":1796838411.324272,"mono_ns":1012269595835,"at":"seed","address":"replica:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838411.324533,"mono_ns":1012269857169,"at":"seed","address":"replica:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838411.324567,"mono_ns":1012269890835,"at":"seed","address":"primary:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838411.32488,"mono_ns":1012270204169,"at":"seed","address":"primary:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:1\r\nslave0:ip=172.30.106.4,port=6379,state=online,offset=900,lag=0\r\nmaster_failover_state:no-failover\r\nmaster_replid:3fd6132661b779d9ed07fc3c1043f8c3c4fc2bd6\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:937\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:1\r\nrepl_backlog_histlen:937\r\n"}
+{"event":"send","unix_s":1796838411.324923,"mono_ns":1012270247002,"at":"seed","address":"replica:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838411.32514,"mono_ns":1012270464210,"at":"seed","address":"replica:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:slave\r\nmaster_host:172.30.106.3\r\nmaster_port:6380\r\nmaster_link_status:up\r\nmaster_last_io_seconds_ago:0\r\nmaster_sync_in_progress:0\r\nslave_read_repl_offset:937\r\nslave_repl_offset:937\r\nslave_priority:100\r\nslave_read_only:1\r\nreplica_announced:1\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:3fd6132661b779d9ed07fc3c1043f8c3c4fc2bd6\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:937\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:98\r\n"}
+{"event":"initial_sentinel","unix_s":1796838416.310204,"mono_ns":1017255528088,"host":"sentinel1","master":{"ip":"172.30.106.2","port":"6379","runid":"771de37ae69a979a030a723b19ed4c72596df337","flags":"master","down-after-milliseconds":"2000","config-epoch":"0","num-slaves":"1","num-other-sentinels":"2","quorum":"2","failover-timeout":"15000"},"peers":["d035a2dcea70d90d8fa0a0825d2e4b7a24b8329d","f664a739ebe605eae1f46b94cd78671c90db2217"],"replicas":[{"ip":"172.30.106.4","port":"6379","runid":"7392120ba32865376b2871feaa8f379220188fed","flags":"slave"}],"ckquorum":"OK 3 usable Sentinels. Quorum and failover authorization can be reached","myid":"67773d70fbfe2dc802c6f3a2fbdde752decdf2fd"}
+{"event":"initial_sentinel","unix_s":1796838416.312217,"mono_ns":1017257540338,"host":"sentinel2","master":{"ip":"172.30.106.2","port":"6379","runid":"771de37ae69a979a030a723b19ed4c72596df337","flags":"master","down-after-milliseconds":"2000","config-epoch":"0","num-slaves":"1","num-other-sentinels":"2","quorum":"2","failover-timeout":"15000"},"peers":["f664a739ebe605eae1f46b94cd78671c90db2217","67773d70fbfe2dc802c6f3a2fbdde752decdf2fd"],"replicas":[{"ip":"172.30.106.4","port":"6379","runid":"7392120ba32865376b2871feaa8f379220188fed","flags":"slave"}],"ckquorum":"OK 3 usable Sentinels. Quorum and failover authorization can be reached","myid":"d035a2dcea70d90d8fa0a0825d2e4b7a24b8329d"}
+{"event":"initial_sentinel","unix_s":1796838416.313389,"mono_ns":1017258712921,"host":"sentinel3","master":{"ip":"172.30.106.2","port":"6379","runid":"771de37ae69a979a030a723b19ed4c72596df337","flags":"master","down-after-milliseconds":"2000","config-epoch":"0","num-slaves":"1","num-other-sentinels":"2","quorum":"2","failover-timeout":"15000"},"peers":["67773d70fbfe2dc802c6f3a2fbdde752decdf2fd","d035a2dcea70d90d8fa0a0825d2e4b7a24b8329d"],"replicas":[{"ip":"172.30.106.4","port":"6379","runid":"7392120ba32865376b2871feaa8f379220188fed","flags":"slave"}],"ckquorum":"OK 3 usable Sentinels. Quorum and failover authorization can be reached","myid":"f664a739ebe605eae1f46b94cd78671c90db2217"}
+{"event":"seed_complete","unix_s":1796838416.313577,"mono_ns":1017258900588,"ids":{"primary":"771de37ae69a979a030a723b19ed4c72596df337","replica":"7392120ba32865376b2871feaa8f379220188fed","sentinel1":"67773d70fbfe2dc802c6f3a2fbdde752decdf2fd","sentinel2":"d035a2dcea70d90d8fa0a0825d2e4b7a24b8329d","sentinel3":"f664a739ebe605eae1f46b94cd78671c90db2217"},"previous_ids":[]}
+$ ./run.sh run
+
+=== fresh-clear-set ===
+primary container=0cc380bf5e701d5033b69970f8c4f46b823ecb0001e920eb001ba718e21c7c90 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:46:46.036204007Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+replica container=5080aa4bca60ca35ca5f6b724562c6d3ee51a8b01284c06f6a3da9ce849c2ff9 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:46:46.174793882Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+relay container=57217ba0afb82a272f52edbc69d95c5890bddb1ff3fe23915ea3b227db317e98 image=sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db started=2026-12-09T17:46:46.106624716Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+sentinel1 container=7f53501d01b91ac2bd6f6162359d39a8060b9d9a9ae8439341e1523336242103 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:46:46.106800341Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+sentinel2 container=47ab783028084608894cd583ed59f64e6dc626a78fd5ca46b8096e9dc24ac0c5 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:46:46.101526841Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+sentinel3 container=49d4f1bd7e7745f9de460bd5b4a8bd5ff6e2fe8fe55def4cc21fd860817b7445 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:46:46.103503382Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+client container=29c716c4eda40eeba034562a2dc000f2ae31792a5a355c137c565f7a8df20a1d image=sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db started=2026-12-09T17:46:46.035560966Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+{"event":"send","unix_s":1796838417.109823,"mono_ns":1018055146963,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838417.10994,"mono_ns":1018055263296,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838417.109953,"mono_ns":1018055276421,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838417.110049,"mono_ns":1018055372463,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"null","reply":null,"resp":"$-1\r\n"}
+{"event":"send","unix_s":1796838417.110075,"mono_ns":1018055398213,"at":"pre_target","address":"primary:6379","client_id":null,"command":["ROLE"]}
+{"event":"reply","unix_s":1796838417.110178,"mono_ns":1018055501921,"at":"pre_target","address":"primary:6379","client_id":null,"command":["ROLE"],"reply_type":"array","reply":["master",2175,[["172.30.106.4","6379","2175"]]]}
+{"event":"send","unix_s":1796838417.110188,"mono_ns":1018055511296,"at":"pre_target","address":"primary:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838417.110272,"mono_ns":1018055595213,"at":"pre_target","address":"primary:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:1\r\nslave0:ip=172.30.106.4,port=6379,state=online,offset=2175,lag=1\r\nmaster_failover_state:no-failover\r\nmaster_replid:3fd6132661b779d9ed07fc3c1043f8c3c4fc2bd6\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2175\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:1\r\nrepl_backlog_histlen:2175\r\n"}
+{"event":"send","unix_s":1796838417.11028,"mono_ns":1018055603380,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838417.110355,"mono_ns":1018055678296,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838417.110361,"mono_ns":1018055684255,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838417.110458,"mono_ns":1018055782088,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"null","reply":null,"resp":"$-1\r\n"}
+{"event":"send","unix_s":1796838417.110537,"mono_ns":1018055860213,"at":"pre_target","address":"replica:6379","client_id":null,"command":["ROLE"]}
+{"event":"reply","unix_s":1796838417.110606,"mono_ns":1018055929171,"at":"pre_target","address":"replica:6379","client_id":null,"command":["ROLE"],"reply_type":"array","reply":["slave","172.30.106.3",6380,"connected",2175]}
+{"event":"send","unix_s":1796838417.110613,"mono_ns":1018055936046,"at":"pre_target","address":"replica:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838417.110696,"mono_ns":1018056019921,"at":"pre_target","address":"replica:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:slave\r\nmaster_host:172.30.106.3\r\nmaster_port:6380\r\nmaster_link_status:up\r\nmaster_last_io_seconds_ago:1\r\nmaster_sync_in_progress:0\r\nslave_read_repl_offset:2175\r\nslave_repl_offset:2175\r\nslave_priority:100\r\nslave_read_only:1\r\nreplica_announced:1\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:3fd6132661b779d9ed07fc3c1043f8c3c4fc2bd6\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2175\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:1336\r\n"}
+{"event":"send","unix_s":1796838417.110881,"mono_ns":1018056204755,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"]}
+{"event":"reply","unix_s":1796838417.110941,"mono_ns":1018056264505,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"],"reply_type":"array","reply":["172.30.106.2","6379"]}
+{"event":"send","unix_s":1796838417.111064,"mono_ns":1018056387921,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"]}
+{"event":"reply","unix_s":1796838417.111132,"mono_ns":1018056455046,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"],"reply_type":"string","reply":"OK 3 usable Sentinels. Quorum and failover authorization can be reached"}
+{"event":"send","unix_s":1796838417.1113,"mono_ns":1018056623213,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"]}
+{"event":"reply","unix_s":1796838417.111381,"mono_ns":1018056704130,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"],"reply_type":"array","reply":["172.30.106.2","6379"]}
+{"event":"send","unix_s":1796838417.111474,"mono_ns":1018056798005,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"]}
+{"event":"reply","unix_s":1796838417.111529,"mono_ns":1018056852088,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"],"reply_type":"string","reply":"OK 3 usable Sentinels. Quorum and failover authorization can be reached"}
+{"event":"send","unix_s":1796838417.111645,"mono_ns":1018056968963,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"]}
+{"event":"reply","unix_s":1796838417.111702,"mono_ns":1018057025880,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"],"reply_type":"array","reply":["172.30.106.2","6379"]}
+{"event":"send","unix_s":1796838417.111885,"mono_ns":1018057208921,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"]}
+{"event":"reply","unix_s":1796838417.11198,"mono_ns":1018057304088,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"],"reply_type":"string","reply":"OK 3 usable Sentinels. Quorum and failover authorization can be reached"}
+{"event":"send","unix_s":1796838417.112139,"mono_ns":1018057462921,"at":"target_writer","address":"primary:6379","client_id":null,"command":["CLIENT","ID"]}
+{"event":"reply","unix_s":1796838417.112192,"mono_ns":1018057515338,"at":"target_writer","address":"primary:6379","client_id":null,"command":["CLIENT","ID"],"reply_type":"int","reply":13,"resp":":13\r\n"}
+{"event":"target_start","unix_s":1796838417.112199,"mono_ns":1018057522796,"arm":"fresh-clear-set","link":"clear","mode":"set","anchor_unix_s":1796838417.112199}
+{"event":"send","unix_s":1796838417.112675,"mono_ns":1018057998463,"at":"target_writer","address":"primary:6379","client_id":13,"command":["SET","lab:target","written"]}
+{"event":"reply","unix_s":1796838417.112766,"mono_ns":1018058089255,"at":"target_writer","address":"primary:6379","client_id":13,"command":["SET","lab:target","written"],"reply_type":"string","reply":"OK","resp":"+OK\r\n"}
+{"event":"send","unix_s":1796838417.112772,"mono_ns":1018058095921,"at":"target_writer","address":"primary:6379","client_id":13,"command":["CLIENT","ID"]}
+{"event":"reply","unix_s":1796838417.112846,"mono_ns":1018058169921,"at":"target_writer","address":"primary:6379","client_id":13,"command":["CLIENT","ID"],"reply_type":"int","reply":13,"resp":":13\r\n"}
+{"event":"application_ack","unix_s":1796838417.112853,"mono_ns":1018058176130,"set":"OK","wait":null,"confirmed":true}
+{"event":"send","unix_s":1796838417.214581,"mono_ns":1018159906005,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838417.215289,"mono_ns":1018160613213,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:1\r\nslave0:ip=172.30.106.4,port=6379,state=online,offset=2175,lag=1\r\nmaster_failover_state:no-failover\r\nmaster_replid:3fd6132661b779d9ed07fc3c1043f8c3c4fc2bd6\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2218\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:1\r\nrepl_backlog_histlen:2218\r\n"}
+{"event":"send","unix_s":1796838417.215309,"mono_ns":1018160632546,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838417.215414,"mono_ns":1018160737796,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:slave\r\nmaster_host:172.30.106.3\r\nmaster_port:6380\r\nmaster_link_status:up\r\nmaster_last_io_seconds_ago:0\r\nmaster_sync_in_progress:0\r\nslave_read_repl_offset:2218\r\nslave_repl_offset:2218\r\nslave_priority:100\r\nslave_read_only:1\r\nreplica_announced:1\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:3fd6132661b779d9ed07fc3c1043f8c3c4fc2bd6\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2218\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:1379\r\n"}
+{"event":"send","unix_s":1796838417.215443,"mono_ns":1018160766463,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838417.215565,"mono_ns":1018160888713,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"string","reply":"written","resp":"$7\r\nwritten\r\n"}
+{"event":"send","unix_s":1796838417.215582,"mono_ns":1018160905421,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838417.215671,"mono_ns":1018160994671,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"string","reply":"written","resp":"$7\r\nwritten\r\n"}
+{"event":"pre_fault_probes_complete","unix_s":1796838417.215689,"mono_ns":1018161012296,"completed_unix_s":1796838417.215688}
+{"event":"old_connection_lost","unix_s":1796838419.196156,"mono_ns":1020141479422,"address":"primary:6379","error":"read primary:6379: closed or incomplete response"}
+{"event":"old_primary_exit","unix_s":1796838419.300077,"mono_ns":1020245401172,"docker_state":{"Status":"exited","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":137,"Error":"","StartedAt":"2026-12-09T17:46:46.036204007Z","FinishedAt":"2026-12-09T17:46:59.180436055Z"},"ms_since_target_start":2068.236827850342,"ms_after_pre_fault_probes":1964.7479057312012}
+{"event":"sentinel_discovery","unix_s":1796838422.368678,"mono_ns":1023313361090,"sentinel":"sentinel3","reply":["172.30.106.4","6379"]}
+{"event":"send","unix_s":1796838422.368772,"mono_ns":1023313454132,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["ROLE"]}
+{"event":"reply","unix_s":1796838422.368854,"mono_ns":1023313536632,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["ROLE"],"reply_type":"array","reply":["master",3057,[]]}
+{"event":"new_primary_identity","unix_s":1796838422.368984,"mono_ns":1023313666132,"address":"172.30.106.4:6379","run_id":"7392120ba32865376b2871feaa8f379220188fed","role":["master",3057,[]]}
+{"event":"send","unix_s":1796838422.368997,"mono_ns":1023313679340,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838422.369105,"mono_ns":1023313787715,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:54cba26e0c4bbd26a31ac4677972e0d7eda20d48\r\nmaster_replid2:3fd6132661b779d9ed07fc3c1043f8c3c4fc2bd6\r\nmaster_repl_offset:3057\r\nsecond_repl_offset:2627\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:2218\r\n"}
+{"event":"send","unix_s":1796838422.369138,"mono_ns":1023313820007,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838422.36933,"mono_ns":1023314012382,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838422.369344,"mono_ns":1023314026132,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838422.369417,"mono_ns":1023314099132,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"string","reply":"written","resp":"$7\r\nwritten\r\n"}
+{"event":"send","unix_s":1796838422.369429,"mono_ns":1023314111507,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["SET","lab:post","ok"]}
+{"event":"reply","unix_s":1796838422.369506,"mono_ns":1023314187840,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["SET","lab:post","ok"],"reply_type":"string","reply":"OK","resp":"+OK\r\n"}
+{"event":"send","unix_s":1796838422.369554,"mono_ns":1023314235798,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:post"]}
+{"event":"reply","unix_s":1796838422.369639,"mono_ns":1023314321548,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:post"],"reply_type":"string","reply":"ok","resp":"$2\r\nok\r\n"}
+{"event":"arm_summary","unix_s":1796838422.369661,"mono_ns":1023314343507,"arm":"fresh-clear-set","set":"OK","wait":null,"confirmed":true,"target_on_replica":"written","target_on_new_primary":"written","seed_on_new_primary":"ready","post_readback":"ok","old_id":"771de37ae69a979a030a723b19ed4c72596df337","new_id":"7392120ba32865376b2871feaa8f379220188fed","kill_ms":2068.236827850342,"verdict":"supports"}
+controller_anchor {"target_start_unix_s":1796838417.112199}
+controller_signal=SIGKILL old_primary=0cc380bf5e701d5033b69970f8c4f46b823ecb0001e920eb001ba718e21c7c90
+0cc380bf5e701d5033b69970f8c4f46b823ecb0001e920eb001ba718e21c7c90
+{"Status":"exited","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":137,"Error":"","StartedAt":"2026-12-09T17:46:46.036204007Z","FinishedAt":"2026-12-09T17:46:59.180436055Z"}
+primary-1  | 2026-12-09T17:46:46.083883632Z 1:C 09 Dec 2026 17:46:46.083 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+primary-1  | 2026-12-09T17:46:46.083891882Z 1:C 09 Dec 2026 17:46:46.083 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+primary-1  | 2026-12-09T17:46:46.083892924Z 1:C 09 Dec 2026 17:46:46.083 * Configuration loaded
+primary-1  | 2026-12-09T17:46:46.084715966Z 1:M 09 Dec 2026 17:46:46.083 * monotonic clock: POSIX clock_gettime
+primary-1  | 2026-12-09T17:46:46.084728841Z 1:M 09 Dec 2026 17:46:46.084 * Running mode=standalone, port=6379.
+primary-1  | 2026-12-09T17:46:46.084730424Z 1:M 09 Dec 2026 17:46:46.084 * Server initialized
+primary-1  | 2026-12-09T17:46:46.084731507Z 1:M 09 Dec 2026 17:46:46.084 * Ready to accept connections tcp
+primary-1  | 2026-12-09T17:46:46.229954757Z 1:M 09 Dec 2026 17:46:46.229 * Replica 172.30.106.4:6379 asks for synchronization
+primary-1  | 2026-12-09T17:46:46.229958674Z 1:M 09 Dec 2026 17:46:46.229 * Full resync requested by replica 172.30.106.4:6379
+primary-1  | 2026-12-09T17:46:46.229959341Z 1:M 09 Dec 2026 17:46:46.229 * Replication backlog created, my new replication IDs are '3fd6132661b779d9ed07fc3c1043f8c3c4fc2bd6' and '0000000000000000000000000000000000000000'
+primary-1  | 2026-12-09T17:46:46.229960007Z 1:M 09 Dec 2026 17:46:46.229 * Delay next BGSAVE for diskless SYNC
+primary-1  | 2026-12-09T17:46:51.276831927Z 1:M 09 Dec 2026 17:46:51.276 * Starting BGSAVE for SYNC with target: replicas sockets
+primary-1  | 2026-12-09T17:46:51.277511218Z 1:M 09 Dec 2026 17:46:51.277 * Background RDB transfer started by pid 23
+primary-1  | 2026-12-09T17:46:51.278749427Z 23:C 09 Dec 2026 17:46:51.278 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+primary-1  | 2026-12-09T17:46:51.279994760Z 1:M 09 Dec 2026 17:46:51.278 * Diskless rdb transfer, done reading from pipe, 1 replicas still up.
+primary-1  | 2026-12-09T17:46:51.280020218Z 1:M 09 Dec 2026 17:46:51.279 * Background RDB transfer terminated with success
+primary-1  | 2026-12-09T17:46:51.280025968Z 1:M 09 Dec 2026 17:46:51.279 * Streamed RDB transfer with replica 172.30.106.4:6379 succeeded (socket). Waiting for REPLCONF ACK from replica to enable streaming
+primary-1  | 2026-12-09T17:46:51.280029760Z 1:M 09 Dec 2026 17:46:51.279 * Synchronization with replica 172.30.106.4:6379 succeeded
+replica-1  | 2026-12-09T17:46:46.226065424Z 1:C 09 Dec 2026 17:46:46.225 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+replica-1  | 2026-12-09T17:46:46.226089382Z 1:C 09 Dec 2026 17:46:46.225 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+replica-1  | 2026-12-09T17:46:46.226090757Z 1:C 09 Dec 2026 17:46:46.225 * Configuration loaded
+replica-1  | 2026-12-09T17:46:46.226091466Z 1:S 09 Dec 2026 17:46:46.225 * monotonic clock: POSIX clock_gettime
+replica-1  | 2026-12-09T17:46:46.226092091Z 1:S 09 Dec 2026 17:46:46.225 * Running mode=standalone, port=6379.
+replica-1  | 2026-12-09T17:46:46.226092674Z 1:S 09 Dec 2026 17:46:46.225 * Server initialized
+replica-1  | 2026-12-09T17:46:46.226093257Z 1:S 09 Dec 2026 17:46:46.225 * Ready to accept connections tcp
+replica-1  | 2026-12-09T17:46:46.228285007Z 1:S 09 Dec 2026 17:46:46.227 * Connecting to MASTER 172.30.106.3:6380
+replica-1  | 2026-12-09T17:46:46.228292882Z 1:S 09 Dec 2026 17:46:46.227 * MASTER <-> REPLICA sync started
+replica-1  | 2026-12-09T17:46:46.228293924Z 1:S 09 Dec 2026 17:46:46.228 * Non blocking connect for SYNC fired the event.
+replica-1  | 2026-12-09T17:46:46.229421507Z 1:S 09 Dec 2026 17:46:46.229 * Master replied to PING, replication can continue...
+replica-1  | 2026-12-09T17:46:46.229748299Z 1:S 09 Dec 2026 17:46:46.229 * Partial resynchronization not possible (no cached master)
+replica-1  | 2026-12-09T17:46:51.277024760Z 1:S 09 Dec 2026 17:46:51.276 * Full resync from master: 3fd6132661b779d9ed07fc3c1043f8c3c4fc2bd6:839
+replica-1  | 2026-12-09T17:46:51.279983510Z 1:S 09 Dec 2026 17:46:51.278 * MASTER <-> REPLICA sync: receiving streamed RDB from master with EOF to disk
+replica-1  | 2026-12-09T17:46:51.279999677Z 1:S 09 Dec 2026 17:46:51.278 * MASTER <-> REPLICA sync: Flushing old data
+replica-1  | 2026-12-09T17:46:51.280003843Z 1:S 09 Dec 2026 17:46:51.279 * MASTER <-> REPLICA sync: Loading DB in memory
+replica-1  | 2026-12-09T17:46:51.280006968Z 1:S 09 Dec 2026 17:46:51.279 * Loading RDB produced by version 7.4.7
+replica-1  | 2026-12-09T17:46:51.280009718Z 1:S 09 Dec 2026 17:46:51.279 * RDB age 0 seconds
+replica-1  | 2026-12-09T17:46:51.280012677Z 1:S 09 Dec 2026 17:46:51.279 * RDB memory usage when created 1.30 Mb
+replica-1  | 2026-12-09T17:46:51.280015385Z 1:S 09 Dec 2026 17:46:51.279 * Done loading RDB, keys loaded: 0, keys expired: 0.
+replica-1  | 2026-12-09T17:46:51.280018093Z 1:S 09 Dec 2026 17:46:51.279 * MASTER <-> REPLICA sync: Finished with success
+replica-1  | 2026-12-09T17:46:59.178815764Z 1:S 09 Dec 2026 17:46:59.178 * Connection with master lost.
+replica-1  | 2026-12-09T17:46:59.178834514Z 1:S 09 Dec 2026 17:46:59.178 * Caching the disconnected master state.
+replica-1  | 2026-12-09T17:46:59.178836972Z 1:S 09 Dec 2026 17:46:59.178 * Reconnecting to MASTER 172.30.106.3:6380
+replica-1  | 2026-12-09T17:46:59.178907930Z 1:S 09 Dec 2026 17:46:59.178 * MASTER <-> REPLICA sync started
+replica-1  | 2026-12-09T17:46:59.178914555Z 1:S 09 Dec 2026 17:46:59.178 * Non blocking connect for SYNC fired the event.
+replica-1  | 2026-12-09T17:46:59.179430389Z 1:S 09 Dec 2026 17:46:59.179 # Failed to read response from the server: No error information
+replica-1  | 2026-12-09T17:46:59.179436180Z 1:S 09 Dec 2026 17:46:59.179 # Master did not respond to command during SYNC handshake
+replica-1  | 2026-12-09T17:46:59.790368666Z 1:S 09 Dec 2026 17:46:59.790 * Connecting to MASTER 172.30.106.3:6380
+replica-1  | 2026-12-09T17:46:59.790457875Z 1:S 09 Dec 2026 17:46:59.790 * MASTER <-> REPLICA sync started
+replica-1  | 2026-12-09T17:46:59.790487500Z 1:S 09 Dec 2026 17:46:59.790 * Non blocking connect for SYNC fired the event.
+replica-1  | 2026-12-09T17:47:00.293097500Z 1:S 09 Dec 2026 17:47:00.292 # Failed to read response from the server: No error information
+replica-1  | 2026-12-09T17:47:00.293121167Z 1:S 09 Dec 2026 17:47:00.292 # Master did not respond to command during SYNC handshake
+replica-1  | 2026-12-09T17:47:00.817179125Z 1:S 09 Dec 2026 17:47:00.817 * Connecting to MASTER 172.30.106.3:6380
+replica-1  | 2026-12-09T17:47:00.817227542Z 1:S 09 Dec 2026 17:47:00.817 * MASTER <-> REPLICA sync started
+replica-1  | 2026-12-09T17:47:00.817237042Z 1:S 09 Dec 2026 17:47:00.817 * Non blocking connect for SYNC fired the event.
+replica-1  | 2026-12-09T17:47:01.320127750Z 1:S 09 Dec 2026 17:47:01.319 # Failed to read response from the server: No error information
+replica-1  | 2026-12-09T17:47:01.320144875Z 1:S 09 Dec 2026 17:47:01.319 # Master did not respond to command during SYNC handshake
+replica-1  | 2026-12-09T17:47:01.466626584Z 1:M 09 Dec 2026 17:47:01.466 * Discarding previously cached master state.
+replica-1  | 2026-12-09T17:47:01.466639167Z 1:M 09 Dec 2026 17:47:01.466 * Setting secondary replication ID to 3fd6132661b779d9ed07fc3c1043f8c3c4fc2bd6, valid up to offset: 2627. New replication ID is 54cba26e0c4bbd26a31ac4677972e0d7eda20d48
+replica-1  | 2026-12-09T17:47:01.466642500Z 1:M 09 Dec 2026 17:47:01.466 * MASTER MODE enabled (user request from 'id=9 addr=172.30.106.131:38976 laddr=172.30.106.4:6379 fd=14 name=sentinel-f664a739-cmd age=5 idle=0 flags=x db=0 sub=0 psub=0 ssub=0 multi=4 watch=0 qbuf=188 qbuf-free=20286 argv-mem=4 multi-mem=169 rbs=2048 rbp=45 obl=45 oll=0 omem=0 tot-mem=23717 events=r cmd=exec user=default redir=-1 resp=2 lib-name= lib-ver=')
+relay-1  | 2026-12-09T17:46:46.161219632Z replication relay listening on 6380
+relay-1  | 2026-12-09T17:46:46.228628216Z tracking replication stream from 172.30.106.4:41698
+relay-1  | 2026-12-09T17:46:59.178591264Z replication stream closed
+relay-1  | 2026-12-09T17:46:59.179228930Z connect primary failed: 111 Connection refused
+relay-1  | 2026-12-09T17:47:00.292986792Z connect primary failed: 110 Operation timed out
+relay-1  | 2026-12-09T17:47:01.319967375Z connect primary failed: 110 Operation timed out
+sentinel1-1  | 2026-12-09T17:46:46.161799132Z 1:X 09 Dec 2026 17:46:46.161 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+sentinel1-1  | 2026-12-09T17:46:46.161807674Z 1:X 09 Dec 2026 17:46:46.161 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+sentinel1-1  | 2026-12-09T17:46:46.161808799Z 1:X 09 Dec 2026 17:46:46.161 * Configuration loaded
+sentinel1-1  | 2026-12-09T17:46:46.161994841Z 1:X 09 Dec 2026 17:46:46.161 * monotonic clock: POSIX clock_gettime
+sentinel1-1  | 2026-12-09T17:46:46.162275966Z 1:X 09 Dec 2026 17:46:46.162 * Running mode=sentinel, port=26379.
+sentinel1-1  | 2026-12-09T17:46:46.162402799Z 1:X 09 Dec 2026 17:46:46.162 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:46:46.162404924Z 1:X 09 Dec 2026 17:46:46.162 * Sentinel ID is 67773d70fbfe2dc802c6f3a2fbdde752decdf2fd
+sentinel1-1  | 2026-12-09T17:46:46.162405674Z 1:X 09 Dec 2026 17:46:46.162 # +monitor master lab 172.30.106.2 6379 quorum 2
+sentinel1-1  | 2026-12-09T17:46:48.155487717Z 1:X 09 Dec 2026 17:46:48.155 * +sentinel sentinel d035a2dcea70d90d8fa0a0825d2e4b7a24b8329d 172.30.106.130 26379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:46:48.155771467Z 1:X 09 Dec 2026 17:46:48.155 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:46:48.232578717Z 1:X 09 Dec 2026 17:46:48.232 * +sentinel sentinel f664a739ebe605eae1f46b94cd78671c90db2217 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:46:48.232778258Z 1:X 09 Dec 2026 17:46:48.232 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:46:56.190723096Z 1:X 09 Dec 2026 17:46:56.190 * +slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:46:56.191199429Z 1:X 09 Dec 2026 17:46:56.191 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:01.206742417Z 1:X 09 Dec 2026 17:47:01.206 # +sdown master lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:01.288402334Z 1:X 09 Dec 2026 17:47:01.288 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:01.288412875Z 1:X 09 Dec 2026 17:47:01.288 # +new-epoch 1
+sentinel1-1  | 2026-12-09T17:47:01.288536959Z 1:X 09 Dec 2026 17:47:01.288 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:01.288544375Z 1:X 09 Dec 2026 17:47:01.288 # +vote-for-leader f664a739ebe605eae1f46b94cd78671c90db2217 1
+sentinel1-1  | 2026-12-09T17:47:02.341615001Z 1:X 09 Dec 2026 17:47:02.341 # +odown master lab 172.30.106.2 6379 #quorum 3/2
+sentinel1-1  | 2026-12-09T17:47:02.341651126Z 1:X 09 Dec 2026 17:47:02.341 * Next failover delay: I will not start a failover before Wed Dec  9 17:47:32 2026
+sentinel1-1  | 2026-12-09T17:47:02.409482751Z 1:X 09 Dec 2026 17:47:02.409 # +config-update-from sentinel f664a739ebe605eae1f46b94cd78671c90db2217 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:02.409490209Z 1:X 09 Dec 2026 17:47:02.409 # +switch-master lab 172.30.106.2 6379 172.30.106.4 6379
+sentinel1-1  | 2026-12-09T17:47:02.409570251Z 1:X 09 Dec 2026 17:47:02.409 * +slave slave 172.30.106.2:6379 172.30.106.2 6379 @ lab 172.30.106.4 6379
+sentinel1-1  | 2026-12-09T17:47:02.409823376Z 1:X 09 Dec 2026 17:47:02.409 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:46:46.150095966Z 1:X 09 Dec 2026 17:46:46.150 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+sentinel2-1  | 2026-12-09T17:46:46.150101966Z 1:X 09 Dec 2026 17:46:46.150 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+sentinel2-1  | 2026-12-09T17:46:46.150102924Z 1:X 09 Dec 2026 17:46:46.150 * Configuration loaded
+sentinel2-1  | 2026-12-09T17:46:46.150419299Z 1:X 09 Dec 2026 17:46:46.150 * monotonic clock: POSIX clock_gettime
+sentinel2-1  | 2026-12-09T17:46:46.151383382Z 1:X 09 Dec 2026 17:46:46.151 * Running mode=sentinel, port=26379.
+sentinel2-1  | 2026-12-09T17:46:46.151673174Z 1:X 09 Dec 2026 17:46:46.151 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:46:46.151675174Z 1:X 09 Dec 2026 17:46:46.151 * Sentinel ID is d035a2dcea70d90d8fa0a0825d2e4b7a24b8329d
+sentinel2-1  | 2026-12-09T17:46:46.151676049Z 1:X 09 Dec 2026 17:46:46.151 # +monitor master lab 172.30.106.2 6379 quorum 2
+sentinel2-1  | 2026-12-09T17:46:48.213503550Z 1:X 09 Dec 2026 17:46:48.213 * +sentinel sentinel 67773d70fbfe2dc802c6f3a2fbdde752decdf2fd 172.30.106.132 26379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:46:48.213745175Z 1:X 09 Dec 2026 17:46:48.213 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:46:48.232576925Z 1:X 09 Dec 2026 17:46:48.232 * +sentinel sentinel f664a739ebe605eae1f46b94cd78671c90db2217 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:46:48.232779092Z 1:X 09 Dec 2026 17:46:48.232 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:46:56.202494596Z 1:X 09 Dec 2026 17:46:56.202 * +slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:46:56.202874679Z 1:X 09 Dec 2026 17:46:56.202 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:01.265472917Z 1:X 09 Dec 2026 17:47:01.265 # +sdown master lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:01.288400167Z 1:X 09 Dec 2026 17:47:01.288 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:01.288412792Z 1:X 09 Dec 2026 17:47:01.288 # +new-epoch 1
+sentinel2-1  | 2026-12-09T17:47:01.288547750Z 1:X 09 Dec 2026 17:47:01.288 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:01.288552167Z 1:X 09 Dec 2026 17:47:01.288 # +vote-for-leader f664a739ebe605eae1f46b94cd78671c90db2217 1
+sentinel2-1  | 2026-12-09T17:47:01.342839250Z 1:X 09 Dec 2026 17:47:01.342 # +odown master lab 172.30.106.2 6379 #quorum 3/2
+sentinel2-1  | 2026-12-09T17:47:01.342863417Z 1:X 09 Dec 2026 17:47:01.342 * Next failover delay: I will not start a failover before Wed Dec  9 17:47:31 2026
+sentinel2-1  | 2026-12-09T17:47:02.409532751Z 1:X 09 Dec 2026 17:47:02.409 # +config-update-from sentinel f664a739ebe605eae1f46b94cd78671c90db2217 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:02.409543834Z 1:X 09 Dec 2026 17:47:02.409 # +switch-master lab 172.30.106.2 6379 172.30.106.4 6379
+sentinel2-1  | 2026-12-09T17:47:02.409576501Z 1:X 09 Dec 2026 17:47:02.409 * +slave slave 172.30.106.2:6379 172.30.106.2 6379 @ lab 172.30.106.4 6379
+sentinel2-1  | 2026-12-09T17:47:02.409821834Z 1:X 09 Dec 2026 17:47:02.409 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:46:46.155137799Z 1:X 09 Dec 2026 17:46:46.153 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+sentinel3-1  | 2026-12-09T17:46:46.155163132Z 1:X 09 Dec 2026 17:46:46.153 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+sentinel3-1  | 2026-12-09T17:46:46.155165549Z 1:X 09 Dec 2026 17:46:46.153 * Configuration loaded
+sentinel3-1  | 2026-12-09T17:46:46.155166841Z 1:X 09 Dec 2026 17:46:46.153 * monotonic clock: POSIX clock_gettime
+sentinel3-1  | 2026-12-09T17:46:46.155167924Z 1:X 09 Dec 2026 17:46:46.154 * Running mode=sentinel, port=26379.
+sentinel3-1  | 2026-12-09T17:46:46.155168882Z 1:X 09 Dec 2026 17:46:46.154 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:46:46.155169924Z 1:X 09 Dec 2026 17:46:46.154 * Sentinel ID is f664a739ebe605eae1f46b94cd78671c90db2217
+sentinel3-1  | 2026-12-09T17:46:46.155170966Z 1:X 09 Dec 2026 17:46:46.154 # +monitor master lab 172.30.106.2 6379 quorum 2
+sentinel3-1  | 2026-12-09T17:46:48.155498050Z 1:X 09 Dec 2026 17:46:48.155 * +sentinel sentinel d035a2dcea70d90d8fa0a0825d2e4b7a24b8329d 172.30.106.130 26379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:46:48.155779383Z 1:X 09 Dec 2026 17:46:48.155 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:46:48.213508092Z 1:X 09 Dec 2026 17:46:48.213 * +sentinel sentinel 67773d70fbfe2dc802c6f3a2fbdde752decdf2fd 172.30.106.132 26379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:46:48.213759175Z 1:X 09 Dec 2026 17:46:48.213 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:46:56.198264804Z 1:X 09 Dec 2026 17:46:56.198 * +slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:46:56.198825387Z 1:X 09 Dec 2026 17:46:56.198 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:01.226077542Z 1:X 09 Dec 2026 17:47:01.225 # +sdown master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:01.287665542Z 1:X 09 Dec 2026 17:47:01.287 # +odown master lab 172.30.106.2 6379 #quorum 2/2
+sentinel3-1  | 2026-12-09T17:47:01.287688584Z 1:X 09 Dec 2026 17:47:01.287 # +new-epoch 1
+sentinel3-1  | 2026-12-09T17:47:01.287690875Z 1:X 09 Dec 2026 17:47:01.287 # +try-failover master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:01.287966792Z 1:X 09 Dec 2026 17:47:01.287 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:01.287978792Z 1:X 09 Dec 2026 17:47:01.287 # +vote-for-leader f664a739ebe605eae1f46b94cd78671c90db2217 1
+sentinel3-1  | 2026-12-09T17:47:01.288585459Z 1:X 09 Dec 2026 17:47:01.288 * d035a2dcea70d90d8fa0a0825d2e4b7a24b8329d voted for f664a739ebe605eae1f46b94cd78671c90db2217 1
+sentinel3-1  | 2026-12-09T17:47:01.288590084Z 1:X 09 Dec 2026 17:47:01.288 * 67773d70fbfe2dc802c6f3a2fbdde752decdf2fd voted for f664a739ebe605eae1f46b94cd78671c90db2217 1
+sentinel3-1  | 2026-12-09T17:47:01.348173667Z 1:X 09 Dec 2026 17:47:01.348 # +elected-leader master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:01.348188209Z 1:X 09 Dec 2026 17:47:01.348 # +failover-state-select-slave master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:01.412099000Z 1:X 09 Dec 2026 17:47:01.411 # +selected-slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:01.412122084Z 1:X 09 Dec 2026 17:47:01.412 * +failover-state-send-slaveof-noone slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:01.466525209Z 1:X 09 Dec 2026 17:47:01.466 * +failover-state-wait-promotion slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:02.342121543Z 1:X 09 Dec 2026 17:47:02.342 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:02.342132626Z 1:X 09 Dec 2026 17:47:02.342 # +promoted-slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:02.342134001Z 1:X 09 Dec 2026 17:47:02.342 # +failover-state-reconf-slaves master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:02.409020959Z 1:X 09 Dec 2026 17:47:02.408 # +failover-end master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:02.409056126Z 1:X 09 Dec 2026 17:47:02.408 # +switch-master lab 172.30.106.2 6379 172.30.106.4 6379
+sentinel3-1  | 2026-12-09T17:47:02.409109418Z 1:X 09 Dec 2026 17:47:02.409 * +slave slave 172.30.106.2:6379 172.30.106.2 6379 @ lab 172.30.106.4 6379
+sentinel3-1  | 2026-12-09T17:47:02.409389918Z 1:X 09 Dec 2026 17:47:02.409 * Sentinel new configuration saved on disk
+ Container lab-redis-sentinel1-1 Stopping
+ Container lab-redis-sentinel3-1 Stopping
+ Container lab-redis-replica-1 Stopping
+ Container lab-redis-sentinel2-1 Stopping
+ Container lab-redis-sentinel3-1 Stopped
+ Container lab-redis-replica-1 Stopped
+ Container lab-redis-relay-1 Stopping
+ Container lab-redis-sentinel1-1 Stopped
+ Container lab-redis-sentinel2-1 Stopped
+ Container lab-redis-relay-1 Stopped
+ Container lab-redis-primary-1 Stopping
+ Container lab-redis-primary-1 Stopped
+ Container lab-redis-primary-1 Starting
+ Container lab-redis-primary-1 Started
+ Container lab-redis-sentinel3-1 Starting
+ Container lab-redis-sentinel1-1 Starting
+ Container lab-redis-relay-1 Starting
+ Container lab-redis-sentinel2-1 Starting
+ Container lab-redis-sentinel2-1 Started
+ Container lab-redis-relay-1 Started
+ Container lab-redis-replica-1 Starting
+ Container lab-redis-sentinel3-1 Started
+ Container lab-redis-sentinel1-1 Started
+ Container lab-redis-replica-1 Started
+{"event":"ready","unix_s":1796838423.709909,"mono_ns":1024654591216,"php_version":"8.5.13","pings":{"primary:6379":"PONG","replica:6379":"PONG","sentinel1:26379":"PONG","sentinel2:26379":"PONG","sentinel3:26379":"PONG"}}
+{"event":"data_identity","unix_s":1796838423.789234,"mono_ns":1024733916799,"node":"primary","address":"primary:6379","redis_version":"7.4.7","redis_mode":"standalone","process_id":"1","run_id":"2988d32cc64bf0af56a44f56a62b35759cff8c89"}
+{"event":"data_identity","unix_s":1796838423.789332,"mono_ns":1024734013882,"node":"replica","address":"replica:6379","redis_version":"7.4.7","redis_mode":"standalone","process_id":"1","run_id":"8291b8d0b3d7138563c17d7c881265c0d543fac6"}
+{"event":"initial_roles","unix_s":1796838428.75662,"mono_ns":1029701302843,"primary":["master",839,[["172.30.106.4","6379","839"]]],"replica":["slave","172.30.106.3",6380,"connected",839]}
+{"event":"send","unix_s":1796838428.756703,"mono_ns":1029701385426,"at":"empty_before_seed","address":"primary:6379","client_id":null,"command":["DBSIZE"]}
+{"event":"reply","unix_s":1796838428.75693,"mono_ns":1029701612385,"at":"empty_before_seed","address":"primary:6379","client_id":null,"command":["DBSIZE"],"reply_type":"int","reply":0}
+{"event":"send","unix_s":1796838428.75697,"mono_ns":1029701652093,"at":"empty_before_seed","address":"replica:6379","client_id":null,"command":["DBSIZE"]}
+{"event":"reply","unix_s":1796838428.757206,"mono_ns":1029701889135,"at":"empty_before_seed","address":"replica:6379","client_id":null,"command":["DBSIZE"],"reply_type":"int","reply":0}
+{"event":"send","unix_s":1796838428.757247,"mono_ns":1029701929385,"at":"seed","address":"primary:6379","client_id":null,"command":["SET","lab:seed","ready"]}
+{"event":"reply","unix_s":1796838428.757705,"mono_ns":1029702387885,"at":"seed","address":"primary:6379","client_id":null,"command":["SET","lab:seed","ready"],"reply_type":"string","reply":"OK","resp":"+OK\r\n"}
+{"event":"send","unix_s":1796838428.75775,"mono_ns":1029702432635,"at":"seed","address":"primary:6379","client_id":null,"command":["WAIT","1","500"]}
+{"event":"reply","unix_s":1796838428.803535,"mono_ns":1029748218426,"at":"seed","address":"primary:6379","client_id":null,"command":["WAIT","1","500"],"reply_type":"int","reply":1,"resp":":1\r\n"}
+{"event":"send","unix_s":1796838428.803588,"mono_ns":1029748270510,"at":"seed","address":"replica:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838428.80385,"mono_ns":1029748532385,"at":"seed","address":"replica:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838428.803887,"mono_ns":1029748569343,"at":"seed","address":"primary:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838428.804167,"mono_ns":1029748849510,"at":"seed","address":"primary:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:1\r\nslave0:ip=172.30.106.4,port=6379,state=online,offset=900,lag=0\r\nmaster_failover_state:no-failover\r\nmaster_replid:c84eef66f91f5dcce63b37e2190e1d72bd7861f9\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:937\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:1\r\nrepl_backlog_histlen:937\r\n"}
+{"event":"send","unix_s":1796838428.804207,"mono_ns":1029748889885,"at":"seed","address":"replica:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838428.80461,"mono_ns":1029749293093,"at":"seed","address":"replica:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:slave\r\nmaster_host:172.30.106.3\r\nmaster_port:6380\r\nmaster_link_status:up\r\nmaster_last_io_seconds_ago:0\r\nmaster_sync_in_progress:0\r\nslave_read_repl_offset:937\r\nslave_repl_offset:937\r\nslave_priority:100\r\nslave_read_only:1\r\nreplica_announced:1\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:c84eef66f91f5dcce63b37e2190e1d72bd7861f9\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:937\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:98\r\n"}
+{"event":"initial_sentinel","unix_s":1796838433.734359,"mono_ns":1034679041637,"host":"sentinel1","master":{"ip":"172.30.106.2","port":"6379","runid":"2988d32cc64bf0af56a44f56a62b35759cff8c89","flags":"master","down-after-milliseconds":"2000","config-epoch":"0","num-slaves":"1","num-other-sentinels":"2","quorum":"2","failover-timeout":"15000"},"peers":["5a50b257a070ae8d2cbcb07c286cab4a3ea5fc0c","3828f51f106f14f6b087311d08165cdcd58dad59"],"replicas":[{"ip":"172.30.106.4","port":"6379","runid":"8291b8d0b3d7138563c17d7c881265c0d543fac6","flags":"slave"}],"ckquorum":"OK 3 usable Sentinels. Quorum and failover authorization can be reached","myid":"fb35d537fc5595aa72808277beb983df9dbb94e1"}
+{"event":"initial_sentinel","unix_s":1796838433.735756,"mono_ns":1034680438345,"host":"sentinel2","master":{"ip":"172.30.106.2","port":"6379","runid":"2988d32cc64bf0af56a44f56a62b35759cff8c89","flags":"master","down-after-milliseconds":"2000","config-epoch":"0","num-slaves":"1","num-other-sentinels":"2","quorum":"2","failover-timeout":"15000"},"peers":["fb35d537fc5595aa72808277beb983df9dbb94e1","3828f51f106f14f6b087311d08165cdcd58dad59"],"replicas":[{"ip":"172.30.106.4","port":"6379","runid":"8291b8d0b3d7138563c17d7c881265c0d543fac6","flags":"slave"}],"ckquorum":"OK 3 usable Sentinels. Quorum and failover authorization can be reached","myid":"5a50b257a070ae8d2cbcb07c286cab4a3ea5fc0c"}
+{"event":"initial_sentinel","unix_s":1796838433.736708,"mono_ns":1034681390095,"host":"sentinel3","master":{"ip":"172.30.106.2","port":"6379","runid":"2988d32cc64bf0af56a44f56a62b35759cff8c89","flags":"master","down-after-milliseconds":"2000","config-epoch":"0","num-slaves":"1","num-other-sentinels":"2","quorum":"2","failover-timeout":"15000"},"peers":["5a50b257a070ae8d2cbcb07c286cab4a3ea5fc0c","fb35d537fc5595aa72808277beb983df9dbb94e1"],"replicas":[{"ip":"172.30.106.4","port":"6379","runid":"8291b8d0b3d7138563c17d7c881265c0d543fac6","flags":"slave"}],"ckquorum":"OK 3 usable Sentinels. Quorum and failover authorization can be reached","myid":"3828f51f106f14f6b087311d08165cdcd58dad59"}
+{"event":"seed_complete","unix_s":1796838433.737512,"mono_ns":1034682194304,"ids":{"primary":"2988d32cc64bf0af56a44f56a62b35759cff8c89","replica":"8291b8d0b3d7138563c17d7c881265c0d543fac6","sentinel1":"fb35d537fc5595aa72808277beb983df9dbb94e1","sentinel2":"5a50b257a070ae8d2cbcb07c286cab4a3ea5fc0c","sentinel3":"3828f51f106f14f6b087311d08165cdcd58dad59"},"previous_ids":{"primary":"771de37ae69a979a030a723b19ed4c72596df337","replica":"7392120ba32865376b2871feaa8f379220188fed","sentinel1":"67773d70fbfe2dc802c6f3a2fbdde752decdf2fd","sentinel2":"d035a2dcea70d90d8fa0a0825d2e4b7a24b8329d","sentinel3":"f664a739ebe605eae1f46b94cd78671c90db2217"}}
+
+=== fresh-clear-wait ===
+primary container=0cc380bf5e701d5033b69970f8c4f46b823ecb0001e920eb001ba718e21c7c90 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:47:03.477907835Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+replica container=5080aa4bca60ca35ca5f6b724562c6d3ee51a8b01284c06f6a3da9ce849c2ff9 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:47:03.590025668Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+relay container=57217ba0afb82a272f52edbc69d95c5890bddb1ff3fe23915ea3b227db317e98 image=sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db started=2026-12-09T17:47:03.531470085Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+sentinel1 container=7f53501d01b91ac2bd6f6162359d39a8060b9d9a9ae8439341e1523336242103 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:47:03.533465085Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+sentinel2 container=47ab783028084608894cd583ed59f64e6dc626a78fd5ca46b8096e9dc24ac0c5 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:47:03.533061876Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+sentinel3 container=49d4f1bd7e7745f9de460bd5b4a8bd5ff6e2fe8fe55def4cc21fd860817b7445 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:47:03.528738335Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+client container=29c716c4eda40eeba034562a2dc000f2ae31792a5a355c137c565f7a8df20a1d image=sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db started=2026-12-09T17:46:46.035560966Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+{"event":"send","unix_s":1796838434.376633,"mono_ns":1035321315512,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838434.376735,"mono_ns":1035321417012,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838434.376744,"mono_ns":1035321425804,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838434.376846,"mono_ns":1035321528429,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"null","reply":null,"resp":"$-1\r\n"}
+{"event":"send","unix_s":1796838434.376859,"mono_ns":1035321541387,"at":"pre_target","address":"primary:6379","client_id":null,"command":["ROLE"]}
+{"event":"reply","unix_s":1796838434.37697,"mono_ns":1035321651887,"at":"pre_target","address":"primary:6379","client_id":null,"command":["ROLE"],"reply_type":"array","reply":["master",2175,[["172.30.106.4","6379","2175"]]]}
+{"event":"send","unix_s":1796838434.376979,"mono_ns":1035321661262,"at":"pre_target","address":"primary:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838434.377064,"mono_ns":1035321746096,"at":"pre_target","address":"primary:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:1\r\nslave0:ip=172.30.106.4,port=6379,state=online,offset=2175,lag=0\r\nmaster_failover_state:no-failover\r\nmaster_replid:c84eef66f91f5dcce63b37e2190e1d72bd7861f9\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2175\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:1\r\nrepl_backlog_histlen:2175\r\n"}
+{"event":"send","unix_s":1796838434.377076,"mono_ns":1035321758012,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838434.377221,"mono_ns":1035321903137,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838434.377228,"mono_ns":1035321910429,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838434.377326,"mono_ns":1035322008429,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"null","reply":null,"resp":"$-1\r\n"}
+{"event":"send","unix_s":1796838434.377333,"mono_ns":1035322015054,"at":"pre_target","address":"replica:6379","client_id":null,"command":["ROLE"]}
+{"event":"reply","unix_s":1796838434.377487,"mono_ns":1035322168929,"at":"pre_target","address":"replica:6379","client_id":null,"command":["ROLE"],"reply_type":"array","reply":["slave","172.30.106.3",6380,"connected",2175]}
+{"event":"send","unix_s":1796838434.377496,"mono_ns":1035322178387,"at":"pre_target","address":"replica:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838434.377553,"mono_ns":1035322235054,"at":"pre_target","address":"replica:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:slave\r\nmaster_host:172.30.106.3\r\nmaster_port:6380\r\nmaster_link_status:up\r\nmaster_last_io_seconds_ago:0\r\nmaster_sync_in_progress:0\r\nslave_read_repl_offset:2175\r\nslave_repl_offset:2175\r\nslave_priority:100\r\nslave_read_only:1\r\nreplica_announced:1\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:c84eef66f91f5dcce63b37e2190e1d72bd7861f9\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2175\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:1336\r\n"}
+{"event":"send","unix_s":1796838434.37772,"mono_ns":1035322401679,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"]}
+{"event":"reply","unix_s":1796838434.37778,"mono_ns":1035322462596,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"],"reply_type":"array","reply":["172.30.106.2","6379"]}
+{"event":"send","unix_s":1796838434.377885,"mono_ns":1035322567637,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"]}
+{"event":"reply","unix_s":1796838434.377951,"mono_ns":1035322632721,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"],"reply_type":"string","reply":"OK 3 usable Sentinels. Quorum and failover authorization can be reached"}
+{"event":"send","unix_s":1796838434.378123,"mono_ns":1035322804887,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"]}
+{"event":"reply","unix_s":1796838434.378178,"mono_ns":1035322860512,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"],"reply_type":"array","reply":["172.30.106.2","6379"]}
+{"event":"send","unix_s":1796838434.378269,"mono_ns":1035322950929,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"]}
+{"event":"reply","unix_s":1796838434.378342,"mono_ns":1035323024387,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"],"reply_type":"string","reply":"OK 3 usable Sentinels. Quorum and failover authorization can be reached"}
+{"event":"send","unix_s":1796838434.378538,"mono_ns":1035323220304,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"]}
+{"event":"reply","unix_s":1796838434.378595,"mono_ns":1035323277221,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"],"reply_type":"array","reply":["172.30.106.2","6379"]}
+{"event":"send","unix_s":1796838434.378741,"mono_ns":1035323423596,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"]}
+{"event":"reply","unix_s":1796838434.3788,"mono_ns":1035323482596,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"],"reply_type":"string","reply":"OK 3 usable Sentinels. Quorum and failover authorization can be reached"}
+{"event":"send","unix_s":1796838434.378947,"mono_ns":1035323629512,"at":"target_writer","address":"primary:6379","client_id":null,"command":["CLIENT","ID"]}
+{"event":"reply","unix_s":1796838434.379005,"mono_ns":1035323687054,"at":"target_writer","address":"primary:6379","client_id":null,"command":["CLIENT","ID"],"reply_type":"int","reply":13,"resp":":13\r\n"}
+{"event":"target_start","unix_s":1796838434.379015,"mono_ns":1035323697262,"arm":"fresh-clear-wait","link":"clear","mode":"wait","anchor_unix_s":1796838434.379015}
+{"event":"send","unix_s":1796838434.37961,"mono_ns":1035324291929,"at":"target_writer","address":"primary:6379","client_id":13,"command":["SET","lab:target","written"]}
+{"event":"reply","unix_s":1796838434.379726,"mono_ns":1035324407929,"at":"target_writer","address":"primary:6379","client_id":13,"command":["SET","lab:target","written"],"reply_type":"string","reply":"OK","resp":"+OK\r\n"}
+{"event":"send","unix_s":1796838434.379744,"mono_ns":1035324426429,"at":"target_writer","address":"primary:6379","client_id":13,"command":["WAIT","1","500"]}
+{"event":"reply","unix_s":1796838434.379927,"mono_ns":1035324609262,"at":"target_writer","address":"primary:6379","client_id":13,"command":["WAIT","1","500"],"reply_type":"int","reply":1,"resp":":1\r\n"}
+{"event":"send","unix_s":1796838434.379936,"mono_ns":1035324617637,"at":"target_writer","address":"primary:6379","client_id":13,"command":["CLIENT","ID"]}
+{"event":"reply","unix_s":1796838434.379985,"mono_ns":1035324667221,"at":"target_writer","address":"primary:6379","client_id":13,"command":["CLIENT","ID"],"reply_type":"int","reply":13,"resp":":13\r\n"}
+{"event":"application_ack","unix_s":1796838434.379993,"mono_ns":1035324675346,"set":"OK","wait":1,"confirmed":true}
+{"event":"send","unix_s":1796838434.48137,"mono_ns":1035426053679,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838434.48159,"mono_ns":1035426272387,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:1\r\nslave0:ip=172.30.106.4,port=6379,state=online,offset=2218,lag=0\r\nmaster_failover_state:no-failover\r\nmaster_replid:c84eef66f91f5dcce63b37e2190e1d72bd7861f9\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2255\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:1\r\nrepl_backlog_histlen:2255\r\n"}
+{"event":"send","unix_s":1796838434.481607,"mono_ns":1035426289179,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838434.481737,"mono_ns":1035426419512,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:slave\r\nmaster_host:172.30.106.3\r\nmaster_port:6380\r\nmaster_link_status:up\r\nmaster_last_io_seconds_ago:0\r\nmaster_sync_in_progress:0\r\nslave_read_repl_offset:2255\r\nslave_repl_offset:2255\r\nslave_priority:100\r\nslave_read_only:1\r\nreplica_announced:1\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:c84eef66f91f5dcce63b37e2190e1d72bd7861f9\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2255\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:1416\r\n"}
+{"event":"send","unix_s":1796838434.481755,"mono_ns":1035426436804,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838434.481837,"mono_ns":1035426519304,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"string","reply":"written","resp":"$7\r\nwritten\r\n"}
+{"event":"send","unix_s":1796838434.481852,"mono_ns":1035426534054,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838434.481958,"mono_ns":1035426640387,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"string","reply":"written","resp":"$7\r\nwritten\r\n"}
+{"event":"pre_fault_probes_complete","unix_s":1796838434.48197,"mono_ns":1035426652387,"completed_unix_s":1796838434.48197}
+{"event":"old_connection_lost","unix_s":1796838436.462848,"mono_ns":1037407530305,"address":"primary:6379","error":"read primary:6379: closed or incomplete response"}
+{"event":"old_primary_exit","unix_s":1796838436.594653,"mono_ns":1037539335180,"docker_state":{"Status":"exited","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":137,"Error":"","StartedAt":"2026-12-09T17:47:03.477907835Z","FinishedAt":"2026-12-09T17:47:16.457762758Z"},"ms_since_target_start":2078.747034072876,"ms_after_pre_fault_probes":1975.7919311523438}
+{"event":"sentinel_discovery","unix_s":1796838439.672326,"mono_ns":1040617008973,"sentinel":"sentinel3","reply":["172.30.106.4","6379"]}
+{"event":"send","unix_s":1796838439.672419,"mono_ns":1040617101306,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["ROLE"]}
+{"event":"reply","unix_s":1796838439.672513,"mono_ns":1040617195515,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["ROLE"],"reply_type":"array","reply":["master",2822,[]]}
+{"event":"new_primary_identity","unix_s":1796838439.672622,"mono_ns":1040617304265,"address":"172.30.106.4:6379","run_id":"8291b8d0b3d7138563c17d7c881265c0d543fac6","role":["master",2822,[]]}
+{"event":"send","unix_s":1796838439.672634,"mono_ns":1040617316473,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838439.672745,"mono_ns":1040617427223,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:ade109ac63737d008f57571307f9d555baa72f1e\r\nmaster_replid2:c84eef66f91f5dcce63b37e2190e1d72bd7861f9\r\nmaster_repl_offset:2822\r\nsecond_repl_offset:2664\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:1983\r\n"}
+{"event":"send","unix_s":1796838439.672768,"mono_ns":1040617450015,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838439.672941,"mono_ns":1040617623765,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838439.672954,"mono_ns":1040617635806,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838439.673039,"mono_ns":1040617720890,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"string","reply":"written","resp":"$7\r\nwritten\r\n"}
+{"event":"send","unix_s":1796838439.673076,"mono_ns":1040617758640,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["SET","lab:post","ok"]}
+{"event":"reply","unix_s":1796838439.673161,"mono_ns":1040617842931,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["SET","lab:post","ok"],"reply_type":"string","reply":"OK","resp":"+OK\r\n"}
+{"event":"send","unix_s":1796838439.673201,"mono_ns":1040617883306,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:post"]}
+{"event":"reply","unix_s":1796838439.673275,"mono_ns":1040617963890,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:post"],"reply_type":"string","reply":"ok","resp":"$2\r\nok\r\n"}
+{"event":"arm_summary","unix_s":1796838439.673294,"mono_ns":1040617976515,"arm":"fresh-clear-wait","set":"OK","wait":1,"confirmed":true,"target_on_replica":"written","target_on_new_primary":"written","seed_on_new_primary":"ready","post_readback":"ok","old_id":"2988d32cc64bf0af56a44f56a62b35759cff8c89","new_id":"8291b8d0b3d7138563c17d7c881265c0d543fac6","kill_ms":2078.747034072876,"verdict":"supports"}
+controller_anchor {"target_start_unix_s":1796838434.379015}
+controller_signal=SIGKILL old_primary=0cc380bf5e701d5033b69970f8c4f46b823ecb0001e920eb001ba718e21c7c90
+0cc380bf5e701d5033b69970f8c4f46b823ecb0001e920eb001ba718e21c7c90
+{"Status":"exited","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":137,"Error":"","StartedAt":"2026-12-09T17:47:03.477907835Z","FinishedAt":"2026-12-09T17:47:16.457762758Z"}
+primary-1  | 2026-12-09T17:47:03.519630376Z 1:C 09 Dec 2026 17:47:03.518 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+primary-1  | 2026-12-09T17:47:03.519642085Z 1:C 09 Dec 2026 17:47:03.518 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+primary-1  | 2026-12-09T17:47:03.519643293Z 1:C 09 Dec 2026 17:47:03.518 * Configuration loaded
+primary-1  | 2026-12-09T17:47:03.519644251Z 1:M 09 Dec 2026 17:47:03.519 * monotonic clock: POSIX clock_gettime
+primary-1  | 2026-12-09T17:47:03.519645085Z 1:M 09 Dec 2026 17:47:03.519 * Running mode=standalone, port=6379.
+primary-1  | 2026-12-09T17:47:03.519826751Z 1:M 09 Dec 2026 17:47:03.519 * Server initialized
+primary-1  | 2026-12-09T17:47:03.519838168Z 1:M 09 Dec 2026 17:47:03.519 * Ready to accept connections tcp
+primary-1  | 2026-12-09T17:47:03.630663418Z 1:M 09 Dec 2026 17:47:03.630 * Replica 172.30.106.4:6379 asks for synchronization
+primary-1  | 2026-12-09T17:47:03.630667543Z 1:M 09 Dec 2026 17:47:03.630 * Full resync requested by replica 172.30.106.4:6379
+primary-1  | 2026-12-09T17:47:03.630671126Z 1:M 09 Dec 2026 17:47:03.630 * Replication backlog created, my new replication IDs are 'c84eef66f91f5dcce63b37e2190e1d72bd7861f9' and '0000000000000000000000000000000000000000'
+primary-1  | 2026-12-09T17:47:03.630671835Z 1:M 09 Dec 2026 17:47:03.630 * Delay next BGSAVE for diskless SYNC
+primary-1  | 2026-12-09T17:47:08.729374129Z 1:M 09 Dec 2026 17:47:08.729 * Starting BGSAVE for SYNC with target: replicas sockets
+primary-1  | 2026-12-09T17:47:08.729864629Z 1:M 09 Dec 2026 17:47:08.729 * Background RDB transfer started by pid 23
+primary-1  | 2026-12-09T17:47:08.730809504Z 23:C 09 Dec 2026 17:47:08.730 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+primary-1  | 2026-12-09T17:47:08.733203171Z 1:M 09 Dec 2026 17:47:08.730 * Diskless rdb transfer, done reading from pipe, 1 replicas still up.
+primary-1  | 2026-12-09T17:47:08.733213671Z 1:M 09 Dec 2026 17:47:08.731 * Background RDB transfer terminated with success
+primary-1  | 2026-12-09T17:47:08.733215837Z 1:M 09 Dec 2026 17:47:08.731 * Streamed RDB transfer with replica 172.30.106.4:6379 succeeded (socket). Waiting for REPLCONF ACK from replica to enable streaming
+primary-1  | 2026-12-09T17:47:08.733217254Z 1:M 09 Dec 2026 17:47:08.731 * Synchronization with replica 172.30.106.4:6379 succeeded
+replica-1  | 2026-12-09T17:47:03.627709293Z 1:C 09 Dec 2026 17:47:03.627 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+replica-1  | 2026-12-09T17:47:03.627717876Z 1:C 09 Dec 2026 17:47:03.627 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+replica-1  | 2026-12-09T17:47:03.627719085Z 1:C 09 Dec 2026 17:47:03.627 * Configuration loaded
+replica-1  | 2026-12-09T17:47:03.627719918Z 1:S 09 Dec 2026 17:47:03.627 * monotonic clock: POSIX clock_gettime
+replica-1  | 2026-12-09T17:47:03.627881876Z 1:S 09 Dec 2026 17:47:03.627 * Running mode=standalone, port=6379.
+replica-1  | 2026-12-09T17:47:03.628064585Z 1:S 09 Dec 2026 17:47:03.627 * Server initialized
+replica-1  | 2026-12-09T17:47:03.628067376Z 1:S 09 Dec 2026 17:47:03.627 * Ready to accept connections tcp
+replica-1  | 2026-12-09T17:47:03.629933501Z 1:S 09 Dec 2026 17:47:03.629 * Connecting to MASTER 172.30.106.3:6380
+replica-1  | 2026-12-09T17:47:03.629946085Z 1:S 09 Dec 2026 17:47:03.629 * MASTER <-> REPLICA sync started
+replica-1  | 2026-12-09T17:47:03.629948251Z 1:S 09 Dec 2026 17:47:03.629 * Non blocking connect for SYNC fired the event.
+replica-1  | 2026-12-09T17:47:03.630253960Z 1:S 09 Dec 2026 17:47:03.630 * Master replied to PING, replication can continue...
+replica-1  | 2026-12-09T17:47:03.630665626Z 1:S 09 Dec 2026 17:47:03.630 * Partial resynchronization not possible (no cached master)
+replica-1  | 2026-12-09T17:47:08.729457837Z 1:S 09 Dec 2026 17:47:08.729 * Full resync from master: c84eef66f91f5dcce63b37e2190e1d72bd7861f9:839
+replica-1  | 2026-12-09T17:47:08.730539379Z 1:S 09 Dec 2026 17:47:08.730 * MASTER <-> REPLICA sync: receiving streamed RDB from master with EOF to disk
+replica-1  | 2026-12-09T17:47:08.733200879Z 1:S 09 Dec 2026 17:47:08.730 * MASTER <-> REPLICA sync: Flushing old data
+replica-1  | 2026-12-09T17:47:08.733213921Z 1:S 09 Dec 2026 17:47:08.730 * MASTER <-> REPLICA sync: Loading DB in memory
+replica-1  | 2026-12-09T17:47:08.733215921Z 1:S 09 Dec 2026 17:47:08.731 * Loading RDB produced by version 7.4.7
+replica-1  | 2026-12-09T17:47:08.733217337Z 1:S 09 Dec 2026 17:47:08.731 * RDB age 0 seconds
+replica-1  | 2026-12-09T17:47:08.733218462Z 1:S 09 Dec 2026 17:47:08.731 * RDB memory usage when created 1.30 Mb
+replica-1  | 2026-12-09T17:47:08.733219587Z 1:S 09 Dec 2026 17:47:08.731 * Done loading RDB, keys loaded: 0, keys expired: 0.
+replica-1  | 2026-12-09T17:47:08.733220754Z 1:S 09 Dec 2026 17:47:08.731 * MASTER <-> REPLICA sync: Finished with success
+replica-1  | 2026-12-09T17:47:16.457086924Z 1:S 09 Dec 2026 17:47:16.456 * Connection with master lost.
+replica-1  | 2026-12-09T17:47:16.457104049Z 1:S 09 Dec 2026 17:47:16.456 * Caching the disconnected master state.
+replica-1  | 2026-12-09T17:47:16.457106133Z 1:S 09 Dec 2026 17:47:16.456 * Reconnecting to MASTER 172.30.106.3:6380
+replica-1  | 2026-12-09T17:47:16.457107216Z 1:S 09 Dec 2026 17:47:16.456 * MASTER <-> REPLICA sync started
+replica-1  | 2026-12-09T17:47:16.457108841Z 1:S 09 Dec 2026 17:47:16.457 * Non blocking connect for SYNC fired the event.
+replica-1  | 2026-12-09T17:47:16.457458091Z 1:S 09 Dec 2026 17:47:16.457 # Failed to read response from the server: No error information
+replica-1  | 2026-12-09T17:47:16.457464174Z 1:S 09 Dec 2026 17:47:16.457 # Master did not respond to command during SYNC handshake
+replica-1  | 2026-12-09T17:47:17.251254591Z 1:S 09 Dec 2026 17:47:17.251 * Connecting to MASTER 172.30.106.3:6380
+replica-1  | 2026-12-09T17:47:17.251310633Z 1:S 09 Dec 2026 17:47:17.251 * MASTER <-> REPLICA sync started
+replica-1  | 2026-12-09T17:47:17.251328883Z 1:S 09 Dec 2026 17:47:17.251 * Non blocking connect for SYNC fired the event.
+replica-1  | 2026-12-09T17:47:17.752719967Z 1:S 09 Dec 2026 17:47:17.752 # Failed to read response from the server: No error information
+replica-1  | 2026-12-09T17:47:17.752734800Z 1:S 09 Dec 2026 17:47:17.752 # Master did not respond to command during SYNC handshake
+replica-1  | 2026-12-09T17:47:18.285149717Z 1:S 09 Dec 2026 17:47:18.285 * Connecting to MASTER 172.30.106.3:6380
+replica-1  | 2026-12-09T17:47:18.285198883Z 1:S 09 Dec 2026 17:47:18.285 * MASTER <-> REPLICA sync started
+replica-1  | 2026-12-09T17:47:18.285202508Z 1:S 09 Dec 2026 17:47:18.285 * Non blocking connect for SYNC fired the event.
+replica-1  | 2026-12-09T17:47:18.786804425Z 1:S 09 Dec 2026 17:47:18.786 # Failed to read response from the server: No error information
+replica-1  | 2026-12-09T17:47:18.786847717Z 1:S 09 Dec 2026 17:47:18.786 # Master did not respond to command during SYNC handshake
+replica-1  | 2026-12-09T17:47:18.823442800Z 1:M 09 Dec 2026 17:47:18.823 * Discarding previously cached master state.
+replica-1  | 2026-12-09T17:47:18.823453092Z 1:M 09 Dec 2026 17:47:18.823 * Setting secondary replication ID to c84eef66f91f5dcce63b37e2190e1d72bd7861f9, valid up to offset: 2664. New replication ID is ade109ac63737d008f57571307f9d555baa72f1e
+replica-1  | 2026-12-09T17:47:18.823459092Z 1:M 09 Dec 2026 17:47:18.823 * MASTER MODE enabled (user request from 'id=9 addr=172.30.106.131:49380 laddr=172.30.106.4:6379 fd=14 name=sentinel-3828f51f-cmd age=5 idle=0 flags=x db=0 sub=0 psub=0 ssub=0 multi=4 watch=0 qbuf=188 qbuf-free=20286 argv-mem=4 multi-mem=169 rbs=2048 rbp=1024 obl=45 oll=0 omem=0 tot-mem=23717 events=r cmd=exec user=default redir=-1 resp=2 lib-name= lib-ver=')
+relay-1  | 2026-12-09T17:47:03.577612501Z replication relay listening on 6380
+relay-1  | 2026-12-09T17:47:03.630059168Z tracking replication stream from 172.30.106.4:54238
+relay-1  | 2026-12-09T17:47:16.456885883Z replication stream closed
+relay-1  | 2026-12-09T17:47:16.457344133Z connect primary failed: 111 Connection refused
+relay-1  | 2026-12-09T17:47:17.752650842Z connect primary failed: 110 Operation timed out
+relay-1  | 2026-12-09T17:47:18.786696800Z connect primary failed: 110 Operation timed out
+sentinel1-1  | 2026-12-09T17:47:03.588505001Z 1:X 09 Dec 2026 17:47:03.588 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+sentinel1-1  | 2026-12-09T17:47:03.588512751Z 1:X 09 Dec 2026 17:47:03.588 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+sentinel1-1  | 2026-12-09T17:47:03.588513876Z 1:X 09 Dec 2026 17:47:03.588 * Configuration loaded
+sentinel1-1  | 2026-12-09T17:47:03.588514835Z 1:X 09 Dec 2026 17:47:03.588 * monotonic clock: POSIX clock_gettime
+sentinel1-1  | 2026-12-09T17:47:03.589028876Z 1:X 09 Dec 2026 17:47:03.588 * Running mode=sentinel, port=26379.
+sentinel1-1  | 2026-12-09T17:47:03.589227960Z 1:X 09 Dec 2026 17:47:03.589 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:03.589231043Z 1:X 09 Dec 2026 17:47:03.589 * Sentinel ID is fb35d537fc5595aa72808277beb983df9dbb94e1
+sentinel1-1  | 2026-12-09T17:47:03.589232043Z 1:X 09 Dec 2026 17:47:03.589 # +monitor master lab 172.30.106.2 6379 quorum 2
+sentinel1-1  | 2026-12-09T17:47:05.591413336Z 1:X 09 Dec 2026 17:47:05.591 * +sentinel sentinel 3828f51f106f14f6b087311d08165cdcd58dad59 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:05.591639336Z 1:X 09 Dec 2026 17:47:05.591 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:05.600326877Z 1:X 09 Dec 2026 17:47:05.600 * +sentinel sentinel 5a50b257a070ae8d2cbcb07c286cab4a3ea5fc0c 172.30.106.130 26379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:05.600536502Z 1:X 09 Dec 2026 17:47:05.600 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:13.646539006Z 1:X 09 Dec 2026 17:47:13.646 * +slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:13.647168548Z 1:X 09 Dec 2026 17:47:13.647 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:18.555205634Z 1:X 09 Dec 2026 17:47:18.555 # +sdown master lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:18.585113175Z 1:X 09 Dec 2026 17:47:18.585 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:18.585122717Z 1:X 09 Dec 2026 17:47:18.585 # +new-epoch 1
+sentinel1-1  | 2026-12-09T17:47:18.585275175Z 1:X 09 Dec 2026 17:47:18.585 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:18.585279675Z 1:X 09 Dec 2026 17:47:18.585 # +vote-for-leader 3828f51f106f14f6b087311d08165cdcd58dad59 1
+sentinel1-1  | 2026-12-09T17:47:18.631866592Z 1:X 09 Dec 2026 17:47:18.631 # +odown master lab 172.30.106.2 6379 #quorum 3/2
+sentinel1-1  | 2026-12-09T17:47:18.631884800Z 1:X 09 Dec 2026 17:47:18.631 * Next failover delay: I will not start a failover before Wed Dec  9 17:47:49 2026
+sentinel1-1  | 2026-12-09T17:47:19.731213217Z 1:X 09 Dec 2026 17:47:19.731 # +config-update-from sentinel 3828f51f106f14f6b087311d08165cdcd58dad59 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:19.731223384Z 1:X 09 Dec 2026 17:47:19.731 # +switch-master lab 172.30.106.2 6379 172.30.106.4 6379
+sentinel1-1  | 2026-12-09T17:47:19.731288134Z 1:X 09 Dec 2026 17:47:19.731 * +slave slave 172.30.106.2:6379 172.30.106.2 6379 @ lab 172.30.106.4 6379
+sentinel1-1  | 2026-12-09T17:47:19.731560467Z 1:X 09 Dec 2026 17:47:19.731 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:03.574257293Z 1:X 09 Dec 2026 17:47:03.573 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+sentinel2-1  | 2026-12-09T17:47:03.574282376Z 1:X 09 Dec 2026 17:47:03.573 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+sentinel2-1  | 2026-12-09T17:47:03.574283876Z 1:X 09 Dec 2026 17:47:03.573 * Configuration loaded
+sentinel2-1  | 2026-12-09T17:47:03.574284751Z 1:X 09 Dec 2026 17:47:03.574 * monotonic clock: POSIX clock_gettime
+sentinel2-1  | 2026-12-09T17:47:03.575887085Z 1:X 09 Dec 2026 17:47:03.575 * Running mode=sentinel, port=26379.
+sentinel2-1  | 2026-12-09T17:47:03.576053876Z 1:X 09 Dec 2026 17:47:03.576 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:03.576058418Z 1:X 09 Dec 2026 17:47:03.576 * Sentinel ID is 5a50b257a070ae8d2cbcb07c286cab4a3ea5fc0c
+sentinel2-1  | 2026-12-09T17:47:03.576059543Z 1:X 09 Dec 2026 17:47:03.576 # +monitor master lab 172.30.106.2 6379 quorum 2
+sentinel2-1  | 2026-12-09T17:47:05.591413336Z 1:X 09 Dec 2026 17:47:05.591 * +sentinel sentinel 3828f51f106f14f6b087311d08165cdcd58dad59 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:05.591647211Z 1:X 09 Dec 2026 17:47:05.591 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:05.641726127Z 1:X 09 Dec 2026 17:47:05.641 * +sentinel sentinel fb35d537fc5595aa72808277beb983df9dbb94e1 172.30.106.132 26379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:05.641941877Z 1:X 09 Dec 2026 17:47:05.641 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:13.604571215Z 1:X 09 Dec 2026 17:47:13.604 * +slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:13.605122298Z 1:X 09 Dec 2026 17:47:13.604 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:18.492369842Z 1:X 09 Dec 2026 17:47:18.492 # +sdown master lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:18.585064300Z 1:X 09 Dec 2026 17:47:18.584 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:18.585079717Z 1:X 09 Dec 2026 17:47:18.584 # +new-epoch 1
+sentinel2-1  | 2026-12-09T17:47:18.585217884Z 1:X 09 Dec 2026 17:47:18.585 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:18.585224217Z 1:X 09 Dec 2026 17:47:18.585 # +vote-for-leader 3828f51f106f14f6b087311d08165cdcd58dad59 1
+sentinel2-1  | 2026-12-09T17:47:19.634746509Z 1:X 09 Dec 2026 17:47:19.634 # +odown master lab 172.30.106.2 6379 #quorum 3/2
+sentinel2-1  | 2026-12-09T17:47:19.634786967Z 1:X 09 Dec 2026 17:47:19.634 * Next failover delay: I will not start a failover before Wed Dec  9 17:47:48 2026
+sentinel2-1  | 2026-12-09T17:47:19.731188926Z 1:X 09 Dec 2026 17:47:19.731 # +config-update-from sentinel 3828f51f106f14f6b087311d08165cdcd58dad59 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:19.731203509Z 1:X 09 Dec 2026 17:47:19.731 # +switch-master lab 172.30.106.2 6379 172.30.106.4 6379
+sentinel2-1  | 2026-12-09T17:47:19.731280384Z 1:X 09 Dec 2026 17:47:19.731 * +slave slave 172.30.106.2:6379 172.30.106.2 6379 @ lab 172.30.106.4 6379
+sentinel2-1  | 2026-12-09T17:47:19.731543884Z 1:X 09 Dec 2026 17:47:19.731 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:03.582232418Z 1:X 09 Dec 2026 17:47:03.582 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+sentinel3-1  | 2026-12-09T17:47:03.582239460Z 1:X 09 Dec 2026 17:47:03.582 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+sentinel3-1  | 2026-12-09T17:47:03.582240543Z 1:X 09 Dec 2026 17:47:03.582 * Configuration loaded
+sentinel3-1  | 2026-12-09T17:47:03.582510126Z 1:X 09 Dec 2026 17:47:03.582 * monotonic clock: POSIX clock_gettime
+sentinel3-1  | 2026-12-09T17:47:03.582733710Z 1:X 09 Dec 2026 17:47:03.582 * Running mode=sentinel, port=26379.
+sentinel3-1  | 2026-12-09T17:47:03.582898251Z 1:X 09 Dec 2026 17:47:03.582 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:03.582900918Z 1:X 09 Dec 2026 17:47:03.582 * Sentinel ID is 3828f51f106f14f6b087311d08165cdcd58dad59
+sentinel3-1  | 2026-12-09T17:47:03.582901918Z 1:X 09 Dec 2026 17:47:03.582 # +monitor master lab 172.30.106.2 6379 quorum 2
+sentinel3-1  | 2026-12-09T17:47:05.600332919Z 1:X 09 Dec 2026 17:47:05.600 * +sentinel sentinel 5a50b257a070ae8d2cbcb07c286cab4a3ea5fc0c 172.30.106.130 26379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:05.600535294Z 1:X 09 Dec 2026 17:47:05.600 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:05.641728211Z 1:X 09 Dec 2026 17:47:05.641 * +sentinel sentinel fb35d537fc5595aa72808277beb983df9dbb94e1 172.30.106.132 26379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:05.641939711Z 1:X 09 Dec 2026 17:47:05.641 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:13.623679548Z 1:X 09 Dec 2026 17:47:13.623 * +slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:13.624209673Z 1:X 09 Dec 2026 17:47:13.624 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:18.514377134Z 1:X 09 Dec 2026 17:47:18.514 # +sdown master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:18.584353634Z 1:X 09 Dec 2026 17:47:18.584 # +odown master lab 172.30.106.2 6379 #quorum 2/2
+sentinel3-1  | 2026-12-09T17:47:18.584404675Z 1:X 09 Dec 2026 17:47:18.584 # +new-epoch 1
+sentinel3-1  | 2026-12-09T17:47:18.584407009Z 1:X 09 Dec 2026 17:47:18.584 # +try-failover master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:18.584699134Z 1:X 09 Dec 2026 17:47:18.584 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:18.584705759Z 1:X 09 Dec 2026 17:47:18.584 # +vote-for-leader 3828f51f106f14f6b087311d08165cdcd58dad59 1
+sentinel3-1  | 2026-12-09T17:47:18.585282884Z 1:X 09 Dec 2026 17:47:18.585 * 5a50b257a070ae8d2cbcb07c286cab4a3ea5fc0c voted for 3828f51f106f14f6b087311d08165cdcd58dad59 1
+sentinel3-1  | 2026-12-09T17:47:18.585326134Z 1:X 09 Dec 2026 17:47:18.585 * fb35d537fc5595aa72808277beb983df9dbb94e1 voted for 3828f51f106f14f6b087311d08165cdcd58dad59 1
+sentinel3-1  | 2026-12-09T17:47:18.649611342Z 1:X 09 Dec 2026 17:47:18.649 # +elected-leader master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:18.649636842Z 1:X 09 Dec 2026 17:47:18.649 # +failover-state-select-slave master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:18.717399884Z 1:X 09 Dec 2026 17:47:18.717 # +selected-slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:18.717425842Z 1:X 09 Dec 2026 17:47:18.717 * +failover-state-send-slaveof-noone slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:18.823316634Z 1:X 09 Dec 2026 17:47:18.823 * +failover-state-wait-promotion slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:19.658906717Z 1:X 09 Dec 2026 17:47:19.658 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:19.658926926Z 1:X 09 Dec 2026 17:47:19.658 # +promoted-slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:19.658928759Z 1:X 09 Dec 2026 17:47:19.658 # +failover-state-reconf-slaves master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:19.730659759Z 1:X 09 Dec 2026 17:47:19.730 # +failover-end master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:19.730694259Z 1:X 09 Dec 2026 17:47:19.730 # +switch-master lab 172.30.106.2 6379 172.30.106.4 6379
+sentinel3-1  | 2026-12-09T17:47:19.730794259Z 1:X 09 Dec 2026 17:47:19.730 * +slave slave 172.30.106.2:6379 172.30.106.2 6379 @ lab 172.30.106.4 6379
+sentinel3-1  | 2026-12-09T17:47:19.731072009Z 1:X 09 Dec 2026 17:47:19.731 * Sentinel new configuration saved on disk
+ Container lab-redis-sentinel3-1 Stopping
+ Container lab-redis-sentinel1-1 Stopping
+ Container lab-redis-replica-1 Stopping
+ Container lab-redis-sentinel2-1 Stopping
+ Container lab-redis-sentinel3-1 Stopped
+ Container lab-redis-sentinel2-1 Stopped
+ Container lab-redis-sentinel1-1 Stopped
+ Container lab-redis-replica-1 Stopped
+ Container lab-redis-relay-1 Stopping
+ Container lab-redis-relay-1 Stopped
+ Container lab-redis-primary-1 Stopping
+ Container lab-redis-primary-1 Stopped
+ Container lab-redis-primary-1 Starting
+ Container lab-redis-primary-1 Started
+ Container lab-redis-relay-1 Starting
+ Container lab-redis-sentinel2-1 Starting
+ Container lab-redis-sentinel1-1 Starting
+ Container lab-redis-sentinel3-1 Starting
+ Container lab-redis-sentinel2-1 Started
+ Container lab-redis-sentinel1-1 Started
+ Container lab-redis-sentinel3-1 Started
+ Container lab-redis-relay-1 Started
+ Container lab-redis-replica-1 Starting
+ Container lab-redis-replica-1 Started
+{"event":"ready","unix_s":1796838441.094997,"mono_ns":1042039679599,"php_version":"8.5.13","pings":{"primary:6379":"PONG","replica:6379":"PONG","sentinel1:26379":"PONG","sentinel2:26379":"PONG","sentinel3:26379":"PONG"}}
+{"event":"data_identity","unix_s":1796838441.165053,"mono_ns":1042109735641,"node":"primary","address":"primary:6379","redis_version":"7.4.7","redis_mode":"standalone","process_id":"1","run_id":"1fc83f5ef6b17b9fdad79c9fa6364cf6dcc4fad5"}
+{"event":"data_identity","unix_s":1796838441.165132,"mono_ns":1042109813724,"node":"replica","address":"replica:6379","redis_version":"7.4.7","redis_mode":"standalone","process_id":"1","run_id":"c0045287567c78fe944ce336d2a7d3a6ea0a29cc"}
+{"event":"initial_roles","unix_s":1796838446.112204,"mono_ns":1047056887351,"primary":["master",839,[["172.30.106.4","6379","839"]]],"replica":["slave","172.30.106.3",6380,"connected",839]}
+{"event":"send","unix_s":1796838446.11225,"mono_ns":1047056932101,"at":"empty_before_seed","address":"primary:6379","client_id":null,"command":["DBSIZE"]}
+{"event":"reply","unix_s":1796838446.112401,"mono_ns":1047057082976,"at":"empty_before_seed","address":"primary:6379","client_id":null,"command":["DBSIZE"],"reply_type":"int","reply":0}
+{"event":"send","unix_s":1796838446.112425,"mono_ns":1047057107685,"at":"empty_before_seed","address":"replica:6379","client_id":null,"command":["DBSIZE"]}
+{"event":"reply","unix_s":1796838446.112535,"mono_ns":1047057217810,"at":"empty_before_seed","address":"replica:6379","client_id":null,"command":["DBSIZE"],"reply_type":"int","reply":0}
+{"event":"send","unix_s":1796838446.112557,"mono_ns":1047057239643,"at":"seed","address":"primary:6379","client_id":null,"command":["SET","lab:seed","ready"]}
+{"event":"reply","unix_s":1796838446.11276,"mono_ns":1047057442518,"at":"seed","address":"primary:6379","client_id":null,"command":["SET","lab:seed","ready"],"reply_type":"string","reply":"OK","resp":"+OK\r\n"}
+{"event":"send","unix_s":1796838446.112782,"mono_ns":1047057464310,"at":"seed","address":"primary:6379","client_id":null,"command":["WAIT","1","500"]}
+{"event":"reply","unix_s":1796838446.154141,"mono_ns":1047098825601,"at":"seed","address":"primary:6379","client_id":null,"command":["WAIT","1","500"],"reply_type":"int","reply":1,"resp":":1\r\n"}
+{"event":"send","unix_s":1796838446.15419,"mono_ns":1047098872643,"at":"seed","address":"replica:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838446.15437,"mono_ns":1047099052476,"at":"seed","address":"replica:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838446.15439,"mono_ns":1047099072560,"at":"seed","address":"primary:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838446.154565,"mono_ns":1047099246935,"at":"seed","address":"primary:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:1\r\nslave0:ip=172.30.106.4,port=6379,state=online,offset=900,lag=0\r\nmaster_failover_state:no-failover\r\nmaster_replid:84de70b8468a081652df55bab9c944fb116d3ea0\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:937\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:1\r\nrepl_backlog_histlen:937\r\n"}
+{"event":"send","unix_s":1796838446.154611,"mono_ns":1047099293393,"at":"seed","address":"replica:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838446.154785,"mono_ns":1047099467810,"at":"seed","address":"replica:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:slave\r\nmaster_host:172.30.106.3\r\nmaster_port:6380\r\nmaster_link_status:up\r\nmaster_last_io_seconds_ago:0\r\nmaster_sync_in_progress:0\r\nslave_read_repl_offset:937\r\nslave_repl_offset:937\r\nslave_priority:100\r\nslave_read_only:1\r\nreplica_announced:1\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:84de70b8468a081652df55bab9c944fb116d3ea0\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:937\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:98\r\n"}
+{"event":"initial_sentinel","unix_s":1796838451.040488,"mono_ns":1051985511478,"host":"sentinel1","master":{"ip":"172.30.106.2","port":"6379","runid":"1fc83f5ef6b17b9fdad79c9fa6364cf6dcc4fad5","flags":"master","down-after-milliseconds":"2000","config-epoch":"0","num-slaves":"1","num-other-sentinels":"2","quorum":"2","failover-timeout":"15000"},"peers":["f28bf4dddec63aeeed74fc65f32b596be5837af8","98679811cdbe4d563b49a866c00a7807b501ce75"],"replicas":[{"ip":"172.30.106.4","port":"6379","runid":"c0045287567c78fe944ce336d2a7d3a6ea0a29cc","flags":"slave"}],"ckquorum":"OK 3 usable Sentinels. Quorum and failover authorization can be reached","myid":"bb8a89bda4ea686c3c09a4cea3894990fa5945b5"}
+{"event":"initial_sentinel","unix_s":1796838451.04288,"mono_ns":1051987903478,"host":"sentinel2","master":{"ip":"172.30.106.2","port":"6379","runid":"1fc83f5ef6b17b9fdad79c9fa6364cf6dcc4fad5","flags":"master","down-after-milliseconds":"2000","config-epoch":"0","num-slaves":"1","num-other-sentinels":"2","quorum":"2","failover-timeout":"15000"},"peers":["bb8a89bda4ea686c3c09a4cea3894990fa5945b5","98679811cdbe4d563b49a866c00a7807b501ce75"],"replicas":[{"ip":"172.30.106.4","port":"6379","runid":"c0045287567c78fe944ce336d2a7d3a6ea0a29cc","flags":"slave"}],"ckquorum":"OK 3 usable Sentinels. Quorum and failover authorization can be reached","myid":"f28bf4dddec63aeeed74fc65f32b596be5837af8"}
+{"event":"initial_sentinel","unix_s":1796838451.074485,"mono_ns":1052019509228,"host":"sentinel3","master":{"ip":"172.30.106.2","port":"6379","runid":"1fc83f5ef6b17b9fdad79c9fa6364cf6dcc4fad5","flags":"master","down-after-milliseconds":"2000","config-epoch":"0","num-slaves":"1","num-other-sentinels":"2","quorum":"2","failover-timeout":"15000"},"peers":["f28bf4dddec63aeeed74fc65f32b596be5837af8","bb8a89bda4ea686c3c09a4cea3894990fa5945b5"],"replicas":[{"ip":"172.30.106.4","port":"6379","runid":"c0045287567c78fe944ce336d2a7d3a6ea0a29cc","flags":"slave"}],"ckquorum":"OK 3 usable Sentinels. Quorum and failover authorization can be reached","myid":"98679811cdbe4d563b49a866c00a7807b501ce75"}
+{"event":"seed_complete","unix_s":1796838451.075945,"mono_ns":1052020969561,"ids":{"primary":"1fc83f5ef6b17b9fdad79c9fa6364cf6dcc4fad5","replica":"c0045287567c78fe944ce336d2a7d3a6ea0a29cc","sentinel1":"bb8a89bda4ea686c3c09a4cea3894990fa5945b5","sentinel2":"f28bf4dddec63aeeed74fc65f32b596be5837af8","sentinel3":"98679811cdbe4d563b49a866c00a7807b501ce75"},"previous_ids":{"primary":"2988d32cc64bf0af56a44f56a62b35759cff8c89","replica":"8291b8d0b3d7138563c17d7c881265c0d543fac6","sentinel1":"fb35d537fc5595aa72808277beb983df9dbb94e1","sentinel2":"5a50b257a070ae8d2cbcb07c286cab4a3ea5fc0c","sentinel3":"3828f51f106f14f6b087311d08165cdcd58dad59"}}
+
+=== fresh-blocked-set ===
+primary container=0cc380bf5e701d5033b69970f8c4f46b823ecb0001e920eb001ba718e21c7c90 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:47:20.834584635Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+replica container=5080aa4bca60ca35ca5f6b724562c6d3ee51a8b01284c06f6a3da9ce849c2ff9 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:47:20.964061385Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+relay container=57217ba0afb82a272f52edbc69d95c5890bddb1ff3fe23915ea3b227db317e98 image=sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db started=2026-12-09T17:47:20.90013601Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+sentinel1 container=7f53501d01b91ac2bd6f6162359d39a8060b9d9a9ae8439341e1523336242103 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:47:20.899355135Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+sentinel2 container=47ab783028084608894cd583ed59f64e6dc626a78fd5ca46b8096e9dc24ac0c5 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:47:20.901465551Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+sentinel3 container=49d4f1bd7e7745f9de460bd5b4a8bd5ff6e2fe8fe55def4cc21fd860817b7445 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:47:20.900441885Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+client container=29c716c4eda40eeba034562a2dc000f2ae31792a5a355c137c565f7a8df20a1d image=sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db started=2026-12-09T17:46:46.035560966Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+controller_signal=SIGKILL replication_relay=57217ba0afb82a272f52edbc69d95c5890bddb1ff3fe23915ea3b227db317e98
+57217ba0afb82a272f52edbc69d95c5890bddb1ff3fe23915ea3b227db317e98
+{"Status":"exited","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":137,"Error":"","StartedAt":"2026-12-09T17:47:20.90013601Z","FinishedAt":"2026-12-09T17:47:31.633014917Z"}
+{"event":"send","unix_s":1796838451.84277,"mono_ns":1052787793686,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838451.842835,"mono_ns":1052787858228,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838451.842997,"mono_ns":1052788020645,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838451.843043,"mono_ns":1052788066103,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"null","reply":null,"resp":"$-1\r\n"}
+{"event":"send","unix_s":1796838451.84305,"mono_ns":1052788073478,"at":"pre_target","address":"primary:6379","client_id":null,"command":["ROLE"]}
+{"event":"reply","unix_s":1796838451.843115,"mono_ns":1052788138311,"at":"pre_target","address":"primary:6379","client_id":null,"command":["ROLE"],"reply_type":"array","reply":["master",2175,[]]}
+{"event":"send","unix_s":1796838451.84312,"mono_ns":1052788143603,"at":"pre_target","address":"primary:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838451.843193,"mono_ns":1052788216061,"at":"pre_target","address":"primary:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:84de70b8468a081652df55bab9c944fb116d3ea0\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2175\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:1\r\nrepl_backlog_histlen:2175\r\n"}
+{"event":"send","unix_s":1796838451.843211,"mono_ns":1052788234395,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838451.843255,"mono_ns":1052788278770,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838451.843261,"mono_ns":1052788284311,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838451.843299,"mono_ns":1052788322811,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"null","reply":null,"resp":"$-1\r\n"}
+{"event":"send","unix_s":1796838451.843306,"mono_ns":1052788329103,"at":"pre_target","address":"replica:6379","client_id":null,"command":["ROLE"]}
+{"event":"reply","unix_s":1796838451.843361,"mono_ns":1052788384728,"at":"pre_target","address":"replica:6379","client_id":null,"command":["ROLE"],"reply_type":"array","reply":["slave","172.30.106.3",6380,"connect",-1]}
+{"event":"send","unix_s":1796838451.843364,"mono_ns":1052788387270,"at":"pre_target","address":"replica:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838451.843416,"mono_ns":1052788439270,"at":"pre_target","address":"replica:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:slave\r\nmaster_host:172.30.106.3\r\nmaster_port:6380\r\nmaster_link_status:down\r\nmaster_last_io_seconds_ago:-1\r\nmaster_sync_in_progress:0\r\nslave_read_repl_offset:2175\r\nslave_repl_offset:2175\r\nmaster_link_down_since_seconds:0\r\nslave_priority:100\r\nslave_read_only:1\r\nreplica_announced:1\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:84de70b8468a081652df55bab9c944fb116d3ea0\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2175\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:1336\r\n"}
+{"event":"send","unix_s":1796838451.84353,"mono_ns":1052788553103,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"]}
+{"event":"reply","unix_s":1796838451.843575,"mono_ns":1052788597936,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"],"reply_type":"array","reply":["172.30.106.2","6379"]}
+{"event":"send","unix_s":1796838451.843665,"mono_ns":1052788687853,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"]}
+{"event":"reply","unix_s":1796838451.843709,"mono_ns":1052788732728,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"],"reply_type":"string","reply":"OK 3 usable Sentinels. Quorum and failover authorization can be reached"}
+{"event":"send","unix_s":1796838451.843828,"mono_ns":1052788851603,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"]}
+{"event":"reply","unix_s":1796838451.843872,"mono_ns":1052788894811,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"],"reply_type":"array","reply":["172.30.106.2","6379"]}
+{"event":"send","unix_s":1796838451.843921,"mono_ns":1052788943895,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"]}
+{"event":"reply","unix_s":1796838451.843996,"mono_ns":1052789019103,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"],"reply_type":"string","reply":"OK 3 usable Sentinels. Quorum and failover authorization can be reached"}
+{"event":"send","unix_s":1796838451.844137,"mono_ns":1052789160145,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"]}
+{"event":"reply","unix_s":1796838451.844177,"mono_ns":1052789200395,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"],"reply_type":"array","reply":["172.30.106.2","6379"]}
+{"event":"send","unix_s":1796838451.844265,"mono_ns":1052789288645,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"]}
+{"event":"reply","unix_s":1796838451.844312,"mono_ns":1052789335145,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"],"reply_type":"string","reply":"OK 3 usable Sentinels. Quorum and failover authorization can be reached"}
+{"event":"send","unix_s":1796838451.844432,"mono_ns":1052789455186,"at":"target_writer","address":"primary:6379","client_id":null,"command":["CLIENT","ID"]}
+{"event":"reply","unix_s":1796838451.844471,"mono_ns":1052789494395,"at":"target_writer","address":"primary:6379","client_id":null,"command":["CLIENT","ID"],"reply_type":"int","reply":13,"resp":":13\r\n"}
+{"event":"target_start","unix_s":1796838451.844476,"mono_ns":1052789499603,"arm":"fresh-blocked-set","link":"blocked","mode":"set","anchor_unix_s":1796838451.844476}
+{"event":"send","unix_s":1796838451.844942,"mono_ns":1052789965061,"at":"target_writer","address":"primary:6379","client_id":13,"command":["SET","lab:target","written"]}
+{"event":"reply","unix_s":1796838451.844995,"mono_ns":1052790018770,"at":"target_writer","address":"primary:6379","client_id":13,"command":["SET","lab:target","written"],"reply_type":"string","reply":"OK","resp":"+OK\r\n"}
+{"event":"send","unix_s":1796838451.845001,"mono_ns":1052790024686,"at":"target_writer","address":"primary:6379","client_id":13,"command":["CLIENT","ID"]}
+{"event":"reply","unix_s":1796838451.845054,"mono_ns":1052790077478,"at":"target_writer","address":"primary:6379","client_id":13,"command":["CLIENT","ID"],"reply_type":"int","reply":13,"resp":":13\r\n"}
+{"event":"application_ack","unix_s":1796838451.845061,"mono_ns":1052790083811,"set":"OK","wait":null,"confirmed":true}
+{"event":"send","unix_s":1796838451.946041,"mono_ns":1052891065478,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838451.946229,"mono_ns":1052891252020,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:84de70b8468a081652df55bab9c944fb116d3ea0\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2218\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:1\r\nrepl_backlog_histlen:2218\r\n"}
+{"event":"send","unix_s":1796838451.946242,"mono_ns":1052891264811,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838451.946365,"mono_ns":1052891388603,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:slave\r\nmaster_host:172.30.106.3\r\nmaster_port:6380\r\nmaster_link_status:down\r\nmaster_last_io_seconds_ago:-1\r\nmaster_sync_in_progress:0\r\nslave_read_repl_offset:2175\r\nslave_repl_offset:2175\r\nmaster_link_down_since_seconds:0\r\nslave_priority:100\r\nslave_read_only:1\r\nreplica_announced:1\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:84de70b8468a081652df55bab9c944fb116d3ea0\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2175\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:1336\r\n"}
+{"event":"send","unix_s":1796838451.946379,"mono_ns":1052891402020,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838451.946469,"mono_ns":1052891492728,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"string","reply":"written","resp":"$7\r\nwritten\r\n"}
+{"event":"send","unix_s":1796838451.946482,"mono_ns":1052891505270,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838451.946561,"mono_ns":1052891584770,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"null","reply":null,"resp":"$-1\r\n"}
+{"event":"pre_fault_probes_complete","unix_s":1796838451.946572,"mono_ns":1052891595311,"completed_unix_s":1796838451.946572}
+{"event":"old_connection_lost","unix_s":1796838453.946817,"mono_ns":1054891840562,"address":"primary:6379","error":"read primary:6379: closed or incomplete response"}
+{"event":"old_primary_exit","unix_s":1796838454.051758,"mono_ns":1054996781854,"docker_state":{"Status":"exited","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":137,"Error":"","StartedAt":"2026-12-09T17:47:20.834584635Z","FinishedAt":"2026-12-09T17:47:33.922152293Z"},"ms_since_target_start":2077.6760578155518,"ms_after_pre_fault_probes":1975.5799770355225}
+{"event":"sentinel_discovery","unix_s":1796838457.094803,"mono_ns":1058039827189,"sentinel":"sentinel1","reply":["172.30.106.4","6379"]}
+{"event":"send","unix_s":1796838457.094907,"mono_ns":1058039930314,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["ROLE"]}
+{"event":"reply","unix_s":1796838457.094994,"mono_ns":1058040017522,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["ROLE"],"reply_type":"array","reply":["master",2606,[]]}
+{"event":"new_primary_identity","unix_s":1796838457.095134,"mono_ns":1058040157147,"address":"172.30.106.4:6379","run_id":"c0045287567c78fe944ce336d2a7d3a6ea0a29cc","role":["master",2606,[]]}
+{"event":"send","unix_s":1796838457.095147,"mono_ns":1058040170230,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838457.095237,"mono_ns":1058040260230,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:2e20d19b93acca61b259a1c82178e6db43919429\r\nmaster_replid2:84de70b8468a081652df55bab9c944fb116d3ea0\r\nmaster_repl_offset:2606\r\nsecond_repl_offset:2176\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:1767\r\n"}
+{"event":"send","unix_s":1796838457.095255,"mono_ns":1058040277897,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838457.095394,"mono_ns":1058040417105,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838457.095407,"mono_ns":1058040430189,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838457.095498,"mono_ns":1058040521980,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"null","reply":null,"resp":"$-1\r\n"}
+{"event":"send","unix_s":1796838457.095512,"mono_ns":1058040535814,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["SET","lab:post","ok"]}
+{"event":"reply","unix_s":1796838457.095584,"mono_ns":1058040607022,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["SET","lab:post","ok"],"reply_type":"string","reply":"OK","resp":"+OK\r\n"}
+{"event":"send","unix_s":1796838457.095602,"mono_ns":1058040625397,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:post"]}
+{"event":"reply","unix_s":1796838457.095684,"mono_ns":1058040707480,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:post"],"reply_type":"string","reply":"ok","resp":"$2\r\nok\r\n"}
+{"event":"arm_summary","unix_s":1796838457.095708,"mono_ns":1058040731480,"arm":"fresh-blocked-set","set":"OK","wait":null,"confirmed":true,"target_on_replica":null,"target_on_new_primary":null,"seed_on_new_primary":"ready","post_readback":"ok","old_id":"1fc83f5ef6b17b9fdad79c9fa6364cf6dcc4fad5","new_id":"c0045287567c78fe944ce336d2a7d3a6ea0a29cc","kill_ms":2077.6760578155518,"verdict":"supports"}
+controller_anchor {"target_start_unix_s":1796838451.844476}
+controller_signal=SIGKILL old_primary=0cc380bf5e701d5033b69970f8c4f46b823ecb0001e920eb001ba718e21c7c90
+0cc380bf5e701d5033b69970f8c4f46b823ecb0001e920eb001ba718e21c7c90
+{"Status":"exited","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":137,"Error":"","StartedAt":"2026-12-09T17:47:20.834584635Z","FinishedAt":"2026-12-09T17:47:33.922152293Z"}
+primary-1  | 2026-12-09T17:47:20.882710593Z 1:C 09 Dec 2026 17:47:20.882 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+primary-1  | 2026-12-09T17:47:20.882727801Z 1:C 09 Dec 2026 17:47:20.882 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+primary-1  | 2026-12-09T17:47:20.882729968Z 1:C 09 Dec 2026 17:47:20.882 * Configuration loaded
+primary-1  | 2026-12-09T17:47:20.882731551Z 1:M 09 Dec 2026 17:47:20.882 * monotonic clock: POSIX clock_gettime
+primary-1  | 2026-12-09T17:47:20.882733010Z 1:M 09 Dec 2026 17:47:20.882 * Running mode=standalone, port=6379.
+primary-1  | 2026-12-09T17:47:20.882855676Z 1:M 09 Dec 2026 17:47:20.882 * Server initialized
+primary-1  | 2026-12-09T17:47:20.882862718Z 1:M 09 Dec 2026 17:47:20.882 * Ready to accept connections tcp
+primary-1  | 2026-12-09T17:47:21.014103968Z 1:M 09 Dec 2026 17:47:21.014 * Replica 172.30.106.4:6379 asks for synchronization
+primary-1  | 2026-12-09T17:47:21.014107801Z 1:M 09 Dec 2026 17:47:21.014 * Full resync requested by replica 172.30.106.4:6379
+primary-1  | 2026-12-09T17:47:21.014108676Z 1:M 09 Dec 2026 17:47:21.014 * Replication backlog created, my new replication IDs are '84de70b8468a081652df55bab9c944fb116d3ea0' and '0000000000000000000000000000000000000000'
+primary-1  | 2026-12-09T17:47:21.014109468Z 1:M 09 Dec 2026 17:47:21.014 * Delay next BGSAVE for diskless SYNC
+primary-1  | 2026-12-09T17:47:26.103401429Z 1:M 09 Dec 2026 17:47:26.103 * Starting BGSAVE for SYNC with target: replicas sockets
+primary-1  | 2026-12-09T17:47:26.104004846Z 1:M 09 Dec 2026 17:47:26.103 * Background RDB transfer started by pid 23
+primary-1  | 2026-12-09T17:47:26.107102929Z 23:C 09 Dec 2026 17:47:26.104 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+primary-1  | 2026-12-09T17:47:26.107118804Z 1:M 09 Dec 2026 17:47:26.104 * Diskless rdb transfer, done reading from pipe, 1 replicas still up.
+primary-1  | 2026-12-09T17:47:26.107121471Z 1:M 09 Dec 2026 17:47:26.105 * Background RDB transfer terminated with success
+primary-1  | 2026-12-09T17:47:26.107123429Z 1:M 09 Dec 2026 17:47:26.105 * Streamed RDB transfer with replica 172.30.106.4:6379 succeeded (socket). Waiting for REPLCONF ACK from replica to enable streaming
+primary-1  | 2026-12-09T17:47:26.107136679Z 1:M 09 Dec 2026 17:47:26.105 * Synchronization with replica 172.30.106.4:6379 succeeded
+primary-1  | 2026-12-09T17:47:31.631537584Z 1:M 09 Dec 2026 17:47:31.631 * Connection with replica 172.30.106.4:6379 lost.
+replica-1  | 2026-12-09T17:47:21.010807760Z 1:C 09 Dec 2026 17:47:21.010 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+replica-1  | 2026-12-09T17:47:21.010818718Z 1:C 09 Dec 2026 17:47:21.010 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+replica-1  | 2026-12-09T17:47:21.010819968Z 1:C 09 Dec 2026 17:47:21.010 * Configuration loaded
+replica-1  | 2026-12-09T17:47:21.010981385Z 1:S 09 Dec 2026 17:47:21.010 * monotonic clock: POSIX clock_gettime
+replica-1  | 2026-12-09T17:47:21.011265926Z 1:S 09 Dec 2026 17:47:21.011 * Running mode=standalone, port=6379.
+replica-1  | 2026-12-09T17:47:21.011421635Z 1:S 09 Dec 2026 17:47:21.011 * Server initialized
+replica-1  | 2026-12-09T17:47:21.011425551Z 1:S 09 Dec 2026 17:47:21.011 * Ready to accept connections tcp
+replica-1  | 2026-12-09T17:47:21.013579010Z 1:S 09 Dec 2026 17:47:21.013 * Connecting to MASTER 172.30.106.3:6380
+replica-1  | 2026-12-09T17:47:21.013663760Z 1:S 09 Dec 2026 17:47:21.013 * MASTER <-> REPLICA sync started
+replica-1  | 2026-12-09T17:47:21.013667510Z 1:S 09 Dec 2026 17:47:21.013 * Non blocking connect for SYNC fired the event.
+replica-1  | 2026-12-09T17:47:21.014035676Z 1:S 09 Dec 2026 17:47:21.013 * Master replied to PING, replication can continue...
+replica-1  | 2026-12-09T17:47:21.014078426Z 1:S 09 Dec 2026 17:47:21.014 * Partial resynchronization not possible (no cached master)
+replica-1  | 2026-12-09T17:47:26.103511054Z 1:S 09 Dec 2026 17:47:26.103 * Full resync from master: 84de70b8468a081652df55bab9c944fb116d3ea0:839
+replica-1  | 2026-12-09T17:47:26.104579929Z 1:S 09 Dec 2026 17:47:26.104 * MASTER <-> REPLICA sync: receiving streamed RDB from master with EOF to disk
+replica-1  | 2026-12-09T17:47:26.104595179Z 1:S 09 Dec 2026 17:47:26.104 * MASTER <-> REPLICA sync: Flushing old data
+replica-1  | 2026-12-09T17:47:26.105069804Z 1:S 09 Dec 2026 17:47:26.104 * MASTER <-> REPLICA sync: Loading DB in memory
+replica-1  | 2026-12-09T17:47:26.105152429Z 1:S 09 Dec 2026 17:47:26.105 * Loading RDB produced by version 7.4.7
+replica-1  | 2026-12-09T17:47:26.105165054Z 1:S 09 Dec 2026 17:47:26.105 * RDB age 0 seconds
+replica-1  | 2026-12-09T17:47:26.105185054Z 1:S 09 Dec 2026 17:47:26.105 * RDB memory usage when created 1.30 Mb
+replica-1  | 2026-12-09T17:47:26.105187762Z 1:S 09 Dec 2026 17:47:26.105 * Done loading RDB, keys loaded: 0, keys expired: 0.
+replica-1  | 2026-12-09T17:47:26.105229304Z 1:S 09 Dec 2026 17:47:26.105 * MASTER <-> REPLICA sync: Finished with success
+replica-1  | 2026-12-09T17:47:31.631521917Z 1:S 09 Dec 2026 17:47:31.631 * Connection with master lost.
+replica-1  | 2026-12-09T17:47:31.631537917Z 1:S 09 Dec 2026 17:47:31.631 * Caching the disconnected master state.
+replica-1  | 2026-12-09T17:47:31.631582459Z 1:S 09 Dec 2026 17:47:31.631 * Reconnecting to MASTER 172.30.106.3:6380
+replica-1  | 2026-12-09T17:47:31.631723876Z 1:S 09 Dec 2026 17:47:31.631 * MASTER <-> REPLICA sync started
+replica-1  | 2026-12-09T17:47:31.631731001Z 1:S 09 Dec 2026 17:47:31.631 # Error condition on socket for SYNC: Connection refused
+replica-1  | 2026-12-09T17:47:32.450862918Z 1:S 09 Dec 2026 17:47:32.450 * Connecting to MASTER 172.30.106.3:6380
+replica-1  | 2026-12-09T17:47:32.450912626Z 1:S 09 Dec 2026 17:47:32.450 * MASTER <-> REPLICA sync started
+replica-1  | 2026-12-09T17:47:36.246858003Z 1:M 09 Dec 2026 17:47:36.246 * Discarding previously cached master state.
+replica-1  | 2026-12-09T17:47:36.246876128Z 1:M 09 Dec 2026 17:47:36.246 * Setting secondary replication ID to 84de70b8468a081652df55bab9c944fb116d3ea0, valid up to offset: 2176. New replication ID is 2e20d19b93acca61b259a1c82178e6db43919429
+replica-1  | 2026-12-09T17:47:36.246894794Z 1:M 09 Dec 2026 17:47:36.246 * MASTER MODE enabled (user request from 'id=9 addr=172.30.106.131:54186 laddr=172.30.106.4:6379 fd=14 name=sentinel-bb8a89bd-cmd age=5 idle=0 flags=x db=0 sub=0 psub=0 ssub=0 multi=4 watch=0 qbuf=188 qbuf-free=20286 argv-mem=4 multi-mem=169 rbs=2048 rbp=45 obl=45 oll=0 omem=0 tot-mem=23717 events=r cmd=exec user=default redir=-1 resp=2 lib-name= lib-ver=')
+relay-1  | 2026-12-09T17:47:20.956539510Z replication relay listening on 6380
+relay-1  | 2026-12-09T17:47:21.013749760Z tracking replication stream from 172.30.106.4:43012
+sentinel1-1  | 2026-12-09T17:47:20.946116301Z 1:X 09 Dec 2026 17:47:20.946 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+sentinel1-1  | 2026-12-09T17:47:20.946123593Z 1:X 09 Dec 2026 17:47:20.946 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+sentinel1-1  | 2026-12-09T17:47:20.946124593Z 1:X 09 Dec 2026 17:47:20.946 * Configuration loaded
+sentinel1-1  | 2026-12-09T17:47:20.946375385Z 1:X 09 Dec 2026 17:47:20.946 * monotonic clock: POSIX clock_gettime
+sentinel1-1  | 2026-12-09T17:47:20.946886301Z 1:X 09 Dec 2026 17:47:20.946 * Running mode=sentinel, port=26379.
+sentinel1-1  | 2026-12-09T17:47:20.947187968Z 1:X 09 Dec 2026 17:47:20.947 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:20.947211468Z 1:X 09 Dec 2026 17:47:20.947 * Sentinel ID is bb8a89bda4ea686c3c09a4cea3894990fa5945b5
+sentinel1-1  | 2026-12-09T17:47:20.947215301Z 1:X 09 Dec 2026 17:47:20.947 # +monitor master lab 172.30.106.2 6379 quorum 2
+sentinel1-1  | 2026-12-09T17:47:22.949540594Z 1:X 09 Dec 2026 17:47:22.949 * +sentinel sentinel f28bf4dddec63aeeed74fc65f32b596be5837af8 172.30.106.130 26379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:22.949798761Z 1:X 09 Dec 2026 17:47:22.949 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:22.998601344Z 1:X 09 Dec 2026 17:47:22.998 * +sentinel sentinel 98679811cdbe4d563b49a866c00a7807b501ce75 172.30.106.132 26379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:22.998836177Z 1:X 09 Dec 2026 17:47:22.998 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:30.952442750Z 1:X 09 Dec 2026 17:47:30.952 * +slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:30.953104792Z 1:X 09 Dec 2026 17:47:30.952 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:35.969466503Z 1:X 09 Dec 2026 17:47:35.969 # +sdown master lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:36.047848878Z 1:X 09 Dec 2026 17:47:36.047 # +odown master lab 172.30.106.2 6379 #quorum 2/2
+sentinel1-1  | 2026-12-09T17:47:36.047873086Z 1:X 09 Dec 2026 17:47:36.047 # +new-epoch 1
+sentinel1-1  | 2026-12-09T17:47:36.047874919Z 1:X 09 Dec 2026 17:47:36.047 # +try-failover master lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:36.048186836Z 1:X 09 Dec 2026 17:47:36.048 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:36.048196628Z 1:X 09 Dec 2026 17:47:36.048 # +vote-for-leader bb8a89bda4ea686c3c09a4cea3894990fa5945b5 1
+sentinel1-1  | 2026-12-09T17:47:36.048751086Z 1:X 09 Dec 2026 17:47:36.048 * f28bf4dddec63aeeed74fc65f32b596be5837af8 voted for bb8a89bda4ea686c3c09a4cea3894990fa5945b5 1
+sentinel1-1  | 2026-12-09T17:47:36.048757961Z 1:X 09 Dec 2026 17:47:36.048 * 98679811cdbe4d563b49a866c00a7807b501ce75 voted for bb8a89bda4ea686c3c09a4cea3894990fa5945b5 1
+sentinel1-1  | 2026-12-09T17:47:36.115219669Z 1:X 09 Dec 2026 17:47:36.115 # +elected-leader master lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:36.115250961Z 1:X 09 Dec 2026 17:47:36.115 # +failover-state-select-slave master lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:36.181266294Z 1:X 09 Dec 2026 17:47:36.181 # +selected-slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:36.181292878Z 1:X 09 Dec 2026 17:47:36.181 * +failover-state-send-slaveof-noone slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:36.246738211Z 1:X 09 Dec 2026 17:47:36.246 * +failover-state-wait-promotion slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:37.092512336Z 1:X 09 Dec 2026 17:47:37.092 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:37.092527461Z 1:X 09 Dec 2026 17:47:37.092 # +promoted-slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:37.092528878Z 1:X 09 Dec 2026 17:47:37.092 # +failover-state-reconf-slaves master lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:37.155573211Z 1:X 09 Dec 2026 17:47:37.155 # +failover-end master lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:37.155604670Z 1:X 09 Dec 2026 17:47:37.155 # +switch-master lab 172.30.106.2 6379 172.30.106.4 6379
+sentinel1-1  | 2026-12-09T17:47:37.155681378Z 1:X 09 Dec 2026 17:47:37.155 * +slave slave 172.30.106.2:6379 172.30.106.2 6379 @ lab 172.30.106.4 6379
+sentinel1-1  | 2026-12-09T17:47:37.155984086Z 1:X 09 Dec 2026 17:47:37.155 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:20.940780593Z 1:X 09 Dec 2026 17:47:20.940 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+sentinel2-1  | 2026-12-09T17:47:20.940789760Z 1:X 09 Dec 2026 17:47:20.940 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+sentinel2-1  | 2026-12-09T17:47:20.940790843Z 1:X 09 Dec 2026 17:47:20.940 * Configuration loaded
+sentinel2-1  | 2026-12-09T17:47:20.940923760Z 1:X 09 Dec 2026 17:47:20.940 * monotonic clock: POSIX clock_gettime
+sentinel2-1  | 2026-12-09T17:47:20.941632260Z 1:X 09 Dec 2026 17:47:20.941 * Running mode=sentinel, port=26379.
+sentinel2-1  | 2026-12-09T17:47:20.941967426Z 1:X 09 Dec 2026 17:47:20.941 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:20.941969510Z 1:X 09 Dec 2026 17:47:20.941 * Sentinel ID is f28bf4dddec63aeeed74fc65f32b596be5837af8
+sentinel2-1  | 2026-12-09T17:47:20.941970468Z 1:X 09 Dec 2026 17:47:20.941 # +monitor master lab 172.30.106.2 6379 quorum 2
+sentinel2-1  | 2026-12-09T17:47:22.957249302Z 1:X 09 Dec 2026 17:47:22.957 * +sentinel sentinel bb8a89bda4ea686c3c09a4cea3894990fa5945b5 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:22.957495594Z 1:X 09 Dec 2026 17:47:22.957 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:22.998603427Z 1:X 09 Dec 2026 17:47:22.998 * +sentinel sentinel 98679811cdbe4d563b49a866c00a7807b501ce75 172.30.106.132 26379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:22.998836511Z 1:X 09 Dec 2026 17:47:22.998 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:30.953670000Z 1:X 09 Dec 2026 17:47:30.953 * +slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:30.954060875Z 1:X 09 Dec 2026 17:47:30.953 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:36.001792961Z 1:X 09 Dec 2026 17:47:36.001 # +sdown master lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:36.048558711Z 1:X 09 Dec 2026 17:47:36.048 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:36.048569253Z 1:X 09 Dec 2026 17:47:36.048 # +new-epoch 1
+sentinel2-1  | 2026-12-09T17:47:36.048704044Z 1:X 09 Dec 2026 17:47:36.048 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:36.048708336Z 1:X 09 Dec 2026 17:47:36.048 # +vote-for-leader bb8a89bda4ea686c3c09a4cea3894990fa5945b5 1
+sentinel2-1  | 2026-12-09T17:47:36.070224003Z 1:X 09 Dec 2026 17:47:36.070 # +odown master lab 172.30.106.2 6379 #quorum 3/2
+sentinel2-1  | 2026-12-09T17:47:36.070242669Z 1:X 09 Dec 2026 17:47:36.070 * Next failover delay: I will not start a failover before Wed Dec  9 17:48:06 2026
+sentinel2-1  | 2026-12-09T17:47:37.156098545Z 1:X 09 Dec 2026 17:47:37.156 # +config-update-from sentinel bb8a89bda4ea686c3c09a4cea3894990fa5945b5 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:37.156111253Z 1:X 09 Dec 2026 17:47:37.156 # +switch-master lab 172.30.106.2 6379 172.30.106.4 6379
+sentinel2-1  | 2026-12-09T17:47:37.156171545Z 1:X 09 Dec 2026 17:47:37.156 * +slave slave 172.30.106.2:6379 172.30.106.2 6379 @ lab 172.30.106.4 6379
+sentinel2-1  | 2026-12-09T17:47:37.156428920Z 1:X 09 Dec 2026 17:47:37.156 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:20.952331343Z 1:X 09 Dec 2026 17:47:20.952 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+sentinel3-1  | 2026-12-09T17:47:20.952334968Z 1:X 09 Dec 2026 17:47:20.952 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+sentinel3-1  | 2026-12-09T17:47:20.952335801Z 1:X 09 Dec 2026 17:47:20.952 * Configuration loaded
+sentinel3-1  | 2026-12-09T17:47:20.952578010Z 1:X 09 Dec 2026 17:47:20.952 * monotonic clock: POSIX clock_gettime
+sentinel3-1  | 2026-12-09T17:47:20.952913718Z 1:X 09 Dec 2026 17:47:20.952 * Running mode=sentinel, port=26379.
+sentinel3-1  | 2026-12-09T17:47:20.952926843Z 1:X 09 Dec 2026 17:47:20.952 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:20.952927968Z 1:X 09 Dec 2026 17:47:20.952 * Sentinel ID is 98679811cdbe4d563b49a866c00a7807b501ce75
+sentinel3-1  | 2026-12-09T17:47:20.952928551Z 1:X 09 Dec 2026 17:47:20.952 # +monitor master lab 172.30.106.2 6379 quorum 2
+sentinel3-1  | 2026-12-09T17:47:22.949536469Z 1:X 09 Dec 2026 17:47:22.949 * +sentinel sentinel f28bf4dddec63aeeed74fc65f32b596be5837af8 172.30.106.130 26379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:22.949804552Z 1:X 09 Dec 2026 17:47:22.949 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:22.957247636Z 1:X 09 Dec 2026 17:47:22.957 * +sentinel sentinel bb8a89bda4ea686c3c09a4cea3894990fa5945b5 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:22.957466677Z 1:X 09 Dec 2026 17:47:22.957 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:30.992402375Z 1:X 09 Dec 2026 17:47:30.992 * +slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:30.992936334Z 1:X 09 Dec 2026 17:47:30.992 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:35.958365128Z 1:X 09 Dec 2026 17:47:35.958 # +sdown master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:36.048580544Z 1:X 09 Dec 2026 17:47:36.048 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:36.048590253Z 1:X 09 Dec 2026 17:47:36.048 # +new-epoch 1
+sentinel3-1  | 2026-12-09T17:47:36.048723294Z 1:X 09 Dec 2026 17:47:36.048 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:36.048729169Z 1:X 09 Dec 2026 17:47:36.048 # +vote-for-leader bb8a89bda4ea686c3c09a4cea3894990fa5945b5 1
+sentinel3-1  | 2026-12-09T17:47:37.083554461Z 1:X 09 Dec 2026 17:47:37.083 # +odown master lab 172.30.106.2 6379 #quorum 3/2
+sentinel3-1  | 2026-12-09T17:47:37.083584753Z 1:X 09 Dec 2026 17:47:37.083 * Next failover delay: I will not start a failover before Wed Dec  9 17:48:06 2026
+sentinel3-1  | 2026-12-09T17:47:37.156121878Z 1:X 09 Dec 2026 17:47:37.156 # +config-update-from sentinel bb8a89bda4ea686c3c09a4cea3894990fa5945b5 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:37.156128503Z 1:X 09 Dec 2026 17:47:37.156 # +switch-master lab 172.30.106.2 6379 172.30.106.4 6379
+sentinel3-1  | 2026-12-09T17:47:37.156214753Z 1:X 09 Dec 2026 17:47:37.156 * +slave slave 172.30.106.2:6379 172.30.106.2 6379 @ lab 172.30.106.4 6379
+sentinel3-1  | 2026-12-09T17:47:37.156436503Z 1:X 09 Dec 2026 17:47:37.156 * Sentinel new configuration saved on disk
+ Container lab-redis-sentinel3-1 Stopping
+ Container lab-redis-replica-1 Stopping
+ Container lab-redis-sentinel1-1 Stopping
+ Container lab-redis-sentinel2-1 Stopping
+ Container lab-redis-sentinel2-1 Stopped
+ Container lab-redis-sentinel1-1 Stopped
+ Container lab-redis-replica-1 Stopped
+ Container lab-redis-relay-1 Stopping
+ Container lab-redis-relay-1 Stopped
+ Container lab-redis-sentinel3-1 Stopped
+ Container lab-redis-primary-1 Stopping
+ Container lab-redis-primary-1 Stopped
+ Container lab-redis-primary-1 Starting
+ Container lab-redis-primary-1 Started
+ Container lab-redis-relay-1 Starting
+ Container lab-redis-sentinel1-1 Starting
+ Container lab-redis-sentinel3-1 Starting
+ Container lab-redis-sentinel2-1 Starting
+ Container lab-redis-sentinel2-1 Started
+ Container lab-redis-sentinel3-1 Started
+ Container lab-redis-relay-1 Started
+ Container lab-redis-replica-1 Starting
+ Container lab-redis-sentinel1-1 Started
+ Container lab-redis-replica-1 Started
+{"event":"ready","unix_s":1796838458.416855,"mono_ns":1059361878773,"php_version":"8.5.13","pings":{"primary:6379":"PONG","replica:6379":"PONG","sentinel1:26379":"PONG","sentinel2:26379":"PONG","sentinel3:26379":"PONG"}}
+{"event":"data_identity","unix_s":1796838458.494474,"mono_ns":1059439498064,"node":"primary","address":"primary:6379","redis_version":"7.4.7","redis_mode":"standalone","process_id":"1","run_id":"124efeb3c8f3bb89afa830ec587ee7b539ab99d1"}
+{"event":"data_identity","unix_s":1796838458.494565,"mono_ns":1059439588648,"node":"replica","address":"replica:6379","redis_version":"7.4.7","redis_mode":"standalone","process_id":"1","run_id":"3244fd36b9a16d98363b0da6aded05a368fea239"}
+{"event":"initial_roles","unix_s":1796838463.404041,"mono_ns":1064349064692,"primary":["master",839,[["172.30.106.4","6379","839"]]],"replica":["slave","172.30.106.3",6380,"connected",839]}
+{"event":"send","unix_s":1796838463.404082,"mono_ns":1064349104983,"at":"empty_before_seed","address":"primary:6379","client_id":null,"command":["DBSIZE"]}
+{"event":"reply","unix_s":1796838463.404208,"mono_ns":1064349231650,"at":"empty_before_seed","address":"primary:6379","client_id":null,"command":["DBSIZE"],"reply_type":"int","reply":0}
+{"event":"send","unix_s":1796838463.404227,"mono_ns":1064349250775,"at":"empty_before_seed","address":"replica:6379","client_id":null,"command":["DBSIZE"]}
+{"event":"reply","unix_s":1796838463.404332,"mono_ns":1064349355483,"at":"empty_before_seed","address":"replica:6379","client_id":null,"command":["DBSIZE"],"reply_type":"int","reply":0}
+{"event":"send","unix_s":1796838463.404365,"mono_ns":1064349388275,"at":"seed","address":"primary:6379","client_id":null,"command":["SET","lab:seed","ready"]}
+{"event":"reply","unix_s":1796838463.404515,"mono_ns":1064349538817,"at":"seed","address":"primary:6379","client_id":null,"command":["SET","lab:seed","ready"],"reply_type":"string","reply":"OK","resp":"+OK\r\n"}
+{"event":"send","unix_s":1796838463.404535,"mono_ns":1064349558525,"at":"seed","address":"primary:6379","client_id":null,"command":["WAIT","1","500"]}
+{"event":"reply","unix_s":1796838463.450832,"mono_ns":1064395857275,"at":"seed","address":"primary:6379","client_id":null,"command":["WAIT","1","500"],"reply_type":"int","reply":1,"resp":":1\r\n"}
+{"event":"send","unix_s":1796838463.450902,"mono_ns":1064395925775,"at":"seed","address":"replica:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838463.451163,"mono_ns":1064396186817,"at":"seed","address":"replica:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838463.45121,"mono_ns":1064396233192,"at":"seed","address":"primary:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838463.451513,"mono_ns":1064396537067,"at":"seed","address":"primary:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:1\r\nslave0:ip=172.30.106.4,port=6379,state=online,offset=900,lag=0\r\nmaster_failover_state:no-failover\r\nmaster_replid:d9f4be1c93d6fe181122f1758f45c6b58953f7ba\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:937\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:1\r\nrepl_backlog_histlen:937\r\n"}
+{"event":"send","unix_s":1796838463.45155,"mono_ns":1064396573650,"at":"seed","address":"replica:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838463.451778,"mono_ns":1064396801900,"at":"seed","address":"replica:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:slave\r\nmaster_host:172.30.106.3\r\nmaster_port:6380\r\nmaster_link_status:up\r\nmaster_last_io_seconds_ago:0\r\nmaster_sync_in_progress:0\r\nslave_read_repl_offset:937\r\nslave_repl_offset:937\r\nslave_priority:100\r\nslave_read_only:1\r\nreplica_announced:1\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:d9f4be1c93d6fe181122f1758f45c6b58953f7ba\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:937\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:98\r\n"}
+{"event":"initial_sentinel","unix_s":1796838468.388792,"mono_ns":1069333815694,"host":"sentinel1","master":{"ip":"172.30.106.2","port":"6379","runid":"124efeb3c8f3bb89afa830ec587ee7b539ab99d1","flags":"master","down-after-milliseconds":"2000","config-epoch":"0","num-slaves":"1","num-other-sentinels":"2","quorum":"2","failover-timeout":"15000"},"peers":["154f1925e13b7b5b0ec466b41abd3b6b41051c54","f71dce0a5336b449528db908cfb2d8f3cd29cc95"],"replicas":[{"ip":"172.30.106.4","port":"6379","runid":"3244fd36b9a16d98363b0da6aded05a368fea239","flags":"slave"}],"ckquorum":"OK 3 usable Sentinels. Quorum and failover authorization can be reached","myid":"afd3240d0010d66354dde3d1f35b7b919d889fdb"}
+{"event":"initial_sentinel","unix_s":1796838468.390325,"mono_ns":1069335348861,"host":"sentinel2","master":{"ip":"172.30.106.2","port":"6379","runid":"124efeb3c8f3bb89afa830ec587ee7b539ab99d1","flags":"master","down-after-milliseconds":"2000","config-epoch":"0","num-slaves":"1","num-other-sentinels":"2","quorum":"2","failover-timeout":"15000"},"peers":["afd3240d0010d66354dde3d1f35b7b919d889fdb","f71dce0a5336b449528db908cfb2d8f3cd29cc95"],"replicas":[{"ip":"172.30.106.4","port":"6379","runid":"3244fd36b9a16d98363b0da6aded05a368fea239","flags":"slave"}],"ckquorum":"OK 3 usable Sentinels. Quorum and failover authorization can be reached","myid":"154f1925e13b7b5b0ec466b41abd3b6b41051c54"}
+{"event":"initial_sentinel","unix_s":1796838468.418759,"mono_ns":1069363782403,"host":"sentinel3","master":{"ip":"172.30.106.2","port":"6379","runid":"124efeb3c8f3bb89afa830ec587ee7b539ab99d1","flags":"master","down-after-milliseconds":"2000","config-epoch":"0","num-slaves":"1","num-other-sentinels":"2","quorum":"2","failover-timeout":"15000"},"peers":["154f1925e13b7b5b0ec466b41abd3b6b41051c54","afd3240d0010d66354dde3d1f35b7b919d889fdb"],"replicas":[{"ip":"172.30.106.4","port":"6379","runid":"3244fd36b9a16d98363b0da6aded05a368fea239","flags":"slave"}],"ckquorum":"OK 3 usable Sentinels. Quorum and failover authorization can be reached","myid":"f71dce0a5336b449528db908cfb2d8f3cd29cc95"}
+{"event":"seed_complete","unix_s":1796838468.420136,"mono_ns":1069365159611,"ids":{"primary":"124efeb3c8f3bb89afa830ec587ee7b539ab99d1","replica":"3244fd36b9a16d98363b0da6aded05a368fea239","sentinel1":"afd3240d0010d66354dde3d1f35b7b919d889fdb","sentinel2":"154f1925e13b7b5b0ec466b41abd3b6b41051c54","sentinel3":"f71dce0a5336b449528db908cfb2d8f3cd29cc95"},"previous_ids":{"primary":"1fc83f5ef6b17b9fdad79c9fa6364cf6dcc4fad5","replica":"c0045287567c78fe944ce336d2a7d3a6ea0a29cc","sentinel1":"bb8a89bda4ea686c3c09a4cea3894990fa5945b5","sentinel2":"f28bf4dddec63aeeed74fc65f32b596be5837af8","sentinel3":"98679811cdbe4d563b49a866c00a7807b501ce75"}}
+
+=== fresh-blocked-wait ===
+primary container=0cc380bf5e701d5033b69970f8c4f46b823ecb0001e920eb001ba718e21c7c90 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:47:38.164197462Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+replica container=5080aa4bca60ca35ca5f6b724562c6d3ee51a8b01284c06f6a3da9ce849c2ff9 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:47:38.296819087Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+relay container=57217ba0afb82a272f52edbc69d95c5890bddb1ff3fe23915ea3b227db317e98 image=sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db started=2026-12-09T17:47:38.229207504Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+sentinel1 container=7f53501d01b91ac2bd6f6162359d39a8060b9d9a9ae8439341e1523336242103 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:47:38.227752295Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+sentinel2 container=47ab783028084608894cd583ed59f64e6dc626a78fd5ca46b8096e9dc24ac0c5 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:47:38.229571462Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+sentinel3 container=49d4f1bd7e7745f9de460bd5b4a8bd5ff6e2fe8fe55def4cc21fd860817b7445 image=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf started=2026-12-09T17:47:38.22916592Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+client container=29c716c4eda40eeba034562a2dc000f2ae31792a5a355c137c565f7a8df20a1d image=sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db started=2026-12-09T17:46:46.035560966Z memory=134217728 nano_cpus=1000000000 port_bindings={}
+controller_signal=SIGKILL replication_relay=57217ba0afb82a272f52edbc69d95c5890bddb1ff3fe23915ea3b227db317e98
+57217ba0afb82a272f52edbc69d95c5890bddb1ff3fe23915ea3b227db317e98
+{"Status":"exited","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":137,"Error":"","StartedAt":"2026-12-09T17:47:38.229207504Z","FinishedAt":"2026-12-09T17:47:48.982738675Z"}
+{"event":"send","unix_s":1796838469.192455,"mono_ns":1070137478278,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838469.192516,"mono_ns":1070137539486,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838469.192524,"mono_ns":1070137547736,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838469.192577,"mono_ns":1070137599986,"at":"pre_target","address":"primary:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"null","reply":null,"resp":"$-1\r\n"}
+{"event":"send","unix_s":1796838469.192585,"mono_ns":1070137608570,"at":"pre_target","address":"primary:6379","client_id":null,"command":["ROLE"]}
+{"event":"reply","unix_s":1796838469.192694,"mono_ns":1070137717445,"at":"pre_target","address":"primary:6379","client_id":null,"command":["ROLE"],"reply_type":"array","reply":["master",2175,[]]}
+{"event":"send","unix_s":1796838469.1927,"mono_ns":1070137723361,"at":"pre_target","address":"primary:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838469.192741,"mono_ns":1070137764153,"at":"pre_target","address":"primary:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:d9f4be1c93d6fe181122f1758f45c6b58953f7ba\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2175\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:1\r\nrepl_backlog_histlen:2175\r\n"}
+{"event":"send","unix_s":1796838469.192747,"mono_ns":1070137770153,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838469.192793,"mono_ns":1070137816528,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838469.19282,"mono_ns":1070137843028,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838469.192889,"mono_ns":1070137912528,"at":"pre_target","address":"replica:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"null","reply":null,"resp":"$-1\r\n"}
+{"event":"send","unix_s":1796838469.192895,"mono_ns":1070137917820,"at":"pre_target","address":"replica:6379","client_id":null,"command":["ROLE"]}
+{"event":"reply","unix_s":1796838469.19296,"mono_ns":1070137983278,"at":"pre_target","address":"replica:6379","client_id":null,"command":["ROLE"],"reply_type":"array","reply":["slave","172.30.106.3",6380,"connect",-1]}
+{"event":"send","unix_s":1796838469.192966,"mono_ns":1070137989653,"at":"pre_target","address":"replica:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838469.193025,"mono_ns":1070138048236,"at":"pre_target","address":"replica:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:slave\r\nmaster_host:172.30.106.3\r\nmaster_port:6380\r\nmaster_link_status:down\r\nmaster_last_io_seconds_ago:-1\r\nmaster_sync_in_progress:0\r\nslave_read_repl_offset:2175\r\nslave_repl_offset:2175\r\nmaster_link_down_since_seconds:1\r\nslave_priority:100\r\nslave_read_only:1\r\nreplica_announced:1\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:d9f4be1c93d6fe181122f1758f45c6b58953f7ba\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2175\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:1336\r\n"}
+{"event":"send","unix_s":1796838469.193208,"mono_ns":1070138231403,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"]}
+{"event":"reply","unix_s":1796838469.193259,"mono_ns":1070138282653,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"],"reply_type":"array","reply":["172.30.106.2","6379"]}
+{"event":"send","unix_s":1796838469.193336,"mono_ns":1070138359403,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"]}
+{"event":"reply","unix_s":1796838469.193385,"mono_ns":1070138408570,"at":"pre_target","address":"sentinel1:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"],"reply_type":"string","reply":"OK 3 usable Sentinels. Quorum and failover authorization can be reached"}
+{"event":"send","unix_s":1796838469.193495,"mono_ns":1070138518236,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"]}
+{"event":"reply","unix_s":1796838469.193548,"mono_ns":1070138571153,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"],"reply_type":"array","reply":["172.30.106.2","6379"]}
+{"event":"send","unix_s":1796838469.193635,"mono_ns":1070138658195,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"]}
+{"event":"reply","unix_s":1796838469.193705,"mono_ns":1070138728695,"at":"pre_target","address":"sentinel2:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"],"reply_type":"string","reply":"OK 3 usable Sentinels. Quorum and failover authorization can be reached"}
+{"event":"send","unix_s":1796838469.193838,"mono_ns":1070138861111,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"]}
+{"event":"reply","unix_s":1796838469.19388,"mono_ns":1070138902820,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","GET-MASTER-ADDR-BY-NAME","lab"],"reply_type":"array","reply":["172.30.106.2","6379"]}
+{"event":"send","unix_s":1796838469.193965,"mono_ns":1070138988486,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"]}
+{"event":"reply","unix_s":1796838469.194022,"mono_ns":1070139045278,"at":"pre_target","address":"sentinel3:26379","client_id":null,"command":["SENTINEL","CKQUORUM","lab"],"reply_type":"string","reply":"OK 3 usable Sentinels. Quorum and failover authorization can be reached"}
+{"event":"send","unix_s":1796838469.19416,"mono_ns":1070139183736,"at":"target_writer","address":"primary:6379","client_id":null,"command":["CLIENT","ID"]}
+{"event":"reply","unix_s":1796838469.194199,"mono_ns":1070139222111,"at":"target_writer","address":"primary:6379","client_id":null,"command":["CLIENT","ID"],"reply_type":"int","reply":13,"resp":":13\r\n"}
+{"event":"target_start","unix_s":1796838469.194204,"mono_ns":1070139227611,"arm":"fresh-blocked-wait","link":"blocked","mode":"wait","anchor_unix_s":1796838469.194204}
+{"event":"send","unix_s":1796838469.194619,"mono_ns":1070139642861,"at":"target_writer","address":"primary:6379","client_id":13,"command":["SET","lab:target","written"]}
+{"event":"reply","unix_s":1796838469.194664,"mono_ns":1070139687653,"at":"target_writer","address":"primary:6379","client_id":13,"command":["SET","lab:target","written"],"reply_type":"string","reply":"OK","resp":"+OK\r\n"}
+{"event":"send","unix_s":1796838469.19467,"mono_ns":1070139693111,"at":"target_writer","address":"primary:6379","client_id":13,"command":["WAIT","1","500"]}
+{"event":"reply","unix_s":1796838469.739545,"mono_ns":1070684570195,"at":"target_writer","address":"primary:6379","client_id":13,"command":["WAIT","1","500"],"reply_type":"int","reply":0,"resp":":0\r\n"}
+{"event":"send","unix_s":1796838469.73962,"mono_ns":1070684643903,"at":"target_writer","address":"primary:6379","client_id":13,"command":["CLIENT","ID"]}
+{"event":"reply","unix_s":1796838469.739897,"mono_ns":1070684921028,"at":"target_writer","address":"primary:6379","client_id":13,"command":["CLIENT","ID"],"reply_type":"int","reply":13,"resp":":13\r\n"}
+{"event":"application_ack","unix_s":1796838469.739934,"mono_ns":1070684957403,"set":"OK","wait":0,"confirmed":false}
+{"event":"send","unix_s":1796838469.847208,"mono_ns":1070792234445,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838469.848205,"mono_ns":1070793228945,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:d9f4be1c93d6fe181122f1758f45c6b58953f7ba\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2255\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:1\r\nrepl_backlog_histlen:2255\r\n"}
+{"event":"send","unix_s":1796838469.848318,"mono_ns":1070793341487,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838469.84867,"mono_ns":1070793693862,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:slave\r\nmaster_host:172.30.106.3\r\nmaster_port:6380\r\nmaster_link_status:down\r\nmaster_last_io_seconds_ago:-1\r\nmaster_sync_in_progress:0\r\nslave_read_repl_offset:2175\r\nslave_repl_offset:2175\r\nmaster_link_down_since_seconds:1\r\nslave_priority:100\r\nslave_read_only:1\r\nreplica_announced:1\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:d9f4be1c93d6fe181122f1758f45c6b58953f7ba\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:2175\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:1336\r\n"}
+{"event":"send","unix_s":1796838469.848718,"mono_ns":1070793741862,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838469.849105,"mono_ns":1070794128112,"at":"pre_fault","address":"primary:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"string","reply":"written","resp":"$7\r\nwritten\r\n"}
+{"event":"send","unix_s":1796838469.849139,"mono_ns":1070794162487,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838469.849345,"mono_ns":1070794368403,"at":"pre_fault","address":"replica:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"null","reply":null,"resp":"$-1\r\n"}
+{"event":"pre_fault_probes_complete","unix_s":1796838469.849376,"mono_ns":1070794399903,"completed_unix_s":1796838469.849375}
+{"event":"old_connection_lost","unix_s":1796838471.288406,"mono_ns":1072233429529,"address":"primary:6379","error":"read primary:6379: closed or incomplete response"}
+{"event":"old_primary_exit","unix_s":1796838471.393693,"mono_ns":1072338716404,"docker_state":{"Status":"exited","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":137,"Error":"","StartedAt":"2026-12-09T17:47:38.164197462Z","FinishedAt":"2026-12-09T17:47:51.268655635Z"},"ms_since_target_start":2074.450969696045,"ms_after_pre_fault_probes":1419.2800521850586}
+{"event":"sentinel_discovery","unix_s":1796838474.513011,"mono_ns":1075458035739,"sentinel":"sentinel3","reply":["172.30.106.4","6379"]}
+{"event":"send","unix_s":1796838474.513271,"mono_ns":1075458294530,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["ROLE"]}
+{"event":"reply","unix_s":1796838474.513488,"mono_ns":1075458511905,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["ROLE"],"reply_type":"array","reply":["master",2606,[]]}
+{"event":"new_primary_identity","unix_s":1796838474.513849,"mono_ns":1075458872405,"address":"172.30.106.4:6379","run_id":"3244fd36b9a16d98363b0da6aded05a368fea239","role":["master",2606,[]]}
+{"event":"send","unix_s":1796838474.513886,"mono_ns":1075458909197,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["INFO","replication"]}
+{"event":"reply","unix_s":1796838474.514237,"mono_ns":1075459260114,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["INFO","replication"],"reply_type":"string","reply":"# Replication\r\nrole:master\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:11ab484d76dc862a4760f34b7d3b073ced77f196\r\nmaster_replid2:d9f4be1c93d6fe181122f1758f45c6b58953f7ba\r\nmaster_repl_offset:2606\r\nsecond_repl_offset:2176\r\nrepl_backlog_active:1\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:840\r\nrepl_backlog_histlen:1767\r\n"}
+{"event":"send","unix_s":1796838474.514309,"mono_ns":1075459332239,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:seed"]}
+{"event":"reply","unix_s":1796838474.514513,"mono_ns":1075459536572,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:seed"],"reply_type":"string","reply":"ready","resp":"$5\r\nready\r\n"}
+{"event":"send","unix_s":1796838474.514534,"mono_ns":1075459557489,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:target"]}
+{"event":"reply","unix_s":1796838474.51466,"mono_ns":1075459683447,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:target"],"reply_type":"null","reply":null,"resp":"$-1\r\n"}
+{"event":"send","unix_s":1796838474.514731,"mono_ns":1075459754780,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["SET","lab:post","ok"]}
+{"event":"reply","unix_s":1796838474.51492,"mono_ns":1075459943989,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["SET","lab:post","ok"],"reply_type":"string","reply":"OK","resp":"+OK\r\n"}
+{"event":"send","unix_s":1796838474.514944,"mono_ns":1075459970697,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:post"]}
+{"event":"reply","unix_s":1796838474.515145,"mono_ns":1075460168072,"at":"new_primary","address":"172.30.106.4:6379","client_id":null,"command":["GET","lab:post"],"reply_type":"string","reply":"ok","resp":"$2\r\nok\r\n"}
+{"event":"arm_summary","unix_s":1796838474.515157,"mono_ns":1075460180864,"arm":"fresh-blocked-wait","set":"OK","wait":0,"confirmed":false,"target_on_replica":null,"target_on_new_primary":null,"seed_on_new_primary":"ready","post_readback":"ok","old_id":"124efeb3c8f3bb89afa830ec587ee7b539ab99d1","new_id":"3244fd36b9a16d98363b0da6aded05a368fea239","kill_ms":2074.450969696045,"verdict":"supports"}
+controller_anchor {"target_start_unix_s":1796838469.194204}
+controller_signal=SIGKILL old_primary=0cc380bf5e701d5033b69970f8c4f46b823ecb0001e920eb001ba718e21c7c90
+0cc380bf5e701d5033b69970f8c4f46b823ecb0001e920eb001ba718e21c7c90
+{"Status":"exited","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":137,"Error":"","StartedAt":"2026-12-09T17:47:38.164197462Z","FinishedAt":"2026-12-09T17:47:51.268655635Z"}
+primary-1  | 2026-12-09T17:47:38.212626462Z 1:C 09 Dec 2026 17:47:38.212 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+primary-1  | 2026-12-09T17:47:38.212644795Z 1:C 09 Dec 2026 17:47:38.212 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+primary-1  | 2026-12-09T17:47:38.212647004Z 1:C 09 Dec 2026 17:47:38.212 * Configuration loaded
+primary-1  | 2026-12-09T17:47:38.212731337Z 1:M 09 Dec 2026 17:47:38.212 * monotonic clock: POSIX clock_gettime
+primary-1  | 2026-12-09T17:47:38.213312879Z 1:M 09 Dec 2026 17:47:38.213 * Running mode=standalone, port=6379.
+primary-1  | 2026-12-09T17:47:38.214267254Z 1:M 09 Dec 2026 17:47:38.213 * Server initialized
+primary-1  | 2026-12-09T17:47:38.214296879Z 1:M 09 Dec 2026 17:47:38.213 * Ready to accept connections tcp
+primary-1  | 2026-12-09T17:47:38.336743504Z 1:M 09 Dec 2026 17:47:38.336 * Replica 172.30.106.4:6379 asks for synchronization
+primary-1  | 2026-12-09T17:47:38.336745837Z 1:M 09 Dec 2026 17:47:38.336 * Full resync requested by replica 172.30.106.4:6379
+primary-1  | 2026-12-09T17:47:38.336746587Z 1:M 09 Dec 2026 17:47:38.336 * Replication backlog created, my new replication IDs are 'd9f4be1c93d6fe181122f1758f45c6b58953f7ba' and '0000000000000000000000000000000000000000'
+primary-1  | 2026-12-09T17:47:38.336747379Z 1:M 09 Dec 2026 17:47:38.336 * Delay next BGSAVE for diskless SYNC
+primary-1  | 2026-12-09T17:47:43.397876339Z 1:M 09 Dec 2026 17:47:43.397 * Starting BGSAVE for SYNC with target: replicas sockets
+primary-1  | 2026-12-09T17:47:43.398493339Z 1:M 09 Dec 2026 17:47:43.398 * Background RDB transfer started by pid 23
+primary-1  | 2026-12-09T17:47:43.400759173Z 23:C 09 Dec 2026 17:47:43.399 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+primary-1  | 2026-12-09T17:47:43.400764423Z 1:M 09 Dec 2026 17:47:43.399 * Diskless rdb transfer, done reading from pipe, 1 replicas still up.
+primary-1  | 2026-12-09T17:47:43.400766756Z 1:M 09 Dec 2026 17:47:43.399 * Background RDB transfer terminated with success
+primary-1  | 2026-12-09T17:47:43.400768589Z 1:M 09 Dec 2026 17:47:43.399 * Streamed RDB transfer with replica 172.30.106.4:6379 succeeded (socket). Waiting for REPLCONF ACK from replica to enable streaming
+primary-1  | 2026-12-09T17:47:43.400770589Z 1:M 09 Dec 2026 17:47:43.399 * Synchronization with replica 172.30.106.4:6379 succeeded
+primary-1  | 2026-12-09T17:47:48.981690550Z 1:M 09 Dec 2026 17:47:48.981 * Connection with replica 172.30.106.4:6379 lost.
+replica-1  | 2026-12-09T17:47:38.333623379Z 1:C 09 Dec 2026 17:47:38.333 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+replica-1  | 2026-12-09T17:47:38.333632879Z 1:C 09 Dec 2026 17:47:38.333 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+replica-1  | 2026-12-09T17:47:38.333633879Z 1:C 09 Dec 2026 17:47:38.333 * Configuration loaded
+replica-1  | 2026-12-09T17:47:38.333780795Z 1:S 09 Dec 2026 17:47:38.333 * monotonic clock: POSIX clock_gettime
+replica-1  | 2026-12-09T17:47:38.334243295Z 1:S 09 Dec 2026 17:47:38.334 * Running mode=standalone, port=6379.
+replica-1  | 2026-12-09T17:47:38.334424462Z 1:S 09 Dec 2026 17:47:38.334 * Server initialized
+replica-1  | 2026-12-09T17:47:38.334427795Z 1:S 09 Dec 2026 17:47:38.334 * Ready to accept connections tcp
+replica-1  | 2026-12-09T17:47:38.336358629Z 1:S 09 Dec 2026 17:47:38.336 * Connecting to MASTER 172.30.106.3:6380
+replica-1  | 2026-12-09T17:47:38.336444879Z 1:S 09 Dec 2026 17:47:38.336 * MASTER <-> REPLICA sync started
+replica-1  | 2026-12-09T17:47:38.336447587Z 1:S 09 Dec 2026 17:47:38.336 * Non blocking connect for SYNC fired the event.
+replica-1  | 2026-12-09T17:47:38.336612795Z 1:S 09 Dec 2026 17:47:38.336 * Master replied to PING, replication can continue...
+replica-1  | 2026-12-09T17:47:38.336690170Z 1:S 09 Dec 2026 17:47:38.336 * Partial resynchronization not possible (no cached master)
+replica-1  | 2026-12-09T17:47:43.398041798Z 1:S 09 Dec 2026 17:47:43.397 * Full resync from master: d9f4be1c93d6fe181122f1758f45c6b58953f7ba:839
+replica-1  | 2026-12-09T17:47:43.400758423Z 1:S 09 Dec 2026 17:47:43.398 * MASTER <-> REPLICA sync: receiving streamed RDB from master with EOF to disk
+replica-1  | 2026-12-09T17:47:43.400766048Z 1:S 09 Dec 2026 17:47:43.398 * MASTER <-> REPLICA sync: Flushing old data
+replica-1  | 2026-12-09T17:47:43.400768548Z 1:S 09 Dec 2026 17:47:43.399 * MASTER <-> REPLICA sync: Loading DB in memory
+replica-1  | 2026-12-09T17:47:43.400770006Z 1:S 09 Dec 2026 17:47:43.399 * Loading RDB produced by version 7.4.7
+replica-1  | 2026-12-09T17:47:43.400771173Z 1:S 09 Dec 2026 17:47:43.399 * RDB age 0 seconds
+replica-1  | 2026-12-09T17:47:43.400772256Z 1:S 09 Dec 2026 17:47:43.399 * RDB memory usage when created 1.30 Mb
+replica-1  | 2026-12-09T17:47:43.400773423Z 1:S 09 Dec 2026 17:47:43.399 * Done loading RDB, keys loaded: 0, keys expired: 0.
+replica-1  | 2026-12-09T17:47:43.400774589Z 1:S 09 Dec 2026 17:47:43.399 * MASTER <-> REPLICA sync: Finished with success
+replica-1  | 2026-12-09T17:47:48.981685300Z 1:S 09 Dec 2026 17:47:48.981 * Connection with master lost.
+replica-1  | 2026-12-09T17:47:48.981701925Z 1:S 09 Dec 2026 17:47:48.981 * Caching the disconnected master state.
+replica-1  | 2026-12-09T17:47:48.981703675Z 1:S 09 Dec 2026 17:47:48.981 * Reconnecting to MASTER 172.30.106.3:6380
+replica-1  | 2026-12-09T17:47:48.981781967Z 1:S 09 Dec 2026 17:47:48.981 * MASTER <-> REPLICA sync started
+replica-1  | 2026-12-09T17:47:48.981785384Z 1:S 09 Dec 2026 17:47:48.981 # Error condition on socket for SYNC: Connection refused
+replica-1  | 2026-12-09T17:47:49.854545384Z 1:S 09 Dec 2026 17:47:49.854 * Connecting to MASTER 172.30.106.3:6380
+replica-1  | 2026-12-09T17:47:49.854612884Z 1:S 09 Dec 2026 17:47:49.854 * MASTER <-> REPLICA sync started
+replica-1  | 2026-12-09T17:47:53.734556844Z 1:M 09 Dec 2026 17:47:53.734 * Discarding previously cached master state.
+replica-1  | 2026-12-09T17:47:53.734580803Z 1:M 09 Dec 2026 17:47:53.734 * Setting secondary replication ID to d9f4be1c93d6fe181122f1758f45c6b58953f7ba, valid up to offset: 2176. New replication ID is 11ab484d76dc862a4760f34b7d3b073ced77f196
+replica-1  | 2026-12-09T17:47:53.734586261Z 1:M 09 Dec 2026 17:47:53.734 * MASTER MODE enabled (user request from 'id=11 addr=172.30.106.131:53740 laddr=172.30.106.4:6379 fd=16 name=sentinel-f71dce0a-cmd age=5 idle=0 flags=x db=0 sub=0 psub=0 ssub=0 multi=4 watch=0 qbuf=188 qbuf-free=20286 argv-mem=4 multi-mem=169 rbs=2048 rbp=45 obl=45 oll=0 omem=0 tot-mem=23717 events=r cmd=exec user=default redir=-1 resp=2 lib-name= lib-ver=')
+relay-1  | 2026-12-09T17:47:38.283856087Z replication relay listening on 6380
+relay-1  | 2026-12-09T17:47:38.336476087Z tracking replication stream from 172.30.106.4:58770
+sentinel1-1  | 2026-12-09T17:47:38.289497754Z 1:X 09 Dec 2026 17:47:38.289 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+sentinel1-1  | 2026-12-09T17:47:38.289506337Z 1:X 09 Dec 2026 17:47:38.289 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+sentinel1-1  | 2026-12-09T17:47:38.289507379Z 1:X 09 Dec 2026 17:47:38.289 * Configuration loaded
+sentinel1-1  | 2026-12-09T17:47:38.289684670Z 1:X 09 Dec 2026 17:47:38.289 * monotonic clock: POSIX clock_gettime
+sentinel1-1  | 2026-12-09T17:47:38.289900212Z 1:X 09 Dec 2026 17:47:38.289 * Running mode=sentinel, port=26379.
+sentinel1-1  | 2026-12-09T17:47:38.290091920Z 1:X 09 Dec 2026 17:47:38.290 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:38.290109420Z 1:X 09 Dec 2026 17:47:38.290 * Sentinel ID is afd3240d0010d66354dde3d1f35b7b919d889fdb
+sentinel1-1  | 2026-12-09T17:47:38.290111962Z 1:X 09 Dec 2026 17:47:38.290 # +monitor master lab 172.30.106.2 6379 quorum 2
+sentinel1-1  | 2026-12-09T17:47:40.314864838Z 1:X 09 Dec 2026 17:47:40.314 * +sentinel sentinel f71dce0a5336b449528db908cfb2d8f3cd29cc95 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:40.315055713Z 1:X 09 Dec 2026 17:47:40.315 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:40.319934588Z 1:X 09 Dec 2026 17:47:40.319 * +sentinel sentinel 154f1925e13b7b5b0ec466b41abd3b6b41051c54 172.30.106.130 26379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:40.320156713Z 1:X 09 Dec 2026 17:47:40.320 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:48.302284175Z 1:X 09 Dec 2026 17:47:48.302 * +slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:48.302968467Z 1:X 09 Dec 2026 17:47:48.302 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:53.322175469Z 1:X 09 Dec 2026 17:47:53.321 # +sdown master lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:53.451138553Z 1:X 09 Dec 2026 17:47:53.450 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:53.451167928Z 1:X 09 Dec 2026 17:47:53.451 # +new-epoch 1
+sentinel1-1  | 2026-12-09T17:47:53.451536094Z 1:X 09 Dec 2026 17:47:53.451 * Sentinel new configuration saved on disk
+sentinel1-1  | 2026-12-09T17:47:53.451543678Z 1:X 09 Dec 2026 17:47:53.451 # +vote-for-leader f71dce0a5336b449528db908cfb2d8f3cd29cc95 1
+sentinel1-1  | 2026-12-09T17:47:54.474072095Z 1:X 09 Dec 2026 17:47:54.473 # +odown master lab 172.30.106.2 6379 #quorum 3/2
+sentinel1-1  | 2026-12-09T17:47:54.474129928Z 1:X 09 Dec 2026 17:47:54.473 * Next failover delay: I will not start a failover before Wed Dec  9 17:48:23 2026
+sentinel1-1  | 2026-12-09T17:47:54.558296678Z 1:X 09 Dec 2026 17:47:54.558 # +config-update-from sentinel f71dce0a5336b449528db908cfb2d8f3cd29cc95 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel1-1  | 2026-12-09T17:47:54.558324511Z 1:X 09 Dec 2026 17:47:54.558 # +switch-master lab 172.30.106.2 6379 172.30.106.4 6379
+sentinel1-1  | 2026-12-09T17:47:54.558462595Z 1:X 09 Dec 2026 17:47:54.558 * +slave slave 172.30.106.2:6379 172.30.106.2 6379 @ lab 172.30.106.4 6379
+sentinel1-1  | 2026-12-09T17:47:54.559078178Z 1:X 09 Dec 2026 17:47:54.558 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:38.273020712Z 1:X 09 Dec 2026 17:47:38.272 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+sentinel2-1  | 2026-12-09T17:47:38.273028462Z 1:X 09 Dec 2026 17:47:38.272 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+sentinel2-1  | 2026-12-09T17:47:38.273029629Z 1:X 09 Dec 2026 17:47:38.272 * Configuration loaded
+sentinel2-1  | 2026-12-09T17:47:38.273461212Z 1:X 09 Dec 2026 17:47:38.273 * monotonic clock: POSIX clock_gettime
+sentinel2-1  | 2026-12-09T17:47:38.273735879Z 1:X 09 Dec 2026 17:47:38.273 * Running mode=sentinel, port=26379.
+sentinel2-1  | 2026-12-09T17:47:38.274145879Z 1:X 09 Dec 2026 17:47:38.274 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:38.274148712Z 1:X 09 Dec 2026 17:47:38.274 * Sentinel ID is 154f1925e13b7b5b0ec466b41abd3b6b41051c54
+sentinel2-1  | 2026-12-09T17:47:38.274149587Z 1:X 09 Dec 2026 17:47:38.274 # +monitor master lab 172.30.106.2 6379 quorum 2
+sentinel2-1  | 2026-12-09T17:47:40.314814963Z 1:X 09 Dec 2026 17:47:40.314 * +sentinel sentinel f71dce0a5336b449528db908cfb2d8f3cd29cc95 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:40.315072046Z 1:X 09 Dec 2026 17:47:40.314 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:40.333933255Z 1:X 09 Dec 2026 17:47:40.333 * +sentinel sentinel afd3240d0010d66354dde3d1f35b7b919d889fdb 172.30.106.132 26379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:40.334119505Z 1:X 09 Dec 2026 17:47:40.334 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:48.309024342Z 1:X 09 Dec 2026 17:47:48.308 * +slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:48.309599467Z 1:X 09 Dec 2026 17:47:48.309 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:53.374780386Z 1:X 09 Dec 2026 17:47:53.374 # +sdown master lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:53.451147594Z 1:X 09 Dec 2026 17:47:53.450 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:53.451167261Z 1:X 09 Dec 2026 17:47:53.450 # +new-epoch 1
+sentinel2-1  | 2026-12-09T17:47:53.451489636Z 1:X 09 Dec 2026 17:47:53.451 * Sentinel new configuration saved on disk
+sentinel2-1  | 2026-12-09T17:47:53.451508719Z 1:X 09 Dec 2026 17:47:53.451 # +vote-for-leader f71dce0a5336b449528db908cfb2d8f3cd29cc95 1
+sentinel2-1  | 2026-12-09T17:47:53.452222428Z 1:X 09 Dec 2026 17:47:53.452 # +odown master lab 172.30.106.2 6379 #quorum 3/2
+sentinel2-1  | 2026-12-09T17:47:53.452236011Z 1:X 09 Dec 2026 17:47:53.452 * Next failover delay: I will not start a failover before Wed Dec  9 17:48:23 2026
+sentinel2-1  | 2026-12-09T17:47:54.558358136Z 1:X 09 Dec 2026 17:47:54.558 # +config-update-from sentinel f71dce0a5336b449528db908cfb2d8f3cd29cc95 172.30.106.131 26379 @ lab 172.30.106.2 6379
+sentinel2-1  | 2026-12-09T17:47:54.558385303Z 1:X 09 Dec 2026 17:47:54.558 # +switch-master lab 172.30.106.2 6379 172.30.106.4 6379
+sentinel2-1  | 2026-12-09T17:47:54.558483470Z 1:X 09 Dec 2026 17:47:54.558 * +slave slave 172.30.106.2:6379 172.30.106.2 6379 @ lab 172.30.106.4 6379
+sentinel2-1  | 2026-12-09T17:47:54.559084511Z 1:X 09 Dec 2026 17:47:54.558 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:38.280376545Z 1:X 09 Dec 2026 17:47:38.280 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+sentinel3-1  | 2026-12-09T17:47:38.280390212Z 1:X 09 Dec 2026 17:47:38.280 * Redis version=7.4.7, bits=64, commit=00000000, modified=0, pid=1, just started
+sentinel3-1  | 2026-12-09T17:47:38.280392629Z 1:X 09 Dec 2026 17:47:38.280 * Configuration loaded
+sentinel3-1  | 2026-12-09T17:47:38.280493629Z 1:X 09 Dec 2026 17:47:38.280 * monotonic clock: POSIX clock_gettime
+sentinel3-1  | 2026-12-09T17:47:38.280933670Z 1:X 09 Dec 2026 17:47:38.280 * Running mode=sentinel, port=26379.
+sentinel3-1  | 2026-12-09T17:47:38.282410129Z 1:X 09 Dec 2026 17:47:38.281 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:38.282414754Z 1:X 09 Dec 2026 17:47:38.281 * Sentinel ID is f71dce0a5336b449528db908cfb2d8f3cd29cc95
+sentinel3-1  | 2026-12-09T17:47:38.282415504Z 1:X 09 Dec 2026 17:47:38.281 # +monitor master lab 172.30.106.2 6379 quorum 2
+sentinel3-1  | 2026-12-09T17:47:40.319933880Z 1:X 09 Dec 2026 17:47:40.319 * +sentinel sentinel 154f1925e13b7b5b0ec466b41abd3b6b41051c54 172.30.106.130 26379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:40.320160921Z 1:X 09 Dec 2026 17:47:40.320 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:40.333939421Z 1:X 09 Dec 2026 17:47:40.333 * +sentinel sentinel afd3240d0010d66354dde3d1f35b7b919d889fdb 172.30.106.132 26379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:40.334134421Z 1:X 09 Dec 2026 17:47:40.334 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:48.352765425Z 1:X 09 Dec 2026 17:47:48.352 * +slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:48.353418592Z 1:X 09 Dec 2026 17:47:48.353 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:53.370514844Z 1:X 09 Dec 2026 17:47:53.370 # +sdown master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:53.449572011Z 1:X 09 Dec 2026 17:47:53.449 # +odown master lab 172.30.106.2 6379 #quorum 2/2
+sentinel3-1  | 2026-12-09T17:47:53.449619928Z 1:X 09 Dec 2026 17:47:53.449 # +new-epoch 1
+sentinel3-1  | 2026-12-09T17:47:53.449625219Z 1:X 09 Dec 2026 17:47:53.449 # +try-failover master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:53.450235719Z 1:X 09 Dec 2026 17:47:53.450 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:53.450262469Z 1:X 09 Dec 2026 17:47:53.450 # +vote-for-leader f71dce0a5336b449528db908cfb2d8f3cd29cc95 1
+sentinel3-1  | 2026-12-09T17:47:53.451661886Z 1:X 09 Dec 2026 17:47:53.451 * afd3240d0010d66354dde3d1f35b7b919d889fdb voted for f71dce0a5336b449528db908cfb2d8f3cd29cc95 1
+sentinel3-1  | 2026-12-09T17:47:53.452300511Z 1:X 09 Dec 2026 17:47:53.452 * 154f1925e13b7b5b0ec466b41abd3b6b41051c54 voted for f71dce0a5336b449528db908cfb2d8f3cd29cc95 1
+sentinel3-1  | 2026-12-09T17:47:53.536400719Z 1:X 09 Dec 2026 17:47:53.536 # +elected-leader master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:53.536449886Z 1:X 09 Dec 2026 17:47:53.536 # +failover-state-select-slave master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:53.624445469Z 1:X 09 Dec 2026 17:47:53.624 # +selected-slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:53.624495011Z 1:X 09 Dec 2026 17:47:53.624 * +failover-state-send-slaveof-noone slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:53.734391428Z 1:X 09 Dec 2026 17:47:53.734 * +failover-state-wait-promotion slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:54.489102803Z 1:X 09 Dec 2026 17:47:54.488 * Sentinel new configuration saved on disk
+sentinel3-1  | 2026-12-09T17:47:54.489136428Z 1:X 09 Dec 2026 17:47:54.488 # +promoted-slave slave 172.30.106.4:6379 172.30.106.4 6379 @ lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:54.489155428Z 1:X 09 Dec 2026 17:47:54.488 # +failover-state-reconf-slaves master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:54.557314011Z 1:X 09 Dec 2026 17:47:54.557 # +failover-end master lab 172.30.106.2 6379
+sentinel3-1  | 2026-12-09T17:47:54.557354220Z 1:X 09 Dec 2026 17:47:54.557 # +switch-master lab 172.30.106.2 6379 172.30.106.4 6379
+sentinel3-1  | 2026-12-09T17:47:54.557452428Z 1:X 09 Dec 2026 17:47:54.557 * +slave slave 172.30.106.2:6379 172.30.106.2 6379 @ lab 172.30.106.4 6379
+sentinel3-1  | 2026-12-09T17:47:54.557972511Z 1:X 09 Dec 2026 17:47:54.557 * Sentinel new configuration saved on disk

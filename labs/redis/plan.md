@@ -62,6 +62,10 @@
 05-rdb-cow-thp | ACCEPTED | coordinator | redis-05-coordinator | 05-rdb-cow-thp/results/acceptance.md
 06-sentinel-failover | PROPOSED | owner | redis-06-owner | README.md
 06-sentinel-failover | CONFIRMED | owner | redis-06-owner | 06-sentinel-failover/design.md
+06-sentinel-failover | FAILED | executor | redis-06-executor | 06-sentinel-failover/results/executor-01/diagnosis.md,06-sentinel-failover/results/executor-01/environment.txt,06-sentinel-failover/results/executor-01/fresh.txt,06-sentinel-failover/results/executor-01/docker-events.txt,06-sentinel-failover/results/executor-01/cleanup.txt
+06-sentinel-failover | IMPLEMENTED | executor | redis-06-executor | 06-sentinel-failover/run.sh,06-sentinel-failover/compose.yaml
+06-sentinel-failover | FAILED | executor | redis-06-executor | 06-sentinel-failover/results/executor-02/diagnosis.md,06-sentinel-failover/results/executor-02/environment.txt,06-sentinel-failover/results/executor-02/fresh.txt,06-sentinel-failover/results/executor-02/docker-events.txt,06-sentinel-failover/results/executor-02/cleanup.txt
+06-sentinel-failover | EXECUTED | executor | redis-06-executor | 06-sentinel-failover/run.sh,06-sentinel-failover/compose.yaml,06-sentinel-failover/README.md,06-sentinel-failover/results/executor-03/environment.txt,06-sentinel-failover/results/executor-03/fresh.txt,06-sentinel-failover/results/executor-03/after-reset.txt,06-sentinel-failover/results/executor-03/docker-events.txt,06-sentinel-failover/results/executor-03/verification.txt,06-sentinel-failover/results/executor-03/cleanup.txt
 ```
 
 ## 待协调

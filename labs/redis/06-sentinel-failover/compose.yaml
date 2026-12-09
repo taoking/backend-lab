@@ -1,0 +1,96 @@
+name: lab-redis
+
+x-limits: &limits
+  cpus: 1.0
+  mem_limit: 128m
+  restart: "no"
+  labels:
+    org.backend-lab.experiment: redis-06-sentinel-failover
+
+x-redis: &redis
+  <<: *limits
+  image: redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+  tmpfs:
+    - /data
+
+x-php: &php
+  <<: *limits
+  image: php:8.5-cli-alpine@sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db
+  working_dir: /lab
+  volumes:
+    - .:/lab:ro
+
+x-sentinel: &sentinel
+  <<: *redis
+  depends_on: [primary]
+  environment:
+    LAB_PRIMARY_IP: ${REDIS06_PRIVATE_PREFIX:-172.30.106}.2
+  volumes:
+    - ./sentinel.conf:/lab/sentinel.conf:ro
+  # Redis Sentinel rewrites its config as it learns the topology.
+  command:
+    - sh
+    - -ec
+    - |
+      sed "s/PRIMARY_IP/$${LAB_PRIMARY_IP}/" /lab/sentinel.conf > /data/sentinel.conf
+      exec redis-server /data/sentinel.conf --sentinel
+
+services:
+  primary:
+    <<: *redis
+    command: [redis-server, --save, "", --appendonly, "no", --protected-mode, "no"]
+    networks:
+      default:
+        ipv4_address: ${REDIS06_PRIVATE_PREFIX:-172.30.106}.2
+
+  relay:
+    <<: *php
+    depends_on: [primary]
+    command: [php, /lab/relay.php, "${REDIS06_PRIVATE_PREFIX:-172.30.106}.2"]
+    networks:
+      default:
+        ipv4_address: ${REDIS06_PRIVATE_PREFIX:-172.30.106}.3
+
+  replica:
+    <<: *redis
+    depends_on: [relay]
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --protected-mode
+      - "no"
+      - --replicaof
+      - ${REDIS06_PRIVATE_PREFIX:-172.30.106}.3
+      - "6380"
+      - --replica-announce-ip
+      - ${REDIS06_PRIVATE_PREFIX:-172.30.106}.4
+    networks:
+      default:
+        ipv4_address: ${REDIS06_PRIVATE_PREFIX:-172.30.106}.4
+
+  sentinel1: *sentinel
+  sentinel2: *sentinel
+  sentinel3: *sentinel
+
+  client:
+    <<: *php
+    volumes:
+      - .:/lab:ro
+      - ../../../.lab-data/redis-06:/state
+    command: [sleep, infinity]
+
+networks:
+  default:
+    internal: true
+    # Stopping a container withdraws its Docker DNS record. Use numeric
+    # addresses on replication and Sentinel paths throughout a fault.
+    ipam:
+      config:
+        - subnet: ${REDIS06_PRIVATE_PREFIX:-172.30.106}.0/24
+          ip_range: ${REDIS06_PRIVATE_PREFIX:-172.30.106}.128/25
+    labels:
+      org.backend-lab.experiment: redis-06-sentinel-failover
+      org.backend-lab.worktree: ${REDIS06_EXPERIMENT_DIR:-}

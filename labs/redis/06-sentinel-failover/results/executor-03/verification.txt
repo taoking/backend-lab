@@ -1,0 +1,17 @@
+fresh-clear-set        old=OK wait=- replica='written' new='written' seed=ready post=ok exit_ms=2068.2 offsets=2218/2218 link=up
+fresh-clear-wait       old=OK wait=1 replica='written' new='written' seed=ready post=ok exit_ms=2078.7 offsets=2255/2255 link=up
+fresh-blocked-set      old=OK wait=- replica=None      new=None      seed=ready post=ok exit_ms=2077.7 offsets=2218/2175 link=down
+fresh-blocked-wait     old=OK wait=0 replica=None      new=None      seed=ready post=ok exit_ms=2074.5 offsets=2255/2175 link=down
+reversed-blocked-wait  old=OK wait=0 replica=None      new=None      seed=ready post=ok exit_ms=2064.9 offsets=2255/2175 link=down
+reversed-blocked-set   old=OK wait=- replica=None      new=None      seed=ready post=ok exit_ms=2076.2 offsets=2218/2175 link=down
+reversed-clear-wait    old=OK wait=1 replica='written' new='written' seed=ready post=ok exit_ms=2071.9 offsets=2255/2255 link=up
+reversed-clear-set     old=OK wait=- replica='written' new='written' seed=ready post=ok exit_ms=2060.0 offsets=2218/2218 link=up
+WAIT fresh-clear-wait 0.2ms
+WAIT fresh-blocked-wait 544.9ms
+WAIT reversed-blocked-wait 600.2ms
+WAIT reversed-clear-wait 0.1ms
+8 valid arms, 40 unique process identities, 7 stable container IDs
+old primary exit relative to anchor 2060.0–2078.7ms
+application-confirmed target retained 4/6, SET-only target absent 2/4
+Docker kill/die project records: primary=8, relay=4
+fresh=0 reset=0 down=0 temp_data_absent=0

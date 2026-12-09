@@ -1,0 +1,811 @@
+Compiled from "PlainMessage_jcstress.java"
+public class lab.PlainMessage_jcstress$JcstressThread_writer extends org.openjdk.jcstress.infra.runners.CounterThread<org.openjdk.jcstress.infra.results.II_Result> {
+  lab.PlainMessage[] ss;
+
+  org.openjdk.jcstress.infra.results.II_Result[] rs;
+
+  lab.PlainMessage test;
+
+  final lab.PlainMessage_jcstress this$0;
+
+  public lab.PlainMessage_jcstress$JcstressThread_writer(lab.PlainMessage_jcstress, lab.PlainMessage[], org.openjdk.jcstress.infra.results.II_Result[], lab.PlainMessage);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+       5: aload_0
+       6: ldc           #7                  // String JcstressThread_writer
+       8: invokespecial #9                  // Method org/openjdk/jcstress/infra/runners/CounterThread."<init>":(Ljava/lang/String;)V
+      11: aload_0
+      12: aload_2
+      13: putfield      #15                 // Field ss:[Llab/PlainMessage;
+      16: aload_0
+      17: aload_3
+      18: putfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+      21: aload_0
+      22: aload         4
+      24: putfield      #23                 // Field test:Llab/PlainMessage;
+      27: return
+
+  public org.openjdk.jcstress.util.Counter<org.openjdk.jcstress.infra.results.II_Result> internalRun();
+    Code:
+       0: aload_0
+       1: invokevirtual #27                 // Method jcstress_iteration_writer:()Lorg/openjdk/jcstress/util/Counter;
+       4: areturn
+
+  private org.openjdk.jcstress.util.Counter<org.openjdk.jcstress.infra.results.II_Result> jcstress_iteration_writer();
+    Code:
+       0: aload_0
+       1: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+       4: invokestatic  #31                 // Method lab/PlainMessage_jcstress.access$000:(Llab/PlainMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+       7: getfield      #37                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.strideSize:I
+      10: aload_0
+      11: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+      14: invokestatic  #43                 // Method lab/PlainMessage_jcstress.access$100:(Llab/PlainMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      17: getfield      #46                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.strideCount:I
+      20: imul
+      21: istore_1
+      22: aload_0
+      23: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+      26: invokestatic  #49                 // Method lab/PlainMessage_jcstress.access$200:(Llab/PlainMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      29: getfield      #37                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.strideSize:I
+      32: istore_2
+      33: new           #52                 // class org/openjdk/jcstress/util/Counter
+      36: dup
+      37: invokespecial #54                 // Method org/openjdk/jcstress/util/Counter."<init>":()V
+      40: astore_3
+      41: aload_0
+      42: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+      45: invokestatic  #57                 // Method lab/PlainMessage_jcstress.access$300:(Llab/PlainMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      48: getfield      #60                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.localAffinity:Z
+      51: ifeq          69
+      54: aload_0
+      55: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+      58: invokestatic  #64                 // Method lab/PlainMessage_jcstress.access$400:(Llab/PlainMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      61: getfield      #67                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.localAffinityMap:[I
+      64: iconst_0
+      65: iaload
+      66: invokestatic  #71                 // Method org/openjdk/jcstress/os/AffinitySupport.bind:(I)V
+      69: aload_0
+      70: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+      73: getfield      #77                 // Field lab/PlainMessage_jcstress.workerSync:Lorg/openjdk/jcstress/infra/runners/WorkerSync;
+      76: astore        4
+      78: iconst_0
+      79: istore        5
+      81: iconst_0
+      82: istore        6
+      84: iload         6
+      86: iload_1
+      87: if_icmpge     119
+      90: aload_0
+      91: iload         6
+      93: iload         6
+      95: iload_2
+      96: iadd
+      97: invokevirtual #81                 // Method jcstress_stride_writer:(II)V
+     100: iinc          5, 2
+     103: aload         4
+     105: iload         5
+     107: invokevirtual #85                 // Method org/openjdk/jcstress/infra/runners/WorkerSync.awaitCheckpoint:(I)V
+     110: iload         6
+     112: iload_2
+     113: iadd
+     114: istore        6
+     116: goto          84
+     119: aload         4
+     121: getfield      #90                 // Field org/openjdk/jcstress/infra/runners/WorkerSync.stopping:Z
+     124: ifeq          144
+     127: aload_3
+     128: aload_0
+     129: getfield      #15                 // Field ss:[Llab/PlainMessage;
+     132: aload_0
+     133: getfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+     136: aconst_null
+     137: iload_1
+     138: iconst_0
+     139: invokestatic  #93                 // Method lab/PlainMessage_jcstress.jcstress_ni_consume_final:(Lorg/openjdk/jcstress/util/Counter;[Llab/PlainMessage;[Lorg/openjdk/jcstress/infra/results/II_Result;Llab/PlainMessage;II)V
+     142: aload_3
+     143: areturn
+     144: aload_3
+     145: aload_0
+     146: getfield      #15                 // Field ss:[Llab/PlainMessage;
+     149: aload_0
+     150: getfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+     153: aconst_null
+     154: iload_1
+     155: iconst_0
+     156: invokestatic  #97                 // Method lab/PlainMessage_jcstress.jcstress_consume_reinit:(Lorg/openjdk/jcstress/util/Counter;[Llab/PlainMessage;[Lorg/openjdk/jcstress/infra/results/II_Result;Llab/PlainMessage;II)V
+     159: aload         4
+     161: invokevirtual #100                // Method org/openjdk/jcstress/infra/runners/WorkerSync.tryStartUpdate:()Z
+     164: ifeq          202
+     167: aload_0
+     168: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+     171: new           #86                 // class org/openjdk/jcstress/infra/runners/WorkerSync
+     174: dup
+     175: aload_0
+     176: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+     179: invokestatic  #104                // Method lab/PlainMessage_jcstress.access$500:(Llab/PlainMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/Control;
+     182: getfield      #108                // Field org/openjdk/jcstress/infra/runners/Control.stopping:Z
+     185: iconst_2
+     186: aload_0
+     187: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+     190: invokestatic  #111                // Method lab/PlainMessage_jcstress.access$600:(Llab/PlainMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+     193: getfield      #114                // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.spinLoopStyle:Lorg/openjdk/jcstress/infra/runners/SpinLoopStyle;
+     196: invokespecial #118                // Method org/openjdk/jcstress/infra/runners/WorkerSync."<init>":(ZILorg/openjdk/jcstress/infra/runners/SpinLoopStyle;)V
+     199: putfield      #77                 // Field lab/PlainMessage_jcstress.workerSync:Lorg/openjdk/jcstress/infra/runners/WorkerSync;
+     202: aload         4
+     204: invokevirtual #121                // Method org/openjdk/jcstress/infra/runners/WorkerSync.postUpdate:()V
+     207: goto          69
+
+  private void jcstress_stride_writer(int, int);
+    Code:
+       0: aload_0
+       1: getfield      #15                 // Field ss:[Llab/PlainMessage;
+       4: astore_3
+       5: aload_0
+       6: getfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+       9: astore        4
+      11: iload_1
+      12: istore        5
+      14: iload         5
+      16: iload_2
+      17: if_icmpge     37
+      20: aload_3
+      21: iload         5
+      23: aaload
+      24: astore        6
+      26: aload         6
+      28: invokevirtual #124                // Method lab/PlainMessage.writer:()V
+      31: iinc          5, 1
+      34: goto          14
+      37: return
+
+  public void purge();
+    Code:
+       0: aload_0
+       1: aconst_null
+       2: putfield      #15                 // Field ss:[Llab/PlainMessage;
+       5: aload_0
+       6: aconst_null
+       7: putfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+      10: aload_0
+      11: aconst_null
+      12: putfield      #23                 // Field test:Llab/PlainMessage;
+      15: return
+}
+Compiled from "PlainMessage_jcstress.java"
+public class lab.PlainMessage_jcstress$JcstressThread_reader extends org.openjdk.jcstress.infra.runners.CounterThread<org.openjdk.jcstress.infra.results.II_Result> {
+  lab.PlainMessage[] ss;
+
+  org.openjdk.jcstress.infra.results.II_Result[] rs;
+
+  lab.PlainMessage test;
+
+  final lab.PlainMessage_jcstress this$0;
+
+  public lab.PlainMessage_jcstress$JcstressThread_reader(lab.PlainMessage_jcstress, lab.PlainMessage[], org.openjdk.jcstress.infra.results.II_Result[], lab.PlainMessage);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+       5: aload_0
+       6: ldc           #7                  // String JcstressThread_reader
+       8: invokespecial #9                  // Method org/openjdk/jcstress/infra/runners/CounterThread."<init>":(Ljava/lang/String;)V
+      11: aload_0
+      12: aload_2
+      13: putfield      #15                 // Field ss:[Llab/PlainMessage;
+      16: aload_0
+      17: aload_3
+      18: putfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+      21: aload_0
+      22: aload         4
+      24: putfield      #23                 // Field test:Llab/PlainMessage;
+      27: return
+
+  public org.openjdk.jcstress.util.Counter<org.openjdk.jcstress.infra.results.II_Result> internalRun();
+    Code:
+       0: aload_0
+       1: invokevirtual #27                 // Method jcstress_iteration_reader:()Lorg/openjdk/jcstress/util/Counter;
+       4: areturn
+
+  private org.openjdk.jcstress.util.Counter<org.openjdk.jcstress.infra.results.II_Result> jcstress_iteration_reader();
+    Code:
+       0: aload_0
+       1: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+       4: invokestatic  #31                 // Method lab/PlainMessage_jcstress.access$700:(Llab/PlainMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+       7: getfield      #37                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.strideSize:I
+      10: aload_0
+      11: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+      14: invokestatic  #43                 // Method lab/PlainMessage_jcstress.access$800:(Llab/PlainMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      17: getfield      #46                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.strideCount:I
+      20: imul
+      21: istore_1
+      22: aload_0
+      23: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+      26: invokestatic  #49                 // Method lab/PlainMessage_jcstress.access$900:(Llab/PlainMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      29: getfield      #37                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.strideSize:I
+      32: istore_2
+      33: new           #52                 // class org/openjdk/jcstress/util/Counter
+      36: dup
+      37: invokespecial #54                 // Method org/openjdk/jcstress/util/Counter."<init>":()V
+      40: astore_3
+      41: aload_0
+      42: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+      45: invokestatic  #57                 // Method lab/PlainMessage_jcstress.access$1000:(Llab/PlainMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      48: getfield      #60                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.localAffinity:Z
+      51: ifeq          69
+      54: aload_0
+      55: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+      58: invokestatic  #64                 // Method lab/PlainMessage_jcstress.access$1100:(Llab/PlainMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      61: getfield      #67                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.localAffinityMap:[I
+      64: iconst_1
+      65: iaload
+      66: invokestatic  #71                 // Method org/openjdk/jcstress/os/AffinitySupport.bind:(I)V
+      69: aload_0
+      70: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+      73: getfield      #77                 // Field lab/PlainMessage_jcstress.workerSync:Lorg/openjdk/jcstress/infra/runners/WorkerSync;
+      76: astore        4
+      78: iconst_0
+      79: istore        5
+      81: iconst_0
+      82: istore        6
+      84: iload         6
+      86: iload_1
+      87: if_icmpge     119
+      90: aload_0
+      91: iload         6
+      93: iload         6
+      95: iload_2
+      96: iadd
+      97: invokevirtual #81                 // Method jcstress_stride_reader:(II)V
+     100: iinc          5, 2
+     103: aload         4
+     105: iload         5
+     107: invokevirtual #85                 // Method org/openjdk/jcstress/infra/runners/WorkerSync.awaitCheckpoint:(I)V
+     110: iload         6
+     112: iload_2
+     113: iadd
+     114: istore        6
+     116: goto          84
+     119: aload         4
+     121: getfield      #90                 // Field org/openjdk/jcstress/infra/runners/WorkerSync.stopping:Z
+     124: ifeq          144
+     127: aload_3
+     128: aload_0
+     129: getfield      #15                 // Field ss:[Llab/PlainMessage;
+     132: aload_0
+     133: getfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+     136: aconst_null
+     137: iload_1
+     138: iconst_1
+     139: invokestatic  #93                 // Method lab/PlainMessage_jcstress.jcstress_ni_consume_final:(Lorg/openjdk/jcstress/util/Counter;[Llab/PlainMessage;[Lorg/openjdk/jcstress/infra/results/II_Result;Llab/PlainMessage;II)V
+     142: aload_3
+     143: areturn
+     144: aload_3
+     145: aload_0
+     146: getfield      #15                 // Field ss:[Llab/PlainMessage;
+     149: aload_0
+     150: getfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+     153: aconst_null
+     154: iload_1
+     155: iconst_1
+     156: invokestatic  #97                 // Method lab/PlainMessage_jcstress.jcstress_consume_reinit:(Lorg/openjdk/jcstress/util/Counter;[Llab/PlainMessage;[Lorg/openjdk/jcstress/infra/results/II_Result;Llab/PlainMessage;II)V
+     159: aload         4
+     161: invokevirtual #100                // Method org/openjdk/jcstress/infra/runners/WorkerSync.tryStartUpdate:()Z
+     164: ifeq          202
+     167: aload_0
+     168: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+     171: new           #86                 // class org/openjdk/jcstress/infra/runners/WorkerSync
+     174: dup
+     175: aload_0
+     176: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+     179: invokestatic  #104                // Method lab/PlainMessage_jcstress.access$1200:(Llab/PlainMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/Control;
+     182: getfield      #108                // Field org/openjdk/jcstress/infra/runners/Control.stopping:Z
+     185: iconst_2
+     186: aload_0
+     187: getfield      #1                  // Field this$0:Llab/PlainMessage_jcstress;
+     190: invokestatic  #111                // Method lab/PlainMessage_jcstress.access$1300:(Llab/PlainMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+     193: getfield      #114                // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.spinLoopStyle:Lorg/openjdk/jcstress/infra/runners/SpinLoopStyle;
+     196: invokespecial #118                // Method org/openjdk/jcstress/infra/runners/WorkerSync."<init>":(ZILorg/openjdk/jcstress/infra/runners/SpinLoopStyle;)V
+     199: putfield      #77                 // Field lab/PlainMessage_jcstress.workerSync:Lorg/openjdk/jcstress/infra/runners/WorkerSync;
+     202: aload         4
+     204: invokevirtual #121                // Method org/openjdk/jcstress/infra/runners/WorkerSync.postUpdate:()V
+     207: goto          69
+
+  private void jcstress_stride_reader(int, int);
+    Code:
+       0: aload_0
+       1: getfield      #15                 // Field ss:[Llab/PlainMessage;
+       4: astore_3
+       5: aload_0
+       6: getfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+       9: astore        4
+      11: iload_1
+      12: istore        5
+      14: iload         5
+      16: iload_2
+      17: if_icmpge     53
+      20: aload_3
+      21: iload         5
+      23: aaload
+      24: astore        6
+      26: aload         4
+      28: iload         5
+      30: aaload
+      31: astore        7
+      33: aload         7
+      35: getfield      #124                // Field org/openjdk/jcstress/infra/results/II_Result.jcstress_trap:I
+      38: istore        8
+      40: aload         6
+      42: aload         7
+      44: invokevirtual #129                // Method lab/PlainMessage.reader:(Lorg/openjdk/jcstress/infra/results/II_Result;)V
+      47: iinc          5, 1
+      50: goto          14
+      53: return
+
+  public void purge();
+    Code:
+       0: aload_0
+       1: aconst_null
+       2: putfield      #15                 // Field ss:[Llab/PlainMessage;
+       5: aload_0
+       6: aconst_null
+       7: putfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+      10: aload_0
+      11: aconst_null
+      12: putfield      #23                 // Field test:Llab/PlainMessage;
+      15: return
+}
+Compiled from "VolatileMessage_jcstress.java"
+public class lab.VolatileMessage_jcstress$JcstressThread_writer extends org.openjdk.jcstress.infra.runners.CounterThread<org.openjdk.jcstress.infra.results.II_Result> {
+  lab.VolatileMessage[] ss;
+
+  org.openjdk.jcstress.infra.results.II_Result[] rs;
+
+  lab.VolatileMessage test;
+
+  final lab.VolatileMessage_jcstress this$0;
+
+  public lab.VolatileMessage_jcstress$JcstressThread_writer(lab.VolatileMessage_jcstress, lab.VolatileMessage[], org.openjdk.jcstress.infra.results.II_Result[], lab.VolatileMessage);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+       5: aload_0
+       6: ldc           #7                  // String JcstressThread_writer
+       8: invokespecial #9                  // Method org/openjdk/jcstress/infra/runners/CounterThread."<init>":(Ljava/lang/String;)V
+      11: aload_0
+      12: aload_2
+      13: putfield      #15                 // Field ss:[Llab/VolatileMessage;
+      16: aload_0
+      17: aload_3
+      18: putfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+      21: aload_0
+      22: aload         4
+      24: putfield      #23                 // Field test:Llab/VolatileMessage;
+      27: return
+
+  public org.openjdk.jcstress.util.Counter<org.openjdk.jcstress.infra.results.II_Result> internalRun();
+    Code:
+       0: aload_0
+       1: invokevirtual #27                 // Method jcstress_iteration_writer:()Lorg/openjdk/jcstress/util/Counter;
+       4: areturn
+
+  private org.openjdk.jcstress.util.Counter<org.openjdk.jcstress.infra.results.II_Result> jcstress_iteration_writer();
+    Code:
+       0: aload_0
+       1: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+       4: invokestatic  #31                 // Method lab/VolatileMessage_jcstress.access$000:(Llab/VolatileMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+       7: getfield      #37                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.strideSize:I
+      10: aload_0
+      11: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+      14: invokestatic  #43                 // Method lab/VolatileMessage_jcstress.access$100:(Llab/VolatileMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      17: getfield      #46                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.strideCount:I
+      20: imul
+      21: istore_1
+      22: aload_0
+      23: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+      26: invokestatic  #49                 // Method lab/VolatileMessage_jcstress.access$200:(Llab/VolatileMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      29: getfield      #37                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.strideSize:I
+      32: istore_2
+      33: new           #52                 // class org/openjdk/jcstress/util/Counter
+      36: dup
+      37: invokespecial #54                 // Method org/openjdk/jcstress/util/Counter."<init>":()V
+      40: astore_3
+      41: aload_0
+      42: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+      45: invokestatic  #57                 // Method lab/VolatileMessage_jcstress.access$300:(Llab/VolatileMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      48: getfield      #60                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.localAffinity:Z
+      51: ifeq          69
+      54: aload_0
+      55: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+      58: invokestatic  #64                 // Method lab/VolatileMessage_jcstress.access$400:(Llab/VolatileMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      61: getfield      #67                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.localAffinityMap:[I
+      64: iconst_0
+      65: iaload
+      66: invokestatic  #71                 // Method org/openjdk/jcstress/os/AffinitySupport.bind:(I)V
+      69: aload_0
+      70: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+      73: getfield      #77                 // Field lab/VolatileMessage_jcstress.workerSync:Lorg/openjdk/jcstress/infra/runners/WorkerSync;
+      76: astore        4
+      78: iconst_0
+      79: istore        5
+      81: iconst_0
+      82: istore        6
+      84: iload         6
+      86: iload_1
+      87: if_icmpge     119
+      90: aload_0
+      91: iload         6
+      93: iload         6
+      95: iload_2
+      96: iadd
+      97: invokevirtual #81                 // Method jcstress_stride_writer:(II)V
+     100: iinc          5, 2
+     103: aload         4
+     105: iload         5
+     107: invokevirtual #85                 // Method org/openjdk/jcstress/infra/runners/WorkerSync.awaitCheckpoint:(I)V
+     110: iload         6
+     112: iload_2
+     113: iadd
+     114: istore        6
+     116: goto          84
+     119: aload         4
+     121: getfield      #90                 // Field org/openjdk/jcstress/infra/runners/WorkerSync.stopping:Z
+     124: ifeq          144
+     127: aload_3
+     128: aload_0
+     129: getfield      #15                 // Field ss:[Llab/VolatileMessage;
+     132: aload_0
+     133: getfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+     136: aconst_null
+     137: iload_1
+     138: iconst_0
+     139: invokestatic  #93                 // Method lab/VolatileMessage_jcstress.jcstress_ni_consume_final:(Lorg/openjdk/jcstress/util/Counter;[Llab/VolatileMessage;[Lorg/openjdk/jcstress/infra/results/II_Result;Llab/VolatileMessage;II)V
+     142: aload_3
+     143: areturn
+     144: aload_3
+     145: aload_0
+     146: getfield      #15                 // Field ss:[Llab/VolatileMessage;
+     149: aload_0
+     150: getfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+     153: aconst_null
+     154: iload_1
+     155: iconst_0
+     156: invokestatic  #97                 // Method lab/VolatileMessage_jcstress.jcstress_consume_reinit:(Lorg/openjdk/jcstress/util/Counter;[Llab/VolatileMessage;[Lorg/openjdk/jcstress/infra/results/II_Result;Llab/VolatileMessage;II)V
+     159: aload         4
+     161: invokevirtual #100                // Method org/openjdk/jcstress/infra/runners/WorkerSync.tryStartUpdate:()Z
+     164: ifeq          202
+     167: aload_0
+     168: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+     171: new           #86                 // class org/openjdk/jcstress/infra/runners/WorkerSync
+     174: dup
+     175: aload_0
+     176: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+     179: invokestatic  #104                // Method lab/VolatileMessage_jcstress.access$500:(Llab/VolatileMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/Control;
+     182: getfield      #108                // Field org/openjdk/jcstress/infra/runners/Control.stopping:Z
+     185: iconst_2
+     186: aload_0
+     187: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+     190: invokestatic  #111                // Method lab/VolatileMessage_jcstress.access$600:(Llab/VolatileMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+     193: getfield      #114                // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.spinLoopStyle:Lorg/openjdk/jcstress/infra/runners/SpinLoopStyle;
+     196: invokespecial #118                // Method org/openjdk/jcstress/infra/runners/WorkerSync."<init>":(ZILorg/openjdk/jcstress/infra/runners/SpinLoopStyle;)V
+     199: putfield      #77                 // Field lab/VolatileMessage_jcstress.workerSync:Lorg/openjdk/jcstress/infra/runners/WorkerSync;
+     202: aload         4
+     204: invokevirtual #121                // Method org/openjdk/jcstress/infra/runners/WorkerSync.postUpdate:()V
+     207: goto          69
+
+  private void jcstress_stride_writer(int, int);
+    Code:
+       0: aload_0
+       1: getfield      #15                 // Field ss:[Llab/VolatileMessage;
+       4: astore_3
+       5: aload_0
+       6: getfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+       9: astore        4
+      11: iload_1
+      12: istore        5
+      14: iload         5
+      16: iload_2
+      17: if_icmpge     37
+      20: aload_3
+      21: iload         5
+      23: aaload
+      24: astore        6
+      26: aload         6
+      28: invokevirtual #124                // Method lab/VolatileMessage.writer:()V
+      31: iinc          5, 1
+      34: goto          14
+      37: return
+
+  public void purge();
+    Code:
+       0: aload_0
+       1: aconst_null
+       2: putfield      #15                 // Field ss:[Llab/VolatileMessage;
+       5: aload_0
+       6: aconst_null
+       7: putfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+      10: aload_0
+      11: aconst_null
+      12: putfield      #23                 // Field test:Llab/VolatileMessage;
+      15: return
+}
+Compiled from "VolatileMessage_jcstress.java"
+public class lab.VolatileMessage_jcstress$JcstressThread_reader extends org.openjdk.jcstress.infra.runners.CounterThread<org.openjdk.jcstress.infra.results.II_Result> {
+  lab.VolatileMessage[] ss;
+
+  org.openjdk.jcstress.infra.results.II_Result[] rs;
+
+  lab.VolatileMessage test;
+
+  final lab.VolatileMessage_jcstress this$0;
+
+  public lab.VolatileMessage_jcstress$JcstressThread_reader(lab.VolatileMessage_jcstress, lab.VolatileMessage[], org.openjdk.jcstress.infra.results.II_Result[], lab.VolatileMessage);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+       5: aload_0
+       6: ldc           #7                  // String JcstressThread_reader
+       8: invokespecial #9                  // Method org/openjdk/jcstress/infra/runners/CounterThread."<init>":(Ljava/lang/String;)V
+      11: aload_0
+      12: aload_2
+      13: putfield      #15                 // Field ss:[Llab/VolatileMessage;
+      16: aload_0
+      17: aload_3
+      18: putfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+      21: aload_0
+      22: aload         4
+      24: putfield      #23                 // Field test:Llab/VolatileMessage;
+      27: return
+
+  public org.openjdk.jcstress.util.Counter<org.openjdk.jcstress.infra.results.II_Result> internalRun();
+    Code:
+       0: aload_0
+       1: invokevirtual #27                 // Method jcstress_iteration_reader:()Lorg/openjdk/jcstress/util/Counter;
+       4: areturn
+
+  private org.openjdk.jcstress.util.Counter<org.openjdk.jcstress.infra.results.II_Result> jcstress_iteration_reader();
+    Code:
+       0: aload_0
+       1: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+       4: invokestatic  #31                 // Method lab/VolatileMessage_jcstress.access$700:(Llab/VolatileMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+       7: getfield      #37                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.strideSize:I
+      10: aload_0
+      11: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+      14: invokestatic  #43                 // Method lab/VolatileMessage_jcstress.access$800:(Llab/VolatileMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      17: getfield      #46                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.strideCount:I
+      20: imul
+      21: istore_1
+      22: aload_0
+      23: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+      26: invokestatic  #49                 // Method lab/VolatileMessage_jcstress.access$900:(Llab/VolatileMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      29: getfield      #37                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.strideSize:I
+      32: istore_2
+      33: new           #52                 // class org/openjdk/jcstress/util/Counter
+      36: dup
+      37: invokespecial #54                 // Method org/openjdk/jcstress/util/Counter."<init>":()V
+      40: astore_3
+      41: aload_0
+      42: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+      45: invokestatic  #57                 // Method lab/VolatileMessage_jcstress.access$1000:(Llab/VolatileMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      48: getfield      #60                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.localAffinity:Z
+      51: ifeq          69
+      54: aload_0
+      55: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+      58: invokestatic  #64                 // Method lab/VolatileMessage_jcstress.access$1100:(Llab/VolatileMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+      61: getfield      #67                 // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.localAffinityMap:[I
+      64: iconst_1
+      65: iaload
+      66: invokestatic  #71                 // Method org/openjdk/jcstress/os/AffinitySupport.bind:(I)V
+      69: aload_0
+      70: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+      73: getfield      #77                 // Field lab/VolatileMessage_jcstress.workerSync:Lorg/openjdk/jcstress/infra/runners/WorkerSync;
+      76: astore        4
+      78: iconst_0
+      79: istore        5
+      81: iconst_0
+      82: istore        6
+      84: iload         6
+      86: iload_1
+      87: if_icmpge     119
+      90: aload_0
+      91: iload         6
+      93: iload         6
+      95: iload_2
+      96: iadd
+      97: invokevirtual #81                 // Method jcstress_stride_reader:(II)V
+     100: iinc          5, 2
+     103: aload         4
+     105: iload         5
+     107: invokevirtual #85                 // Method org/openjdk/jcstress/infra/runners/WorkerSync.awaitCheckpoint:(I)V
+     110: iload         6
+     112: iload_2
+     113: iadd
+     114: istore        6
+     116: goto          84
+     119: aload         4
+     121: getfield      #90                 // Field org/openjdk/jcstress/infra/runners/WorkerSync.stopping:Z
+     124: ifeq          144
+     127: aload_3
+     128: aload_0
+     129: getfield      #15                 // Field ss:[Llab/VolatileMessage;
+     132: aload_0
+     133: getfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+     136: aconst_null
+     137: iload_1
+     138: iconst_1
+     139: invokestatic  #93                 // Method lab/VolatileMessage_jcstress.jcstress_ni_consume_final:(Lorg/openjdk/jcstress/util/Counter;[Llab/VolatileMessage;[Lorg/openjdk/jcstress/infra/results/II_Result;Llab/VolatileMessage;II)V
+     142: aload_3
+     143: areturn
+     144: aload_3
+     145: aload_0
+     146: getfield      #15                 // Field ss:[Llab/VolatileMessage;
+     149: aload_0
+     150: getfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+     153: aconst_null
+     154: iload_1
+     155: iconst_1
+     156: invokestatic  #97                 // Method lab/VolatileMessage_jcstress.jcstress_consume_reinit:(Lorg/openjdk/jcstress/util/Counter;[Llab/VolatileMessage;[Lorg/openjdk/jcstress/infra/results/II_Result;Llab/VolatileMessage;II)V
+     159: aload         4
+     161: invokevirtual #100                // Method org/openjdk/jcstress/infra/runners/WorkerSync.tryStartUpdate:()Z
+     164: ifeq          202
+     167: aload_0
+     168: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+     171: new           #86                 // class org/openjdk/jcstress/infra/runners/WorkerSync
+     174: dup
+     175: aload_0
+     176: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+     179: invokestatic  #104                // Method lab/VolatileMessage_jcstress.access$1200:(Llab/VolatileMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/Control;
+     182: getfield      #108                // Field org/openjdk/jcstress/infra/runners/Control.stopping:Z
+     185: iconst_2
+     186: aload_0
+     187: getfield      #1                  // Field this$0:Llab/VolatileMessage_jcstress;
+     190: invokestatic  #111                // Method lab/VolatileMessage_jcstress.access$1300:(Llab/VolatileMessage_jcstress;)Lorg/openjdk/jcstress/infra/runners/ForkedTestConfig;
+     193: getfield      #114                // Field org/openjdk/jcstress/infra/runners/ForkedTestConfig.spinLoopStyle:Lorg/openjdk/jcstress/infra/runners/SpinLoopStyle;
+     196: invokespecial #118                // Method org/openjdk/jcstress/infra/runners/WorkerSync."<init>":(ZILorg/openjdk/jcstress/infra/runners/SpinLoopStyle;)V
+     199: putfield      #77                 // Field lab/VolatileMessage_jcstress.workerSync:Lorg/openjdk/jcstress/infra/runners/WorkerSync;
+     202: aload         4
+     204: invokevirtual #121                // Method org/openjdk/jcstress/infra/runners/WorkerSync.postUpdate:()V
+     207: goto          69
+
+  private void jcstress_stride_reader(int, int);
+    Code:
+       0: aload_0
+       1: getfield      #15                 // Field ss:[Llab/VolatileMessage;
+       4: astore_3
+       5: aload_0
+       6: getfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+       9: astore        4
+      11: iload_1
+      12: istore        5
+      14: iload         5
+      16: iload_2
+      17: if_icmpge     53
+      20: aload_3
+      21: iload         5
+      23: aaload
+      24: astore        6
+      26: aload         4
+      28: iload         5
+      30: aaload
+      31: astore        7
+      33: aload         7
+      35: getfield      #124                // Field org/openjdk/jcstress/infra/results/II_Result.jcstress_trap:I
+      38: istore        8
+      40: aload         6
+      42: aload         7
+      44: invokevirtual #129                // Method lab/VolatileMessage.reader:(Lorg/openjdk/jcstress/infra/results/II_Result;)V
+      47: iinc          5, 1
+      50: goto          14
+      53: return
+
+  public void purge();
+    Code:
+       0: aload_0
+       1: aconst_null
+       2: putfield      #15                 // Field ss:[Llab/VolatileMessage;
+       5: aload_0
+       6: aconst_null
+       7: putfield      #19                 // Field rs:[Lorg/openjdk/jcstress/infra/results/II_Result;
+      10: aload_0
+      11: aconst_null
+      12: putfield      #23                 // Field test:Llab/VolatileMessage;
+      15: return
+}
+Compiled from "Spin.java"
+public class lab.Spin {
+  public lab.Spin();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void main(java.lang.String[]) throws java.lang.InterruptedException;
+    Code:
+       0: new           #7                  // class lab/Spin$Plain
+       3: dup
+       4: invokespecial #9                  // Method lab/Spin$Plain."<init>":()V
+       7: astore_1
+       8: new           #10                 // class lab/Spin$Volatile
+      11: dup
+      12: invokespecial #12                 // Method lab/Spin$Volatile."<init>":()V
+      15: astore_2
+      16: aload_0
+      17: iconst_0
+      18: aaload
+      19: ldc           #13                 // String volatile
+      21: invokevirtual #15                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      24: istore_3
+      25: new           #21                 // class java/util/concurrent/CountDownLatch
+      28: dup
+      29: iconst_1
+      30: invokespecial #23                 // Method java/util/concurrent/CountDownLatch."<init>":(I)V
+      33: astore        4
+      35: invokestatic  #26                 // Method java/lang/Thread.ofPlatform:()Ljava/lang/Thread$Builder$OfPlatform;
+      38: aload         4
+      40: iload_3
+      41: aload_2
+      42: aload_1
+      43: invokedynamic #32,  0             // InvokeDynamic #0:run:(Ljava/util/concurrent/CountDownLatch;ZLlab/Spin$Volatile;Llab/Spin$Plain;)Ljava/lang/Runnable;
+      48: invokeinterface #36,  2           // InterfaceMethod java/lang/Thread$Builder$OfPlatform.start:(Ljava/lang/Runnable;)Ljava/lang/Thread;
+      53: astore        5
+      55: getstatic     #42                 // Field java/lang/System.out:Ljava/io/PrintStream;
+      58: invokestatic  #48                 // InterfaceMethod java/lang/ProcessHandle.current:()Ljava/lang/ProcessHandle;
+      61: invokeinterface #54,  1           // InterfaceMethod java/lang/ProcessHandle.pid:()J
+      66: invokestatic  #58                 // Method java/lang/System.nanoTime:()J
+      69: invokedynamic #61,  0             // InvokeDynamic #1:makeConcatWithConstants:(JJ)Ljava/lang/String;
+      74: invokevirtual #65                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      77: aload         4
+      79: invokevirtual #71                 // Method java/util/concurrent/CountDownLatch.countDown:()V
+      82: iload_3
+      83: ifeq          93
+      86: aload_2
+      87: invokevirtual #74                 // Method lab/Spin$Volatile.await:()V
+      90: goto          97
+      93: aload_1
+      94: invokevirtual #77                 // Method lab/Spin$Plain.await:()V
+      97: invokestatic  #58                 // Method java/lang/System.nanoTime:()J
+     100: lstore        6
+     102: aload         5
+     104: invokevirtual #78                 // Method java/lang/Thread.join:()V
+     107: getstatic     #42                 // Field java/lang/System.out:Ljava/io/PrintStream;
+     110: lload         6
+     112: invokedynamic #81,  0             // InvokeDynamic #2:makeConcatWithConstants:(J)Ljava/lang/String;
+     117: invokevirtual #65                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     120: return
+
+  private static void lambda$main$0(java.util.concurrent.CountDownLatch, boolean, lab.Spin$Volatile, lab.Spin$Plain);
+    Code:
+       0: aload_0
+       1: invokevirtual #84                 // Method java/util/concurrent/CountDownLatch.await:()V
+       4: ldc2_w        #85                 // long 600l
+       7: invokestatic  #87                 // Method java/lang/Thread.sleep:(J)V
+      10: iload_1
+      11: ifeq          22
+      14: aload_2
+      15: iconst_1
+      16: putfield      #91                 // Field lab/Spin$Volatile.ready:Z
+      19: goto          27
+      22: aload_3
+      23: iconst_1
+      24: putfield      #95                 // Field lab/Spin$Plain.ready:Z
+      27: invokestatic  #58                 // Method java/lang/System.nanoTime:()J
+      30: lstore        4
+      32: getstatic     #42                 // Field java/lang/System.out:Ljava/io/PrintStream;
+      35: lload         4
+      37: invokedynamic #96,  0             // InvokeDynamic #3:makeConcatWithConstants:(J)Ljava/lang/String;
+      42: invokevirtual #65                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      45: goto          60
+      48: astore        4
+      50: new           #99                 // class java/lang/AssertionError
+      53: dup
+      54: aload         4
+      56: invokespecial #101                // Method java/lang/AssertionError."<init>":(Ljava/lang/Object;)V
+      59: athrow
+      60: return
+    Exception table:
+       from    to  target type
+           0    45    48   Class java/lang/InterruptedException
+}

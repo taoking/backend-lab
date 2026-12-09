@@ -1,0 +1,8 @@
+build_instance=78b828eb-9c68-48a4-a830-0d83504f7a75 empty_round=true
+$ /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java -cp /private/tmp/java11-audit.HiWrbH/labs/java/11-safe-publication-c2/.lab-data/build/target/classes:/private/tmp/java11-audit.HiWrbH/labs/java/11-safe-publication-c2/.lab-data/m2/org/openjdk/jcstress/jcstress-core/0.16/jcstress-core-0.16.jar:/private/tmp/java11-audit.HiWrbH/labs/java/11-safe-publication-c2/.lab-data/m2/net/sf/jopt-simple/jopt-simple/4.6/jopt-simple-4.6.jar:/private/tmp/java11-audit.HiWrbH/labs/java/11-safe-publication-c2/.lab-data/m2/net/java/dev/jna/jna/5.8.0/jna-5.8.0.jar:/private/tmp/java11-audit.HiWrbH/labs/java/11-safe-publication-c2/.lab-data/m2/net/java/dev/jna/jna-platform/5.8.0/jna-platform-5.8.0.jar lab.FieldOffsets
+int lab.PlainMessage.payload @ 12
+boolean lab.PlainMessage.ready @ 16
+int lab.VolatileMessage.payload @ 12
+volatile boolean lab.VolatileMessage.ready @ 16
+boolean lab.Spin$Plain.ready @ 12
+volatile boolean lab.Spin$Volatile.ready @ 12

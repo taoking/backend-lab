@@ -1,0 +1,38 @@
+Plain [4285697, 142, 6584983] total= 10870822 ready= 6585125
+Volatile [6103637, 0, 4316625] total= 10420262 ready= 4316625
+actor-pid69367.xml <make_not_compilable thread='43347' osr='0' level='4' reason='excluded by CompileCommand' method='lab.VolatileMessage_jcstress$JcstressThread_writer jcstress_stride_writer (II)V' bytes='38' count='0' iicount='0' stamp='0.245'/>
+actor-pid69367.xml <make_not_compilable thread='33151' osr='0' level='4' reason='excluded by CompileCommand' method='lab.VolatileMessage_jcstress$JcstressThread_reader jcstress_stride_reader (II)V' bytes='54' count='0' iicount='0' stamp='0.245'/>
+pid=69367 port=63464 token=1 fork=('Volatile', 2) counts=[3057183, 0, 2224628] total=5281811 versions={'writer': ('34', '0x000000010f773600'), 'reader': ('35', '0x000000010f771500')}
+actor-pid69412.xml <make_not_compilable thread='32871' osr='0' level='4' reason='excluded by CompileCommand' method='lab.VolatileMessage_jcstress$JcstressThread_writer jcstress_stride_writer (II)V' bytes='38' count='0' iicount='0' stamp='0.249'/>
+actor-pid69412.xml <make_not_compilable thread='33063' osr='0' level='4' reason='excluded by CompileCommand' method='lab.VolatileMessage_jcstress$JcstressThread_reader jcstress_stride_reader (II)V' bytes='54' count='0' iicount='0' stamp='0.249'/>
+pid=69412 port=63464 token=2 fork=('Volatile', 1) counts=[3046454, 0, 2091997] total=5138451 versions={'writer': ('34', '0x0000000113dbbb80'), 'reader': ('35', '0x0000000113dbbe80')}
+actor-pid69457.xml <make_not_compilable thread='26671' osr='0' level='4' reason='excluded by CompileCommand' method='lab.PlainMessage_jcstress$JcstressThread_writer jcstress_stride_writer (II)V' bytes='38' count='0' iicount='0' stamp='0.243'/>
+actor-pid69457.xml <make_not_compilable thread='25879' osr='0' level='4' reason='excluded by CompileCommand' method='lab.PlainMessage_jcstress$JcstressThread_reader jcstress_stride_reader (II)V' bytes='54' count='0' iicount='0' stamp='0.243'/>
+pid=69457 port=63464 token=3 fork=('Plain', 2) counts=[2139081, 66, 3286024] total=5425171 versions={'writer': ('34', '0x0000000112283880'), 'reader': ('35', '0x0000000112281780')}
+actor-pid69507.xml <make_not_compilable thread='25407' osr='0' level='4' reason='excluded by CompileCommand' method='lab.PlainMessage_jcstress$JcstressThread_writer jcstress_stride_writer (II)V' bytes='38' count='0' iicount='0' stamp='0.243'/>
+actor-pid69507.xml <make_not_compilable thread='25775' osr='0' level='4' reason='excluded by CompileCommand' method='lab.PlainMessage_jcstress$JcstressThread_reader jcstress_stride_reader (II)V' bytes='54' count='0' iicount='0' stamp='0.243'/>
+pid=69507 port=63464 token=4 fork=('Plain', 1) counts=[2146616, 76, 3298959] total=5445651 versions={'writer': ('34', '0x0000000113b6b580'), 'reader': ('35', '0x0000000113b69480')}
+1-plain <make_not_compilable thread='4611' osr='0' level='4' reason='excluded by CompileCommand' method='lab.Spin main ([Ljava/lang/String;)V' bytes='121' count='0' iicount='0' stamp='0.014'/>
+trial=1-plain pid=69653 compile_id=41 entry=0x000000010f591b00 write_after_ms=616.167 elapsed=4.009s timeout=True exit=-9
+2-volatile <make_not_compilable thread='5635' osr='0' level='4' reason='excluded by CompileCommand' method='lab.Spin main ([Ljava/lang/String;)V' bytes='121' count='0' iicount='0' stamp='0.015'/>
+trial=2-volatile pid=69762 compile_id=41 entry=0x00000001141f9d00 write_after_ms=609.616 elapsed=0.668s timeout=False exit=0
+3-plain <make_not_compilable thread='4611' osr='0' level='4' reason='excluded by CompileCommand' method='lab.Spin main ([Ljava/lang/String;)V' bytes='121' count='0' iicount='0' stamp='0.015'/>
+trial=3-plain pid=69786 compile_id=41 entry=0x000000010ffa5b00 write_after_ms=606.604 elapsed=4.008s timeout=True exit=-9
+4-volatile <make_not_compilable thread='5379' osr='0' level='4' reason='excluded by CompileCommand' method='lab.Spin main ([Ljava/lang/String;)V' bytes='121' count='0' iicount='0' stamp='0.015'/>
+trial=4-volatile pid=69893 compile_id=41 entry=0x0000000112409d00 write_after_ms=616.110 elapsed=0.669s timeout=False exit=0
+5-plain <make_not_compilable thread='3843' osr='0' level='4' reason='excluded by CompileCommand' method='lab.Spin main ([Ljava/lang/String;)V' bytes='121' count='0' iicount='0' stamp='0.015'/>
+trial=5-plain pid=69914 compile_id=41 entry=0x0000000114355b00 write_after_ms=616.021 elapsed=4.011s timeout=True exit=-9
+6-volatile <make_not_compilable thread='5123' osr='0' level='4' reason='excluded by CompileCommand' method='lab.Spin main ([Ljava/lang/String;)V' bytes='121' count='0' iicount='0' stamp='0.014'/>
+trial=6-volatile pid=70019 compile_id=41 entry=0x0000000114041b80 write_after_ms=615.589 elapsed=0.656s timeout=False exit=0
+executor-02/after-reset.txt Plain #2: [2155198, 91, 3198202] n=5353491
+executor-02/after-reset.txt Volatile #1: [3116996, 0, 2000975] n=5117971
+executor-02/after-reset.txt Volatile #2: [3087913, 0, 2050538] n=5138451
+executor-02/after-reset.txt Plain #1: [2163355, 65, 3241271] n=5404691
+executor-02/after-reset.txt Plain: [4318553, 156, 6439473] n=10758182
+executor-02/after-reset.txt Volatile: [6204909, 0, 4051513] n=10256422
+executor-02/fresh.txt Volatile #2: [3242397, 0, 1977974] n=5220371
+executor-02/fresh.txt Plain #2: [2085461, 64, 3104126] n=5189651
+executor-02/fresh.txt Plain #1: [2139688, 61, 3203502] n=5343251
+executor-02/fresh.txt Volatile #1: [3165498, 0, 1972953] n=5138451
+executor-02/fresh.txt Volatile: [6407895, 0, 3950927] n=10358822
+executor-02/fresh.txt Plain: [4225149, 125, 6307628] n=10532902

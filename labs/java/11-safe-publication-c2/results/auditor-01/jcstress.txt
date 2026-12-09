@@ -1,0 +1,1486 @@
+Java Concurrency Stress Tests
+---------------------------------------------------------------------------------
+Rev: 1120d412dd0a09d0, built by shade with 11.0.18 at 2023-02-27T10:17:22Z
+
+Burning up to figure out the exact CPU count....... done!
+
+Probing the target OS:
+ (all failures are non-fatal, but may affect testing accuracy)
+
+----- [N/A] Trying to set global affinity with taskset
+Cannot run program "taskset": Exec failed, error: 2 (No such file or directory)
+----- [N/A] Trying to set per-thread affinity with syscalls
+Not implemented
+
+Initializing and probing the target VM:
+ (all failures are non-fatal, but may affect testing accuracy)
+
+----- [OK] Unlocking diagnostic VM options
+----- [OK] Disabling performance data collection
+----- [OK] Checking for C1 availability
+----- [OK] Checking for C2 availability
+----- [N/A] Checking for biased locking support
+Unrecognized VM option 'UseBiasedLocking'
+Error: Could not create the Java Virtual Machine.
+Error: A fatal exception has occurred. Program will exit.
+
+----- [OK] Trimming down the VM heap size to 256M
+----- [OK] Enabling Java heap pre-touch
+----- [OK] Trimming down the number of parallel GC threads
+----- [OK] Trimming down the number of concurrent GC threads
+----- [OK] Trimming down the number of G1 concurrent refinement GC threads
+----- [OK] Trimming down the number of compiler threads
+----- [OK] Testing @Contended works on all results and infra objects
+----- [OK] Unlocking debug information for non-safepoints
+----- [OK] Unlocking C2 local code motion randomizer
+----- [OK] Unlocking C2 global code motion randomizer
+----- [OK] Unlocking C2 iterative global value numbering randomizer
+----- [OK] Unlocking C2 conditional constant propagation randomizer
+----- [OK] Checking if C2 randomizers accept stress seed
+----- [OK] Testing allocation profiling
+----- [OK] Testing Thread.onSpinWait
+----- [OK] Testing PrintAssembly
+----- [OK] Testing compiler directives
+
+Probing what VM configurations are available:
+ (failures are non-fatal, but may miss some interesting cases)
+
+----- [OK] [-Djava.io.tmpdir=/private/tmp/java11-audit.HiWrbH/labs/java/11-safe-publication-c2/.lab-data/round/message/tmp, -Xcomp, -Xbatch, -XX:-TieredCompilation, -XX:-UseOnStackReplacement, -XX:+UnlockDiagnosticVMOptions, -XX:+LogCompilation, -XX:+LogVMOutput, -Xlog:deoptimization=debug:file=deopt-%p.txt, -XX:LogFile=actor-%p.xml, -XX:CompileCommand=compileonly,lab.PlainMessage::writer, -XX:CompileCommand=dontinline,lab.PlainMessage::writer, -XX:CompileCommand=print,lab.PlainMessage::writer, -XX:CompileCommand=compileonly,lab.PlainMessage::reader, -XX:CompileCommand=dontinline,lab.PlainMessage::reader, -XX:CompileCommand=print,lab.PlainMessage::reader, -XX:CompileCommand=compileonly,lab.VolatileMessage::writer, -XX:CompileCommand=dontinline,lab.VolatileMessage::writer, -XX:CompileCommand=print,lab.VolatileMessage::writer, -XX:CompileCommand=compileonly,lab.VolatileMessage::reader, -XX:CompileCommand=dontinline,lab.VolatileMessage::reader, -XX:CompileCommand=print,lab.VolatileMessage::reader]
+
+Detecting CPU topology and computing scheduling classes:
+  Fallback topology, faking CPU layout, downgrading to "NONE" affinity mode
+
+  Scheduling classes for matching tests:
+    2 actors:
+      (PG free, CG free), (PG free, CG free)
+
+  Test configuration:
+    Test preset mode: "default"
+    Hardware CPUs in use: 2
+    Spinning style: Thread.onSpinWait()
+    Test selection: "^lab\.(Plain|Volatile)Message$"
+    Forks per test: 2 normal, 2 stress
+    Iterations per fork: 3
+    Time per iteration: 500 ms
+    Test stride: 40 strides x 256 tests, but taking no more than 64 Mb
+    Test result blob: "jcstress-results-2026-12-10-01-13-39.bin.gz"
+    Test results: "report/"
+
+  Attached the non-interactive output stream.
+  Printing the progress line at most every 15000 milliseconds.
+
+
+.......... [OK] lab.VolatileMessage
+
+  Scheduling class:
+    writer: package group free, core group free
+    reader: package group free, core group free
+
+  CPU allocation: unspecified
+
+  Compilation: unified across all actors
+
+  JVM args: [-Djava.io.tmpdir=/private/tmp/java11-audit.HiWrbH/labs/java/11-safe-publication-c2/.lab-data/round/message/tmp, -Xcomp, -Xbatch, -XX:-TieredCompilation, -XX:-UseOnStackReplacement, -XX:+UnlockDiagnosticVMOptions, -XX:+LogCompilation, -XX:+LogVMOutput, -Xlog:deoptimization=debug:file=deopt-%p.txt, -XX:LogFile=actor-%p.xml, -XX:CompileCommand=compileonly,lab.PlainMessage::writer, -XX:CompileCommand=dontinline,lab.PlainMessage::writer, -XX:CompileCommand=print,lab.PlainMessage::writer, -XX:CompileCommand=compileonly,lab.PlainMessage::reader, -XX:CompileCommand=dontinline,lab.PlainMessage::reader, -XX:CompileCommand=print,lab.PlainMessage::reader, -XX:CompileCommand=compileonly,lab.VolatileMessage::writer, -XX:CompileCommand=dontinline,lab.VolatileMessage::writer, -XX:CompileCommand=print,lab.VolatileMessage::writer, -XX:CompileCommand=compileonly,lab.VolatileMessage::reader, -XX:CompileCommand=dontinline,lab.VolatileMessage::reader, -XX:CompileCommand=print,lab.VolatileMessage::reader]
+  Fork: #2
+
+  RESULT    SAMPLES     FREQ      EXPECT  DESCRIPTION
+   0, -1  3,057,183   57.88%  Acceptable  Flag was false.
+    1, 0          0    0.00%   Forbidden  Flag observed with default payload.
+   1, 42  2,224,628   42.12%  Acceptable  Payload observed.
+
+  VM output stream:
+    CompileCommand: compileonly lab/PlainMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.writer bool dontinline = true
+    CompileCommand: print lab/PlainMessage.writer bool print = true
+    CompileCommand: compileonly lab/PlainMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.reader bool dontinline = true
+    CompileCommand: print lab/PlainMessage.reader bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.writer bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.writer bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.reader bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.reader bool print = true
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+    [0.052s][warning][os] Loading hsdis library failed
+
+    Compiled method (c2) 51   34             lab.VolatileMessage::writer (12 bytes)
+     total in heap  [0x000000010f773490,0x000000010f7736f8] = 616
+     relocation     [0x000000010f7735e0,0x000000010f7735f8] = 24
+     main code      [0x000000010f773600,0x000000010f773680] = 128
+     stub code      [0x000000010f773680,0x000000010f773690] = 16
+     oops           [0x000000010f773690,0x000000010f773698] = 8
+     metadata       [0x000000010f773698,0x000000010f7736a0] = 8
+     scopes data    [0x000000010f7736a0,0x000000010f7736b0] = 16
+     scopes pcs     [0x000000010f7736b0,0x000000010f7736f0] = 64
+     dependencies   [0x000000010f7736f0,0x000000010f7736f8] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012540f288} 'writer' '()V' in 'lab/VolatileMessage'
+      #           [sp+0x20]  (sp of caller)
+      0x000000010f773600: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x000000010f77360c: ;   {runtime_call ic_miss_stub}
+      0x000000010f77360c: 1d32 fe17
+    [Verified Entry Point]
+      0x000000010f773610: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | e802 0018 | 8923 40b9 | 1f01 09eb
+
+      0x000000010f773628: ;*synchronization entry
+                          ; - lab.VolatileMessage::writer@-1 (line 18)
+      0x000000010f773628: e101 0054 | 4b05 8052 | 2b0c 00b9 | eb03 0032 | 2a40 0091
+
+      0x000000010f77363c: ;*putfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::writer@8 (line 19)
+      0x000000010f77363c: 4bfd 9f08 | fd7b 41a9 | ff83 0091
+
+      0x000000010f773648: ;   {poll_return}
+      0x000000010f773648: 882b 42f9 | ff63 28eb | 4800 0054 | c003 5fd6
+
+      0x000000010f773658: ;   {internal_word}
+      0x000000010f773658: 88ff ff10 | 8837 02f9
+
+      0x000000010f773660: ;   {runtime_call SafepointBlob}
+      0x000000010f773660: a84c fe17 | 0830 93d2 | 08ee a1f2 | 2800 c0f2 | 0001 3fd6 | eeff ff17
+
+      0x000000010f773678: ;   {other}
+      0x000000010f773678: 0000 0000 | 0000 0000
+    [Exception Handler]
+      0x000000010f773680: ;   {no_reloc}
+      0x000000010f773680: 604b ff17
+    [Deopt Handler Code]
+      0x000000010f773684: 1e00 0010
+
+      0x000000010f773688: ;   {runtime_call DeoptimizationBlob}
+      0x000000010f773688: 6e4d fe17 | 0000 0000
+    [/MachCode]
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+
+    Compiled method (c2) 52   35             lab.VolatileMessage::reader (35 bytes)
+     total in heap  [0x000000010f771390,0x000000010f7716b0] = 800
+     relocation     [0x000000010f7714e0,0x000000010f7714f8] = 24
+     main code      [0x000000010f771500,0x000000010f7715b0] = 176
+     stub code      [0x000000010f7715b0,0x000000010f7715c0] = 16
+     oops           [0x000000010f7715c0,0x000000010f7715c8] = 8
+     metadata       [0x000000010f7715c8,0x000000010f7715d0] = 8
+     scopes data    [0x000000010f7715d0,0x000000010f771608] = 56
+     scopes pcs     [0x000000010f771608,0x000000010f7716a8] = 160
+     dependencies   [0x000000010f7716a8,0x000000010f7716b0] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012540f380} 'reader' '(Lorg/openjdk/jcstress/infra/results/II_Result;)V' in 'lab/VolatileMessage'
+      # this:     c_rarg1:c_rarg1
+                            = 'lab/VolatileMessage'
+      # parm0:    c_rarg2:c_rarg2
+                            = 'org/openjdk/jcstress/infra/results/II_Result'
+      #           [sp+0x20]  (sp of caller)
+      0x000000010f771500: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x000000010f77150c: ;   {runtime_call ic_miss_stub}
+      0x000000010f77150c: 5d3a fe17
+    [Verified Entry Point]
+      0x000000010f771510: 1f20 03d5 | e953 40d1 | 3f01 00f9 | ff83 00d1 | fd7b 01a9 | 2804 0018 | 8923 40b9 | 1f01 09eb
+      0x000000010f771530: ;*synchronization entry
+                          ; - lab.VolatileMessage::reader@-1 (line 24)
+      0x000000010f771530: 2103 0054 | 2a40 0091
+
+      0x000000010f771538: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@1 (line 24)
+      0x000000010f771538: 4bfd df08
+
+      0x000000010f77153c: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@15 (line 25)
+      0x000000010f77153c: a201 00b4
+
+      0x000000010f771540: ;*ifeq {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@20 (line 26)
+      0x000000010f771540: 4b01 0034 | 2a0c 40b9
+
+      0x000000010f771548: ;*putfield r2 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@31 (line 26)
+      0x000000010f771548: 4a10 01b9
+
+      0x000000010f77154c: ;*synchronization entry
+                          ; - lab.VolatileMessage::reader@-1 (line 24)
+      0x000000010f77154c: 4b8c 00b9 | fd7b 41a9 | ff83 0091
+
+      0x000000010f771558: ;   {poll_return}
+      0x000000010f771558: 882b 42f9 | ff63 28eb | 4801 0054 | c003 5fd6 | 0a00 a012 | f7ff ff17 | 2101 8012 | fd03 0b2a
+      0x000000010f771578: ; ImmutableOopMap {}
+                          ;*putfield r1 {reexecute=1 rethrow=0 return_oop=0}
+                          ; - (reexecute) lab.VolatileMessage::reader@15 (line 25)
+                          ;   {runtime_call UncommonTrapBlob}
+      0x000000010f771578: 8256 fe97
+
+      0x000000010f77157c: ;   {other}
+      0x000000010f77157c: 1f20 03d5 | 9f3d 80f2
+
+      0x000000010f771584: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@15 (line 25)
+      0x000000010f771584: 1f00 80f2
+
+      0x000000010f771588: ;   {internal_word}
+      0x000000010f771588: 88fe ff10 | 8837 02f9
+
+      0x000000010f771590: ;   {runtime_call SafepointBlob}
+      0x000000010f771590: dc54 fe17 | 0830 93d2 | 08ee a1f2 | 2800 c0f2 | 0001 3fd6 | e4ff ff17
+
+      0x000000010f7715a8: ;   {other}
+      0x000000010f7715a8: 0000 0000 | 0000 0000
+    [Exception Handler]
+      0x000000010f7715b0: ;   {no_reloc}
+      0x000000010f7715b0: 9453 ff17
+    [Deopt Handler Code]
+      0x000000010f7715b4: 1e00 0010
+
+      0x000000010f7715b8: ;   {runtime_call DeoptimizationBlob}
+      0x000000010f7715b8: a255 fe17 | 0000 0000
+    [/MachCode]
+
+(ETA: in 00:00:03; at ??, 2026-12-10 01:13:46)
+(Sampling Rate: 2.91 M/sec)
+(JVMs: 0 starting, 1 running, 0 finishing)
+(CPUs: 2 configured, 2 allocated)
+(Results: 4 planned; 1 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+
+.......... [OK] lab.VolatileMessage
+
+  Scheduling class:
+    writer: package group free, core group free
+    reader: package group free, core group free
+
+  CPU allocation: unspecified
+
+  Compilation: unified across all actors
+
+  JVM args: [-Djava.io.tmpdir=/private/tmp/java11-audit.HiWrbH/labs/java/11-safe-publication-c2/.lab-data/round/message/tmp, -Xcomp, -Xbatch, -XX:-TieredCompilation, -XX:-UseOnStackReplacement, -XX:+UnlockDiagnosticVMOptions, -XX:+LogCompilation, -XX:+LogVMOutput, -Xlog:deoptimization=debug:file=deopt-%p.txt, -XX:LogFile=actor-%p.xml, -XX:CompileCommand=compileonly,lab.PlainMessage::writer, -XX:CompileCommand=dontinline,lab.PlainMessage::writer, -XX:CompileCommand=print,lab.PlainMessage::writer, -XX:CompileCommand=compileonly,lab.PlainMessage::reader, -XX:CompileCommand=dontinline,lab.PlainMessage::reader, -XX:CompileCommand=print,lab.PlainMessage::reader, -XX:CompileCommand=compileonly,lab.VolatileMessage::writer, -XX:CompileCommand=dontinline,lab.VolatileMessage::writer, -XX:CompileCommand=print,lab.VolatileMessage::writer, -XX:CompileCommand=compileonly,lab.VolatileMessage::reader, -XX:CompileCommand=dontinline,lab.VolatileMessage::reader, -XX:CompileCommand=print,lab.VolatileMessage::reader]
+  Fork: #1
+
+  RESULT    SAMPLES     FREQ      EXPECT  DESCRIPTION
+   0, -1  3,046,454   59.29%  Acceptable  Flag was false.
+    1, 0          0    0.00%   Forbidden  Flag observed with default payload.
+   1, 42  2,091,997   40.71%  Acceptable  Payload observed.
+
+  VM output stream:
+    CompileCommand: compileonly lab/PlainMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.writer bool dontinline = true
+    CompileCommand: print lab/PlainMessage.writer bool print = true
+    CompileCommand: compileonly lab/PlainMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.reader bool dontinline = true
+    CompileCommand: print lab/PlainMessage.reader bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.writer bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.writer bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.reader bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.reader bool print = true
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+    [0.053s][warning][os] Loading hsdis library failed
+
+    Compiled method (c2) 53   34             lab.VolatileMessage::writer (12 bytes)
+     total in heap  [0x0000000113dbba10,0x0000000113dbbc78] = 616
+     relocation     [0x0000000113dbbb60,0x0000000113dbbb78] = 24
+     main code      [0x0000000113dbbb80,0x0000000113dbbc00] = 128
+     stub code      [0x0000000113dbbc00,0x0000000113dbbc10] = 16
+     oops           [0x0000000113dbbc10,0x0000000113dbbc18] = 8
+     metadata       [0x0000000113dbbc18,0x0000000113dbbc20] = 8
+     scopes data    [0x0000000113dbbc20,0x0000000113dbbc30] = 16
+     scopes pcs     [0x0000000113dbbc30,0x0000000113dbbc70] = 64
+     dependencies   [0x0000000113dbbc70,0x0000000113dbbc78] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012a415298} 'writer' '()V' in 'lab/VolatileMessage'
+      #           [sp+0x20]  (sp of caller)
+      0x0000000113dbbb80: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x0000000113dbbb8c: ;   {runtime_call ic_miss_stub}
+      0x0000000113dbbb8c: bd30 fe17
+    [Verified Entry Point]
+      0x0000000113dbbb90: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | e802 0018 | 8923 40b9 | 1f01 09eb
+
+      0x0000000113dbbba8: ;*synchronization entry
+                          ; - lab.VolatileMessage::writer@-1 (line 18)
+      0x0000000113dbbba8: e101 0054 | 4b05 8052 | 2b0c 00b9 | eb03 0032 | 2a40 0091
+
+      0x0000000113dbbbbc: ;*putfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::writer@8 (line 19)
+      0x0000000113dbbbbc: 4bfd 9f08 | fd7b 41a9 | ff83 0091
+
+      0x0000000113dbbbc8: ;   {poll_return}
+      0x0000000113dbbbc8: 882b 42f9 | ff63 28eb | 4800 0054 | c003 5fd6
+
+      0x0000000113dbbbd8: ;   {internal_word}
+      0x0000000113dbbbd8: 88ff ff10 | 8837 02f9
+
+      0x0000000113dbbbe0: ;   {runtime_call SafepointBlob}
+      0x0000000113dbbbe0: 484b fe17 | 0830 83d2 | a87a a2f2 | 2800 c0f2 | 0001 3fd6 | eeff ff17
+
+      0x0000000113dbbbf8: ;   {other}
+      0x0000000113dbbbf8: 0000 0000 | 0000 0000
+    [Exception Handler]
+      0x0000000113dbbc00: ;   {no_reloc}
+      0x0000000113dbbc00: 004a ff17
+    [Deopt Handler Code]
+      0x0000000113dbbc04: 1e00 0010
+
+      0x0000000113dbbc08: ;   {runtime_call DeoptimizationBlob}
+      0x0000000113dbbc08: 0e4c fe17 | 0000 0000
+    [/MachCode]
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+
+    Compiled method (c2) 54   35             lab.VolatileMessage::reader (35 bytes)
+     total in heap  [0x0000000113dbbd10,0x0000000113dbc030] = 800
+     relocation     [0x0000000113dbbe60,0x0000000113dbbe78] = 24
+     main code      [0x0000000113dbbe80,0x0000000113dbbf30] = 176
+     stub code      [0x0000000113dbbf30,0x0000000113dbbf40] = 16
+     oops           [0x0000000113dbbf40,0x0000000113dbbf48] = 8
+     metadata       [0x0000000113dbbf48,0x0000000113dbbf50] = 8
+     scopes data    [0x0000000113dbbf50,0x0000000113dbbf88] = 56
+     scopes pcs     [0x0000000113dbbf88,0x0000000113dbc028] = 160
+     dependencies   [0x0000000113dbc028,0x0000000113dbc030] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012a415390} 'reader' '(Lorg/openjdk/jcstress/infra/results/II_Result;)V' in 'lab/VolatileMessage'
+      # this:     c_rarg1:c_rarg1
+                            = 'lab/VolatileMessage'
+      # parm0:    c_rarg2:c_rarg2
+                            = 'org/openjdk/jcstress/infra/results/II_Result'
+      #           [sp+0x20]  (sp of caller)
+      0x0000000113dbbe80: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x0000000113dbbe8c: ;   {runtime_call ic_miss_stub}
+      0x0000000113dbbe8c: fd2f fe17
+    [Verified Entry Point]
+      0x0000000113dbbe90: 1f20 03d5 | e953 40d1 | 3f01 00f9 | ff83 00d1 | fd7b 01a9 | 2804 0018 | 8923 40b9 | 1f01 09eb
+      0x0000000113dbbeb0: ;*synchronization entry
+                          ; - lab.VolatileMessage::reader@-1 (line 24)
+      0x0000000113dbbeb0: 2103 0054 | 2a40 0091
+
+      0x0000000113dbbeb8: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@1 (line 24)
+      0x0000000113dbbeb8: 4bfd df08
+
+      0x0000000113dbbebc: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@15 (line 25)
+      0x0000000113dbbebc: a201 00b4
+
+      0x0000000113dbbec0: ;*ifeq {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@20 (line 26)
+      0x0000000113dbbec0: 4b01 0034 | 2a0c 40b9
+
+      0x0000000113dbbec8: ;*putfield r2 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@31 (line 26)
+      0x0000000113dbbec8: 4a10 01b9
+
+      0x0000000113dbbecc: ;*synchronization entry
+                          ; - lab.VolatileMessage::reader@-1 (line 24)
+      0x0000000113dbbecc: 4b8c 00b9 | fd7b 41a9 | ff83 0091
+
+      0x0000000113dbbed8: ;   {poll_return}
+      0x0000000113dbbed8: 882b 42f9 | ff63 28eb | 4801 0054 | c003 5fd6 | 0a00 a012 | f7ff ff17 | 2101 8012 | fd03 0b2a
+      0x0000000113dbbef8: ; ImmutableOopMap {}
+                          ;*putfield r1 {reexecute=1 rethrow=0 return_oop=0}
+                          ; - (reexecute) lab.VolatileMessage::reader@15 (line 25)
+                          ;   {runtime_call UncommonTrapBlob}
+      0x0000000113dbbef8: 224c fe97
+
+      0x0000000113dbbefc: ;   {other}
+      0x0000000113dbbefc: 1f20 03d5 | 9f3d 80f2
+
+      0x0000000113dbbf04: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@15 (line 25)
+      0x0000000113dbbf04: 1f00 80f2
+
+      0x0000000113dbbf08: ;   {internal_word}
+      0x0000000113dbbf08: 88fe ff10 | 8837 02f9
+
+      0x0000000113dbbf10: ;   {runtime_call SafepointBlob}
+      0x0000000113dbbf10: 7c4a fe17 | 0830 83d2 | a87a a2f2 | 2800 c0f2 | 0001 3fd6 | e4ff ff17
+
+      0x0000000113dbbf28: ;   {other}
+      0x0000000113dbbf28: 0000 0000 | 0000 0000
+    [Exception Handler]
+      0x0000000113dbbf30: ;   {no_reloc}
+      0x0000000113dbbf30: 3449 ff17
+    [Deopt Handler Code]
+      0x0000000113dbbf34: 1e00 0010
+
+      0x0000000113dbbf38: ;   {runtime_call DeoptimizationBlob}
+      0x0000000113dbbf38: 424b fe17 | 0000 0000
+    [/MachCode]
+
+(ETA: in 00:00:01; at ??, 2026-12-10 01:13:46)
+(Sampling Rate: 2.88 M/sec)
+(JVMs: 0 starting, 1 running, 0 finishing)
+(CPUs: 2 configured, 2 allocated)
+(Results: 4 planned; 2 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+
+.......... [OK] lab.PlainMessage
+
+  Scheduling class:
+    writer: package group free, core group free
+    reader: package group free, core group free
+
+  CPU allocation: unspecified
+
+  Compilation: unified across all actors
+
+  JVM args: [-Djava.io.tmpdir=/private/tmp/java11-audit.HiWrbH/labs/java/11-safe-publication-c2/.lab-data/round/message/tmp, -Xcomp, -Xbatch, -XX:-TieredCompilation, -XX:-UseOnStackReplacement, -XX:+UnlockDiagnosticVMOptions, -XX:+LogCompilation, -XX:+LogVMOutput, -Xlog:deoptimization=debug:file=deopt-%p.txt, -XX:LogFile=actor-%p.xml, -XX:CompileCommand=compileonly,lab.PlainMessage::writer, -XX:CompileCommand=dontinline,lab.PlainMessage::writer, -XX:CompileCommand=print,lab.PlainMessage::writer, -XX:CompileCommand=compileonly,lab.PlainMessage::reader, -XX:CompileCommand=dontinline,lab.PlainMessage::reader, -XX:CompileCommand=print,lab.PlainMessage::reader, -XX:CompileCommand=compileonly,lab.VolatileMessage::writer, -XX:CompileCommand=dontinline,lab.VolatileMessage::writer, -XX:CompileCommand=print,lab.VolatileMessage::writer, -XX:CompileCommand=compileonly,lab.VolatileMessage::reader, -XX:CompileCommand=dontinline,lab.VolatileMessage::reader, -XX:CompileCommand=print,lab.VolatileMessage::reader]
+  Fork: #2
+
+  RESULT    SAMPLES     FREQ       EXPECT  DESCRIPTION
+   0, -1  2,139,081   39.43%   Acceptable  Flag was false.
+    1, 0         66   <0.01%  Interesting  Flag observed with default payload.
+   1, 42  3,286,024   60.57%   Acceptable  Payload observed.
+
+  VM output stream:
+    CompileCommand: compileonly lab/PlainMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.writer bool dontinline = true
+    CompileCommand: print lab/PlainMessage.writer bool print = true
+    CompileCommand: compileonly lab/PlainMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.reader bool dontinline = true
+    CompileCommand: print lab/PlainMessage.reader bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.writer bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.writer bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.reader bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.reader bool print = true
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+    [0.052s][warning][os] Loading hsdis library failed
+
+    Compiled method (c2) 51   34             lab.PlainMessage::writer (12 bytes)
+     total in heap  [0x0000000112283710,0x0000000112283988] = 632
+     relocation     [0x0000000112283860,0x0000000112283878] = 24
+     main code      [0x0000000112283880,0x00000001122838f8] = 120
+     stub code      [0x00000001122838f8,0x0000000112283908] = 16
+     oops           [0x0000000112283908,0x0000000112283910] = 8
+     metadata       [0x0000000112283910,0x0000000112283918] = 8
+     scopes data    [0x0000000112283918,0x0000000112283930] = 24
+     scopes pcs     [0x0000000112283930,0x0000000112283980] = 80
+     dependencies   [0x0000000112283980,0x0000000112283988] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012840f298} 'writer' '()V' in 'lab/PlainMessage'
+      #           [sp+0x20]  (sp of caller)
+      0x0000000112283880: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x000000011228388c: ;   {runtime_call ic_miss_stub}
+      0x000000011228388c: 7d31 fe17
+    [Verified Entry Point]
+      0x0000000112283890: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | c802 0018 | 8923 40b9 | 1f01 09eb
+
+      0x00000001122838a8: ;*synchronization entry
+                          ; - lab.PlainMessage::writer@-1 (line 18)
+      0x00000001122838a8: c101 0054 | eb03 0032 | 4a05 8052
+
+      0x00000001122838b4: ;*putfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::writer@8 (line 19)
+      0x00000001122838b4: 2b40 0039
+
+      0x00000001122838b8: ;*putfield payload {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::writer@3 (line 18)
+      0x00000001122838b8: 2a0c 00b9 | fd7b 41a9 | ff83 0091
+
+      0x00000001122838c4: ;   {poll_return}
+      0x00000001122838c4: 882b 42f9 | ff63 28eb | 4800 0054 | c003 5fd6
+
+      0x00000001122838d4: ;   {internal_word}
+      0x00000001122838d4: 88ff ff10 | 8837 02f9
+
+      0x00000001122838dc: ;   {runtime_call SafepointBlob}
+      0x00000001122838dc: 094c fe17 | 0830 93d2 | 2844 a2f2 | 2800 c0f2 | 0001 3fd6 | efff ff17
+
+      0x00000001122838f4: ;   {other}
+      0x00000001122838f4: 0000 0000
+    [Exception Handler]
+      0x00000001122838f8: ;   {no_reloc}
+      0x00000001122838f8: c24a ff17
+    [Deopt Handler Code]
+      0x00000001122838fc: 1e00 0010
+
+      0x0000000112283900: ;   {runtime_call DeoptimizationBlob}
+      0x0000000112283900: d04c fe17 | 0000 0000
+    [/MachCode]
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+
+    Compiled method (c2) 52   35             lab.PlainMessage::reader (35 bytes)
+     total in heap  [0x0000000112281610,0x0000000112281928] = 792
+     relocation     [0x0000000112281760,0x0000000112281778] = 24
+     main code      [0x0000000112281780,0x0000000112281828] = 168
+     stub code      [0x0000000112281828,0x0000000112281838] = 16
+     oops           [0x0000000112281838,0x0000000112281840] = 8
+     metadata       [0x0000000112281840,0x0000000112281848] = 8
+     scopes data    [0x0000000112281848,0x0000000112281880] = 56
+     scopes pcs     [0x0000000112281880,0x0000000112281920] = 160
+     dependencies   [0x0000000112281920,0x0000000112281928] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012840f390} 'reader' '(Lorg/openjdk/jcstress/infra/results/II_Result;)V' in 'lab/PlainMessage'
+      # this:     c_rarg1:c_rarg1
+                            = 'lab/PlainMessage'
+      # parm0:    c_rarg2:c_rarg2
+                            = 'org/openjdk/jcstress/infra/results/II_Result'
+      #           [sp+0x20]  (sp of caller)
+      0x0000000112281780: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x000000011228178c: ;   {runtime_call ic_miss_stub}
+      0x000000011228178c: bd39 fe17
+    [Verified Entry Point]
+      0x0000000112281790: 1f20 03d5 | e953 40d1 | 3f01 00f9 | ff83 00d1 | fd7b 01a9 | 0804 0018 | 8923 40b9 | 1f01 09eb
+      0x00000001122817b0: ;*synchronization entry
+                          ; - lab.PlainMessage::reader@-1 (line 24)
+      0x00000001122817b0: 0103 0054
+
+      0x00000001122817b4: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@1 (line 24)
+      0x00000001122817b4: 2b40 4039
+
+      0x00000001122817b8: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@15 (line 25)
+      0x00000001122817b8: a201 00b4
+
+      0x00000001122817bc: ;*ifeq {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@20 (line 26)
+      0x00000001122817bc: 4b01 0034 | 2a0c 40b9
+
+      0x00000001122817c4: ;*putfield r2 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@31 (line 26)
+      0x00000001122817c4: 4a10 01b9
+
+      0x00000001122817c8: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@1 (line 24)
+      0x00000001122817c8: 4b8c 00b9 | fd7b 41a9 | ff83 0091
+
+      0x00000001122817d4: ;   {poll_return}
+      0x00000001122817d4: 882b 42f9 | ff63 28eb | 4801 0054 | c003 5fd6 | 0a00 a012 | f7ff ff17 | 2101 8012 | fd03 0b2a
+      0x00000001122817f4: ; ImmutableOopMap {}
+                          ;*putfield r1 {reexecute=1 rethrow=0 return_oop=0}
+                          ; - (reexecute) lab.PlainMessage::reader@15 (line 25)
+                          ;   {runtime_call UncommonTrapBlob}
+      0x00000001122817f4: e355 fe97
+
+      0x00000001122817f8: ;   {other}
+      0x00000001122817f8: 1f20 03d5 | 1f3d 80f2
+
+      0x0000000112281800: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@15 (line 25)
+      0x0000000112281800: 1f00 80f2
+
+      0x0000000112281804: ;   {internal_word}
+      0x0000000112281804: 88fe ff10 | 8837 02f9
+
+      0x000000011228180c: ;   {runtime_call SafepointBlob}
+      0x000000011228180c: 3d54 fe17 | 0830 93d2 | 2844 a2f2 | 2800 c0f2 | 0001 3fd6 | e5ff ff17
+
+      0x0000000112281824: ;   {other}
+      0x0000000112281824: 0000 0000
+    [Exception Handler]
+      0x0000000112281828: ;   {no_reloc}
+      0x0000000112281828: f652 ff17
+    [Deopt Handler Code]
+      0x000000011228182c: 1e00 0010
+
+      0x0000000112281830: ;   {runtime_call DeoptimizationBlob}
+      0x0000000112281830: 0455 fe17 | 0000 0000
+    [/MachCode]
+
+(ETA: now)
+(Sampling Rate: 2.93 M/sec)
+(JVMs: 0 starting, 1 running, 0 finishing)
+(CPUs: 2 configured, 2 allocated)
+(Results: 4 planned; 3 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+
+.......... [OK] lab.PlainMessage
+
+  Scheduling class:
+    writer: package group free, core group free
+    reader: package group free, core group free
+
+  CPU allocation: unspecified
+
+  Compilation: unified across all actors
+
+  JVM args: [-Djava.io.tmpdir=/private/tmp/java11-audit.HiWrbH/labs/java/11-safe-publication-c2/.lab-data/round/message/tmp, -Xcomp, -Xbatch, -XX:-TieredCompilation, -XX:-UseOnStackReplacement, -XX:+UnlockDiagnosticVMOptions, -XX:+LogCompilation, -XX:+LogVMOutput, -Xlog:deoptimization=debug:file=deopt-%p.txt, -XX:LogFile=actor-%p.xml, -XX:CompileCommand=compileonly,lab.PlainMessage::writer, -XX:CompileCommand=dontinline,lab.PlainMessage::writer, -XX:CompileCommand=print,lab.PlainMessage::writer, -XX:CompileCommand=compileonly,lab.PlainMessage::reader, -XX:CompileCommand=dontinline,lab.PlainMessage::reader, -XX:CompileCommand=print,lab.PlainMessage::reader, -XX:CompileCommand=compileonly,lab.VolatileMessage::writer, -XX:CompileCommand=dontinline,lab.VolatileMessage::writer, -XX:CompileCommand=print,lab.VolatileMessage::writer, -XX:CompileCommand=compileonly,lab.VolatileMessage::reader, -XX:CompileCommand=dontinline,lab.VolatileMessage::reader, -XX:CompileCommand=print,lab.VolatileMessage::reader]
+  Fork: #1
+
+  RESULT    SAMPLES     FREQ       EXPECT  DESCRIPTION
+   0, -1  2,146,616   39.42%   Acceptable  Flag was false.
+    1, 0         76   <0.01%  Interesting  Flag observed with default payload.
+   1, 42  3,298,959   60.58%   Acceptable  Payload observed.
+
+  VM output stream:
+    CompileCommand: compileonly lab/PlainMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.writer bool dontinline = true
+    CompileCommand: print lab/PlainMessage.writer bool print = true
+    CompileCommand: compileonly lab/PlainMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.reader bool dontinline = true
+    CompileCommand: print lab/PlainMessage.reader bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.writer bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.writer bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.reader bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.reader bool print = true
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+    [0.051s][warning][os] Loading hsdis library failed
+
+    Compiled method (c2) 51   34             lab.PlainMessage::writer (12 bytes)
+     total in heap  [0x0000000113b6b410,0x0000000113b6b688] = 632
+     relocation     [0x0000000113b6b560,0x0000000113b6b578] = 24
+     main code      [0x0000000113b6b580,0x0000000113b6b5f8] = 120
+     stub code      [0x0000000113b6b5f8,0x0000000113b6b608] = 16
+     oops           [0x0000000113b6b608,0x0000000113b6b610] = 8
+     metadata       [0x0000000113b6b610,0x0000000113b6b618] = 8
+     scopes data    [0x0000000113b6b618,0x0000000113b6b630] = 24
+     scopes pcs     [0x0000000113b6b630,0x0000000113b6b680] = 80
+     dependencies   [0x0000000113b6b680,0x0000000113b6b688] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012a40f298} 'writer' '()V' in 'lab/PlainMessage'
+      #           [sp+0x20]  (sp of caller)
+      0x0000000113b6b580: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x0000000113b6b58c: ;   {runtime_call ic_miss_stub}
+      0x0000000113b6b58c: 3d32 fe17
+    [Verified Entry Point]
+      0x0000000113b6b590: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | c802 0018 | 8923 40b9 | 1f01 09eb
+
+      0x0000000113b6b5a8: ;*synchronization entry
+                          ; - lab.PlainMessage::writer@-1 (line 18)
+      0x0000000113b6b5a8: c101 0054 | eb03 0032 | 4a05 8052
+
+      0x0000000113b6b5b4: ;*putfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::writer@8 (line 19)
+      0x0000000113b6b5b4: 2b40 0039
+
+      0x0000000113b6b5b8: ;*putfield payload {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::writer@3 (line 18)
+      0x0000000113b6b5b8: 2a0c 00b9 | fd7b 41a9 | ff83 0091
+
+      0x0000000113b6b5c4: ;   {poll_return}
+      0x0000000113b6b5c4: 882b 42f9 | ff63 28eb | 4800 0054 | c003 5fd6
+
+      0x0000000113b6b5d4: ;   {internal_word}
+      0x0000000113b6b5d4: 88ff ff10 | 8837 02f9
+
+      0x0000000113b6b5dc: ;   {runtime_call SafepointBlob}
+      0x0000000113b6b5dc: c94c fe17 | 0830 83d2 | 0876 a2f2 | 2800 c0f2 | 0001 3fd6 | efff ff17
+
+      0x0000000113b6b5f4: ;   {other}
+      0x0000000113b6b5f4: 0000 0000
+    [Exception Handler]
+      0x0000000113b6b5f8: ;   {no_reloc}
+      0x0000000113b6b5f8: 824b ff17
+    [Deopt Handler Code]
+      0x0000000113b6b5fc: 1e00 0010
+
+      0x0000000113b6b600: ;   {runtime_call DeoptimizationBlob}
+      0x0000000113b6b600: 904d fe17 | 0000 0000
+    [/MachCode]
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+
+    Compiled method (c2) 51   35             lab.PlainMessage::reader (35 bytes)
+     total in heap  [0x0000000113b69310,0x0000000113b69628] = 792
+     relocation     [0x0000000113b69460,0x0000000113b69478] = 24
+     main code      [0x0000000113b69480,0x0000000113b69528] = 168
+     stub code      [0x0000000113b69528,0x0000000113b69538] = 16
+     oops           [0x0000000113b69538,0x0000000113b69540] = 8
+     metadata       [0x0000000113b69540,0x0000000113b69548] = 8
+     scopes data    [0x0000000113b69548,0x0000000113b69580] = 56
+     scopes pcs     [0x0000000113b69580,0x0000000113b69620] = 160
+     dependencies   [0x0000000113b69620,0x0000000113b69628] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012a40f390} 'reader' '(Lorg/openjdk/jcstress/infra/results/II_Result;)V' in 'lab/PlainMessage'
+      # this:     c_rarg1:c_rarg1
+                            = 'lab/PlainMessage'
+      # parm0:    c_rarg2:c_rarg2
+                            = 'org/openjdk/jcstress/infra/results/II_Result'
+      #           [sp+0x20]  (sp of caller)
+      0x0000000113b69480: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x0000000113b6948c: ;   {runtime_call ic_miss_stub}
+      0x0000000113b6948c: 7d3a fe17
+    [Verified Entry Point]
+      0x0000000113b69490: 1f20 03d5 | e953 40d1 | 3f01 00f9 | ff83 00d1 | fd7b 01a9 | 0804 0018 | 8923 40b9 | 1f01 09eb
+      0x0000000113b694b0: ;*synchronization entry
+                          ; - lab.PlainMessage::reader@-1 (line 24)
+      0x0000000113b694b0: 0103 0054
+
+      0x0000000113b694b4: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@1 (line 24)
+      0x0000000113b694b4: 2b40 4039
+
+      0x0000000113b694b8: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@15 (line 25)
+      0x0000000113b694b8: a201 00b4
+
+      0x0000000113b694bc: ;*ifeq {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@20 (line 26)
+      0x0000000113b694bc: 4b01 0034 | 2a0c 40b9
+
+      0x0000000113b694c4: ;*putfield r2 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@31 (line 26)
+      0x0000000113b694c4: 4a10 01b9
+
+      0x0000000113b694c8: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@1 (line 24)
+      0x0000000113b694c8: 4b8c 00b9 | fd7b 41a9 | ff83 0091
+
+      0x0000000113b694d4: ;   {poll_return}
+      0x0000000113b694d4: 882b 42f9 | ff63 28eb | 4801 0054 | c003 5fd6 | 0a00 a012 | f7ff ff17 | 2101 8012 | fd03 0b2a
+      0x0000000113b694f4: ; ImmutableOopMap {}
+                          ;*putfield r1 {reexecute=1 rethrow=0 return_oop=0}
+                          ; - (reexecute) lab.PlainMessage::reader@15 (line 25)
+                          ;   {runtime_call UncommonTrapBlob}
+      0x0000000113b694f4: a356 fe97
+
+      0x0000000113b694f8: ;   {other}
+      0x0000000113b694f8: 1f20 03d5 | 1f3d 80f2
+
+      0x0000000113b69500: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@15 (line 25)
+      0x0000000113b69500: 1f00 80f2
+
+      0x0000000113b69504: ;   {internal_word}
+      0x0000000113b69504: 88fe ff10 | 8837 02f9
+
+      0x0000000113b6950c: ;   {runtime_call SafepointBlob}
+      0x0000000113b6950c: fd54 fe17 | 0830 83d2 | 0876 a2f2 | 2800 c0f2 | 0001 3fd6 | e5ff ff17
+
+      0x0000000113b69524: ;   {other}
+      0x0000000113b69524: 0000 0000
+    [Exception Handler]
+      0x0000000113b69528: ;   {no_reloc}
+      0x0000000113b69528: b653 ff17
+    [Deopt Handler Code]
+      0x0000000113b6952c: 1e00 0010
+
+      0x0000000113b69530: ;   {runtime_call DeoptimizationBlob}
+      0x0000000113b69530: c455 fe17 | 0000 0000
+    [/MachCode]
+
+(ETA: now)
+(Sampling Rate: 2.96 M/sec)
+(JVMs: 0 starting, 0 running, 0 finishing)
+(CPUs: 2 configured, 0 allocated)
+(Results: 4 planned; 4 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+(ETA: now)
+(Sampling Rate: 2.59 M/sec)
+(JVMs: 0 starting, 0 running, 0 finishing)
+(CPUs: 2 configured, 0 allocated)
+(Results: 4 planned; 4 passed, 0 failed, 0 soft errs, 0 hard errs)
+
+
+
+RUN RESULTS:
+  Interesting tests: 1 matching test results.
+
+.......... [OK] lab.PlainMessage
+
+  Results across all configurations:
+
+  RESULT    SAMPLES     FREQ       EXPECT  DESCRIPTION
+   0, -1  4,285,697   39.42%   Acceptable  Flag was false.
+    1, 0        142   <0.01%  Interesting  Flag observed with default payload.
+   1, 42  6,584,983   60.57%   Acceptable  Payload observed.
+
+  VM output stream:
+    CompileCommand: compileonly lab/PlainMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.writer bool dontinline = true
+    CompileCommand: print lab/PlainMessage.writer bool print = true
+    CompileCommand: compileonly lab/PlainMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.reader bool dontinline = true
+    CompileCommand: print lab/PlainMessage.reader bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.writer bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.writer bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.reader bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.reader bool print = true
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+    [0.052s][warning][os] Loading hsdis library failed
+
+    Compiled method (c2) 51   34             lab.PlainMessage::writer (12 bytes)
+     total in heap  [0x0000000112283710,0x0000000112283988] = 632
+     relocation     [0x0000000112283860,0x0000000112283878] = 24
+     main code      [0x0000000112283880,0x00000001122838f8] = 120
+     stub code      [0x00000001122838f8,0x0000000112283908] = 16
+     oops           [0x0000000112283908,0x0000000112283910] = 8
+     metadata       [0x0000000112283910,0x0000000112283918] = 8
+     scopes data    [0x0000000112283918,0x0000000112283930] = 24
+     scopes pcs     [0x0000000112283930,0x0000000112283980] = 80
+     dependencies   [0x0000000112283980,0x0000000112283988] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012840f298} 'writer' '()V' in 'lab/PlainMessage'
+      #           [sp+0x20]  (sp of caller)
+      0x0000000112283880: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x000000011228388c: ;   {runtime_call ic_miss_stub}
+      0x000000011228388c: 7d31 fe17
+    [Verified Entry Point]
+      0x0000000112283890: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | c802 0018 | 8923 40b9 | 1f01 09eb
+
+      0x00000001122838a8: ;*synchronization entry
+                          ; - lab.PlainMessage::writer@-1 (line 18)
+      0x00000001122838a8: c101 0054 | eb03 0032 | 4a05 8052
+
+      0x00000001122838b4: ;*putfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::writer@8 (line 19)
+      0x00000001122838b4: 2b40 0039
+
+      0x00000001122838b8: ;*putfield payload {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::writer@3 (line 18)
+      0x00000001122838b8: 2a0c 00b9 | fd7b 41a9 | ff83 0091
+
+      0x00000001122838c4: ;   {poll_return}
+      0x00000001122838c4: 882b 42f9 | ff63 28eb | 4800 0054 | c003 5fd6
+
+      0x00000001122838d4: ;   {internal_word}
+      0x00000001122838d4: 88ff ff10 | 8837 02f9
+
+      0x00000001122838dc: ;   {runtime_call SafepointBlob}
+      0x00000001122838dc: 094c fe17 | 0830 93d2 | 2844 a2f2 | 2800 c0f2 | 0001 3fd6 | efff ff17
+
+      0x00000001122838f4: ;   {other}
+      0x00000001122838f4: 0000 0000
+    [Exception Handler]
+      0x00000001122838f8: ;   {no_reloc}
+      0x00000001122838f8: c24a ff17
+    [Deopt Handler Code]
+      0x00000001122838fc: 1e00 0010
+
+      0x0000000112283900: ;   {runtime_call DeoptimizationBlob}
+      0x0000000112283900: d04c fe17 | 0000 0000
+    [/MachCode]
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+
+    Compiled method (c2) 52   35             lab.PlainMessage::reader (35 bytes)
+     total in heap  [0x0000000112281610,0x0000000112281928] = 792
+     relocation     [0x0000000112281760,0x0000000112281778] = 24
+     main code      [0x0000000112281780,0x0000000112281828] = 168
+     stub code      [0x0000000112281828,0x0000000112281838] = 16
+     oops           [0x0000000112281838,0x0000000112281840] = 8
+     metadata       [0x0000000112281840,0x0000000112281848] = 8
+     scopes data    [0x0000000112281848,0x0000000112281880] = 56
+     scopes pcs     [0x0000000112281880,0x0000000112281920] = 160
+     dependencies   [0x0000000112281920,0x0000000112281928] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012840f390} 'reader' '(Lorg/openjdk/jcstress/infra/results/II_Result;)V' in 'lab/PlainMessage'
+      # this:     c_rarg1:c_rarg1
+                            = 'lab/PlainMessage'
+      # parm0:    c_rarg2:c_rarg2
+                            = 'org/openjdk/jcstress/infra/results/II_Result'
+      #           [sp+0x20]  (sp of caller)
+      0x0000000112281780: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x000000011228178c: ;   {runtime_call ic_miss_stub}
+      0x000000011228178c: bd39 fe17
+    [Verified Entry Point]
+      0x0000000112281790: 1f20 03d5 | e953 40d1 | 3f01 00f9 | ff83 00d1 | fd7b 01a9 | 0804 0018 | 8923 40b9 | 1f01 09eb
+      0x00000001122817b0: ;*synchronization entry
+                          ; - lab.PlainMessage::reader@-1 (line 24)
+      0x00000001122817b0: 0103 0054
+
+      0x00000001122817b4: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@1 (line 24)
+      0x00000001122817b4: 2b40 4039
+
+      0x00000001122817b8: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@15 (line 25)
+      0x00000001122817b8: a201 00b4
+
+      0x00000001122817bc: ;*ifeq {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@20 (line 26)
+      0x00000001122817bc: 4b01 0034 | 2a0c 40b9
+
+      0x00000001122817c4: ;*putfield r2 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@31 (line 26)
+      0x00000001122817c4: 4a10 01b9
+
+      0x00000001122817c8: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@1 (line 24)
+      0x00000001122817c8: 4b8c 00b9 | fd7b 41a9 | ff83 0091
+
+      0x00000001122817d4: ;   {poll_return}
+      0x00000001122817d4: 882b 42f9 | ff63 28eb | 4801 0054 | c003 5fd6 | 0a00 a012 | f7ff ff17 | 2101 8012 | fd03 0b2a
+      0x00000001122817f4: ; ImmutableOopMap {}
+                          ;*putfield r1 {reexecute=1 rethrow=0 return_oop=0}
+                          ; - (reexecute) lab.PlainMessage::reader@15 (line 25)
+                          ;   {runtime_call UncommonTrapBlob}
+      0x00000001122817f4: e355 fe97
+
+      0x00000001122817f8: ;   {other}
+      0x00000001122817f8: 1f20 03d5 | 1f3d 80f2
+
+      0x0000000112281800: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@15 (line 25)
+      0x0000000112281800: 1f00 80f2
+
+      0x0000000112281804: ;   {internal_word}
+      0x0000000112281804: 88fe ff10 | 8837 02f9
+
+      0x000000011228180c: ;   {runtime_call SafepointBlob}
+      0x000000011228180c: 3d54 fe17 | 0830 93d2 | 2844 a2f2 | 2800 c0f2 | 0001 3fd6 | e5ff ff17
+
+      0x0000000112281824: ;   {other}
+      0x0000000112281824: 0000 0000
+    [Exception Handler]
+      0x0000000112281828: ;   {no_reloc}
+      0x0000000112281828: f652 ff17
+    [Deopt Handler Code]
+      0x000000011228182c: 1e00 0010
+
+      0x0000000112281830: ;   {runtime_call DeoptimizationBlob}
+      0x0000000112281830: 0455 fe17 | 0000 0000
+    [/MachCode]
+    CompileCommand: compileonly lab/PlainMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.writer bool dontinline = true
+    CompileCommand: print lab/PlainMessage.writer bool print = true
+    CompileCommand: compileonly lab/PlainMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.reader bool dontinline = true
+    CompileCommand: print lab/PlainMessage.reader bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.writer bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.writer bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.reader bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.reader bool print = true
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+    [0.051s][warning][os] Loading hsdis library failed
+
+    Compiled method (c2) 51   34             lab.PlainMessage::writer (12 bytes)
+     total in heap  [0x0000000113b6b410,0x0000000113b6b688] = 632
+     relocation     [0x0000000113b6b560,0x0000000113b6b578] = 24
+     main code      [0x0000000113b6b580,0x0000000113b6b5f8] = 120
+     stub code      [0x0000000113b6b5f8,0x0000000113b6b608] = 16
+     oops           [0x0000000113b6b608,0x0000000113b6b610] = 8
+     metadata       [0x0000000113b6b610,0x0000000113b6b618] = 8
+     scopes data    [0x0000000113b6b618,0x0000000113b6b630] = 24
+     scopes pcs     [0x0000000113b6b630,0x0000000113b6b680] = 80
+     dependencies   [0x0000000113b6b680,0x0000000113b6b688] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012a40f298} 'writer' '()V' in 'lab/PlainMessage'
+      #           [sp+0x20]  (sp of caller)
+      0x0000000113b6b580: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x0000000113b6b58c: ;   {runtime_call ic_miss_stub}
+      0x0000000113b6b58c: 3d32 fe17
+    [Verified Entry Point]
+      0x0000000113b6b590: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | c802 0018 | 8923 40b9 | 1f01 09eb
+
+      0x0000000113b6b5a8: ;*synchronization entry
+                          ; - lab.PlainMessage::writer@-1 (line 18)
+      0x0000000113b6b5a8: c101 0054 | eb03 0032 | 4a05 8052
+
+      0x0000000113b6b5b4: ;*putfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::writer@8 (line 19)
+      0x0000000113b6b5b4: 2b40 0039
+
+      0x0000000113b6b5b8: ;*putfield payload {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::writer@3 (line 18)
+      0x0000000113b6b5b8: 2a0c 00b9 | fd7b 41a9 | ff83 0091
+
+      0x0000000113b6b5c4: ;   {poll_return}
+      0x0000000113b6b5c4: 882b 42f9 | ff63 28eb | 4800 0054 | c003 5fd6
+
+      0x0000000113b6b5d4: ;   {internal_word}
+      0x0000000113b6b5d4: 88ff ff10 | 8837 02f9
+
+      0x0000000113b6b5dc: ;   {runtime_call SafepointBlob}
+      0x0000000113b6b5dc: c94c fe17 | 0830 83d2 | 0876 a2f2 | 2800 c0f2 | 0001 3fd6 | efff ff17
+
+      0x0000000113b6b5f4: ;   {other}
+      0x0000000113b6b5f4: 0000 0000
+    [Exception Handler]
+      0x0000000113b6b5f8: ;   {no_reloc}
+      0x0000000113b6b5f8: 824b ff17
+    [Deopt Handler Code]
+      0x0000000113b6b5fc: 1e00 0010
+
+      0x0000000113b6b600: ;   {runtime_call DeoptimizationBlob}
+      0x0000000113b6b600: 904d fe17 | 0000 0000
+    [/MachCode]
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+
+    Compiled method (c2) 51   35             lab.PlainMessage::reader (35 bytes)
+     total in heap  [0x0000000113b69310,0x0000000113b69628] = 792
+     relocation     [0x0000000113b69460,0x0000000113b69478] = 24
+     main code      [0x0000000113b69480,0x0000000113b69528] = 168
+     stub code      [0x0000000113b69528,0x0000000113b69538] = 16
+     oops           [0x0000000113b69538,0x0000000113b69540] = 8
+     metadata       [0x0000000113b69540,0x0000000113b69548] = 8
+     scopes data    [0x0000000113b69548,0x0000000113b69580] = 56
+     scopes pcs     [0x0000000113b69580,0x0000000113b69620] = 160
+     dependencies   [0x0000000113b69620,0x0000000113b69628] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012a40f390} 'reader' '(Lorg/openjdk/jcstress/infra/results/II_Result;)V' in 'lab/PlainMessage'
+      # this:     c_rarg1:c_rarg1
+                            = 'lab/PlainMessage'
+      # parm0:    c_rarg2:c_rarg2
+                            = 'org/openjdk/jcstress/infra/results/II_Result'
+      #           [sp+0x20]  (sp of caller)
+      0x0000000113b69480: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x0000000113b6948c: ;   {runtime_call ic_miss_stub}
+      0x0000000113b6948c: 7d3a fe17
+    [Verified Entry Point]
+      0x0000000113b69490: 1f20 03d5 | e953 40d1 | 3f01 00f9 | ff83 00d1 | fd7b 01a9 | 0804 0018 | 8923 40b9 | 1f01 09eb
+      0x0000000113b694b0: ;*synchronization entry
+                          ; - lab.PlainMessage::reader@-1 (line 24)
+      0x0000000113b694b0: 0103 0054
+
+      0x0000000113b694b4: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@1 (line 24)
+      0x0000000113b694b4: 2b40 4039
+
+      0x0000000113b694b8: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@15 (line 25)
+      0x0000000113b694b8: a201 00b4
+
+      0x0000000113b694bc: ;*ifeq {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@20 (line 26)
+      0x0000000113b694bc: 4b01 0034 | 2a0c 40b9
+
+      0x0000000113b694c4: ;*putfield r2 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@31 (line 26)
+      0x0000000113b694c4: 4a10 01b9
+
+      0x0000000113b694c8: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@1 (line 24)
+      0x0000000113b694c8: 4b8c 00b9 | fd7b 41a9 | ff83 0091
+
+      0x0000000113b694d4: ;   {poll_return}
+      0x0000000113b694d4: 882b 42f9 | ff63 28eb | 4801 0054 | c003 5fd6 | 0a00 a012 | f7ff ff17 | 2101 8012 | fd03 0b2a
+      0x0000000113b694f4: ; ImmutableOopMap {}
+                          ;*putfield r1 {reexecute=1 rethrow=0 return_oop=0}
+                          ; - (reexecute) lab.PlainMessage::reader@15 (line 25)
+                          ;   {runtime_call UncommonTrapBlob}
+      0x0000000113b694f4: a356 fe97
+
+      0x0000000113b694f8: ;   {other}
+      0x0000000113b694f8: 1f20 03d5 | 1f3d 80f2
+
+      0x0000000113b69500: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.PlainMessage::reader@15 (line 25)
+      0x0000000113b69500: 1f00 80f2
+
+      0x0000000113b69504: ;   {internal_word}
+      0x0000000113b69504: 88fe ff10 | 8837 02f9
+
+      0x0000000113b6950c: ;   {runtime_call SafepointBlob}
+      0x0000000113b6950c: fd54 fe17 | 0830 83d2 | 0876 a2f2 | 2800 c0f2 | 0001 3fd6 | e5ff ff17
+
+      0x0000000113b69524: ;   {other}
+      0x0000000113b69524: 0000 0000
+    [Exception Handler]
+      0x0000000113b69528: ;   {no_reloc}
+      0x0000000113b69528: b653 ff17
+    [Deopt Handler Code]
+      0x0000000113b6952c: 1e00 0010
+
+      0x0000000113b69530: ;   {runtime_call DeoptimizationBlob}
+      0x0000000113b69530: c455 fe17 | 0000 0000
+    [/MachCode]
+
+
+  Failed tests: No matches.
+
+  Error tests: No matches.
+
+  All remaining tests: 1 matching test results.
+
+.......... [OK] lab.VolatileMessage
+
+  Results across all configurations:
+
+  RESULT    SAMPLES     FREQ      EXPECT  DESCRIPTION
+   0, -1  6,103,637   58.57%  Acceptable  Flag was false.
+    1, 0          0    0.00%   Forbidden  Flag observed with default payload.
+   1, 42  4,316,625   41.43%  Acceptable  Payload observed.
+
+  VM output stream:
+    CompileCommand: compileonly lab/PlainMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.writer bool dontinline = true
+    CompileCommand: print lab/PlainMessage.writer bool print = true
+    CompileCommand: compileonly lab/PlainMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.reader bool dontinline = true
+    CompileCommand: print lab/PlainMessage.reader bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.writer bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.writer bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.reader bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.reader bool print = true
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+    [0.052s][warning][os] Loading hsdis library failed
+
+    Compiled method (c2) 51   34             lab.VolatileMessage::writer (12 bytes)
+     total in heap  [0x000000010f773490,0x000000010f7736f8] = 616
+     relocation     [0x000000010f7735e0,0x000000010f7735f8] = 24
+     main code      [0x000000010f773600,0x000000010f773680] = 128
+     stub code      [0x000000010f773680,0x000000010f773690] = 16
+     oops           [0x000000010f773690,0x000000010f773698] = 8
+     metadata       [0x000000010f773698,0x000000010f7736a0] = 8
+     scopes data    [0x000000010f7736a0,0x000000010f7736b0] = 16
+     scopes pcs     [0x000000010f7736b0,0x000000010f7736f0] = 64
+     dependencies   [0x000000010f7736f0,0x000000010f7736f8] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012540f288} 'writer' '()V' in 'lab/VolatileMessage'
+      #           [sp+0x20]  (sp of caller)
+      0x000000010f773600: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x000000010f77360c: ;   {runtime_call ic_miss_stub}
+      0x000000010f77360c: 1d32 fe17
+    [Verified Entry Point]
+      0x000000010f773610: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | e802 0018 | 8923 40b9 | 1f01 09eb
+
+      0x000000010f773628: ;*synchronization entry
+                          ; - lab.VolatileMessage::writer@-1 (line 18)
+      0x000000010f773628: e101 0054 | 4b05 8052 | 2b0c 00b9 | eb03 0032 | 2a40 0091
+
+      0x000000010f77363c: ;*putfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::writer@8 (line 19)
+      0x000000010f77363c: 4bfd 9f08 | fd7b 41a9 | ff83 0091
+
+      0x000000010f773648: ;   {poll_return}
+      0x000000010f773648: 882b 42f9 | ff63 28eb | 4800 0054 | c003 5fd6
+
+      0x000000010f773658: ;   {internal_word}
+      0x000000010f773658: 88ff ff10 | 8837 02f9
+
+      0x000000010f773660: ;   {runtime_call SafepointBlob}
+      0x000000010f773660: a84c fe17 | 0830 93d2 | 08ee a1f2 | 2800 c0f2 | 0001 3fd6 | eeff ff17
+
+      0x000000010f773678: ;   {other}
+      0x000000010f773678: 0000 0000 | 0000 0000
+    [Exception Handler]
+      0x000000010f773680: ;   {no_reloc}
+      0x000000010f773680: 604b ff17
+    [Deopt Handler Code]
+      0x000000010f773684: 1e00 0010
+
+      0x000000010f773688: ;   {runtime_call DeoptimizationBlob}
+      0x000000010f773688: 6e4d fe17 | 0000 0000
+    [/MachCode]
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+
+    Compiled method (c2) 52   35             lab.VolatileMessage::reader (35 bytes)
+     total in heap  [0x000000010f771390,0x000000010f7716b0] = 800
+     relocation     [0x000000010f7714e0,0x000000010f7714f8] = 24
+     main code      [0x000000010f771500,0x000000010f7715b0] = 176
+     stub code      [0x000000010f7715b0,0x000000010f7715c0] = 16
+     oops           [0x000000010f7715c0,0x000000010f7715c8] = 8
+     metadata       [0x000000010f7715c8,0x000000010f7715d0] = 8
+     scopes data    [0x000000010f7715d0,0x000000010f771608] = 56
+     scopes pcs     [0x000000010f771608,0x000000010f7716a8] = 160
+     dependencies   [0x000000010f7716a8,0x000000010f7716b0] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012540f380} 'reader' '(Lorg/openjdk/jcstress/infra/results/II_Result;)V' in 'lab/VolatileMessage'
+      # this:     c_rarg1:c_rarg1
+                            = 'lab/VolatileMessage'
+      # parm0:    c_rarg2:c_rarg2
+                            = 'org/openjdk/jcstress/infra/results/II_Result'
+      #           [sp+0x20]  (sp of caller)
+      0x000000010f771500: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x000000010f77150c: ;   {runtime_call ic_miss_stub}
+      0x000000010f77150c: 5d3a fe17
+    [Verified Entry Point]
+      0x000000010f771510: 1f20 03d5 | e953 40d1 | 3f01 00f9 | ff83 00d1 | fd7b 01a9 | 2804 0018 | 8923 40b9 | 1f01 09eb
+      0x000000010f771530: ;*synchronization entry
+                          ; - lab.VolatileMessage::reader@-1 (line 24)
+      0x000000010f771530: 2103 0054 | 2a40 0091
+
+      0x000000010f771538: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@1 (line 24)
+      0x000000010f771538: 4bfd df08
+
+      0x000000010f77153c: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@15 (line 25)
+      0x000000010f77153c: a201 00b4
+
+      0x000000010f771540: ;*ifeq {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@20 (line 26)
+      0x000000010f771540: 4b01 0034 | 2a0c 40b9
+
+      0x000000010f771548: ;*putfield r2 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@31 (line 26)
+      0x000000010f771548: 4a10 01b9
+
+      0x000000010f77154c: ;*synchronization entry
+                          ; - lab.VolatileMessage::reader@-1 (line 24)
+      0x000000010f77154c: 4b8c 00b9 | fd7b 41a9 | ff83 0091
+
+      0x000000010f771558: ;   {poll_return}
+      0x000000010f771558: 882b 42f9 | ff63 28eb | 4801 0054 | c003 5fd6 | 0a00 a012 | f7ff ff17 | 2101 8012 | fd03 0b2a
+      0x000000010f771578: ; ImmutableOopMap {}
+                          ;*putfield r1 {reexecute=1 rethrow=0 return_oop=0}
+                          ; - (reexecute) lab.VolatileMessage::reader@15 (line 25)
+                          ;   {runtime_call UncommonTrapBlob}
+      0x000000010f771578: 8256 fe97
+
+      0x000000010f77157c: ;   {other}
+      0x000000010f77157c: 1f20 03d5 | 9f3d 80f2
+
+      0x000000010f771584: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@15 (line 25)
+      0x000000010f771584: 1f00 80f2
+
+      0x000000010f771588: ;   {internal_word}
+      0x000000010f771588: 88fe ff10 | 8837 02f9
+
+      0x000000010f771590: ;   {runtime_call SafepointBlob}
+      0x000000010f771590: dc54 fe17 | 0830 93d2 | 08ee a1f2 | 2800 c0f2 | 0001 3fd6 | e4ff ff17
+
+      0x000000010f7715a8: ;   {other}
+      0x000000010f7715a8: 0000 0000 | 0000 0000
+    [Exception Handler]
+      0x000000010f7715b0: ;   {no_reloc}
+      0x000000010f7715b0: 9453 ff17
+    [Deopt Handler Code]
+      0x000000010f7715b4: 1e00 0010
+
+      0x000000010f7715b8: ;   {runtime_call DeoptimizationBlob}
+      0x000000010f7715b8: a255 fe17 | 0000 0000
+    [/MachCode]
+    CompileCommand: compileonly lab/PlainMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.writer bool dontinline = true
+    CompileCommand: print lab/PlainMessage.writer bool print = true
+    CompileCommand: compileonly lab/PlainMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/PlainMessage.reader bool dontinline = true
+    CompileCommand: print lab/PlainMessage.reader bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.writer bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.writer bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.writer bool print = true
+    CompileCommand: compileonly lab/VolatileMessage.reader bool compileonly = true
+    CompileCommand: dontinline lab/VolatileMessage.reader bool dontinline = true
+    CompileCommand: print lab/VolatileMessage.reader bool print = true
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+    [0.053s][warning][os] Loading hsdis library failed
+
+    Compiled method (c2) 53   34             lab.VolatileMessage::writer (12 bytes)
+     total in heap  [0x0000000113dbba10,0x0000000113dbbc78] = 616
+     relocation     [0x0000000113dbbb60,0x0000000113dbbb78] = 24
+     main code      [0x0000000113dbbb80,0x0000000113dbbc00] = 128
+     stub code      [0x0000000113dbbc00,0x0000000113dbbc10] = 16
+     oops           [0x0000000113dbbc10,0x0000000113dbbc18] = 8
+     metadata       [0x0000000113dbbc18,0x0000000113dbbc20] = 8
+     scopes data    [0x0000000113dbbc20,0x0000000113dbbc30] = 16
+     scopes pcs     [0x0000000113dbbc30,0x0000000113dbbc70] = 64
+     dependencies   [0x0000000113dbbc70,0x0000000113dbbc78] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012a415298} 'writer' '()V' in 'lab/VolatileMessage'
+      #           [sp+0x20]  (sp of caller)
+      0x0000000113dbbb80: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x0000000113dbbb8c: ;   {runtime_call ic_miss_stub}
+      0x0000000113dbbb8c: bd30 fe17
+    [Verified Entry Point]
+      0x0000000113dbbb90: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | e802 0018 | 8923 40b9 | 1f01 09eb
+
+      0x0000000113dbbba8: ;*synchronization entry
+                          ; - lab.VolatileMessage::writer@-1 (line 18)
+      0x0000000113dbbba8: e101 0054 | 4b05 8052 | 2b0c 00b9 | eb03 0032 | 2a40 0091
+
+      0x0000000113dbbbbc: ;*putfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::writer@8 (line 19)
+      0x0000000113dbbbbc: 4bfd 9f08 | fd7b 41a9 | ff83 0091
+
+      0x0000000113dbbbc8: ;   {poll_return}
+      0x0000000113dbbbc8: 882b 42f9 | ff63 28eb | 4800 0054 | c003 5fd6
+
+      0x0000000113dbbbd8: ;   {internal_word}
+      0x0000000113dbbbd8: 88ff ff10 | 8837 02f9
+
+      0x0000000113dbbbe0: ;   {runtime_call SafepointBlob}
+      0x0000000113dbbbe0: 484b fe17 | 0830 83d2 | a87a a2f2 | 2800 c0f2 | 0001 3fd6 | eeff ff17
+
+      0x0000000113dbbbf8: ;   {other}
+      0x0000000113dbbbf8: 0000 0000 | 0000 0000
+    [Exception Handler]
+      0x0000000113dbbc00: ;   {no_reloc}
+      0x0000000113dbbc00: 004a ff17
+    [Deopt Handler Code]
+      0x0000000113dbbc04: 1e00 0010
+
+      0x0000000113dbbc08: ;   {runtime_call DeoptimizationBlob}
+      0x0000000113dbbc08: 0e4c fe17 | 0000 0000
+    [/MachCode]
+
+    ============================= C2-compiled nmethod ==============================
+    ----------------------------------- Assembly -----------------------------------
+
+    Compiled method (c2) 54   35             lab.VolatileMessage::reader (35 bytes)
+     total in heap  [0x0000000113dbbd10,0x0000000113dbc030] = 800
+     relocation     [0x0000000113dbbe60,0x0000000113dbbe78] = 24
+     main code      [0x0000000113dbbe80,0x0000000113dbbf30] = 176
+     stub code      [0x0000000113dbbf30,0x0000000113dbbf40] = 16
+     oops           [0x0000000113dbbf40,0x0000000113dbbf48] = 8
+     metadata       [0x0000000113dbbf48,0x0000000113dbbf50] = 8
+     scopes data    [0x0000000113dbbf50,0x0000000113dbbf88] = 56
+     scopes pcs     [0x0000000113dbbf88,0x0000000113dbc028] = 160
+     dependencies   [0x0000000113dbc028,0x0000000113dbc030] = 8
+
+    [Constant Pool (empty)]
+
+    [MachCode]
+    [Entry Point]
+      # {method} {0x000000012a415390} 'reader' '(Lorg/openjdk/jcstress/infra/results/II_Result;)V' in 'lab/VolatileMessage'
+      # this:     c_rarg1:c_rarg1
+                            = 'lab/VolatileMessage'
+      # parm0:    c_rarg2:c_rarg2
+                            = 'org/openjdk/jcstress/infra/results/II_Result'
+      #           [sp+0x20]  (sp of caller)
+      0x0000000113dbbe80: 2808 40b9 | 3f01 086b | 4000 0054
+
+      0x0000000113dbbe8c: ;   {runtime_call ic_miss_stub}
+      0x0000000113dbbe8c: fd2f fe17
+    [Verified Entry Point]
+      0x0000000113dbbe90: 1f20 03d5 | e953 40d1 | 3f01 00f9 | ff83 00d1 | fd7b 01a9 | 2804 0018 | 8923 40b9 | 1f01 09eb
+      0x0000000113dbbeb0: ;*synchronization entry
+                          ; - lab.VolatileMessage::reader@-1 (line 24)
+      0x0000000113dbbeb0: 2103 0054 | 2a40 0091
+
+      0x0000000113dbbeb8: ;*getfield ready {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@1 (line 24)
+      0x0000000113dbbeb8: 4bfd df08
+
+      0x0000000113dbbebc: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@15 (line 25)
+      0x0000000113dbbebc: a201 00b4
+
+      0x0000000113dbbec0: ;*ifeq {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@20 (line 26)
+      0x0000000113dbbec0: 4b01 0034 | 2a0c 40b9
+
+      0x0000000113dbbec8: ;*putfield r2 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@31 (line 26)
+      0x0000000113dbbec8: 4a10 01b9
+
+      0x0000000113dbbecc: ;*synchronization entry
+                          ; - lab.VolatileMessage::reader@-1 (line 24)
+      0x0000000113dbbecc: 4b8c 00b9 | fd7b 41a9 | ff83 0091
+
+      0x0000000113dbbed8: ;   {poll_return}
+      0x0000000113dbbed8: 882b 42f9 | ff63 28eb | 4801 0054 | c003 5fd6 | 0a00 a012 | f7ff ff17 | 2101 8012 | fd03 0b2a
+      0x0000000113dbbef8: ; ImmutableOopMap {}
+                          ;*putfield r1 {reexecute=1 rethrow=0 return_oop=0}
+                          ; - (reexecute) lab.VolatileMessage::reader@15 (line 25)
+                          ;   {runtime_call UncommonTrapBlob}
+      0x0000000113dbbef8: 224c fe97
+
+      0x0000000113dbbefc: ;   {other}
+      0x0000000113dbbefc: 1f20 03d5 | 9f3d 80f2
+
+      0x0000000113dbbf04: ;*putfield r1 {reexecute=0 rethrow=0 return_oop=0}
+                          ; - lab.VolatileMessage::reader@15 (line 25)
+      0x0000000113dbbf04: 1f00 80f2
+
+      0x0000000113dbbf08: ;   {internal_word}
+      0x0000000113dbbf08: 88fe ff10 | 8837 02f9
+
+      0x0000000113dbbf10: ;   {runtime_call SafepointBlob}
+      0x0000000113dbbf10: 7c4a fe17 | 0830 83d2 | a87a a2f2 | 2800 c0f2 | 0001 3fd6 | e4ff ff17
+
+      0x0000000113dbbf28: ;   {other}
+      0x0000000113dbbf28: 0000 0000 | 0000 0000
+    [Exception Handler]
+      0x0000000113dbbf30: ;   {no_reloc}
+      0x0000000113dbbf30: 3449 ff17
+    [Deopt Handler Code]
+      0x0000000113dbbf34: 1e00 0010
+
+      0x0000000113dbbf38: ;   {runtime_call DeoptimizationBlob}
+      0x0000000113dbbf38: 424b fe17 | 0000 0000
+    [/MachCode]
+
+
+
+  HTML report generated at /private/tmp/java11-audit.HiWrbH/labs/java/11-safe-publication-c2/.lab-data/round/message/report/index.html

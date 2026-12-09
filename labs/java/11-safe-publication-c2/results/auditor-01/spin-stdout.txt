@@ -1,0 +1,396 @@
+
+--- 1-plain ---
+CompileCommand: compileonly lab/Spin$Plain.await bool compileonly = true
+CompileCommand: dontinline lab/Spin$Plain.await bool dontinline = true
+CompileCommand: print lab/Spin$Plain.await bool print = true
+SPIN_START pid=69653 nanoTime=98911867392875
+
+============================= C2-compiled nmethod ==============================
+----------------------------------- Assembly -----------------------------------
+[0.030s][warning][os] Loading hsdis library failed
+
+Compiled method (c2) 29   41             lab.Spin$Plain::await (11 bytes)
+ total in heap  [0x000000010f591990,0x000000010f591be8] = 600
+ relocation     [0x000000010f591ae0,0x000000010f591af8] = 24
+ main code      [0x000000010f591b00,0x000000010f591b80] = 128
+ stub code      [0x000000010f591b80,0x000000010f591b90] = 16
+ oops           [0x000000010f591b90,0x000000010f591b98] = 8
+ metadata       [0x000000010f591b98,0x000000010f591ba0] = 8
+ scopes data    [0x000000010f591ba0,0x000000010f591bb0] = 16
+ scopes pcs     [0x000000010f591bb0,0x000000010f591be0] = 48
+ dependencies   [0x000000010f591be0,0x000000010f591be8] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x0000000119401198} 'await' '()V' in 'lab/Spin$Plain'
+  #           [sp+0x20]  (sp of caller)
+  0x000000010f591b00: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x000000010f591b0c: ;   {runtime_call ic_miss_stub}
+  0x000000010f591b0c: dd48 fe17
+[Verified Entry Point]
+  0x000000010f591b10: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | e802 0018 | 8923 40b9 | 1f01 09eb | e101 0054 | 2b30 4039
+  0x000000010f591b30: eb00 0034 | fd7b 41a9 | ff83 0091
+
+  0x000000010f591b3c: ;   {poll_return}
+  0x000000010f591b3c: 882b 42f9 | ff63 28eb | a800 0054 | c003 5fd6
+
+  0x000000010f591b4c: ; ImmutableOopMap {c_rarg1=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.Spin$Plain::await@7 (line 10)
+  0x000000010f591b4c: 8a2f 42f9
+
+  0x000000010f591b50: ;   {poll}
+  0x000000010f591b50: 5f01 40b9 | feff ff17
+
+  0x000000010f591b58: ;   {internal_word}
+  0x000000010f591b58: 28ff ff10 | 8837 02f9
+
+  0x000000010f591b60: ;   {runtime_call SafepointBlob}
+  0x000000010f591b60: 6863 fe17 | 0830 9bd2 | 48ea a1f2 | 2800 c0f2 | 0001 3fd6 | eeff ff17
+
+  0x000000010f591b78: ;   {other}
+  0x000000010f591b78: 0000 0000 | 0000 0000
+[Exception Handler]
+  0x000000010f591b80: ;   {no_reloc}
+  0x000000010f591b80: 2062 ff17
+[Deopt Handler Code]
+  0x000000010f591b84: 1e00 0010
+
+  0x000000010f591b88: ;   {runtime_call DeoptimizationBlob}
+  0x000000010f591b88: 2e64 fe17 | 0000 0000
+[/MachCode]
+WRITER_DONE nanoTime=98912483559833
+
+--- 2-volatile ---
+CompileCommand: compileonly lab/Spin$Volatile.await bool compileonly = true
+CompileCommand: dontinline lab/Spin$Volatile.await bool dontinline = true
+CompileCommand: print lab/Spin$Volatile.await bool print = true
+SPIN_START pid=69762 nanoTime=98915905845250
+
+============================= C2-compiled nmethod ==============================
+----------------------------------- Assembly -----------------------------------
+[0.031s][warning][os] Loading hsdis library failed
+
+Compiled method (c2) 30   41             lab.Spin$Volatile::await (11 bytes)
+ total in heap  [0x00000001141f9b90,0x00000001141f9e00] = 624
+ relocation     [0x00000001141f9ce0,0x00000001141f9cf8] = 24
+ main code      [0x00000001141f9d00,0x00000001141f9d98] = 152
+ stub code      [0x00000001141f9d98,0x00000001141f9da8] = 16
+ oops           [0x00000001141f9da8,0x00000001141f9db0] = 8
+ metadata       [0x00000001141f9db0,0x00000001141f9db8] = 8
+ scopes data    [0x00000001141f9db8,0x00000001141f9dc8] = 16
+ scopes pcs     [0x00000001141f9dc8,0x00000001141f9df8] = 48
+ dependencies   [0x00000001141f9df8,0x00000001141f9e00] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000011e401560} 'await' '()V' in 'lab/Spin$Volatile'
+  #           [sp+0x20]  (sp of caller)
+  0x00000001141f9d00: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x00000001141f9d0c: ;   {runtime_call ic_miss_stub}
+  0x00000001141f9d0c: 5d48 fe17
+[Verified Entry Point]
+  0x00000001141f9d10: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | c803 0018 | 8923 40b9 | 1f01 09eb | c102 0054 | 2a30 0091
+  0x00000001141f9d30: 4bfd df08 | eb00 0034 | fd7b 41a9 | ff83 0091
+
+  0x00000001141f9d40: ;   {poll_return}
+  0x00000001141f9d40: 882b 42f9 | ff63 28eb | 6801 0054 | c003 5fd6 | 2a30 0091 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5
+  0x00000001141f9d60: 8b2f 42f9
+
+  0x00000001141f9d64: ; ImmutableOopMap {c_rarg1=Oop r10=Derived_oop_c_rarg1 }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.Spin$Volatile::await@7 (line 19)
+  0x00000001141f9d64: 4cfd df08
+
+  0x00000001141f9d68: ;   {poll}
+  0x00000001141f9d68: 7f01 40b9 | acff ff34 | f2ff ff17
+
+  0x00000001141f9d74: ;   {internal_word}
+  0x00000001141f9d74: 68fe ff10 | 8837 02f9
+
+  0x00000001141f9d7c: ;   {runtime_call SafepointBlob}
+  0x00000001141f9d7c: e162 fe17 | 0830 8bd2 | 2883 a2f2 | 2800 c0f2 | 0001 3fd6 | e7ff ff17
+
+  0x00000001141f9d94: ;   {other}
+  0x00000001141f9d94: 0000 0000
+[Exception Handler]
+  0x00000001141f9d98: ;   {no_reloc}
+  0x00000001141f9d98: da5f ff17
+[Deopt Handler Code]
+  0x00000001141f9d9c: 1e00 0010
+
+  0x00000001141f9da0: ;   {runtime_call DeoptimizationBlob}
+  0x00000001141f9da0: a863 fe17 | 0000 0000
+[/MachCode]
+WRITER_DONE nanoTime=98916515460916
+READER_DONE nanoTime=98916515461041
+
+--- 3-plain ---
+CompileCommand: compileonly lab/Spin$Plain.await bool compileonly = true
+CompileCommand: dontinline lab/Spin$Plain.await bool dontinline = true
+CompileCommand: print lab/Spin$Plain.await bool print = true
+SPIN_START pid=69786 nanoTime=98916604776500
+
+============================= C2-compiled nmethod ==============================
+----------------------------------- Assembly -----------------------------------
+[0.030s][warning][os] Loading hsdis library failed
+
+Compiled method (c2) 29   41             lab.Spin$Plain::await (11 bytes)
+ total in heap  [0x000000010ffa5990,0x000000010ffa5be8] = 600
+ relocation     [0x000000010ffa5ae0,0x000000010ffa5af8] = 24
+ main code      [0x000000010ffa5b00,0x000000010ffa5b80] = 128
+ stub code      [0x000000010ffa5b80,0x000000010ffa5b90] = 16
+ oops           [0x000000010ffa5b90,0x000000010ffa5b98] = 8
+ metadata       [0x000000010ffa5b98,0x000000010ffa5ba0] = 8
+ scopes data    [0x000000010ffa5ba0,0x000000010ffa5bb0] = 16
+ scopes pcs     [0x000000010ffa5bb0,0x000000010ffa5be0] = 48
+ dependencies   [0x000000010ffa5be0,0x000000010ffa5be8] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x0000000119401198} 'await' '()V' in 'lab/Spin$Plain'
+  #           [sp+0x20]  (sp of caller)
+  0x000000010ffa5b00: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x000000010ffa5b0c: ;   {runtime_call ic_miss_stub}
+  0x000000010ffa5b0c: dd48 fe17
+[Verified Entry Point]
+  0x000000010ffa5b10: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | e802 0018 | 8923 40b9 | 1f01 09eb | e101 0054 | 2b30 4039
+  0x000000010ffa5b30: eb00 0034 | fd7b 41a9 | ff83 0091
+
+  0x000000010ffa5b3c: ;   {poll_return}
+  0x000000010ffa5b3c: 882b 42f9 | ff63 28eb | a800 0054 | c003 5fd6
+
+  0x000000010ffa5b4c: ; ImmutableOopMap {c_rarg1=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.Spin$Plain::await@7 (line 10)
+  0x000000010ffa5b4c: 8a2f 42f9
+
+  0x000000010ffa5b50: ;   {poll}
+  0x000000010ffa5b50: 5f01 40b9 | feff ff17
+
+  0x000000010ffa5b58: ;   {internal_word}
+  0x000000010ffa5b58: 28ff ff10 | 8837 02f9
+
+  0x000000010ffa5b60: ;   {runtime_call SafepointBlob}
+  0x000000010ffa5b60: 6863 fe17 | 0830 83d2 | 88fe a1f2 | 2800 c0f2 | 0001 3fd6 | eeff ff17
+
+  0x000000010ffa5b78: ;   {other}
+  0x000000010ffa5b78: 0000 0000 | 0000 0000
+[Exception Handler]
+  0x000000010ffa5b80: ;   {no_reloc}
+  0x000000010ffa5b80: 2062 ff17
+[Deopt Handler Code]
+  0x000000010ffa5b84: 1e00 0010
+
+  0x000000010ffa5b88: ;   {runtime_call DeoptimizationBlob}
+  0x000000010ffa5b88: 2e64 fe17 | 0000 0000
+[/MachCode]
+WRITER_DONE nanoTime=98917211380250
+
+--- 4-volatile ---
+CompileCommand: compileonly lab/Spin$Volatile.await bool compileonly = true
+CompileCommand: dontinline lab/Spin$Volatile.await bool dontinline = true
+CompileCommand: print lab/Spin$Volatile.await bool print = true
+SPIN_START pid=69893 nanoTime=98920647046958
+
+============================= C2-compiled nmethod ==============================
+----------------------------------- Assembly -----------------------------------
+[0.031s][warning][os] Loading hsdis library failed
+
+Compiled method (c2) 30   41             lab.Spin$Volatile::await (11 bytes)
+ total in heap  [0x0000000112409b90,0x0000000112409e00] = 624
+ relocation     [0x0000000112409ce0,0x0000000112409cf8] = 24
+ main code      [0x0000000112409d00,0x0000000112409d98] = 152
+ stub code      [0x0000000112409d98,0x0000000112409da8] = 16
+ oops           [0x0000000112409da8,0x0000000112409db0] = 8
+ metadata       [0x0000000112409db0,0x0000000112409db8] = 8
+ scopes data    [0x0000000112409db8,0x0000000112409dc8] = 16
+ scopes pcs     [0x0000000112409dc8,0x0000000112409df8] = 48
+ dependencies   [0x0000000112409df8,0x0000000112409e00] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000011c401560} 'await' '()V' in 'lab/Spin$Volatile'
+  #           [sp+0x20]  (sp of caller)
+  0x0000000112409d00: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x0000000112409d0c: ;   {runtime_call ic_miss_stub}
+  0x0000000112409d0c: 5d48 fe17
+[Verified Entry Point]
+  0x0000000112409d10: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | c803 0018 | 8923 40b9 | 1f01 09eb | c102 0054 | 2a30 0091
+  0x0000000112409d30: 4bfd df08 | eb00 0034 | fd7b 41a9 | ff83 0091
+
+  0x0000000112409d40: ;   {poll_return}
+  0x0000000112409d40: 882b 42f9 | ff63 28eb | 6801 0054 | c003 5fd6 | 2a30 0091 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5
+  0x0000000112409d60: 8b2f 42f9
+
+  0x0000000112409d64: ; ImmutableOopMap {c_rarg1=Oop r10=Derived_oop_c_rarg1 }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.Spin$Volatile::await@7 (line 19)
+  0x0000000112409d64: 4cfd df08
+
+  0x0000000112409d68: ;   {poll}
+  0x0000000112409d68: 7f01 40b9 | acff ff34 | f2ff ff17
+
+  0x0000000112409d74: ;   {internal_word}
+  0x0000000112409d74: 68fe ff10 | 8837 02f9
+
+  0x0000000112409d7c: ;   {runtime_call SafepointBlob}
+  0x0000000112409d7c: e162 fe17 | 0830 8bd2 | 4847 a2f2 | 2800 c0f2 | 0001 3fd6 | e7ff ff17
+
+  0x0000000112409d94: ;   {other}
+  0x0000000112409d94: 0000 0000
+[Exception Handler]
+  0x0000000112409d98: ;   {no_reloc}
+  0x0000000112409d98: ba60 ff17
+[Deopt Handler Code]
+  0x0000000112409d9c: 1e00 0010
+
+  0x0000000112409da0: ;   {runtime_call DeoptimizationBlob}
+  0x0000000112409da0: a863 fe17 | 0000 0000
+[/MachCode]
+WRITER_DONE nanoTime=98921263157083
+READER_DONE nanoTime=98921263157083
+
+--- 5-plain ---
+CompileCommand: compileonly lab/Spin$Plain.await bool compileonly = true
+CompileCommand: dontinline lab/Spin$Plain.await bool dontinline = true
+CompileCommand: print lab/Spin$Plain.await bool print = true
+SPIN_START pid=69914 nanoTime=98921346054166
+
+============================= C2-compiled nmethod ==============================
+----------------------------------- Assembly -----------------------------------
+[0.030s][warning][os] Loading hsdis library failed
+
+Compiled method (c2) 30   41             lab.Spin$Plain::await (11 bytes)
+ total in heap  [0x0000000114355990,0x0000000114355be8] = 600
+ relocation     [0x0000000114355ae0,0x0000000114355af8] = 24
+ main code      [0x0000000114355b00,0x0000000114355b80] = 128
+ stub code      [0x0000000114355b80,0x0000000114355b90] = 16
+ oops           [0x0000000114355b90,0x0000000114355b98] = 8
+ metadata       [0x0000000114355b98,0x0000000114355ba0] = 8
+ scopes data    [0x0000000114355ba0,0x0000000114355bb0] = 16
+ scopes pcs     [0x0000000114355bb0,0x0000000114355be0] = 48
+ dependencies   [0x0000000114355be0,0x0000000114355be8] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000011e401198} 'await' '()V' in 'lab/Spin$Plain'
+  #           [sp+0x20]  (sp of caller)
+  0x0000000114355b00: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x0000000114355b0c: ;   {runtime_call ic_miss_stub}
+  0x0000000114355b0c: dd48 fe17
+[Verified Entry Point]
+  0x0000000114355b10: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | e802 0018 | 8923 40b9 | 1f01 09eb | e101 0054 | 2b30 4039
+  0x0000000114355b30: eb00 0034 | fd7b 41a9 | ff83 0091
+
+  0x0000000114355b3c: ;   {poll_return}
+  0x0000000114355b3c: 882b 42f9 | ff63 28eb | a800 0054 | c003 5fd6
+
+  0x0000000114355b4c: ; ImmutableOopMap {c_rarg1=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.Spin$Plain::await@7 (line 10)
+  0x0000000114355b4c: 8a2f 42f9
+
+  0x0000000114355b50: ;   {poll}
+  0x0000000114355b50: 5f01 40b9 | feff ff17
+
+  0x0000000114355b58: ;   {internal_word}
+  0x0000000114355b58: 28ff ff10 | 8837 02f9
+
+  0x0000000114355b60: ;   {runtime_call SafepointBlob}
+  0x0000000114355b60: 6863 fe17 | 0830 83d2 | e885 a2f2 | 2800 c0f2 | 0001 3fd6 | eeff ff17
+
+  0x0000000114355b78: ;   {other}
+  0x0000000114355b78: 0000 0000 | 0000 0000
+[Exception Handler]
+  0x0000000114355b80: ;   {no_reloc}
+  0x0000000114355b80: 2062 ff17
+[Deopt Handler Code]
+  0x0000000114355b84: 1e00 0010
+
+  0x0000000114355b88: ;   {runtime_call DeoptimizationBlob}
+  0x0000000114355b88: 2e64 fe17 | 0000 0000
+[/MachCode]
+WRITER_DONE nanoTime=98921962074875
+
+--- 6-volatile ---
+CompileCommand: compileonly lab/Spin$Volatile.await bool compileonly = true
+CompileCommand: dontinline lab/Spin$Volatile.await bool dontinline = true
+CompileCommand: print lab/Spin$Volatile.await bool print = true
+SPIN_START pid=70019 nanoTime=98925384519583
+
+============================= C2-compiled nmethod ==============================
+----------------------------------- Assembly -----------------------------------
+[0.029s][warning][os] Loading hsdis library failed
+
+Compiled method (c2) 29   41             lab.Spin$Volatile::await (11 bytes)
+ total in heap  [0x0000000114041a10,0x0000000114041c80] = 624
+ relocation     [0x0000000114041b60,0x0000000114041b78] = 24
+ main code      [0x0000000114041b80,0x0000000114041c18] = 152
+ stub code      [0x0000000114041c18,0x0000000114041c28] = 16
+ oops           [0x0000000114041c28,0x0000000114041c30] = 8
+ metadata       [0x0000000114041c30,0x0000000114041c38] = 8
+ scopes data    [0x0000000114041c38,0x0000000114041c48] = 16
+ scopes pcs     [0x0000000114041c48,0x0000000114041c78] = 48
+ dependencies   [0x0000000114041c78,0x0000000114041c80] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000011d401560} 'await' '()V' in 'lab/Spin$Volatile'
+  #           [sp+0x20]  (sp of caller)
+  0x0000000114041b80: 2808 40b9 | 3f01 086b | 4000 0054
+
+  0x0000000114041b8c: ;   {runtime_call ic_miss_stub}
+  0x0000000114041b8c: bd48 fe17
+[Verified Entry Point]
+  0x0000000114041b90: 1f20 03d5 | ff83 00d1 | fd7b 01a9 | c803 0018 | 8923 40b9 | 1f01 09eb | c102 0054 | 2a30 0091
+  0x0000000114041bb0: 4bfd df08 | eb00 0034 | fd7b 41a9 | ff83 0091
+
+  0x0000000114041bc0: ;   {poll_return}
+  0x0000000114041bc0: 882b 42f9 | ff63 28eb | 6801 0054 | c003 5fd6 | 2a30 0091 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5
+  0x0000000114041be0: 8b2f 42f9
+
+  0x0000000114041be4: ; ImmutableOopMap {c_rarg1=Oop r10=Derived_oop_c_rarg1 }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) lab.Spin$Volatile::await@7 (line 19)
+  0x0000000114041be4: 4cfd df08
+
+  0x0000000114041be8: ;   {poll}
+  0x0000000114041be8: 7f01 40b9 | acff ff34 | f2ff ff17
+
+  0x0000000114041bf4: ;   {internal_word}
+  0x0000000114041bf4: 68fe ff10 | 8837 02f9
+
+  0x0000000114041bfc: ;   {runtime_call SafepointBlob}
+  0x0000000114041bfc: 4163 fe17 | 0830 9bd2 | a87f a2f2 | 2800 c0f2 | 0001 3fd6 | e7ff ff17
+
+  0x0000000114041c14: ;   {other}
+  0x0000000114041c14: 0000 0000
+[Exception Handler]
+  0x0000000114041c18: ;   {no_reloc}
+  0x0000000114041c18: fa61 ff17
+[Deopt Handler Code]
+  0x0000000114041c1c: 1e00 0010
+
+  0x0000000114041c20: ;   {runtime_call DeoptimizationBlob}
+  0x0000000114041c20: 0864 fe17 | 0000 0000
+[/MachCode]
+WRITER_DONE nanoTime=98926000108166
+READER_DONE nanoTime=98926000108166

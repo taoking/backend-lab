@@ -1,0 +1,21 @@
+after run, before reset: pid=69289 absent; 127.0.0.1:63464 no listener
+round_removed=true build_instance=78b828eb-9c68-48a4-a830-0d83504f7a75
+workspace_removed=True
+round, workspace and Python bytecode cache absent
+pid=69289 absent
+pid=69366 absent
+pid=69367 absent
+pid=69412 absent
+pid=69457 absent
+pid=69507 absent
+pid=69653 absent
+pid=69762 absent
+pid=69786 absent
+pid=69893 absent
+pid=69914 absent
+pid=70019 absent
+after down: 127.0.0.1:63464 no listener
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+NETWORK ID   NAME      DRIVER    SCOPE
+DRIVER    VOLUME NAME
+ 1:14  up 1 day,  3:29, 8 users, load averages: 2.39 2.21 2.29

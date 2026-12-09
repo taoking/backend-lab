@@ -1,0 +1,11 @@
+       0 .lab-data/round/message/deopt-69366.txt
+       0 .lab-data/round/message/deopt-69367.txt
+       0 .lab-data/round/message/deopt-69412.txt
+       0 .lab-data/round/message/deopt-69457.txt
+       0 .lab-data/round/message/deopt-69507.txt
+       0 .lab-data/round/spin/1-plain/deopt-69653.txt
+       0 .lab-data/round/spin/2-volatile/deopt-69762.txt
+       0 .lab-data/round/spin/3-plain/deopt-69786.txt
+       0 .lab-data/round/spin/4-volatile/deopt-69893.txt
+       0 .lab-data/round/spin/5-plain/deopt-69914.txt
+       0 .lab-data/round/spin/6-volatile/deopt-70019.txt

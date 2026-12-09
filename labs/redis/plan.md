@@ -66,6 +66,7 @@
 06-sentinel-failover | IMPLEMENTED | executor | redis-06-executor | 06-sentinel-failover/run.sh,06-sentinel-failover/compose.yaml
 06-sentinel-failover | FAILED | executor | redis-06-executor | 06-sentinel-failover/results/executor-02/diagnosis.md,06-sentinel-failover/results/executor-02/environment.txt,06-sentinel-failover/results/executor-02/fresh.txt,06-sentinel-failover/results/executor-02/docker-events.txt,06-sentinel-failover/results/executor-02/cleanup.txt
 06-sentinel-failover | EXECUTED | executor | redis-06-executor | 06-sentinel-failover/run.sh,06-sentinel-failover/compose.yaml,06-sentinel-failover/README.md,06-sentinel-failover/results/executor-03/environment.txt,06-sentinel-failover/results/executor-03/fresh.txt,06-sentinel-failover/results/executor-03/after-reset.txt,06-sentinel-failover/results/executor-03/docker-events.txt,06-sentinel-failover/results/executor-03/verification.txt,06-sentinel-failover/results/executor-03/cleanup.txt
+06-sentinel-failover | AUDITED | auditor | redis-06-auditor | 06-sentinel-failover/results/audit-01.md,06-sentinel-failover/results/auditor-01/environment.txt,06-sentinel-failover/results/auditor-01/replay.txt,06-sentinel-failover/results/auditor-01/docker-events.txt,06-sentinel-failover/results/auditor-01/container-activity.txt,06-sentinel-failover/results/auditor-01/verification.txt,06-sentinel-failover/results/auditor-01/cleanup.txt
 ```
 
 ## 待协调

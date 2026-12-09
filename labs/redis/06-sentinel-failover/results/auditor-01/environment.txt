@@ -1,0 +1,68 @@
+redis-06-auditor: initial preflight
+2026-12-09T17:52:24Z
+state=absent
+lsof_redis_range_exit=1
+All active container IDs, Compose projects, status, and published ports
+1:52  up 1 day,  4:07, 8 users, load averages: 3.73 2.92 2.32
+commit=7cd61259aaed1d26188105561a6b9d734464b160
+prefix=172.30.106
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C5047e
+Darwin arm64
+desktop-linux
+Docker Compose version v5.1.3
+client=29.4.2 server=29.4.2
+engine=29.4.2 docker_os=linux docker_arch=aarch64 docker_kernel=6.12.76-linuxkit CPUs=10 memory_bytes=8321712128
+Allocated Docker subnets
+172.26.0.0/16
+172.27.0.0/16
+172.19.0.0/16
+172.17.0.0/16
+172.23.0.0/16
+172.25.0.0/16
+172.24.0.0/16
+172.22.0.0/16
+172.21.0.0/16
+172.20.0.0/16
+172.18.0.0/16
+10.10.140.0/24
+10.220.10.0/24
+php:8.5-cli-alpine@sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db
+redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+php:8.5-cli-alpine@sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db
+redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+primary
+relay
+replica
+sentinel1
+sentinel2
+sentinel3
+client
+run.sh syntax exit=0
+Runtime versions and project configuration
+Redis server v=7.4.7 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=c2f544f0759e4e85
+PHP 8.5.13 (cli) (built: Nov 19 2026 14:30:21) (NTS)
+No syntax errors detected in /lab/experiment.php
+No syntax errors detected in /lab/relay.php
+No syntax errors detected in /lab/resp.php
+save
+
+appendonly
+no
+appendonly
+no
+save
+
+network a57122bed1a8 lab-redis_default
+network_id=a57122bed1a8bdd7b50b1281b46fb78b4b07b2c7f2c1ef28f88af983c2069fad internal=true ipam=[{"Gateway":"172.30.106.128","IPRange":"172.30.106.128/25","Subnet":"172.30.106.0/24"}]
+service=primary container=4937952f2e26e4493bb175f042a7200af4f347680ec6176105a91df2eec754cd image_ref=redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf image_id=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf restart=no memory=134217728 nano_cpus=1000000000 port_bindings={}
+service=replica container=1c6b3d3a1ad78149d5aeaa9b144576370c477669d3557b4fd29944f3f10b209a image_ref=redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf image_id=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf restart=no memory=134217728 nano_cpus=1000000000 port_bindings={}
+service=relay container=6b2445281d7aab3c4da8cf84d8e43c12c3deb9f1a1873d5b2409b4e00d5b41f4 image_ref=php:8.5-cli-alpine@sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db image_id=sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db restart=no memory=134217728 nano_cpus=1000000000 port_bindings={}
+service=sentinel1 container=541245f69ac45ea6ef005bfaa70b97f7068648f131eabc3a90bad6b0e633caad image_ref=redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf image_id=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf restart=no memory=134217728 nano_cpus=1000000000 port_bindings={}
+service=sentinel2 container=07643db34738bf9c3f3db2436cf6d34225e57cfced4af788bb10fdaac16ecd8c image_ref=redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf image_id=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf restart=no memory=134217728 nano_cpus=1000000000 port_bindings={}
+service=sentinel3 container=ba643a53b14b08ff922beb484ab9c20167d4fbb46dd9f7be0a421869691a69ab image_ref=redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf image_id=sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf restart=no memory=134217728 nano_cpus=1000000000 port_bindings={}
+service=client container=a8e8924367aba2fee764bdb89a814e3cfbdff822fdd6bd0c1155678846a042b4 image_ref=php:8.5-cli-alpine@sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db image_id=sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db restart=no memory=134217728 nano_cpus=1000000000 port_bindings={}

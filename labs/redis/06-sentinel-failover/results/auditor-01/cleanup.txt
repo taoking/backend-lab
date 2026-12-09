@@ -1,0 +1,42 @@
+$ ./run.sh down
+ Container lab-redis-replica-1 Stopping
+ Container lab-redis-sentinel2-1 Stopping
+ Container lab-redis-client-1 Stopping
+ Container lab-redis-sentinel1-1 Stopping
+ Container lab-redis-sentinel3-1 Stopping
+ Container lab-redis-replica-1 Stopped
+ Container lab-redis-replica-1 Removing
+ Container lab-redis-sentinel3-1 Stopped
+ Container lab-redis-sentinel3-1 Removing
+ Container lab-redis-replica-1 Removed
+ Container lab-redis-relay-1 Stopping
+ Container lab-redis-relay-1 Stopped
+ Container lab-redis-relay-1 Removing
+ Container lab-redis-sentinel3-1 Removed
+ Container lab-redis-sentinel2-1 Stopped
+ Container lab-redis-sentinel2-1 Removing
+ Container lab-redis-relay-1 Removed
+ Container lab-redis-sentinel1-1 Stopped
+ Container lab-redis-sentinel1-1 Removing
+ Container lab-redis-sentinel2-1 Removed
+ Container lab-redis-sentinel1-1 Removed
+ Container lab-redis-primary-1 Stopping
+ Container lab-redis-primary-1 Stopped
+ Container lab-redis-primary-1 Removing
+ Container lab-redis-primary-1 Removed
+ Container lab-redis-client-1 Stopped
+ Container lab-redis-client-1 Removing
+ Container lab-redis-client-1 Removed
+ Network lab-redis_default Removing
+ Network lab-redis_default Removed
+down_exit=0
+2026-12-09T17:53:36Z
+state=absent
+lsof_redis_range_exit=1
+All active container IDs, Compose projects, status, and published ports
+1:53  up 1 day,  4:08, 8 users, load averages: 3.12 2.87 2.35
+project_resources_absent=yes
+Post-run independent host process and UDP check
+2026-12-09T17:54:00Z
+lsof_redis_udp_range_exit=1
+matching_host_process_exit=1

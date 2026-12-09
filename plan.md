@@ -11,9 +11,9 @@
 
 ## 当前活跃分支与资源状态
 
-- 已验收 27 道实验，MySQL 6 道、Redis 5 道、Java 9 道、RabbitMQ 7 道。上阶段 GitHub 基线为 `65d59b9`。
+- 已验收 28 道实验，MySQL 6 道、Redis 5 道、Java 10 道、RabbitMQ 7 道。上阶段 GitHub 基线为 `65d59b9`。
 - Redis 05 已签收。实施与审核各实跑两轮，项目容器、卷、网络、专用数据目录和回环端口 `13479` 均已释放。[Redis 05 验收](labs/redis/05-rdb-cow-thp/results/acceptance.md)
-- Java 10 工作树分支 `lab/java-10-virtual-thread-capacity` 开工，正式采样期间不并发安排本仓库其他负载。回环端口 `13520` 调度给 Java 10。Java 11 等待同方向写权。
+- Java 10 已签收，回环端口 `13520` 及运行资源已释放。Java 11 接续，无服务监听端口。
 
 ## 已确认的下一阶段
 

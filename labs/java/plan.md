@@ -12,7 +12,7 @@
 - Java 03 已验收。首批分代 ZGC 停顿漏计后修正并重新取证。正式实施和独立审核共六套、18 个 JVM。Parallel 吞吐六套均领先，分代 ZGC 全局停顿最短，批次尾延迟保留排序反例。实验进程与临时目录均已清理。[验收与六套数据](03-gc-collectors/results/acceptance.md) · [独立审核](03-gc-collectors/results/audit-01.md)
 - Java 05～09 已按用户确认的顺序验收。各题以纯 Java 和 Temurin JDK 21 实施，分别完成首跑、复位重跑、独立审核及清理。[05 安全发布](05-safe-publication/results/acceptance.md) · [06 并发计数](06-atomic-counter/results/acceptance.md) · [07 上下文清理](07-threadlocal-cleanup/results/acceptance.md) · [08 异步超时](08-future-timeout/results/acceptance.md) · [09 死锁诊断](09-lock-order/results/acceptance.md)
 
-- 用户确认依序开展 Java 10 和 Java 11。Java 10 进入实施准备，Java 11 在同方向写权释放后开展 L3 取证预检。
+- 用户确认依序开展 Java 10 和 Java 11。Java 10 已签收，Java 11 按顺序进入实施。
 
 ## 实验事件
 
@@ -71,8 +71,11 @@
 10-virtual-thread-capacity | FAILED | executor | java-10-executor | 10-virtual-thread-capacity/results/executor-01/diagnosis.md,10-virtual-thread-capacity/results/executor-01/environment.txt,10-virtual-thread-capacity/results/executor-01/fresh.txt,10-virtual-thread-capacity/results/executor-01/sampler-crosscheck.txt,10-virtual-thread-capacity/results/executor-01/cleanup.txt
 10-virtual-thread-capacity | EXECUTED | executor | java-10-executor | 10-virtual-thread-capacity/run.sh,10-virtual-thread-capacity/runner.py,10-virtual-thread-capacity/Capacity.java,10-virtual-thread-capacity/verify.py,10-virtual-thread-capacity/README.md,10-virtual-thread-capacity/results/executor-02/environment.txt,10-virtual-thread-capacity/results/executor-02/fresh.txt,10-virtual-thread-capacity/results/executor-02/after-reset.txt,10-virtual-thread-capacity/results/executor-02/cleanup.txt,10-virtual-thread-capacity/results/executor-02/verification.txt,10-virtual-thread-capacity/results/executor-02/diagnostic.txt,10-virtual-thread-capacity/results/executor-02/docker-background.txt
 10-virtual-thread-capacity | AUDITED | auditor | java-10-auditor | 10-virtual-thread-capacity/results/audit-01.md,10-virtual-thread-capacity/results/auditor-01/environment.txt,10-virtual-thread-capacity/results/auditor-01/fresh.txt,10-virtual-thread-capacity/results/auditor-01/after-reset.txt,10-virtual-thread-capacity/results/auditor-01/reconstruction.txt,10-virtual-thread-capacity/results/auditor-01/cleanup.txt
+10-virtual-thread-capacity | ACCEPTED | coordinator | java-10-coordinator | 10-virtual-thread-capacity/results/acceptance.md
 ```
 
 ## 待协调
 
-Java 10 已获确认，见[预注册设计](10-virtual-thread-capacity/design.md)。Java 11 已获确认，待 Java 10 交回写权后冻结 jcstress 样本预算及实际运行的 C2/OSR 机器码取证方案。[两题范围](../../plan.md#已确认的下一阶段)
+Java 10 已验收。万级虚拟线程组达到 10,000 在途，平台线程组到达本机原生线程限制。[验收](10-virtual-thread-capacity/results/acceptance.md) Java 11 已获确认。[两题范围](../../plan.md#已确认的下一阶段)
+
+Java 10 派工采用空白实施与审核会话，各派发一次，实施保留首批采样失败并自行修正。两条已完成子线程索引合计 2,780,305 token，含缓存输入，主会话用量未计入。

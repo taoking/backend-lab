@@ -19,6 +19,8 @@
 | [08 异步超时与工作线程占用](08-future-timeout/README.md) | 调用方超时后，工作线程何时可以接下一项任务？ | 已验收。`orTimeout()` 完成 Future 时 A 仍占用线程、B 仍在队列。放行 A 后 B 才启动。[验收](08-future-timeout/results/acceptance.md) |
 | [09 锁顺序与死锁诊断](09-lock-order/README.md) | 怎样从线程现场找出持锁等待环？ | 已验收。相反顺序四轮均诊断出死锁；一致顺序四轮均捕捉到单向等待，放行后两线程完成。[验收](09-lock-order/results/acceptance.md) |
 
+| [10 虚拟线程的并发容量](10-virtual-thread-capacity/README.md) | 同一回环负载下最先遇到线程、FD 还是服务端限制？ | 已验收。万级虚拟组全部完成，平台组在 4,069–4,071 个在途请求触及原生线程限制。[验收](10-virtual-thread-capacity/results/acceptance.md) |
+
 ## 共享环境
 
 方向预留宿主机端口段 13500–13599。首题在 Darwin arm64 上使用 Eclipse Temurin 21.0.10+7，通过 `java` 和 `javac` 运行，使用实验目录下的 `.lab-data/` 保存临时文件。首题无需容器或监听端口。

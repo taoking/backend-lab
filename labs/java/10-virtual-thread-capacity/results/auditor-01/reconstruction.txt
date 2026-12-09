@@ -1,0 +1,163 @@
+fresh 128-platform wave 1 planned 128 started/connected/validated/accepted/written 128 client overlap / server pending 128 128
+  client ms from gate: first submit / first connect / last connect / first end / last end -3.804 0.232 4.129 2042.826 2058.933
+  service max ms: accept→read / due→eligible / due→write 1.607 4.726 9.431
+  JFR request SocketRead 128 all VirtualThreadPinned 0
+  OS 56812 idle/peak threads, idle/peak FD (26, 155, 7, 251) valid/total 27/27 gap ms min/max 75.375 80.555 max call pair ms 0.149 idle end / peak sample start epoch ns 1796835444381891000 1796835444461506000
+  OS 56800 idle/peak threads, idle/peak FD (21, 21, 10, 138) valid/total 27/27 gap ms min/max 75.37 80.611 max call pair ms 0.024 idle end / peak sample start epoch ns 1796835444381906000 1796835444382101000
+fresh 128-platform wave 2 planned 128 started/connected/validated/accepted/written 128 client overlap / server pending 128 128
+  client ms from gate: first submit / first connect / last connect / first end / last end -2.802 0.357 3.027 2002.475 2016.186
+  service max ms: accept→read / due→eligible / due→write 0.54 5.955 14.535
+  JFR request SocketRead 128 all VirtualThreadPinned 0
+  OS 56812 idle/peak threads, idle/peak FD (26, 154, 9, 137) valid/total 26/26 gap ms min/max 75.53 80.384 max call pair ms 0.118 idle end / peak sample start epoch ns 1796835446767470000 1796835446847869000
+  OS 56800 idle/peak threads, idle/peak FD (21, 21, 10, 138) valid/total 26/26 gap ms min/max 75.603 80.391 max call pair ms 0.031 idle end / peak sample start epoch ns 1796835446767482000 1796835446767695000
+fresh 128-virtual wave 1 planned 128 started/connected/validated/accepted/written 128 client overlap / server pending 128 128
+  client ms from gate: first submit / first connect / last connect / first end / last end -0.414 0.415 5.547 2058.282 2060.913
+  service max ms: accept→read / due→eligible / due→write 0.479 4.326 6.102
+  JFR request SocketRead 128 all VirtualThreadPinned 0
+  OS 56838 idle/peak threads, idle/peak FD (35, 146, 9, 137) valid/total 27/27 gap ms min/max 75.546 80.399 max call pair ms 0.066 idle end / peak sample start epoch ns 1796835451351746000 1796835453419955000
+  OS 56800 idle/peak threads, idle/peak FD (20, 20, 10, 138) valid/total 27/27 gap ms min/max 75.566 80.402 max call pair ms 0.028 idle end / peak sample start epoch ns 1796835451351756000 1796835451351937000
+fresh 128-virtual wave 2 planned 128 started/connected/validated/accepted/written 128 client overlap / server pending 128 128
+  client ms from gate: first submit / first connect / last connect / first end / last end -0.246 0.873 4.245 2002.325 2009.464
+  service max ms: accept→read / due→eligible / due→write 1.194 3.721 6.884
+  JFR request SocketRead 128 all VirtualThreadPinned 0
+  OS 56838 idle/peak threads, idle/peak FD (145, 146, 11, 139) valid/total 26/26 gap ms min/max 76.112 80.558 max call pair ms 0.138 idle end / peak sample start epoch ns 1796835453815132000 1796835453895493000
+  OS 56800 idle/peak threads, idle/peak FD (20, 20, 10, 138) valid/total 26/26 gap ms min/max 76.109 80.503 max call pair ms 0.036 idle end / peak sample start epoch ns 1796835453815144000 1796835453815341000
+fresh 1000-platform wave 1 planned 1000 started/connected/validated/accepted/written 1000 client overlap / server pending 1000 1000
+  client ms from gate: first submit / first connect / last connect / first end / last end -23.718 0.298 24.627 2047.061 2367.844
+  service max ms: accept→read / due→eligible / due→write 0.389 11.006 18.325
+  JFR request SocketRead 1000 all VirtualThreadPinned 0
+  OS 56884 idle/peak threads, idle/peak FD (26, 1027, 7, 1761) valid/total 30/30 gap ms min/max 75.714 85.769 max call pair ms 0.436 idle end / peak sample start epoch ns 1796835466247859000 1796835466329149000
+  OS 56800 idle/peak threads, idle/peak FD (21, 22, 10, 1010) valid/total 30/30 gap ms min/max 75.725 85.943 max call pair ms 0.087 idle end / peak sample start epoch ns 1796835466247872000 1796835468301071000
+fresh 1000-platform wave 2 planned 1000 started/connected/validated/accepted/written 1000 client overlap / server pending 1000 1000
+  client ms from gate: first submit / first connect / last connect / first end / last end -22.122 0.412 24.687 2002.698 2029.496
+  service max ms: accept→read / due→eligible / due→write 0.238 3.185 5.91
+  JFR request SocketRead 1000 all VirtualThreadPinned 0
+  OS 56884 idle/peak threads, idle/peak FD (26, 1026, 9, 1009) valid/total 26/26 gap ms min/max 75.312 85.609 max call pair ms 0.426 idle end / peak sample start epoch ns 1796835468931707000 1796835469017104000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 1010) valid/total 26/26 gap ms min/max 75.346 85.588 max call pair ms 0.073 idle end / peak sample start epoch ns 1796835468931720000 1796835468931919000
+fresh 1000-virtual wave 1 planned 1000 started/connected/validated/accepted/written 1000 client overlap / server pending 1000 1000
+  client ms from gate: first submit / first connect / last connect / first end / last end -3.546 0.413 32.868 2120.187 2164.222
+  service max ms: accept→read / due→eligible / due→write 2.69 3.676 7.401
+  JFR request SocketRead 1000 all VirtualThreadPinned 0
+  OS 56868 idle/peak threads, idle/peak FD (35, 286, 9, 1267) valid/total 27/27 gap ms min/max 76.297 85.492 max call pair ms 0.161 idle end / peak sample start epoch ns 1796835458754681000 1796835460860144000
+  OS 56800 idle/peak threads, idle/peak FD (21, 21, 10, 1010) valid/total 27/27 gap ms min/max 76.291 85.346 max call pair ms 0.09 idle end / peak sample start epoch ns 1796835458754692000 1796835458754861000
+fresh 1000-virtual wave 2 planned 1000 started/connected/validated/accepted/written 1000 client overlap / server pending 1000 1000
+  client ms from gate: first submit / first connect / last connect / first end / last end -1.341 0.511 26.562 2002.365 2029.777
+  service max ms: accept→read / due→eligible / due→write 1.565 5.496 9.539
+  JFR request SocketRead 1000 all VirtualThreadPinned 0
+  OS 56868 idle/peak threads, idle/peak FD (286, 287, 11, 1011) valid/total 25/25 gap ms min/max 75.719 85.617 max call pair ms 0.234 idle end / peak sample start epoch ns 1796835461172864000 1796835461256073000
+  OS 56800 idle/peak threads, idle/peak FD (21, 21, 10, 1010) valid/total 25/25 gap ms min/max 75.827 85.588 max call pair ms 0.094 idle end / peak sample start epoch ns 1796835461172876000 1796835461173076000
+fresh 10000-platform wave 1 planned 10000 started/connected/validated/accepted/written 4069 client overlap / server pending 4069 4069
+  client ms from gate: first submit / first connect / last connect / first end / last end -332.21 0.551 129.16 2796.19 3959.624
+  service max ms: accept→read / due→eligible / due→write 1.53 3.413 6.309
+  native rejects 5931 first ID 4070 first rejected submission before gate ms 155.215
+  JFR request SocketRead 4069 all VirtualThreadPinned 0
+  OS 56900 idle/peak threads, idle/peak FD (26, 4096, 7, 8074) valid/total 53/53 gap ms min/max 76.574 87.067 max call pair ms 1.509 idle end / peak sample start epoch ns 1796835473629236000 1796835473876854000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 4079) valid/total 53/53 gap ms min/max 75.863 87.123 max call pair ms 0.329 idle end / peak sample start epoch ns 1796835473629248000 1796835473629450000
+fresh 10000-platform wave 2 planned 10000 started/connected/validated/accepted/written 4071 client overlap / server pending 4071 4071
+  client ms from gate: first submit / first connect / last connect / first end / last end -308.029 0.555 117.841 2002.337 2118.672
+  service max ms: accept→read / due→eligible / due→write 0.686 1.8 3.269
+  native rejects 5929 first ID 4072 first rejected submission before gate ms 155.528
+  JFR request SocketRead 4071 all VirtualThreadPinned 0
+  OS 56900 idle/peak threads, idle/peak FD (25, 4096, 9, 4080) valid/total 30/30 gap ms min/max 75.6 86.556 max call pair ms 1.541 idle end / peak sample start epoch ns 1796835478312726000 1796835478483452000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 4081) valid/total 30/30 gap ms min/max 75.609 86.453 max call pair ms 0.291 idle end / peak sample start epoch ns 1796835478312743000 1796835478312959000
+  JVM EAGAIN 11861 first/last uptime seconds 2.401 7.287
+fresh 10000-virtual wave 1 planned 10000 started/connected/validated/accepted/written 10000 client overlap / server pending 10000 10000
+  client ms from gate: first submit / first connect / last connect / first end / last end -16.227 0.788 361.603 2185.325 2362.367
+  service max ms: accept→read / due→eligible / due→write 15.353 2.537 5.02
+  JFR request SocketRead 10000 all VirtualThreadPinned 0
+  OS 56916 idle/peak threads, idle/peak FD (35, 286, 9, 10267) valid/total 30/30 gap ms min/max 75.258 86.588 max call pair ms 0.969 idle end / peak sample start epoch ns 1796835483436590000 1796835485543296000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 10010) valid/total 30/30 gap ms min/max 75.262 86.738 max call pair ms 0.61 idle end / peak sample start epoch ns 1796835483436603000 1796835483436829000
+fresh 10000-virtual wave 2 planned 10000 started/connected/validated/accepted/written 10000 client overlap / server pending 10000 10000
+  client ms from gate: first submit / first connect / last connect / first end / last end -3.811 4.883 336.629 2008.123 2337.558
+  service max ms: accept→read / due→eligible / due→write 40.315 2.323 3.446
+  JFR request SocketRead 10000 all VirtualThreadPinned 0
+  OS 56916 idle/peak threads, idle/peak FD (286, 286, 11, 10011) valid/total 29/29 gap ms min/max 75.45 86.487 max call pair ms 0.899 idle end / peak sample start epoch ns 1796835486185799000 1796835486186028000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 10010) valid/total 29/29 gap ms min/max 75.47 86.347 max call pair ms 0.666 idle end / peak sample start epoch ns 1796835486185819000 1796835486186049000
+comparison fresh 128 1 comparable True P/V deltas 129 111 P/V absolute peaks 155 146
+comparison fresh 128 2 comparable True P/V deltas 128 1 P/V absolute peaks 154 146
+comparison fresh 1000 1 comparable True P/V deltas 1001 251 P/V absolute peaks 1027 286
+comparison fresh 1000 2 comparable True P/V deltas 1000 1 P/V absolute peaks 1026 287
+comparison fresh 10000 1 comparable False P/V deltas 4070 251 P/V absolute peaks 4096 286
+comparison fresh 10000 2 comparable False P/V deltas 4071 0 P/V absolute peaks 4096 286
+after-reset 128-platform wave 1 planned 128 started/connected/validated/accepted/written 128 client overlap / server pending 128 128
+  client ms from gate: first submit / first connect / last connect / first end / last end -4.35 0.332 3.312 2048.597 2062.924
+  service max ms: accept→read / due→eligible / due→write 0.191 1.943 3.657
+  JFR request SocketRead 128 all VirtualThreadPinned 0
+  OS 56957 idle/peak threads, idle/peak FD (26, 155, 7, 135) valid/total 26/26 gap ms min/max 76.293 85.494 max call pair ms 0.116 idle end / peak sample start epoch ns 1796835499633544000 1796835499718836000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 138) valid/total 26/26 gap ms min/max 76.325 85.521 max call pair ms 0.104 idle end / peak sample start epoch ns 1796835499633566000 1796835499633751000
+after-reset 128-platform wave 2 planned 128 started/connected/validated/accepted/written 128 client overlap / server pending 128 128
+  client ms from gate: first submit / first connect / last connect / first end / last end -2.72 0.335 3.209 2002.319 2005.93
+  service max ms: accept→read / due→eligible / due→write 0.164 1.075 1.947
+  JFR request SocketRead 128 all VirtualThreadPinned 0
+  OS 56957 idle/peak threads, idle/peak FD (26, 154, 9, 137) valid/total 25/25 gap ms min/max 75.903 85.435 max call pair ms 0.115 idle end / peak sample start epoch ns 1796835502074487000 1796835502159887000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 138) valid/total 25/25 gap ms min/max 75.871 85.454 max call pair ms 0.106 idle end / peak sample start epoch ns 1796835502074510000 1796835502074714000
+after-reset 128-virtual wave 1 planned 128 started/connected/validated/accepted/written 128 client overlap / server pending 128 128
+  client ms from gate: first submit / first connect / last connect / first end / last end -0.474 0.435 5.46 2027.85 2069.627
+  service max ms: accept→read / due→eligible / due→write 0.33 1.882 2.869
+  JFR request SocketRead 128 all VirtualThreadPinned 0
+  OS 56937 idle/peak threads, idle/peak FD (35, 156, 9, 228) valid/total 26/26 gap ms min/max 76.353 85.353 max call pair ms 0.073 idle end / peak sample start epoch ns 1796835492121725000 1796835494171902000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 138) valid/total 26/26 gap ms min/max 76.346 85.335 max call pair ms 0.094 idle end / peak sample start epoch ns 1796835492121748000 1796835492121918000
+after-reset 128-virtual wave 2 planned 128 started/connected/validated/accepted/written 128 client overlap / server pending 128 128
+  client ms from gate: first submit / first connect / last connect / first end / last end -0.24 0.3 4.258 2002.943 2008.588
+  service max ms: accept→read / due→eligible / due→write 1.533 1.941 3.03
+  JFR request SocketRead 128 all VirtualThreadPinned 0
+  OS 56937 idle/peak threads, idle/peak FD (156, 156, 11, 139) valid/total 25/25 gap ms min/max 75.557 85.455 max call pair ms 0.111 idle end / peak sample start epoch ns 1796835494511776000 1796835494511971000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 138) valid/total 25/25 gap ms min/max 75.597 85.415 max call pair ms 0.11 idle end / peak sample start epoch ns 1796835494511798000 1796835494511979000
+after-reset 1000-platform wave 1 planned 1000 started/connected/validated/accepted/written 1000 client overlap / server pending 1000 1000
+  client ms from gate: first submit / first connect / last connect / first end / last end -23.932 0.305 27.419 2227.076 2374.551
+  service max ms: accept→read / due→eligible / due→write 0.371 1.469 2.866
+  JFR request SocketRead 1000 all VirtualThreadPinned 0
+  OS 56980 idle/peak threads, idle/peak FD (26, 1027, 7, 1981) valid/total 30/30 gap ms min/max 76.659 85.458 max call pair ms 0.412 idle end / peak sample start epoch ns 1796835506637407000 1796835506716965000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 1010) valid/total 30/30 gap ms min/max 76.695 85.599 max call pair ms 0.17 idle end / peak sample start epoch ns 1796835506637429000 1796835506637622000
+after-reset 1000-platform wave 2 planned 1000 started/connected/validated/accepted/written 1000 client overlap / server pending 1000 1000
+  client ms from gate: first submit / first connect / last connect / first end / last end -21.786 0.635 27.184 2003.169 2031.953
+  service max ms: accept→read / due→eligible / due→write 0.43 1.578 2.638
+  JFR request SocketRead 1000 all VirtualThreadPinned 0
+  OS 56980 idle/peak threads, idle/peak FD (26, 1026, 9, 1009) valid/total 26/26 gap ms min/max 75.558 85.797 max call pair ms 0.398 idle end / peak sample start epoch ns 1796835509348378000 1796835509433684000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 1010) valid/total 26/26 gap ms min/max 75.286 85.683 max call pair ms 0.229 idle end / peak sample start epoch ns 1796835509348405000 1796835509348591000
+after-reset 1000-virtual wave 1 planned 1000 started/connected/validated/accepted/written 1000 client overlap / server pending 1000 1000
+  client ms from gate: first submit / first connect / last connect / first end / last end -3.672 0.363 31.486 2116.147 2163.165
+  service max ms: accept→read / due→eligible / due→write 0.361 1.266 2.157
+  JFR request SocketRead 1000 all VirtualThreadPinned 0
+  OS 57004 idle/peak threads, idle/peak FD (35, 287, 9, 1267) valid/total 27/27 gap ms min/max 75.885 85.609 max call pair ms 0.163 idle end / peak sample start epoch ns 1796835514007772000 1796835516139653000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 1010) valid/total 27/27 gap ms min/max 75.755 85.588 max call pair ms 0.18 idle end / peak sample start epoch ns 1796835514007792000 1796835514007973000
+after-reset 1000-virtual wave 2 planned 1000 started/connected/validated/accepted/written 1000 client overlap / server pending 1000 1000
+  client ms from gate: first submit / first connect / last connect / first end / last end -1.063 0.481 26.776 2002.466 2030.125
+  service max ms: accept→read / due→eligible / due→write 2.76 1.364 2.05
+  JFR request SocketRead 1000 all VirtualThreadPinned 0
+  OS 57004 idle/peak threads, idle/peak FD (286, 286, 11, 1011) valid/total 25/25 gap ms min/max 76.926 85.621 max call pair ms 0.231 idle end / peak sample start epoch ns 1796835516438877000 1796835516439098000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 1010) valid/total 25/25 gap ms min/max 76.96 85.636 max call pair ms 0.199 idle end / peak sample start epoch ns 1796835516438899000 1796835516439107000
+after-reset 10000-platform wave 1 planned 10000 started/connected/validated/accepted/written 4069 client overlap / server pending 4069 4069
+  client ms from gate: first submit / first connect / last connect / first end / last end -331.678 0.554 128.824 2835.238 3981.569
+  service max ms: accept→read / due→eligible / due→write 7.15 1.32 2.5
+  native rejects 5931 first ID 4070 first rejected submission before gate ms 155.292
+  JFR request SocketRead 4069 all VirtualThreadPinned 0
+  OS 57057 idle/peak threads, idle/peak FD (26, 4096, 7, 8043) valid/total 53/53 gap ms min/max 75.201 87.314 max call pair ms 1.463 idle end / peak sample start epoch ns 1796835530123301000 1796835530369432000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 4079) valid/total 53/53 gap ms min/max 75.179 87.387 max call pair ms 0.301 idle end / peak sample start epoch ns 1796835530123325000 1796835530123497000
+after-reset 10000-platform wave 2 planned 10000 started/connected/validated/accepted/written 4071 client overlap / server pending 4071 4071
+  client ms from gate: first submit / first connect / last connect / first end / last end -301.53 0.506 119.668 2002.178 2119.789
+  service max ms: accept→read / due→eligible / due→write 1.486 1.859 2.74
+  native rejects 5929 first ID 4072 first rejected submission before gate ms 153.02
+  JFR request SocketRead 4071 all VirtualThreadPinned 0
+  OS 57057 idle/peak threads, idle/peak FD (25, 4096, 9, 4080) valid/total 30/30 gap ms min/max 75.527 90.486 max call pair ms 5.369 idle end / peak sample start epoch ns 1796835534815715000 1796835534980709000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 4081) valid/total 30/30 gap ms min/max 75.528 90.119 max call pair ms 0.321 idle end / peak sample start epoch ns 1796835534815734000 1796835534815978000
+  JVM EAGAIN 11860 first/last uptime seconds 2.410 7.225
+after-reset 10000-virtual wave 1 planned 10000 started/connected/validated/accepted/written 10000 client overlap / server pending 10000 10000
+  client ms from gate: first submit / first connect / last connect / first end / last end -17.455 0.659 353.47 2032.708 2354.41
+  service max ms: accept→read / due→eligible / due→write 38.908 2.452 4.075
+  JFR request SocketRead 10000 all VirtualThreadPinned 0
+  OS 57030 idle/peak threads, idle/peak FD (35, 139, 9, 10009) valid/total 30/30 gap ms min/max 75.133 86.848 max call pair ms 0.917 idle end / peak sample start epoch ns 1796835521521318000 1796835523599623000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 10010) valid/total 30/30 gap ms min/max 75.184 86.838 max call pair ms 0.758 idle end / peak sample start epoch ns 1796835521521338000 1796835521521516000
+after-reset 10000-virtual wave 2 planned 10000 started/connected/validated/accepted/written 10000 client overlap / server pending 10000 10000
+  client ms from gate: first submit / first connect / last connect / first end / last end -3.542 0.289 361.653 2002.093 2362.487
+  service max ms: accept→read / due→eligible / due→write 18.091 1.357 2.178
+  JFR request SocketRead 10000 all VirtualThreadPinned 0
+  OS 57030 idle/peak threads, idle/peak FD (139, 139, 11, 10011) valid/total 30/30 gap ms min/max 75.171 86.682 max call pair ms 0.813 idle end / peak sample start epoch ns 1796835524304224000 1796835524304428000
+  OS 56800 idle/peak threads, idle/peak FD (22, 22, 10, 10010) valid/total 30/30 gap ms min/max 75.313 86.352 max call pair ms 0.627 idle end / peak sample start epoch ns 1796835524304244000 1796835524304445000
+comparison after-reset 128 1 comparable True P/V deltas 129 121 P/V absolute peaks 155 156
+comparison after-reset 128 2 comparable True P/V deltas 128 0 P/V absolute peaks 154 156
+comparison after-reset 1000 1 comparable True P/V deltas 1001 252 P/V absolute peaks 1027 287
+comparison after-reset 1000 2 comparable True P/V deltas 1000 0 P/V absolute peaks 1026 286
+comparison after-reset 10000 1 comparable False P/V deltas 4070 104 P/V absolute peaks 4096 139
+comparison after-reset 10000 2 comparable False P/V deltas 4071 0 P/V absolute peaks 4096 139
+server PID 56800 unique client JVMs 12

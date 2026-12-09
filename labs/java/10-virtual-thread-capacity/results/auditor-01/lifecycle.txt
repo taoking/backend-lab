@@ -1,0 +1,17 @@
+FD soft/hard before (4096, 9223372036854775807) effective (16384, 9223372036854775807)
+Exception in thread "main" java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at Capacity$Request.exchange(Capacity.java:110)
+	at Capacity.main(Capacity.java:218)
+ready 56800 127.0.0.1:13520 backlog=128 connect_ms=5000 read_ms=10000 ['-XX:+UseG1GC', '-Xms128m', '-Xmx512m', '-XX:ActiveProcessorCount=4', '-Xss512k', '-XX:FlightRecorderOptions=stackdepth=64']
+FD soft/hard before (4096, 9223372036854775807) effective (16384, 9223372036854775807)
+seed 56800 IDs 1..10000
+FD soft/hard before (4096, 9223372036854775807) effective (16384, 9223372036854775807)
+reset 56800 selector drained; input removed; order reversed
+FD soft/hard before (4096, 9223372036854775807) effective (16384, 9223372036854775807)
+seed 56800 IDs 1..10000

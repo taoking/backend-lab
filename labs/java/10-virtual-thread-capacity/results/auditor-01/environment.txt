@@ -1,0 +1,29 @@
+Wed Dec  9 16:57:21 UTC 2026
+0420880f37eac99be6ab6984a6204756141a7ba1
+Darwin arm64
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C5047e
+hw.model: Mac17,3
+hw.memsize: 17179869184
+hw.logicalcpu: 10
+kern.maxfiles: 122880
+kern.maxfilesperproc: 61440
+kern.num_threads: 20480
+kern.num_taskthreads: 4096
+kern.ipc.somaxconn: 128
+-t: cpu time (seconds)              unlimited
+-f: file size (blocks)              unlimited
+-d: data seg size (kbytes)          unlimited
+-s: stack size (kbytes)             8176
+-c: core file size (blocks)         0
+-v: address space (kbytes)          unlimited
+-l: locked-in-memory size (kbytes)  unlimited
+-u: processes                       2666
+-n: file descriptors                4096
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)
+runtime absent
+lsof exit=1
+pgrep exit=1

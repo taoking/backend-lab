@@ -1,0 +1,15 @@
+Wed Dec  9 16:58:57 UTC 2026
+FD soft/hard before (4096, 9223372036854775807) effective (16384, 9223372036854775807)
+down runtime directory removed
+runtime absent
+Cleanup verification in a separate shell (no errexit for negative probes)
+Wed Dec  9 16:59:17 UTC 2026
+FD soft/hard before (4096, 9223372036854775807) effective (16384, 9223372036854775807)
+down runtime directory removed
+idempotent down exit=0
+runtime absent test exit=0
+listener lsof exit=1
+Capacity pgrep exit=1
+server ps exit=1
+docker ps exit=0
+Wed Dec  9 16:59:18 UTC 2026

@@ -50,6 +50,7 @@
 05-queue-retry-after | IMPLEMENTED | executor | php-05-executor | 05-queue-retry-after/run.sh,05-queue-retry-after/experiment.php
 05-queue-retry-after | EXECUTED | executor | php-05-executor | 05-queue-retry-after/run.sh,05-queue-retry-after/README.md,05-queue-retry-after/results/executor-05/environment.txt,05-queue-retry-after/results/executor-05/fresh.txt,05-queue-retry-after/results/executor-05/after-reset.txt,05-queue-retry-after/results/executor-05/container-logs.txt,05-queue-retry-after/results/executor-05/recompute.txt,05-queue-retry-after/results/executor-05/cleanup.txt
 05-queue-retry-after | AUDITED | auditor | php-05-auditor | 05-queue-retry-after/results/audit-01.md,05-queue-retry-after/results/auditor-01/replay.txt,05-queue-retry-after/results/auditor-01/environment.txt,05-queue-retry-after/results/auditor-01/recompute.txt,05-queue-retry-after/results/auditor-01/cleanup.txt
+05-queue-retry-after | ACCEPTED | coordinator | php-05-coordinator | 05-queue-retry-after/results/acceptance.md
 ```
 
 ## 待协调
@@ -58,4 +59,4 @@
 - 02 已签收，完成实施首跑、同实例复位与独立复跑，回环端口 `13701` 已释放。[02 验收](02-opcache-release/results/acceptance.md)
 - 03 已签收，完成实施首跑、同容器复位与独立复跑，项目资源已释放。[03 验收](03-zend-cycle-gc/results/acceptance.md)
 - 04 已签收。实施首跑、同容器替换 worker 后复跑、独立新容器复跑均通过，项目资源与回环端口 `13702` 已释放。[04 验收](04-octane-worker-request/results/acceptance.md)
-- 05 使用 `lab/php-05-queue-retry-after`、Compose `lab-php`，无宿主端口。按实施、独立审核、统筹验收依次交接。
+- 05 已签收。首跑、同实例复位及独立新实例共六个对照均通过。Compose `lab-php` 资源已释放，无宿主端口。[05 验收](05-queue-retry-after/results/acceptance.md)

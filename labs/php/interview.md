@@ -10,3 +10,5 @@
 | 怎样解读 `roots`、`collected` 和进程 RSS？ | [03 独立审核](03-zend-cycle-gc/results/audit-01.md) | 已验收。独立探针区分候选根与目标存活，主对照比较 PHP 已用、Zend 保留和 RSS 的变化。 |
 | Octane 更新了当前 `Request`，为什么常驻单例还能读到首笔值？ | [04 独立复算](04-octane-worker-request/results/auditor-01/recompute.txt) | 已验收。根容器和沙箱绑定均指向当次请求，预解析的单例仍保留首笔请求的引用，连续三笔中旧读 2/3。 |
 | 怎样证明单例的请求引用随 worker 复位？ | [04 复位实录](04-octane-worker-request/results/executor-02/after-reset.txt) | 已验收。容器不变且 worker 与服务标记更新，两组调用计数回到 1，持有组从 A 改为新一轮的 D。 |
+| Laravel Redis 队列为什么可能把同一任务交给两个仍在运行的 worker？ | [05 独立复算](05-queue-retry-after/results/auditor-01/recompute.txt) | 已验收。预约到期后的轮询可迁回同一任务，首个 worker 仍在处理，两个 PID 分别执行尝试 1 和 2。 |
+| 怎样区分 `retry_after` 与 worker 的 `--timeout`，排查重复业务写入？ | [05 独立审核](05-queue-retry-after/results/audit-01.md#源码控制条件与范围) | 已验收。对齐同一 UUID 的尝试、预约分值和两个进程的处理区间。固定进程超时 15 秒，短预约可在首个进程尚活跃时再次领取，长预约组在到期前完成并清除预约。 |

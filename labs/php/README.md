@@ -5,7 +5,7 @@
 | 题号 | 工程问题 | 最小对照与内部证据 | 入口 |
 | --- | --- | --- | --- |
 | 01 | 两条慢请求占用 worker 时，轻量请求在哪里等待？ | FPM 静态池为 2 或 3 个 worker。三个对照轮次均观察到 2 worker 组有一个等待连接，3 worker 组由第三个进程完成探针（L2）。 | [实验](01-fpm-worker-queue/README.md) · [验收](01-fpm-worker-queue/results/acceptance.md) |
-| 02 | 发布覆盖同路径文件后，FPM 为什么可能继续执行旧代码？ | 固定 `revalidate_freq=0`，只切换 `validate_timestamps`。对齐磁盘修改时间、FPM 内脚本缓存条目和执行版本（L2）。 | [OPcache 配置](https://www.php.net/manual/en/opcache.configuration.php#ini.opcache.validate-timestamps) |
+| 02 | 发布覆盖同路径文件后，FPM 为什么可能继续执行旧代码？ | 关闭校验组继续命中 v1，开启组根据不同的 mtime 首次访问即执行 v2。显式失效后两组都执行 v2（L2）。 | [实验](02-opcache-release/README.md) · [验收](02-opcache-release/results/acceptance.md) |
 | 03 | `unset()` 后哪些对象还活着，PHP 已用内存和进程 RSS 为什么可能不同步？ | 对照成环与不成环的对象图，观察弱引用、`gc_status()` 及主动回收前后的 PHP 内存和 RSS（L2）。 | [循环回收](https://www.php.net/manual/en/features.gc.collecting-cycles.php) · [GC 状态](https://www.php.net/manual/en/function.gc-status.php) |
 
 Octane 常驻 worker 的请求状态、Laravel Queue 的 `retry_after` 与重叠执行保留为后续候选。相关机制见 [Octane 请求注入](https://laravel.com/docs/13.x/octane#request-injection) · [Laravel 队列超时](https://laravel.com/docs/13.x/queues#job-expirations-and-timeouts)。

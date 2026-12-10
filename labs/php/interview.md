@@ -12,3 +12,4 @@
 | 怎样证明单例的请求引用随 worker 复位？ | [04 复位实录](04-octane-worker-request/results/executor-02/after-reset.txt) | 已验收。容器不变且 worker 与服务标记更新，两组调用计数回到 1，持有组从 A 改为新一轮的 D。 |
 | Laravel Redis 队列为什么可能把同一任务交给两个仍在运行的 worker？ | [05 独立复算](05-queue-retry-after/results/auditor-01/recompute.txt) | 已验收。预约到期后的轮询可迁回同一任务，首个 worker 仍在处理，两个 PID 分别执行尝试 1 和 2。 |
 | 怎样区分 `retry_after` 与 worker 的 `--timeout`，排查重复业务写入？ | [05 独立审核](05-queue-retry-after/results/audit-01.md#源码控制条件与范围) | 已验收。对齐同一 UUID 的尝试、预约分值和两个进程的处理区间。固定进程超时 15 秒，短预约可在首个进程尚活跃时再次领取，长预约组在到期前完成并清除预约。 |
+| 任务被执行两次时，数据库怎样只入账一次？ | [06 独立审核](06-queue-idempotency/results/audit-02.md) | 已验收。用业务主键记录成功处理，将它与流水写入同一事务。两组同 UUID 都领取两次，直接组入账两笔，去重组一次提交、一次主键冲突后回滚。 |

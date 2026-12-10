@@ -9,8 +9,8 @@
 | 03 | `unset()` 后哪些对象还活着，PHP 已用内存和进程 RSS 为什么可能不同步？ | 无环组 256 个对象在移除外部强引用后释放，成环组 256 个对象在显式 GC 后释放。弱引用、GC 状态和三种内存读数均有实测（L2）。 | [实验](03-zend-cycle-gc/README.md) · [验收](03-zend-cycle-gc/results/acceptance.md) |
 | 04 | Octane 的同一 worker 处理连续请求时，单例持有的 `Request` 来自哪一次？ | 首跑、复位和独立复跑均观察到持有首次 `Request` 的单例旧读 2/3，逐次传入当次 `Request` 的单例旧读 0/3。容器绑定和引用身份追踪解释了差异（L2）。 | [实验](04-octane-worker-request/README.md) · [验收](04-octane-worker-request/results/acceptance.md) |
 | 05 | Redis 队列的预约先到期时，同一 Laravel 任务为何会重叠执行？ | 固定 worker 超时 15 秒，`retry_after` 为 3 秒时同 UUID 的两个尝试重叠并写入两次，为 20 秒时首个 worker 到期前清除预约并写入一次。三轮结果一致（L2）。 | [实验](05-queue-retry-after/README.md) · [验收](05-queue-retry-after/results/acceptance.md) |
-| 06 | 两个 Laravel worker 执行同一任务时，怎样避免重复入账？ | 固定短预约触发重叠执行，对比直接写流水与用 MySQL 唯一键同事务去重（L2，已立项）。 | [运行前设计](06-queue-idempotency/design.md) |
+| 06 | 两个 Laravel worker 执行同一任务时，怎样避免重复入账？ | 固定短预约触发重叠执行，两组均执行两次。MySQL 唯一键同事务去重使已提交流水从 2 笔降为 1 笔，重复尝试收到 1062 后回滚（L2）。 | [实验](06-queue-idempotency/README.md) · [验收](06-queue-idempotency/results/acceptance.md) |
 
 ## 共享环境
 
-Compose 项目为 `lab-php`，宿主机方向端口段为 `13700–13799`。01 和 02 的 Nginx 分别绑定至 `127.0.0.1:13700` 和 `127.0.0.1:13701`，FPM 监听位于容器网络内。03 使用隔离的 CLI 容器，04 使用回环端口 `13702`，05 的 PHP 和 Redis 在内部网络通信。03 和 05 无宿主端口。按单题使用和清理资源，镜像以单题设计为准。
+Compose 项目为 `lab-php`，宿主机方向端口段为 `13700–13799`。01 和 02 的 Nginx 分别绑定至 `127.0.0.1:13700` 和 `127.0.0.1:13701`，FPM 监听位于容器网络内。03 使用隔离的 CLI 容器，04 使用回环端口 `13702`，05 的 PHP 和 Redis 在内部网络通信。03、05 和 06 无宿主端口。按单题使用和清理资源，镜像以单题设计为准。

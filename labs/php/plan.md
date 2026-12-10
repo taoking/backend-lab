@@ -62,6 +62,7 @@
 06-queue-idempotency | IMPLEMENTED | executor | php-06-executor | 06-queue-idempotency/run.sh,06-queue-idempotency/app/PostLedgerJob.php,06-queue-idempotency/results/executor-03/verification.txt
 06-queue-idempotency | EXECUTED | executor | php-06-executor | 06-queue-idempotency/run.sh,06-queue-idempotency/README.md,06-queue-idempotency/results/executor-03/environment.txt,06-queue-idempotency/results/executor-03/fresh.txt,06-queue-idempotency/results/executor-03/after-reset.txt,06-queue-idempotency/results/executor-03/rollback-probe.txt,06-queue-idempotency/results/executor-03/recompute.txt,06-queue-idempotency/results/executor-03/cleanup.txt,06-queue-idempotency/results/executor-03/verification.txt
 06-queue-idempotency | AUDITED | auditor | php-06-auditor | 06-queue-idempotency/results/audit-02.md,06-queue-idempotency/results/auditor-02/replay.txt,06-queue-idempotency/results/auditor-02/environment.txt,06-queue-idempotency/results/auditor-02/sql-verify.txt,06-queue-idempotency/results/auditor-02/recompute.txt,06-queue-idempotency/results/auditor-02/cleanup.txt,06-queue-idempotency/results/auditor-02/container-logs.txt,06-queue-idempotency/results/auditor-01/diagnostic.txt
+06-queue-idempotency | ACCEPTED | coordinator | php-06-coordinator | 06-queue-idempotency/results/acceptance.md
 ```
 
 ## 待协调
@@ -71,3 +72,5 @@
 - 03 已签收，完成实施首跑、同容器复位与独立复跑，项目资源已释放。[03 验收](03-zend-cycle-gc/results/acceptance.md)
 - 04 已签收。实施首跑、同容器替换 worker 后复跑、独立新容器复跑均通过，项目资源与回环端口 `13702` 已释放。[04 验收](04-octane-worker-request/results/acceptance.md)
 - 05 已签收。首跑、同实例复位及独立新实例共六个对照均通过。Compose `lab-php` 资源已释放，无宿主端口。[05 验收](05-queue-retry-after/results/acceptance.md)
+
+- 06 已签收。三轮均复现重复领取，直接组 2 笔、去重组 1 笔。项目资源已清理。[06 验收](06-queue-idempotency/results/acceptance.md)

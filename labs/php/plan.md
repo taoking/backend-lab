@@ -6,6 +6,8 @@
 
 用户指定推进原立项单的 05「Laravel 队列预约超时与重复执行」。使用真实 Laravel Redis 队列，以 Redis 预约、两次执行的时序与业务写入次数作为证据。[05 运行前设计](05-queue-retry-after/design.md)
 
+用户确认按 PHP 06 → 事务 Outbox 推进。06 复用 05 的短预约，比较直接写入与 MySQL 同事务去重。[06 运行前设计](06-queue-idempotency/design.md)
+
 ## 实验事件
 
 ```lab-events
@@ -51,6 +53,8 @@
 05-queue-retry-after | EXECUTED | executor | php-05-executor | 05-queue-retry-after/run.sh,05-queue-retry-after/README.md,05-queue-retry-after/results/executor-05/environment.txt,05-queue-retry-after/results/executor-05/fresh.txt,05-queue-retry-after/results/executor-05/after-reset.txt,05-queue-retry-after/results/executor-05/container-logs.txt,05-queue-retry-after/results/executor-05/recompute.txt,05-queue-retry-after/results/executor-05/cleanup.txt
 05-queue-retry-after | AUDITED | auditor | php-05-auditor | 05-queue-retry-after/results/audit-01.md,05-queue-retry-after/results/auditor-01/replay.txt,05-queue-retry-after/results/auditor-01/environment.txt,05-queue-retry-after/results/auditor-01/recompute.txt,05-queue-retry-after/results/auditor-01/cleanup.txt
 05-queue-retry-after | ACCEPTED | coordinator | php-05-coordinator | 05-queue-retry-after/results/acceptance.md
+06-queue-idempotency | PROPOSED | owner | php-owner | README.md
+06-queue-idempotency | CONFIRMED | owner | php-owner | 06-queue-idempotency/design.md
 ```
 
 ## 待协调

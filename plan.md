@@ -12,13 +12,12 @@
 
 ## 当前活跃分支与资源状态
 
-- 已验收 33 道实验，MySQL 6 道、Redis 6 道、Java 11 道、RabbitMQ 7 道、PHP 3 道。上阶段 GitHub 基线为 `65d59b9`。
+- 已验收 34 道实验，MySQL 6 道、Redis 6 道、Java 11 道、RabbitMQ 7 道、PHP 4 道。上阶段 GitHub 基线为 `65d59b9`。
 - Redis 05 已签收。实施与审核各实跑两轮，项目容器、卷、网络、专用数据目录和回环端口 `13479` 均已释放。[Redis 05 验收](labs/redis/05-rdb-cow-thp/results/acceptance.md)
 - Java 10 已签收，回环端口 `13520` 及运行资源已释放。Java 11 已签收。jcstress 动态回环端口、实验 JVM 和运行目录均已释放。[验收](labs/java/11-safe-publication-c2/results/acceptance.md)
 - Redis 06（PHP）已签收。实施与独立审核共完成 12 臂，`lab-redis` 项目容器、网络、卷和临时目录已释放，实验无宿主端口。[Redis 06 验收](labs/redis/06-sentinel-failover/results/acceptance.md)
 - PHP 01 → 02 → 03 已依序签收，`lab-php` 项目容器、网络、卷和回环端口 `13700`、`13701` 均已释放。[PHP 任务计划](labs/php/plan.md) · [PHP 03 验收](labs/php/03-zend-cycle-gc/results/acceptance.md)
-
-- PHP 04 正在推进。分支 `lab/php-04-octane-worker-request`，使用方向 worktree `backend-lab-php`、Compose 项目 `lab-php` 和回环端口 `13702`。确定性对照，轻量服务。[04 运行前设计](labs/php/04-octane-worker-request/design.md)
+- PHP 04 已签收。两轮实施与一轮独立复跑均复现持有首次请求组旧读 2/3、逐次传入当前请求组 0/3。`lab-php` 的容器、网络、卷和回环端口 `13702` 均已释放。[04 验收](labs/php/04-octane-worker-request/results/acceptance.md)
 
 ## 本轮已验收的两项扩展
 

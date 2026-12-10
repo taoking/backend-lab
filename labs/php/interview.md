@@ -8,3 +8,5 @@
 | OPcache 显式失效后状态列表仍有旧条目，怎样核对发布生效？ | [02 独立审核](02-opcache-release/results/audit-01.md#干净环境与独立实测) | 已验收。同一 FPM 的缓存可用性转为 `false`，下一次执行 v2 并重建条目。 |
 | `unset()` 如何影响引用计数和循环对象的生命周期？ | [03 独立复跑](03-zend-cycle-gc/results/auditor-01/replay.txt) | 已验收。无环组在撤销外部强引用后归零，成环组保持 256 个存活对象，直到执行循环收集。 |
 | 怎样解读 `roots`、`collected` 和进程 RSS？ | [03 独立审核](03-zend-cycle-gc/results/audit-01.md) | 已验收。独立探针区分候选根与目标存活，主对照比较 PHP 已用、Zend 保留和 RSS 的变化。 |
+| Octane 更新了当前 `Request`，为什么常驻单例还能读到首笔值？ | [04 独立复算](04-octane-worker-request/results/auditor-01/recompute.txt) | 已验收。根容器和沙箱绑定均指向当次请求，预解析的单例仍保留首笔请求的引用，连续三笔中旧读 2/3。 |
+| 怎样证明单例的请求引用随 worker 复位？ | [04 复位实录](04-octane-worker-request/results/executor-02/after-reset.txt) | 已验收。容器不变且 worker 与服务标记更新，两组调用计数回到 1，持有组从 A 改为新一轮的 D。 |

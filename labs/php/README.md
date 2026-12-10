@@ -1,13 +1,13 @@
 # PHP 研究路线
 
-按 FPM 请求、OPcache 编译缓存、Zend 内存回收的顺序验证 PHP 8.4 的运行机制。进度见[任务计划](plan.md)，用于面试复习的问题见[面试索引](interview.md)。
+从 FPM 请求、OPcache 编译缓存和 Zend 内存回收，延伸到 Laravel Octane 常驻 worker 的请求生命周期。进度见[任务计划](plan.md)，用于面试复习的问题见[面试索引](interview.md)。
 
 | 题号 | 工程问题 | 最小对照与内部证据 | 入口 |
 | --- | --- | --- | --- |
 | 01 | 两条慢请求占用 worker 时，轻量请求在哪里等待？ | FPM 静态池为 2 或 3 个 worker。三个对照轮次均观察到 2 worker 组有一个等待连接，3 worker 组由第三个进程完成探针（L2）。 | [实验](01-fpm-worker-queue/README.md) · [验收](01-fpm-worker-queue/results/acceptance.md) |
 | 02 | 发布覆盖同路径文件后，FPM 为什么可能继续执行旧代码？ | 关闭校验组继续命中 v1，开启组根据不同的 mtime 首次访问即执行 v2。显式失效后两组都执行 v2（L2）。 | [实验](02-opcache-release/README.md) · [验收](02-opcache-release/results/acceptance.md) |
 | 03 | `unset()` 后哪些对象还活着，PHP 已用内存和进程 RSS 为什么可能不同步？ | 无环组 256 个对象在移除外部强引用后释放，成环组 256 个对象在显式 GC 后释放。弱引用、GC 状态和三种内存读数均有实测（L2）。 | [实验](03-zend-cycle-gc/README.md) · [验收](03-zend-cycle-gc/results/acceptance.md) |
-| 04 | Octane 的同一 worker 处理连续请求时，单例持有的 `Request` 来自哪一次？ | 对照保留首次 `Request` 与每次使用当前 `Request` 两种实现，用 worker、容器绑定、服务和请求对象的身份定位旧值（L2）。 | [运行前设计](04-octane-worker-request/design.md) |
+| 04 | Octane 的同一 worker 处理连续请求时，单例持有的 `Request` 来自哪一次？ | 首跑、复位和独立复跑均观察到持有首次 `Request` 的单例旧读 2/3，逐次传入当次 `Request` 的单例旧读 0/3。容器绑定和引用身份追踪解释了差异（L2）。 | [实验](04-octane-worker-request/README.md) · [验收](04-octane-worker-request/results/acceptance.md) |
 
 Laravel Queue 的 `retry_after` 与重叠执行保留为后续候选。[Laravel 队列超时](https://laravel.com/docs/13.x/queues#job-expirations-and-timeouts)。
 

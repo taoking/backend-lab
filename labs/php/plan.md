@@ -4,6 +4,8 @@
 
 用户确认使用纯 PHP，按 01 → 02 → 03 逐题实施、独立审核、统筹验收。用户随后指定 04，使用 PHP 与真实 Laravel Octane 验证常驻单例持有请求对象的行为。[研究路线](README.md)维护选题与资料，进度由以下事件表派生。
 
+用户指定推进原立项单的 05「Laravel 队列预约超时与重复执行」。使用真实 Laravel Redis 队列，以 Redis 预约、两次执行的时序与业务写入次数作为证据。[05 运行前设计](05-queue-retry-after/design.md)
+
 ## 实验事件
 
 ```lab-events
@@ -38,6 +40,8 @@
 04-octane-worker-request | EXECUTED | executor | php-04-executor | 04-octane-worker-request/run.sh,04-octane-worker-request/README.md,04-octane-worker-request/results/executor-02/environment.txt,04-octane-worker-request/results/executor-02/fresh.txt,04-octane-worker-request/results/executor-02/after-reset.txt,04-octane-worker-request/results/executor-02/container-logs.txt,04-octane-worker-request/results/executor-02/cleanup.txt,04-octane-worker-request/results/executor-02/verification.txt
 04-octane-worker-request | AUDITED | auditor | php-04-auditor | 04-octane-worker-request/results/audit-01.md,04-octane-worker-request/results/auditor-01/replay.txt,04-octane-worker-request/results/auditor-01/environment.txt,04-octane-worker-request/results/auditor-01/recompute.txt,04-octane-worker-request/results/auditor-01/verification.txt,04-octane-worker-request/results/auditor-01/container-logs.txt,04-octane-worker-request/results/auditor-01/cleanup.txt
 04-octane-worker-request | ACCEPTED | coordinator | php-04-coordinator | 04-octane-worker-request/results/acceptance.md
+05-queue-retry-after | PROPOSED | owner | php-owner | README.md
+05-queue-retry-after | CONFIRMED | owner | php-owner | 05-queue-retry-after/design.md
 ```
 
 ## 待协调
@@ -46,4 +50,4 @@
 - 02 已签收，完成实施首跑、同实例复位与独立复跑，回环端口 `13701` 已释放。[02 验收](02-opcache-release/results/acceptance.md)
 - 03 已签收，完成实施首跑、同容器复位与独立复跑，项目资源已释放。[03 验收](03-zend-cycle-gc/results/acceptance.md)
 - 04 已签收。实施首跑、同容器替换 worker 后复跑、独立新容器复跑均通过，项目资源与回环端口 `13702` 已释放。[04 验收](04-octane-worker-request/results/acceptance.md)
-- Laravel Queue 等待另行立项。
+- 05 使用 `lab/php-05-queue-retry-after`、Compose `lab-php`，无宿主端口。按实施、独立审核、统筹验收依次交接。

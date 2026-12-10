@@ -18,6 +18,7 @@
 - Redis 06（PHP）已签收。实施与独立审核共完成 12 臂，`lab-redis` 项目容器、网络、卷和临时目录已释放，实验无宿主端口。[Redis 06 验收](labs/redis/06-sentinel-failover/results/acceptance.md)
 - PHP 01 → 02 → 03 已依序签收，`lab-php` 项目容器、网络、卷和回环端口 `13700`、`13701` 均已释放。[PHP 任务计划](labs/php/plan.md) · [PHP 03 验收](labs/php/03-zend-cycle-gc/results/acceptance.md)
 - PHP 04 已签收。两轮实施与一轮独立复跑均复现持有首次请求组旧读 2/3、逐次传入当前请求组 0/3。`lab-php` 的容器、网络、卷和回环端口 `13702` 均已释放。[04 验收](labs/php/04-octane-worker-request/results/acceptance.md)
+- PHP 05 在 `lab/php-05-queue-retry-after` 开展。使用 Compose `lab-php`，无宿主端口。本题以确定性状态关系验收，运行时记录背景负载。[05 设计](labs/php/05-queue-retry-after/design.md)
 
 ## 本轮已验收的两项扩展
 

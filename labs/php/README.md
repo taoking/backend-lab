@@ -9,7 +9,7 @@
 | 03 | `unset()` 后哪些对象还活着，PHP 已用内存和进程 RSS 为什么可能不同步？ | 无环组 256 个对象在移除外部强引用后释放，成环组 256 个对象在显式 GC 后释放。弱引用、GC 状态和三种内存读数均有实测（L2）。 | [实验](03-zend-cycle-gc/README.md) · [验收](03-zend-cycle-gc/results/acceptance.md) |
 | 04 | Octane 的同一 worker 处理连续请求时，单例持有的 `Request` 来自哪一次？ | 首跑、复位和独立复跑均观察到持有首次 `Request` 的单例旧读 2/3，逐次传入当次 `Request` 的单例旧读 0/3。容器绑定和引用身份追踪解释了差异（L2）。 | [实验](04-octane-worker-request/README.md) · [验收](04-octane-worker-request/results/acceptance.md) |
 
-Laravel Queue 的 `retry_after` 与重叠执行保留为后续候选。[Laravel 队列超时](https://laravel.com/docs/13.x/queues#job-expirations-and-timeouts)。
+05 已立项，使用 Laravel Queue 的 Redis 驱动验证 `retry_after` 与同一任务重叠执行的关系。[运行前设计](05-queue-retry-after/design.md)
 
 ## 共享环境
 

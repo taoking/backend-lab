@@ -18,16 +18,15 @@
 
 ## 当前活跃分支与资源状态
 
-- 事务 Outbox 在 `lab/scenario-01-transactional-outbox` 实施与独立复跑，占用 Compose 项目 `lab-scenario-transactional-outbox`，无宿主端口。[场景计划](scenarios/transactional-outbox/plan.md)
-- 已验收 36 道实验，MySQL 6 道、Redis 6 道、Java 11 道、RabbitMQ 7 道、PHP 6 道。上阶段 GitHub 基线为 `65d59b9`。
+- 已验收 37 道实验，MySQL 6 道、Redis 6 道、Java 11 道、RabbitMQ 7 道、PHP 6 道、综合场景 1 道。上阶段 GitHub 基线为 `65d59b9`。
 - Redis 05 已签收。实施与审核各实跑两轮，项目容器、卷、网络、专用数据目录和回环端口 `13479` 均已释放。[Redis 05 验收](labs/redis/05-rdb-cow-thp/results/acceptance.md)
 - Java 10 已签收，回环端口 `13520` 及运行资源已释放。Java 11 已签收。jcstress 动态回环端口、实验 JVM 和运行目录均已释放。[验收](labs/java/11-safe-publication-c2/results/acceptance.md)
 - Redis 06（PHP）已签收。实施与独立审核共完成 12 臂，`lab-redis` 项目容器、网络、卷和临时目录已释放，实验无宿主端口。[Redis 06 验收](labs/redis/06-sentinel-failover/results/acceptance.md)
 - PHP 01 → 02 → 03 已依序签收，`lab-php` 项目容器、网络、卷和回环端口 `13700`、`13701` 均已释放。[PHP 任务计划](labs/php/plan.md) · [PHP 03 验收](labs/php/03-zend-cycle-gc/results/acceptance.md)
 - PHP 04 已签收。两轮实施与一轮独立复跑均复现持有首次请求组旧读 2/3、逐次传入当前请求组 0/3。`lab-php` 的容器、网络、卷和回环端口 `13702` 均已释放。[04 验收](labs/php/04-octane-worker-request/results/acceptance.md)
 - PHP 05 已签收。实施首跑、复位重跑及独立复跑均观察到 3 秒组写入两次、20 秒组写入一次。`lab-php` 容器、网络和卷均已释放，无宿主端口。[05 验收](labs/php/05-queue-retry-after/results/acceptance.md)
-
 - PHP 06 已签收。三轮均复现同一任务被领取两次，直接写入组入账两笔，同事务去重组入账一笔。项目容器、网络和卷已释放，无宿主端口。[PHP 06 验收](labs/php/06-queue-idempotency/results/acceptance.md)
+- 事务 Outbox 已签收。三轮均复现一次成功补发，以及 Relay 重试的两次交付、一次入账。场景容器、网络和卷已释放，无宿主端口。[Outbox 验收](scenarios/transactional-outbox/01-transactional-outbox/results/acceptance.md)
 
 ## 本轮已验收的两项扩展
 

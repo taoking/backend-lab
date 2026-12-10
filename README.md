@@ -19,7 +19,7 @@ cd backend-lab
 | Redis | 值大小与延迟、热键、内存淘汰、复制与故障切换 | 13400–13499 | [路线](labs/redis/README.md) · [面试题](labs/redis/interview.md) |
 | Java | 线程池、虚拟线程、GC、堆内存诊断 | 13500–13599 | [路线](labs/java/README.md) · [面试题](labs/java/interview.md) |
 | RabbitMQ | 队列类型、发布确认与路由、重投与死信、预取与积压 | 13600–13699 | [路线](labs/rabbitmq/README.md) · [面试题](labs/rabbitmq/interview.md) |
-| PHP | FPM 请求排队、OPcache 发布、Zend 回收、Octane 请求隔离、Laravel 队列预约超时 | 13700–13799 | [路线](labs/php/README.md) · [面试题](labs/php/interview.md) |
+| PHP | FPM 请求排队、OPcache 发布、Zend 回收、Octane 请求隔离、Laravel 队列预约超时与业务幂等 | 13700–13799 | [路线](labs/php/README.md) · [面试题](labs/php/interview.md) |
 
 调度与资源见[任务看板](plan.md)，全部实验进度用 `python3 scripts/lab.py` 查看（Python 3.9+、Git）。以下方向按需启用，开工时按[新增方向](#新增方向)登记。
 

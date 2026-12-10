@@ -1,0 +1,1 @@
+Predis 3.2.0 的 Composer 依赖解析退出 2，未生成 lock，未启动容器或发送任务。正式运行前设计改用 Predis 3.8.0，两臂共用标准 Composer 策略。

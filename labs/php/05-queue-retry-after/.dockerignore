@@ -1,0 +1,11 @@
+*
+!app/
+!app/*.php
+!artisan
+!bootstrap/
+!bootstrap/app.php
+!composer.json
+!composer.lock
+!config/
+!config/*.php
+!experiment.php

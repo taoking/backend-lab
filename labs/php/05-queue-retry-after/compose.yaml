@@ -1,0 +1,29 @@
+name: lab-php
+services:
+  queue:
+    image: lab-php-queue:php84-laravel13
+    build: .
+    platform: linux/arm64
+    init: true
+    cpus: 2.0
+    mem_limit: 512m
+    depends_on:
+      - redis
+    environment:
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      LOG_CHANNEL: stderr
+    command: ["sleep", "infinity"]
+
+  redis:
+    image: redis:8.8.1-alpine@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb
+    platform: linux/arm64
+    cpus: 1.0
+    mem_limit: 128m
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    tmpfs:
+      - /data
+
+networks:
+  default:
+    internal: true

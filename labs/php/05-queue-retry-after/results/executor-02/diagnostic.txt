@@ -1,0 +1,30 @@
+$ docker compose -p lab-php -f compose.yaml up -d --no-build
+ Network lab-php_default Creating
+ Network lab-php_default Created
+ Container lab-php-redis-1 Creating
+ Container lab-php-redis-1 Created
+ Container lab-php-queue-1 Creating
+ Container lab-php-queue-1 Created
+ Container lab-php-redis-1 Starting
+ Container lab-php-redis-1 Started
+ Container lab-php-queue-1 Starting
+ Container lab-php-queue-1 Started
+$ php -d display_errors=stderr -d error_reporting=-1 /lab/artisan list
+Laravel Framework 13.46.0
+
+Usage:
+  command [options] [arguments]
+
+Options:
+  -h, --help            Display help for the given command. When no command is given display help for the list command
+      --silent          Do not output any message
+  -q, --quiet           Only errors are displayed. All other output is suppressed
+  -V, --version         Display this application version
+      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output
+  -n, --no-interaction  Do not ask any interactive question
+      --env[=ENV]       The environment the command should run under
+  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+exit=255
+$ php -d display_errors=stderr -d error_reporting=-1 /lab/artisan queue:work redis --queue=php05-diagnostic --timeout=15 --tries=2 --sleep=1 --once
+exit=255

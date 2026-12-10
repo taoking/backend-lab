@@ -1,0 +1,147 @@
+$ ./run.sh up
+ Image lab-php-queue:php84-laravel13 Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 648B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 926B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 170B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 705B done
+#6 DONE 0.0s
+
+#7 [composer_binary 1/1] FROM docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#7 resolve docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877 done
+#7 DONE 0.0s
+
+#8 [php_runtime 1/3] FROM docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+#8 resolve docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df done
+#8 DONE 0.0s
+
+#9 [dependencies 2/4] COPY --from=composer_binary /usr/bin/composer /usr/local/bin/composer
+#9 CACHED
+
+#10 [php_runtime 2/3] WORKDIR /lab
+#10 CACHED
+
+#11 [stage-3 3/6] COPY artisan composer.json experiment.php ./
+#11 CACHED
+
+#12 [dependencies 4/4] RUN composer install --no-dev --no-interaction --no-scripts --prefer-dist --no-progress     && composer check-platform-reqs --no-dev
+#12 CACHED
+
+#13 [stage-3 2/6] COPY --from=dependencies /lab/vendor ./vendor
+#13 CACHED
+
+#14 [stage-3 1/6] RUN mkdir -p bootstrap/cache storage/logs
+#14 CACHED
+
+#15 [dependencies 3/4] COPY composer.json composer.lock ./
+#15 CACHED
+
+#16 [php_runtime 3/3] RUN docker-php-ext-install -j2 pcntl
+#16 CACHED
+
+#17 [dependencies 1/4] RUN apt-get update     && apt-get install -y --no-install-recommends unzip     && rm -rf /var/lib/apt/lists/*
+#17 CACHED
+
+#18 [stage-3 4/6] COPY app/ ./app/
+#18 CACHED
+
+#19 [stage-3 5/6] COPY bootstrap/ ./bootstrap/
+#19 DONE 0.0s
+
+#20 [stage-3 6/6] COPY config/ ./config/
+#20 DONE 0.0s
+
+#21 exporting to image
+#21 exporting layers 0.0s done
+#21 exporting manifest sha256:e8c36f70fad6caac216317cd001aa336435f93ba863e00f67c6f2603b8ce0cba
+#21 exporting manifest sha256:e8c36f70fad6caac216317cd001aa336435f93ba863e00f67c6f2603b8ce0cba done
+#21 exporting config sha256:36186295d58f501a7d99a6ceb751dcf7175330ec73f75651772996463c09bab2 done
+#21 exporting attestation manifest sha256:134728afd71e3191537a881fd2871c4dfa4bb8fe56ce198623772ba829851fbb done
+#21 exporting manifest list sha256:5000291ea5c05480060961d2245d941cfb0db337b52e5171bf2555f0c2226c28 done
+#21 naming to docker.io/library/lab-php-queue:php84-laravel13 done
+#21 unpacking to docker.io/library/lab-php-queue:php84-laravel13 0.0s done
+#21 DONE 0.1s
+
+#22 resolving provenance for metadata file
+#22 DONE 0.0s
+ Image lab-php-queue:php84-laravel13 Built
+ Network lab-php_default Creating
+ Network lab-php_default Created
+ Container lab-php-redis-1 Creating
+ Container lab-php-redis-1 Created
+ Container lab-php-queue-1 Creating
+ Container lab-php-queue-1 Created
+ Container lab-php-redis-1 Starting
+ Container lab-php-redis-1 Started
+ Container lab-php-queue-1 Starting
+ Container lab-php-queue-1 Started
+{"event":"ready","redis_ping":"PONG","architecture":"aarch64","php_sapi":"cli","php":"8.4.28","pcntl":true,"laravel":"13.46.0","predis":"v3.8.0"}
+exit=0
+$ ./run.sh seed
+{"event":"seeded","queue":"php05-285ad0e717f0","role":"controller","pid":31,"mono_ns":740022443710,"epoch_us":1796906032251758,"retry_after":3,"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","job_id":"fkhn0eZfA1Fhw2Y1HbGPC9syHayCRZ0e","payload_attempts":0,"state":{"ready":1,"reserved":0,"delayed":0,"notify":1,"writes":0}}
+{"event":"seeded","queue":"php05-7a826a8fba71","role":"controller","pid":31,"mono_ns":740022920127,"epoch_us":1796906032252234,"retry_after":20,"uuid":"dc4414a9-7610-474d-9490-ca77492845fe","job_id":"RIoj3HdOYbO63iUnGwYWCenIsSTydBrG","payload_attempts":0,"state":{"ready":1,"reserved":0,"delayed":0,"notify":1,"writes":0}}
+exit=0
+$ ./run.sh run
+{"event":"arm_start","queue":"php05-285ad0e717f0","retry_after":3,"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","state":{"ready":1,"reserved":0,"delayed":0,"notify":1,"writes":0}}
+{"event":"worker_output","queue":"php05-285ad0e717f0","worker_role":"A","stream":"stdout","data":"  2026-12-10 12:33:52 QueueLab\\IncrementJob .......................... RUNNING\n  2026-12-10 12:34:00 QueueLab\\IncrementJob .......................... 8s DONE\n  2026-12-10 12:34:00 Worker STOPPED Interrupted\n"}
+{"event":"worker_output","queue":"php05-285ad0e717f0","worker_role":"A","stream":"stderr","data":""}
+{"event":"worker_output","queue":"php05-285ad0e717f0","worker_role":"B","stream":"stdout","data":"  2026-12-10 12:33:55 QueueLab\\IncrementJob .......................... RUNNING\n  2026-12-10 12:33:55 QueueLab\\IncrementJob ...................... 3.08ms DONE\n  2026-12-10 12:34:00 Worker STOPPED Interrupted\n"}
+{"event":"worker_output","queue":"php05-285ad0e717f0","worker_role":"B","stream":"stderr","data":""}
+{"seq":1,"event":"seeded","queue":"php05-285ad0e717f0","role":"controller","pid":31,"mono_ns":740022443710,"epoch_us":1796906032251758,"retry_after":3,"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","job_id":"fkhn0eZfA1Fhw2Y1HbGPC9syHayCRZ0e","payload_attempts":0,"state":{"ready":1,"reserved":0,"delayed":0,"notify":1,"writes":0}}
+{"seq":2,"event":"worker_spawn","queue":"php05-285ad0e717f0","role":"controller","pid":38,"mono_ns":740138081252,"epoch_us":1796906032367395,"worker_role":"A","worker_pid":44,"command":"'/usr/local/bin/php' '/lab/artisan' 'queue:work' 'redis' '--queue=php05-285ad0e717f0' '--timeout=15' '--tries=2' '--sleep=1' '--no-interaction' '--no-ansi'"}
+{"seq":3,"event":"worker_start","queue":"php05-285ad0e717f0","role":"A","pid":44,"mono_ns":740180741044,"epoch_us":1796906032410055,"connection":"redis","driver":"redis","redis_client":"predis","retry_after":3,"block_for":null,"timeout":"15","tries":"2","sleep":"1"}
+{"seq":4,"event":"poll_start","queue":"php05-285ad0e717f0","role":"A","pid":44,"mono_ns":740183485211,"epoch_us":1796906032412799,"poll":1}
+{"seq":5,"event":"job_processing","queue":"php05-285ad0e717f0","role":"A","pid":44,"mono_ns":740185200836,"epoch_us":1796906032414515,"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","attempt":1,"poll":1,"reserved_key":"queues:php05-285ad0e717f0:reserved","reserved":[{"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","attempt":1,"score":1796906035}],"job_timeout":null}
+{"seq":6,"event":"job_start","queue":"php05-285ad0e717f0","role":"A","pid":44,"mono_ns":740185995794,"epoch_us":1796906032415310,"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","attempt":1}
+{"seq":7,"event":"worker_spawn","queue":"php05-285ad0e717f0","role":"controller","pid":38,"mono_ns":740186555461,"epoch_us":1796906032415869,"worker_role":"B","worker_pid":47,"command":"'/usr/local/bin/php' '/lab/artisan' 'queue:work' 'redis' '--queue=php05-285ad0e717f0' '--timeout=15' '--tries=2' '--sleep=1' '--no-interaction' '--no-ansi'"}
+{"seq":8,"event":"worker_start","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":740228859502,"epoch_us":1796906032458174,"connection":"redis","driver":"redis","redis_client":"predis","retry_after":3,"block_for":null,"timeout":"15","tries":"2","sleep":"1"}
+{"seq":9,"event":"poll_start","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":740231433336,"epoch_us":1796906032460747,"poll":1}
+{"seq":10,"event":"poll_empty","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":740231891669,"epoch_us":1796906032461205,"poll":1}
+{"seq":11,"event":"poll_start","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":741242586128,"epoch_us":1796906033471901,"poll":2}
+{"seq":12,"event":"poll_empty","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":741244070169,"epoch_us":1796906033473384,"poll":2}
+{"seq":13,"event":"poll_start","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":742246475462,"epoch_us":1796906034475791,"poll":3}
+{"seq":14,"event":"poll_empty","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":742247928962,"epoch_us":1796906034477243,"poll":3}
+{"seq":15,"event":"poll_start","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":743250997295,"epoch_us":1796906035480312,"poll":4}
+{"seq":16,"event":"job_processing","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":743257523254,"epoch_us":1796906035486837,"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","attempt":2,"poll":4,"reserved_key":"queues:php05-285ad0e717f0:reserved","reserved":[{"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","attempt":2,"score":1796906038}],"job_timeout":null}
+{"seq":17,"event":"job_start","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":743260217379,"epoch_us":1796906035489532,"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","attempt":2}
+{"seq":18,"event":"business_write","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":743260533629,"epoch_us":1796906035489847,"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","attempt":2,"result":1}
+{"seq":19,"event":"job_end","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":743260599712,"epoch_us":1796906035489914,"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","attempt":2}
+{"seq":20,"event":"job_processed","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":743260866170,"epoch_us":1796906035490180,"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","attempt":2}
+{"seq":21,"event":"poll_start","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":743261475129,"epoch_us":1796906035490789,"poll":5}
+{"seq":22,"event":"poll_empty","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":743261893754,"epoch_us":1796906035491208,"poll":5}
+{"seq":23,"event":"poll_start","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":744267280046,"epoch_us":1796906036496595,"poll":6}
+{"seq":24,"event":"poll_empty","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":744268521921,"epoch_us":1796906036497836,"poll":6}
+{"seq":25,"event":"poll_start","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":745276632130,"epoch_us":1796906037505947,"poll":7}
+{"seq":26,"event":"poll_empty","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":745277882630,"epoch_us":1796906037507197,"poll":7}
+{"seq":27,"event":"poll_start","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":746289397338,"epoch_us":1796906038518712,"poll":8}
+{"seq":28,"event":"poll_empty","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":746290898422,"epoch_us":1796906038520212,"poll":8}
+{"seq":29,"event":"poll_start","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":747297058339,"epoch_us":1796906039526374,"poll":9}
+{"seq":30,"event":"poll_empty","queue":"php05-285ad0e717f0","role":"B","pid":47,"mono_ns":747298724797,"epoch_us":1796906039528039,"poll":9}
+{"seq":31,"event":"release_signal","queue":"php05-285ad0e717f0","role":"controller","pid":38,"mono_ns":748191834214,"epoch_us":1796906040421150,"target_mono_ns":748185995794}
+{"seq":32,"event":"release_seen","queue":"php05-285ad0e717f0","role":"A","pid":44,"mono_ns":748198894298,"epoch_us":1796906040428208,"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","attempt":1}
+{"seq":33,"event":"business_write","queue":"php05-285ad0e717f0","role":"A","pid":44,"mono_ns":748199449048,"epoch_us":1796906040428763,"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","attempt":1,"result":2}
+{"seq":34,"event":"job_end","queue":"php05-285ad0e717f0","role":"A","pid":44,"mono_ns":748199701673,"epoch_us":1796906040429016,"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","attempt":1}
+{"seq":35,"event":"job_processed","queue":"php05-285ad0e717f0","role":"A","pid":44,"mono_ns":748200756464,"epoch_us":1796906040430070,"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","attempt":1}
+{"seq":36,"event":"poll_start","queue":"php05-285ad0e717f0","role":"A","pid":44,"mono_ns":748203433506,"epoch_us":1796906040432748,"poll":2}
+{"seq":37,"event":"poll_empty","queue":"php05-285ad0e717f0","role":"A","pid":44,"mono_ns":748204228964,"epoch_us":1796906040433543,"poll":2}
+{"seq":38,"event":"worker_exit","queue":"php05-285ad0e717f0","role":"controller","pid":38,"mono_ns":748227762423,"epoch_us":1796906040457077,"worker_role":"A","code":0}
+{"seq":39,"event":"worker_exit","queue":"php05-285ad0e717f0","role":"controller","pid":38,"mono_ns":748234976923,"epoch_us":1796906040464291,"worker_role":"B","code":0}
+{"event":"arm_final","queue":"php05-285ad0e717f0","retry_after":3,"uuid":"f00d234d-2b9b-471c-b77a-520931ebd517","state":{"ready":0,"reserved":0,"delayed":0,"notify":0,"writes":2}}
+RuntimeException: unexpected worker configuration or exit
+exit=1

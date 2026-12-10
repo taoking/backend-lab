@@ -1,0 +1,38 @@
+$ ./run.sh down
+ Container lab-php-queue-1 Stopping
+ Container lab-php-queue-1 Stopped
+ Container lab-php-queue-1 Removing
+ Container lab-php-queue-1 Removed
+ Container lab-php-redis-1 Stopping
+ Container lab-php-redis-1 Stopped
+ Container lab-php-redis-1 Removing
+ Container lab-php-redis-1 Removed
+ Network lab-php_default Removing
+ Network lab-php_default Removed
+exit=0
+$ compose ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+exit=0
+$ docker ps -a --filter label=com.docker.compose.project=lab-php
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+exit=0
+$ docker network ls --filter label=com.docker.compose.project=lab-php
+NETWORK ID   NAME      DRIVER    SCOPE
+exit=0
+$ docker volume ls --filter label=com.docker.compose.project=lab-php
+DRIVER    VOLUME NAME
+exit=0
+$ ./run.sh down # after diagnostics
+ Container lab-php-queue-1 Stopping
+ Container lab-php-queue-1 Stopped
+ Container lab-php-queue-1 Removing
+ Container lab-php-queue-1 Removed
+ Container lab-php-redis-1 Stopping
+ Container lab-php-redis-1 Stopped
+ Container lab-php-redis-1 Removing
+ Container lab-php-redis-1 Removed
+ Network lab-php_default Removing
+ Network lab-php_default Removed
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+NETWORK ID   NAME      DRIVER    SCOPE
+DRIVER    VOLUME NAME

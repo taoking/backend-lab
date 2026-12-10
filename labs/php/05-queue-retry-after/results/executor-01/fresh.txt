@@ -1,0 +1,9 @@
+$ composer update --no-install --no-interaction --no-scripts --no-progress
+Loading composer repositories with package information
+Updating dependencies
+Your requirements could not be resolved to an installable set of packages.
+
+  Problem 1
+    - Root composer.json requires predis/predis 3.2.0 (exact version match: 3.2.0 or 3.2.0.0), found predis/predis[v3.2.0] but these were not loaded, because they are affected by security advisories ("PKSA-b567-hr8h-6y87", "PKSA-rsrk-k4fb-2km5", "PKSA-f9j7-4qg7-xnh7", "PKSA-z888-whwt-brbj"). Go to https://packagist.org/security-advisories/ to find advisory details. To ignore the advisories, add them to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+
+exit=2

@@ -1,0 +1,485 @@
+$ ./run.sh up
+ Image lab-php-queue:php84-laravel13 Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 648B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 926B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#4 ...
+
+#5 [auth] library/composer:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#4 DONE 6.8s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 170B done
+#6 DONE 0.0s
+
+#7 [php_runtime 1/3] FROM docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+#7 resolve docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 246.71kB done
+#8 DONE 0.0s
+
+#9 [php_runtime 2/3] WORKDIR /lab
+#9 CACHED
+
+#10 [composer_binary 1/1] FROM docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#10 resolve docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877 0.0s done
+#10 CACHED
+
+#11 [php_runtime 3/3] RUN docker-php-ext-install -j2 pcntl
+#11 0.812 Configuring for:
+#11 0.812 PHP Version:             8.4
+#11 0.812 PHP Api Version:         20240924
+#11 0.812 Zend Module Api No:      20240924
+#11 0.812 Zend Extension Api No:   420240924
+#11 1.063 checking for grep that handles long lines and -e... /usr/bin/grep
+#11 1.064 checking for egrep... /usr/bin/grep -E
+#11 1.064 checking for a sed that does not truncate output... /usr/bin/sed
+#11 1.073 checking build system type... aarch64-unknown-linux-gnu
+#11 1.075 checking host system type... aarch64-unknown-linux-gnu
+#11 1.075 checking target system type... aarch64-unknown-linux-gnu
+#11 1.085 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#11 1.096 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#11 1.099 checking for gawk... no
+#11 1.099 checking for nawk... nawk
+#11 1.099 checking if nawk is broken... no
+#11 1.100 checking for pkg-config... /usr/bin/pkg-config
+#11 1.100 checking pkg-config is at least version 0.9.0... yes
+#11 1.102 checking for cc... cc
+#11 1.111 checking whether the C compiler works... yes
+#11 1.171 checking for C compiler default output file name... a.out
+#11 1.172 checking for suffix of executables...
+#11 1.184 checking whether we are cross compiling... no
+#11 1.205 checking for suffix of object files... o
+#11 1.212 checking whether the compiler supports GNU C... yes
+#11 1.218 checking whether cc accepts -g... yes
+#11 1.226 checking for cc option to enable C11 features... none needed
+#11 1.246 checking how to run the C preprocessor... cc -E
+#11 1.264 checking for icc... no
+#11 1.268 checking for suncc... no
+#11 1.271 checking for system library directory... lib
+#11 1.271 checking if compiler supports -Wl,-rpath,... yes
+#11 1.288 checking for PHP prefix... /usr/local
+#11 1.288 checking for PHP includes... -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib
+#11 1.288 checking for PHP extension directory... /usr/local/lib/php/extensions/no-debug-non-zts-20240924
+#11 1.288 checking for PHP installed headers prefix... /usr/local/include/php
+#11 1.288 checking if debugging is enabled... no
+#11 1.297 checking if PHP is built with thread safety (ZTS)... no
+#11 1.302
+#11 1.302 Configuring extension
+#11 1.302 checking whether to enable pcntl support... yes, shared
+#11 1.303 checking for fork... yes
+#11 1.317 checking for sigaction... yes
+#11 1.330 checking for waitpid... yes
+#11 1.342 checking for forkx... no
+#11 1.359 checking for getcpuid... no
+#11 1.372 checking for getpriority... yes
+#11 1.385 checking for pidfd_open... yes
+#11 1.397 checking for pset_bind... no
+#11 1.410 checking for pthread_set_qos_class_self_np... no
+#11 1.423 checking for rfork... no
+#11 1.436 checking for sched_setaffinity... yes
+#11 1.448 checking for setpriority... yes
+#11 1.460 checking for sigwaitinfo... yes
+#11 1.472 checking for sigtimedwait... yes
+#11 1.485 checking for unshare... yes
+#11 1.498 checking for wait3... yes
+#11 1.510 checking for wait4... yes
+#11 1.522 checking for waitid... yes
+#11 1.534 checking for cc options needed to detect all undeclared functions... none needed
+#11 1.546 checking for WIFCONTINUED... no
+#11 1.560 checking whether WIFCONTINUED is declared... yes
+#11 1.574 checking whether WCONTINUED is declared... yes
+#11 1.582 checking whether WEXITED is declared... yes
+#11 1.591 checking whether WSTOPPED is declared... yes
+#11 1.600 checking whether WNOWAIT is declared... yes
+#11 1.609 checking whether P_ALL is declared... yes
+#11 1.618 checking whether P_PIDFD is declared... yes
+#11 1.626 checking whether P_UID is declared... no
+#11 1.634 checking whether P_JAILID is declared... no
+#11 1.641 checking if sched_getcpu is supported... yes
+#11 1.655 checking for siginfo_t... yes
+#11 1.670
+#11 1.670 Configuring libtool
+#11 1.670 checking for a sed that does not truncate output... /usr/bin/sed
+#11 1.671 checking for ld used by cc... /usr/bin/ld
+#11 1.672 checking if the linker (/usr/bin/ld) is GNU ld... yes
+#11 1.673 checking for /usr/bin/ld option to reload object files... -r
+#11 1.673 checking for BSD-compatible nm... /usr/bin/nm -B
+#11 1.674 checking whether ln -s works... yes
+#11 1.674 checking how to recognize dependent libraries... pass_all
+#11 1.674 checking for stdio.h... yes
+#11 1.680 checking for stdlib.h... yes
+#11 1.687 checking for string.h... yes
+#11 1.694 checking for inttypes.h... yes
+#11 1.701 checking for stdint.h... yes
+#11 1.708 checking for strings.h... yes
+#11 1.715 checking for sys/stat.h... yes
+#11 1.723 checking for sys/types.h... yes
+#11 1.730 checking for unistd.h... yes
+#11 1.739 checking for dlfcn.h... yes
+#11 1.747 checking the maximum length of command line arguments... 1572864
+#11 1.748 checking command to parse /usr/bin/nm -B output from cc object... ok
+#11 1.769 checking for objdir... .libs
+#11 1.770 checking for ar... ar
+#11 1.770 checking for ranlib... ranlib
+#11 1.770 checking for strip... strip
+#11 1.787 checking if cc supports -fno-rtti -fno-exceptions... no
+#11 1.793 checking for cc option to produce PIC... -fPIC
+#11 1.793 checking if cc PIC flag -fPIC works... yes
+#11 1.799 checking if cc static flag -static works... yes
+#11 1.833 checking if cc supports -c -o file.o... yes
+#11 1.841 checking whether the cc linker (/usr/bin/ld) supports shared libraries... yes
+#11 1.845 checking whether -lc should be explicitly linked in... no
+#11 1.853 checking dynamic linker characteristics... GNU/Linux ld.so
+#11 1.857 checking how to hardcode library paths into programs... immediate
+#11 1.857 checking whether stripping libraries is possible... yes
+#11 1.858 checking if libtool supports shared libraries... yes
+#11 1.858 checking whether to build shared libraries... yes
+#11 1.858 checking whether to build static libraries... no
+#11 1.895
+#11 1.895 creating libtool
+#11 1.900 appending configuration tag "CXX" to libtool
+#11 1.902
+#11 1.902 Generating files
+#11 1.909 configure: creating build directories
+#11 1.914 configure: creating Makefile
+#11 1.915 configure: patching config.h.in
+#11 1.916 configure: creating ./config.status
+#11 1.929 config.status: creating config.h
+#11 1.940 /bin/bash /usr/src/php/ext/pcntl/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pcntl -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DHAVE_STRUCT_SIGINFO_T -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pcntl/pcntl.c -o pcntl.lo  -MMD -MF pcntl.dep -MT pcntl.lo
+#11 1.940 /bin/bash /usr/src/php/ext/pcntl/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pcntl -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DHAVE_STRUCT_SIGINFO_T -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pcntl/php_signal.c -o php_signal.lo  -MMD -MF php_signal.dep -MT php_signal.lo
+#11 1.969 mkdir .libs
+#11 1.969 mkdir .libs
+#11 1.970 mkdir: cannot create directory '.libs': File exists
+#11 1.970  cc -I. -I/usr/src/php/ext/pcntl -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DHAVE_STRUCT_SIGINFO_T -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pcntl/pcntl.c -MMD -MF pcntl.dep -MT pcntl.lo  -fPIC -DPIC -o .libs/pcntl.o
+#11 1.970  cc -I. -I/usr/src/php/ext/pcntl -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DHAVE_STRUCT_SIGINFO_T -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pcntl/php_signal.c -MMD -MF php_signal.dep -MT php_signal.lo  -fPIC -DPIC -o .libs/php_signal.o
+#11 2.267 /bin/bash /usr/src/php/ext/pcntl/libtool --tag=CC --mode=link cc -shared -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE  -Wl,-O1 -pie  -o pcntl.la -export-dynamic -avoid-version -prefer-pic -module -rpath /usr/src/php/ext/pcntl/modules  pcntl.lo php_signal.lo
+#11 2.292 cc -shared  .libs/pcntl.o .libs/php_signal.o   -Wl,-O1 -Wl,-soname -Wl,pcntl.so -o .libs/pcntl.so
+#11 2.297 creating pcntl.la
+#11 2.299 (cd .libs && rm -f pcntl.la && ln -s ../pcntl.la pcntl.la)
+#11 2.300 /bin/bash /usr/src/php/ext/pcntl/libtool --tag=CC --mode=install cp ./pcntl.la /usr/src/php/ext/pcntl/modules
+#11 2.308 cp ./.libs/pcntl.so /usr/src/php/ext/pcntl/modules/pcntl.so
+#11 2.309 cp ./.libs/pcntl.lai /usr/src/php/ext/pcntl/modules/pcntl.la
+#11 2.315 PATH="$PATH:/sbin" ldconfig -n /usr/src/php/ext/pcntl/modules
+#11 2.323 ----------------------------------------------------------------------
+#11 2.323 Libraries have been installed in:
+#11 2.323    /usr/src/php/ext/pcntl/modules
+#11 2.323
+#11 2.323 If you ever happen to want to link against installed libraries
+#11 2.323 in a given directory, LIBDIR, you must either use libtool, and
+#11 2.323 specify the full pathname of the library, or use the `-LLIBDIR'
+#11 2.323 flag during linking and do at least one of the following:
+#11 2.323    - add LIBDIR to the `LD_LIBRARY_PATH' environment variable
+#11 2.323      during execution
+#11 2.323    - add LIBDIR to the `LD_RUN_PATH' environment variable
+#11 2.323      during linking
+#11 2.323    - use the `-Wl,--rpath -Wl,LIBDIR' linker flag
+#11 2.323    - have your system administrator add LIBDIR to `/etc/ld.so.conf'
+#11 2.323
+#11 2.323 See any operating system documentation about shared libraries for
+#11 2.323 more information, such as the ld(1) and ld.so(8) manual pages.
+#11 2.324 ----------------------------------------------------------------------
+#11 2.324
+#11 2.324 Build complete.
+#11 2.325 Don't forget to run 'make test'.
+#11 2.325
+#11 2.370 + strip --strip-all modules/pcntl.so
+#11 2.378 Installing shared extensions:     /usr/local/lib/php/extensions/no-debug-non-zts-20240924/
+#11 2.406 find . -name \*.gcno -o -name \*.gcda | xargs rm -f
+#11 2.407 find . -name \*.lo -o -name \*.o -o -name \*.dep | xargs rm -f
+#11 2.408 find . -name \*.la -o -name \*.a | xargs rm -f
+#11 2.409 find . -name \*.so | xargs rm -f
+#11 2.410 find . -name .libs -a -type d|xargs rm -rf
+#11 2.411 rm -f libphp.la      modules/* libs/*
+#11 2.411 rm -f ext/opcache/jit/ir/gen_ir_fold_hash
+#11 2.412 rm -f ext/opcache/jit/ir/minilua
+#11 2.412 rm -f ext/opcache/jit/ir/ir_fold_hash.h
+#11 2.412 rm -f ext/opcache/jit/ir/ir_emit_x86.h
+#11 2.413 rm -f ext/opcache/jit/ir/ir_emit_aarch64.h
+#11 DONE 2.5s
+
+#12 [stage-3 1/6] RUN mkdir -p bootstrap/cache storage/logs
+#12 DONE 0.2s
+
+#13 [dependencies 1/4] RUN apt-get update     && apt-get install -y --no-install-recommends unzip     && rm -rf /var/lib/apt/lists/*
+#13 1.111 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#13 3.784 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#13 4.479 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#13 7.763 Get:4 http://deb.debian.org/debian bookworm/main arm64 Packages [8689 kB]
+#13 12.42 Get:5 http://deb.debian.org/debian bookworm-updates/main arm64 Packages [6936 B]
+#13 12.76 Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 Packages [389 kB]
+#13 13.41 Fetched 9327 kB in 13s (702 kB/s)
+#13 13.41 Reading package lists...
+#13 13.60 Reading package lists...
+#13 13.78 Building dependency tree...
+#13 13.81 Reading state information...
+#13 13.87 Suggested packages:
+#13 13.87   zip
+#13 13.88 The following NEW packages will be installed:
+#13 13.88   unzip
+#13 15.77 0 upgraded, 1 newly installed, 0 to remove and 20 not upgraded.
+#13 15.77 Need to get 158 kB of archives.
+#13 15.77 After this operation, 503 kB of additional disk space will be used.
+#13 15.77 Get:1 http://deb.debian.org/debian-security bookworm-security/main arm64 unzip arm64 6.0-28+deb12u1 [158 kB]
+#13 17.89 debconf: delaying package configuration, since apt-utils is not installed
+#13 17.89 Fetched 158 kB in 4s (40.1 kB/s)
+#13 17.90 Selecting previously unselected package unzip.
+#13 17.90 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 13283 files and directories currently installed.)
+#13 17.92 Preparing to unpack .../unzip_6.0-28+deb12u1_arm64.deb ...
+#13 17.92 Unpacking unzip (6.0-28+deb12u1) ...
+#13 17.94 Setting up unzip (6.0-28+deb12u1) ...
+#13 DONE 17.9s
+
+#14 [dependencies 2/4] COPY --from=composer_binary /usr/bin/composer /usr/local/bin/composer
+#14 DONE 0.0s
+
+#15 [dependencies 3/4] COPY composer.json composer.lock ./
+#15 DONE 0.0s
+
+#16 [dependencies 4/4] RUN composer install --no-dev --no-interaction --no-scripts --prefer-dist --no-progress     && composer check-platform-reqs --no-dev
+#16 0.152 Installing dependencies from lock file
+#16 0.153 Verifying lock file contents can be installed on current platform.
+#16 0.159 Package operations: 75 installs, 0 updates, 0 removals
+#16 0.161   - Downloading doctrine/lexer (3.0.3)
+#16 0.161   - Downloading voku/portable-ascii (2.1.1)
+#16 0.161   - Downloading symfony/polyfill-php80 (v1.43.0)
+#16 0.161   - Downloading symfony/polyfill-mbstring (v1.44.1)
+#16 0.162   - Downloading symfony/polyfill-ctype (v1.37.0)
+#16 0.162   - Downloading phpoption/phpoption (1.10.0)
+#16 0.162   - Downloading graham-campbell/result-type (v1.2.0)
+#16 0.162   - Downloading vlucas/phpdotenv (v5.8.1)
+#16 0.162   - Downloading symfony/css-selector (v8.2.1)
+#16 0.162   - Downloading tijsverkoyen/css-to-inline-styles (v2.4.0)
+#16 0.162   - Downloading symfony/var-dumper (v8.2.1)
+#16 0.162   - Downloading symfony/uid (v8.2.1)
+#16 0.163   - Downloading symfony/deprecation-contracts (v3.8.1)
+#16 0.163   - Downloading symfony/routing (v8.2.1)
+#16 0.163   - Downloading symfony/process (v8.2.1)
+#16 0.163   - Downloading symfony/polyfill-php86 (v1.44.1)
+#16 0.163   - Downloading symfony/polyfill-php85 (v1.44.0)
+#16 0.163   - Downloading symfony/polyfill-php84 (v1.43.0)
+#16 0.163   - Downloading symfony/polyfill-intl-normalizer (v1.43.0)
+#16 0.163   - Downloading symfony/polyfill-intl-idn (v1.43.0)
+#16 0.163   - Downloading symfony/mime (v8.2.1)
+#16 0.163   - Downloading psr/container (2.0.2)
+#16 0.163   - Downloading symfony/service-contracts (v3.8.1)
+#16 0.163   - Downloading psr/event-dispatcher (1.0.0)
+#16 0.163   - Downloading symfony/event-dispatcher-contracts (v3.8.1)
+#16 0.164   - Downloading symfony/event-dispatcher (v8.2.1)
+#16 0.164   - Downloading psr/log (3.0.2)
+#16 0.164   - Downloading egulias/email-validator (4.0.5)
+#16 0.164   - Downloading symfony/mailer (v8.2.1)
+#16 0.164   - Downloading symfony/polyfill-deepclone (v1.44.1)
+#16 0.164   - Downloading symfony/http-foundation (v8.2.1)
+#16 0.164   - Downloading symfony/error-handler (v8.2.1)
+#16 0.164   - Downloading symfony/http-kernel (v8.2.1)
+#16 0.164   - Downloading symfony/finder (v8.2.1)
+#16 0.164   - Downloading symfony/polyfill-intl-grapheme (v1.44.1)
+#16 0.164   - Downloading symfony/string (v8.2.1)
+#16 0.164   - Downloading symfony/console (v8.2.1)
+#16 0.164   - Downloading ramsey/collection (2.1.1)
+#16 0.164   - Downloading brick/math (1.0.0)
+#16 0.164   - Downloading ramsey/uuid (4.10.0)
+#16 0.165   - Downloading psr/simple-cache (3.0.0)
+#16 0.165   - Downloading psr/http-message (2.0)
+#16 0.165   - Downloading nunomaduro/termwind (v2.4.1)
+#16 0.165   - Downloading symfony/translation-contracts (v3.8.1)
+#16 0.165   - Downloading symfony/translation (v8.2.1)
+#16 0.165   - Downloading symfony/polyfill-time (v1.42.0)
+#16 0.165   - Downloading psr/clock (1.0.0)
+#16 0.165   - Downloading symfony/clock (v8.2.0)
+#16 0.165   - Downloading carbonphp/carbon-doctrine-types (3.2.1)
+#16 0.165   - Downloading nesbot/carbon (3.15.2)
+#16 0.165   - Downloading monolog/monolog (3.13.0)
+#16 0.165   - Downloading psr/http-factory (1.1.0)
+#16 0.166   - Downloading league/uri-interfaces (7.10.1)
+#16 0.166   - Downloading league/uri (7.10.1)
+#16 0.166   - Downloading league/mime-type-detection (1.17.0)
+#16 0.166   - Downloading league/flysystem-local (3.35.3)
+#16 0.166   - Downloading league/flysystem (3.36.0)
+#16 0.166   - Downloading nette/utils (v4.1.6)
+#16 0.166   - Downloading nette/schema (v1.4.0)
+#16 0.166   - Downloading dflydev/dot-access-data (v3.0.3)
+#16 0.166   - Downloading league/config (v1.2.0)
+#16 0.166   - Downloading league/commonmark (2.10.11)
+#16 0.166   - Downloading laravel/serializable-closure (v2.2.0)
+#16 0.166   - Downloading laravel/prompts (v0.3.29)
+#16 0.166   - Downloading guzzlehttp/uri-template (v2.0.1)
+#16 0.166   - Downloading symfony/polyfill-php82 (v1.43.0)
+#16 0.166   - Downloading guzzlehttp/psr7 (3.6.1)
+#16 0.166   - Downloading guzzlehttp/promises (3.2.0)
+#16 0.167   - Downloading psr/http-client (1.0.3)
+#16 0.167   - Downloading guzzlehttp/guzzle (8.6.5)
+#16 0.167   - Downloading fruitcake/php-cors (v1.4.0)
+#16 0.167   - Downloading dragonmantank/cron-expression (v3.6.1)
+#16 0.167   - Downloading doctrine/inflector (2.1.1)
+#16 0.167   - Downloading laravel/framework (v13.46.0)
+#16 0.167   - Downloading predis/predis (v3.8.0)
+#16 7.308   - Installing doctrine/lexer (3.0.3): Extracting archive
+#16 7.311   - Installing voku/portable-ascii (2.1.1): Extracting archive
+#16 7.312   - Installing symfony/polyfill-php80 (v1.43.0): Extracting archive
+#16 7.313   - Installing symfony/polyfill-mbstring (v1.44.1): Extracting archive
+#16 7.314   - Installing symfony/polyfill-ctype (v1.37.0): Extracting archive
+#16 7.315   - Installing phpoption/phpoption (1.10.0): Extracting archive
+#16 7.316   - Installing graham-campbell/result-type (v1.2.0): Extracting archive
+#16 7.316   - Installing vlucas/phpdotenv (v5.8.1): Extracting archive
+#16 7.317   - Installing symfony/css-selector (v8.2.1): Extracting archive
+#16 7.318   - Installing tijsverkoyen/css-to-inline-styles (v2.4.0): Extracting archive
+#16 7.318   - Installing symfony/var-dumper (v8.2.1): Extracting archive
+#16 7.318   - Installing symfony/uid (v8.2.1): Extracting archive
+#16 7.319   - Installing symfony/deprecation-contracts (v3.8.1): Extracting archive
+#16 7.319   - Installing symfony/routing (v8.2.1): Extracting archive
+#16 7.319   - Installing symfony/process (v8.2.1): Extracting archive
+#16 7.319   - Installing symfony/polyfill-php86 (v1.44.1): Extracting archive
+#16 7.320   - Installing symfony/polyfill-php85 (v1.44.0): Extracting archive
+#16 7.320   - Installing symfony/polyfill-php84 (v1.43.0): Extracting archive
+#16 7.320   - Installing symfony/polyfill-intl-normalizer (v1.43.0): Extracting archive
+#16 7.320   - Installing symfony/polyfill-intl-idn (v1.43.0): Extracting archive
+#16 7.320   - Installing symfony/mime (v8.2.1): Extracting archive
+#16 7.321   - Installing psr/container (2.0.2): Extracting archive
+#16 7.321   - Installing symfony/service-contracts (v3.8.1): Extracting archive
+#16 7.321   - Installing psr/event-dispatcher (1.0.0): Extracting archive
+#16 7.321   - Installing symfony/event-dispatcher-contracts (v3.8.1): Extracting archive
+#16 7.322   - Installing symfony/event-dispatcher (v8.2.1): Extracting archive
+#16 7.322   - Installing psr/log (3.0.2): Extracting archive
+#16 7.322   - Installing egulias/email-validator (4.0.5): Extracting archive
+#16 7.323   - Installing symfony/mailer (v8.2.1): Extracting archive
+#16 7.323   - Installing symfony/polyfill-deepclone (v1.44.1): Extracting archive
+#16 7.323   - Installing symfony/http-foundation (v8.2.1): Extracting archive
+#16 7.323   - Installing symfony/error-handler (v8.2.1): Extracting archive
+#16 7.324   - Installing symfony/http-kernel (v8.2.1): Extracting archive
+#16 7.324   - Installing symfony/finder (v8.2.1): Extracting archive
+#16 7.324   - Installing symfony/polyfill-intl-grapheme (v1.44.1): Extracting archive
+#16 7.324   - Installing symfony/string (v8.2.1): Extracting archive
+#16 7.324   - Installing symfony/console (v8.2.1): Extracting archive
+#16 7.325   - Installing ramsey/collection (2.1.1): Extracting archive
+#16 7.325   - Installing brick/math (1.0.0): Extracting archive
+#16 7.325   - Installing ramsey/uuid (4.10.0): Extracting archive
+#16 7.325   - Installing psr/simple-cache (3.0.0): Extracting archive
+#16 7.325   - Installing psr/http-message (2.0): Extracting archive
+#16 7.326   - Installing nunomaduro/termwind (v2.4.1): Extracting archive
+#16 7.326   - Installing symfony/translation-contracts (v3.8.1): Extracting archive
+#16 7.326   - Installing symfony/translation (v8.2.1): Extracting archive
+#16 7.326   - Installing symfony/polyfill-time (v1.42.0): Extracting archive
+#16 7.326   - Installing psr/clock (1.0.0): Extracting archive
+#16 7.326   - Installing symfony/clock (v8.2.0): Extracting archive
+#16 7.327   - Installing carbonphp/carbon-doctrine-types (3.2.1): Extracting archive
+#16 7.327   - Installing nesbot/carbon (3.15.2): Extracting archive
+#16 7.327   - Installing monolog/monolog (3.13.0): Extracting archive
+#16 7.327   - Installing psr/http-factory (1.1.0): Extracting archive
+#16 7.327   - Installing league/uri-interfaces (7.10.1): Extracting archive
+#16 7.328   - Installing league/uri (7.10.1): Extracting archive
+#16 7.328   - Installing league/mime-type-detection (1.17.0): Extracting archive
+#16 7.328   - Installing league/flysystem-local (3.35.3): Extracting archive
+#16 7.328   - Installing league/flysystem (3.36.0): Extracting archive
+#16 7.329   - Installing nette/utils (v4.1.6): Extracting archive
+#16 7.329   - Installing nette/schema (v1.4.0): Extracting archive
+#16 7.329   - Installing dflydev/dot-access-data (v3.0.3): Extracting archive
+#16 7.329   - Installing league/config (v1.2.0): Extracting archive
+#16 7.329   - Installing league/commonmark (2.10.11): Extracting archive
+#16 7.330   - Installing laravel/serializable-closure (v2.2.0): Extracting archive
+#16 7.330   - Installing laravel/prompts (v0.3.29): Extracting archive
+#16 7.330   - Installing guzzlehttp/uri-template (v2.0.1): Extracting archive
+#16 7.330   - Installing symfony/polyfill-php82 (v1.43.0): Extracting archive
+#16 7.330   - Installing guzzlehttp/psr7 (3.6.1): Extracting archive
+#16 7.331   - Installing guzzlehttp/promises (3.2.0): Extracting archive
+#16 7.331   - Installing psr/http-client (1.0.3): Extracting archive
+#16 7.331   - Installing guzzlehttp/guzzle (8.6.5): Extracting archive
+#16 7.331   - Installing fruitcake/php-cors (v1.4.0): Extracting archive
+#16 7.331   - Installing dragonmantank/cron-expression (v3.6.1): Extracting archive
+#16 7.332   - Installing doctrine/inflector (2.1.1): Extracting archive
+#16 7.332   - Installing laravel/framework (v13.46.0): Extracting archive
+#16 7.332   - Installing predis/predis (v3.8.0): Extracting archive
+#16 10.97 Generating autoload files
+#16 11.01 56 packages you are using are looking for funding.
+#16 11.01 Use the `composer fund` command to find out more!
+#16 11.06 Checking non-dev platform requirements for packages in the vendor dir
+#16 11.07 composer-runtime-api 2.2.2      success
+#16 11.07 ext-ctype            *          success provided by symfony/polyfill-ctype
+#16 11.07 ext-dom              20031129   success
+#16 11.07 ext-fileinfo         8.4.28     success
+#16 11.07 ext-filter           8.4.28     success
+#16 11.07 ext-hash             8.4.28     success
+#16 11.07 ext-iconv            8.4.28     success
+#16 11.07 ext-json             8.4.28     success
+#16 11.07 ext-libxml           8.4.28     success
+#16 11.07 ext-mbstring         *          success provided by symfony/polyfill-mbstring
+#16 11.07 ext-openssl          8.4.28     success
+#16 11.07 ext-pcntl            8.4.28     success
+#16 11.07 ext-pcre             8.4.28     success
+#16 11.07 ext-session          8.4.28     success
+#16 11.07 ext-tokenizer        8.4.28     success
+#16 11.07 php                  8.4.28     success
+#16 DONE 11.1s
+
+#17 [stage-3 2/6] COPY --from=dependencies /lab/vendor ./vendor
+#17 DONE 0.2s
+
+#18 [stage-3 3/6] COPY artisan composer.json experiment.php ./
+#18 DONE 0.0s
+
+#19 [stage-3 4/6] COPY app/ ./app/
+#19 DONE 0.0s
+
+#20 [stage-3 5/6] COPY bootstrap/ ./bootstrap/
+#20 DONE 0.0s
+
+#21 [stage-3 6/6] COPY config/ ./config/
+#21 DONE 0.0s
+
+#22 exporting to image
+#22 exporting layers
+#22 exporting layers 0.4s done
+#22 exporting manifest sha256:3664a09039dad43feddeee3d96b310b6b39bdb25bd5410f9453e459ba71444f8
+#22 exporting manifest sha256:3664a09039dad43feddeee3d96b310b6b39bdb25bd5410f9453e459ba71444f8 done
+#22 exporting config sha256:37fa87200490853af9e0af494759970dfe5ed24591ffe0eeb6e29058fd8a64a4 done
+#22 exporting attestation manifest sha256:13443d48ff8391d1dcf440d410d19cc0beea937a4800ed1cb215f54520bcd5e6 done
+#22 exporting manifest list sha256:ce2f63ac70013f53593b9d5da8b3b1a946383e6371100e358d61087203f50c87 done
+#22 naming to docker.io/library/lab-php-queue:php84-laravel13 done
+#22 unpacking to docker.io/library/lab-php-queue:php84-laravel13
+#22 unpacking to docker.io/library/lab-php-queue:php84-laravel13 0.3s done
+#22 DONE 0.7s
+
+#23 resolving provenance for metadata file
+#23 DONE 0.0s
+ Image lab-php-queue:php84-laravel13 Built
+ Network lab-php_default Creating
+ Network lab-php_default Created
+ Container lab-php-redis-1 Creating
+ Container lab-php-redis-1 Created
+ Container lab-php-queue-1 Creating
+ Container lab-php-queue-1 Created
+ Container lab-php-redis-1 Starting
+ Container lab-php-redis-1 Started
+ Container lab-php-queue-1 Starting
+ Container lab-php-queue-1 Started
+{"event":"ready","redis_ping":"PONG","architecture":"aarch64","php_sapi":"cli","php":"8.4.28","pcntl":true,"laravel":"13.46.0","predis":"v3.8.0"}
+exit=0
+$ ./run.sh seed
+{"event":"seeded","queue":"php05-2ccb5021b60e","role":"controller","pid":26,"mono_ns":629710276536,"epoch_us":1796905921939729,"retry_after":3,"uuid":"95edda99-3088-4643-81a5-8e6b3a843050","job_id":"bZ6lCsxXLLsZBTvZ4uoH7APmObTWrwyj","payload_attempts":0,"state":{"ready":1,"reserved":0,"delayed":0,"notify":1,"writes":0}}
+{"event":"seeded","queue":"php05-dfeb63128102","role":"controller","pid":26,"mono_ns":629710776161,"epoch_us":1796905921940229,"retry_after":20,"uuid":"7be3a275-7c0a-4106-b551-8e960658bd2d","job_id":"WP5IrvLJC30s7l4D5ComlF8x4ErJaSZo","payload_attempts":0,"state":{"ready":1,"reserved":0,"delayed":0,"notify":1,"writes":0}}
+exit=0
+$ ./run.sh run
+{"event":"arm_start","queue":"php05-2ccb5021b60e","retry_after":3,"uuid":"95edda99-3088-4643-81a5-8e6b3a843050","state":{"ready":1,"reserved":0,"delayed":0,"notify":1,"writes":0}}
+{"event":"worker_output","queue":"php05-2ccb5021b60e","worker_role":"A","stream":"stdout","data":""}
+{"event":"worker_output","queue":"php05-2ccb5021b60e","worker_role":"A","stream":"stderr","data":""}
+{"seq":1,"event":"seeded","queue":"php05-2ccb5021b60e","role":"controller","pid":26,"mono_ns":629710276536,"epoch_us":1796905921939729,"retry_after":3,"uuid":"95edda99-3088-4643-81a5-8e6b3a843050","job_id":"bZ6lCsxXLLsZBTvZ4uoH7APmObTWrwyj","payload_attempts":0,"state":{"ready":1,"reserved":0,"delayed":0,"notify":1,"writes":0}}
+{"seq":2,"event":"worker_spawn","queue":"php05-2ccb5021b60e","role":"controller","pid":32,"mono_ns":629836766161,"epoch_us":1796905922066219,"worker_role":"A","worker_pid":38,"command":"'/usr/local/bin/php' '/lab/artisan' 'queue:work' 'redis' '--queue=php05-2ccb5021b60e' '--timeout=15' '--tries=2' '--sleep=1' '--no-interaction' '--no-ansi'"}
+{"seq":3,"event":"worker_exit","queue":"php05-2ccb5021b60e","role":"controller","pid":32,"mono_ns":629891557161,"epoch_us":1796905922121010,"worker_role":"A","code":255}
+RuntimeException: worker A exited while waiting for A entering handle
+{"event":"arm_final","queue":"php05-2ccb5021b60e","retry_after":3,"uuid":"95edda99-3088-4643-81a5-8e6b3a843050","state":{"ready":1,"reserved":0,"delayed":0,"notify":1,"writes":0}}
+exit=1

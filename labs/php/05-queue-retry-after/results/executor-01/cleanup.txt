@@ -1,0 +1,6 @@
+$ docker compose -p lab-php -f compose.yaml ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+$ docker network ls --filter label=com.docker.compose.project=lab-php
+NETWORK ID   NAME      DRIVER    SCOPE
+$ docker volume ls --filter label=com.docker.compose.project=lab-php
+DRIVER    VOLUME NAME

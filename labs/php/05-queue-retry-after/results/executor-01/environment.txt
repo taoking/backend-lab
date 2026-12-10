@@ -1,0 +1,8 @@
+2026-12-10T12:27:30Z
+Darwin arm64
+Composer version 2.9.7 2026-04-14 13:31:52
+PHP version 8.4.26 (/opt/homebrew/Cellar/php@8.4/8.4.26/bin/php)
+Run the "diagnose" command to get more detailed diagnostics output.
+Docker 29.4.2 linux/arm64
+Docker Compose version v5.1.3
+20:27  up 1 day, 22:42, 9 users, load averages: 2.13 2.27 2.24

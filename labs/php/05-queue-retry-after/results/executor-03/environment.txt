@@ -1,0 +1,86 @@
+2026-12-10T12:33:49Z
+Darwin arm64
+Docker 29.4.2 linux/arm64
+Docker Compose version v5.1.3
+Docker VM linux/aarch64 logical_cpus=10 memory_bytes=8321712128
+Host load before up
+20:33  up 1 day, 22:48, 9 users, load averages: 2.15 2.21 2.21
+Running containers before up
+$ compose ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+exit=0
+$ compose exec -T queue php experiment.php ready
+{"event":"ready","redis_ping":"PONG","architecture":"aarch64","php_sapi":"cli","php":"8.4.28","pcntl":true,"laravel":"13.46.0","predis":"v3.8.0"}
+exit=0
+$ compose exec -T queue php -m
+[PHP Modules]
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+hash
+iconv
+json
+libxml
+mbstring
+mysqlnd
+openssl
+pcntl
+pcre
+PDO
+pdo_sqlite
+Phar
+posix
+random
+readline
+Reflection
+session
+SimpleXML
+sodium
+SPL
+sqlite3
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+Zend OPcache
+zlib
+
+[Zend Modules]
+Zend OPcache
+
+exit=0
+$ compose exec -T queue php artisan --version
+Laravel Framework 13.46.0
+exit=0
+$ compose exec -T redis redis-server --version
+Redis server v=8.8.1 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=d33bed2818608ed4
+exit=0
+$ docker compose exec -T redis redis-cli INFO server | rg redis_version\|run_id\|redis_mode\|arch_bits\|os
+redis_version:8.8.1
+redis_mode:standalone
+os:Linux 6.12.76-linuxkit aarch64
+arch_bits:64
+run_id:4e0126f1951db6776d1c10e97044ae752ca61245
+$ compose exec -T redis redis-cli CONFIG GET appendonly save
+appendonly
+no
+save
+
+exit=0
+/lab-php-queue-1 01756a5461b09ad381d934a09abab76ba63576503091e2b9a0e069e38086f2cb image=sha256:5000291ea5c05480060961d2245d941cfb0db337b52e5171bf2555f0c2226c28 cpus=2000000000 memory=536870912 port_bindings={}
+/lab-php-redis-1 e4b7c0c1b282bb42adba362d7dcb4b2bb8b8c061d732e9f9c2bfbebedbd20257 image=sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb cpus=1000000000 memory=134217728 port_bindings={}
+lab-php_default internal=true
+sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df [php:8.4.28-fpm-bookworm] [php@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df] linux/arm64
+sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877 [composer@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877] [composer@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877] linux/arm64
+sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb [redis:8.8.1-alpine] [redis@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb] linux/arm64
+sha256:5000291ea5c05480060961d2245d941cfb0db337b52e5171bf2555f0c2226c28 [lab-php-queue:php84-laravel13] [lab-php-queue@sha256:5000291ea5c05480060961d2245d941cfb0db337b52e5171bf2555f0c2226c28] linux/arm64
+Host load after sample
+20:34  up 1 day, 22:49, 9 users, load averages: 1.89 2.15 2.19
+Running containers after sample
+lab-php-queue-1 lab-php-queue:php84-laravel13
+lab-php-redis-1 redis:8.8.1-alpine

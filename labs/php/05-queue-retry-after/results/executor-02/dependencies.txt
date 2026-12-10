@@ -1,0 +1,94 @@
+$ composer update --no-install --no-interaction --no-scripts --no-progress
+Loading composer repositories with package information
+Updating dependencies
+Lock file operations: 75 installs, 0 updates, 0 removals
+  - Locking brick/math (1.0.0)
+  - Locking carbonphp/carbon-doctrine-types (3.2.1)
+  - Locking dflydev/dot-access-data (v3.0.3)
+  - Locking doctrine/inflector (2.1.1)
+  - Locking doctrine/lexer (3.0.3)
+  - Locking dragonmantank/cron-expression (v3.6.1)
+  - Locking egulias/email-validator (4.0.5)
+  - Locking fruitcake/php-cors (v1.4.0)
+  - Locking graham-campbell/result-type (v1.2.0)
+  - Locking guzzlehttp/guzzle (8.6.5)
+  - Locking guzzlehttp/promises (3.2.0)
+  - Locking guzzlehttp/psr7 (3.6.1)
+  - Locking guzzlehttp/uri-template (v2.0.1)
+  - Locking laravel/framework (v13.46.0)
+  - Locking laravel/prompts (v0.3.29)
+  - Locking laravel/serializable-closure (v2.2.0)
+  - Locking league/commonmark (2.10.11)
+  - Locking league/config (v1.2.0)
+  - Locking league/flysystem (3.36.0)
+  - Locking league/flysystem-local (3.35.3)
+  - Locking league/mime-type-detection (1.17.0)
+  - Locking league/uri (7.10.1)
+  - Locking league/uri-interfaces (7.10.1)
+  - Locking monolog/monolog (3.13.0)
+  - Locking nesbot/carbon (3.15.2)
+  - Locking nette/schema (v1.4.0)
+  - Locking nette/utils (v4.1.6)
+  - Locking nunomaduro/termwind (v2.4.1)
+  - Locking phpoption/phpoption (1.10.0)
+  - Locking predis/predis (v3.8.0)
+  - Locking psr/clock (1.0.0)
+  - Locking psr/container (2.0.2)
+  - Locking psr/event-dispatcher (1.0.0)
+  - Locking psr/http-client (1.0.3)
+  - Locking psr/http-factory (1.1.0)
+  - Locking psr/http-message (2.0)
+  - Locking psr/log (3.0.2)
+  - Locking psr/simple-cache (3.0.0)
+  - Locking ramsey/collection (2.1.1)
+  - Locking ramsey/uuid (4.10.0)
+  - Locking symfony/clock (v8.2.0)
+  - Locking symfony/console (v8.2.1)
+  - Locking symfony/css-selector (v8.2.1)
+  - Locking symfony/deprecation-contracts (v3.8.1)
+  - Locking symfony/error-handler (v8.2.1)
+  - Locking symfony/event-dispatcher (v8.2.1)
+  - Locking symfony/event-dispatcher-contracts (v3.8.1)
+  - Locking symfony/finder (v8.2.1)
+  - Locking symfony/http-foundation (v8.2.1)
+  - Locking symfony/http-kernel (v8.2.1)
+  - Locking symfony/mailer (v8.2.1)
+  - Locking symfony/mime (v8.2.1)
+  - Locking symfony/polyfill-ctype (v1.37.0)
+  - Locking symfony/polyfill-deepclone (v1.44.1)
+  - Locking symfony/polyfill-intl-grapheme (v1.44.1)
+  - Locking symfony/polyfill-intl-idn (v1.43.0)
+  - Locking symfony/polyfill-intl-normalizer (v1.43.0)
+  - Locking symfony/polyfill-mbstring (v1.44.1)
+  - Locking symfony/polyfill-php80 (v1.43.0)
+  - Locking symfony/polyfill-php82 (v1.43.0)
+  - Locking symfony/polyfill-php84 (v1.43.0)
+  - Locking symfony/polyfill-php85 (v1.44.0)
+  - Locking symfony/polyfill-php86 (v1.44.1)
+  - Locking symfony/polyfill-time (v1.42.0)
+  - Locking symfony/process (v8.2.1)
+  - Locking symfony/routing (v8.2.1)
+  - Locking symfony/service-contracts (v3.8.1)
+  - Locking symfony/string (v8.2.1)
+  - Locking symfony/translation (v8.2.1)
+  - Locking symfony/translation-contracts (v3.8.1)
+  - Locking symfony/uid (v8.2.1)
+  - Locking symfony/var-dumper (v8.2.1)
+  - Locking tijsverkoyen/css-to-inline-styles (v2.4.0)
+  - Locking vlucas/phpdotenv (v5.8.1)
+  - Locking voku/portable-ascii (2.1.1)
+Writing lock file
+51 package suggestions were added by new dependencies, use `composer suggest` to see details.
+No security vulnerability advisories found.
+zsh:37: read-only variable: status
+$ composer validate --strict
+./composer.json is valid, but with a few warnings
+See https://getcomposer.org/doc/04-schema.md for details on the schema
+# General warnings
+- require.php : exact version constraints (8.4.28) should be avoided if the package follows semantic versioning
+- require.laravel/framework : exact version constraints (13.46.0) should be avoided if the package follows semantic versioning
+- require.predis/predis : exact version constraints (3.8.0) should be avoided if the package follows semantic versioning
+exit=1
+$ composer audit --locked
+No security vulnerability advisories found.
+exit=0

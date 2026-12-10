@@ -8,13 +8,16 @@
 | Redis | 13400–13499 | [研究路线](labs/redis/README.md) · [任务计划](labs/redis/plan.md) · [面试索引](labs/redis/interview.md) |
 | Java | 13500–13599 | [研究路线](labs/java/README.md) · [任务计划](labs/java/plan.md) · [面试索引](labs/java/interview.md) |
 | RabbitMQ | 13600–13699 | [研究路线](labs/rabbitmq/README.md) · [任务计划](labs/rabbitmq/plan.md) · [面试索引](labs/rabbitmq/interview.md) |
+| PHP | 13700–13799 | [研究路线](labs/php/README.md) · [任务计划](labs/php/plan.md) · [面试索引](labs/php/interview.md) |
 
 ## 当前活跃分支与资源状态
 
 - 已验收 30 道实验，MySQL 6 道、Redis 6 道、Java 11 道、RabbitMQ 7 道。上阶段 GitHub 基线为 `65d59b9`。
 - Redis 05 已签收。实施与审核各实跑两轮，项目容器、卷、网络、专用数据目录和回环端口 `13479` 均已释放。[Redis 05 验收](labs/redis/05-rdb-cow-thp/results/acceptance.md)
 - Java 10 已签收，回环端口 `13520` 及运行资源已释放。Java 11 已签收。jcstress 动态回环端口、实验 JVM 和运行目录均已释放。[验收](labs/java/11-safe-publication-c2/results/acceptance.md)
-- Redis 06（PHP）已签收。实施与独立审核共完成 12 臂，`lab-redis` 项目容器、网络、卷和临时目录已释放，实验无宿主端口。暂无活跃实验或预留采样窗口。[Redis 06 验收](labs/redis/06-sentinel-failover/results/acceptance.md)
+- Redis 06（PHP）已签收。实施与独立审核共完成 12 臂，`lab-redis` 项目容器、网络、卷和临时目录已释放，实验无宿主端口。[Redis 06 验收](labs/redis/06-sentinel-failover/results/acceptance.md)
+
+- PHP 用户确认按 01 → 02 → 03 推进。01 已定稿，分支 `lab/php-01-fpm-worker-queue`，方向工作树 `../backend-lab-php`。Compose `lab-php`，回环端口 `13700`，申请的容器资源用于短时状态观测。[PHP 任务计划](labs/php/plan.md)
 
 ## 本轮已验收的两项扩展
 

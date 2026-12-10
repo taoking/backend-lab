@@ -1,0 +1,6 @@
+fresh.txt direct: B claim after A expiry=260.086 ms; B processed before release=4914.039 ms; A processed after release=17.622 ms; ledger=2; sum=200; claims=0
+fresh.txt deduplicate: B claim after A expiry=371.299 ms; B processed before release=4915.779 ms; A processed after release=22.175 ms; ledger=1; sum=100; claims=1
+fresh.txt rollback_probe (ledger, claim, cents): [(0, 0, 0), (1, 1, 100), (0, 0, 0), (0, 0, 0), (1, 1, 100)]
+after-reset.txt direct: B claim after A expiry=65.169 ms; B processed before release=5922.269 ms; A processed after release=13.535 ms; ledger=2; sum=200; claims=0
+after-reset.txt deduplicate: B claim after A expiry=156.034 ms; B processed before release=4923.160 ms; A processed after release=28.105 ms; ledger=1; sum=100; claims=1
+after-reset.txt rollback_probe (ledger, claim, cents): [(0, 0, 0), (1, 1, 100), (0, 0, 0), (0, 0, 0), (1, 1, 100)]

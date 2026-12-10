@@ -1,0 +1,27 @@
+utc=2026-12-10T16:25:13Z
+Darwin arm64
+docker_client=29.4.2 docker_server=29.4.2 server_os=linux server_arch=arm64
+Docker Compose version v5.1.3
+$ docker ps --format {{.Names}}
+$ docker compose -p lab-php ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+2d41ed72f20a99fe320f3fcac9d42ea4a65e0f3d34716cdfedd213e8470f33b6  composer.lock
+$ docker compose -p lab-php ps -a
+NAME              IMAGE                                                                                        COMMAND                  SERVICE   CREATED         STATUS         PORTS
+lab-php-mysql-1   mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00         "docker-entrypoint.s…"   mysql     5 seconds ago   Up 4 seconds   3306/tcp, 33060/tcp
+lab-php-queue-1   lab-php-idempotency:php84-laravel13                                                          "docker-php-entrypoi…"   queue     5 seconds ago   Up 4 seconds   9000/tcp
+lab-php-redis-1   redis:8.8.1-alpine@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb   "docker-entrypoint.s…"   redis     5 seconds ago   Up 5 seconds   6379/tcp
+name=/lab-php-queue-1 container=5f2ce342489d0cc245c2915fd44577877dc3240af05a0e5dd2497e7a5e0f9cef image_id=sha256:2ff4ba91029cf9ecd9035f887e01230a1f4b6b13f8b14a65481ece90e6dc70c1 pinned_ref=lab-php-idempotency:php84-laravel13 nano_cpus=2000000000 memory_bytes=536870912 port_bindings={}
+image_id=sha256:2ff4ba91029cf9ecd9035f887e01230a1f4b6b13f8b14a65481ece90e6dc70c1 os=linux arch=arm64 repo_digests=["lab-php-idempotency@sha256:2ff4ba91029cf9ecd9035f887e01230a1f4b6b13f8b14a65481ece90e6dc70c1"]
+name=/lab-php-redis-1 container=d7df17906eb5ec1edddefd80d2719ce0f75702deae43d0fd42fafb95982bce6c image_id=sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb pinned_ref=redis:8.8.1-alpine@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb nano_cpus=1000000000 memory_bytes=134217728 port_bindings={}
+image_id=sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb os=linux arch=arm64 repo_digests=["redis@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb"]
+name=/lab-php-mysql-1 container=aa96beb85e6d8742dd94fdb481d36b7cdc9d2207f31edbbaf8362dd87e778f78 image_id=sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 pinned_ref=mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 nano_cpus=1000000000 memory_bytes=805306368 port_bindings={}
+image_id=sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 os=linux arch=arm64 repo_digests=["mysql@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00"]
+network=lab-php_default internal=true
+redis_version:8.8.1
+os:Linux 6.12.76-linuxkit aarch64
+run_id:43faaf3934d3786e8e60e47ece9f0543fed9022f
+pdo_client=mysqlnd 8.4.28
+ledger engine=InnoDB
+operation_claims engine=InnoDB
+{"event":"ready","redis_ping":"PONG","architecture":"aarch64","php_sapi":"cli","php":"8.4.28","pcntl":true,"pdo_mysql":true,"laravel":"13.46.0","predis":"v3.8.0","mysql":"8.4.13","mysql_server_uuid":"47852eeb-f4b6-11f1-a260-8edafca35de8","mysql_user":"php06@%","isolation":"REPEATABLE-READ","ledger_count":0,"claim_count":0}

@@ -55,6 +55,12 @@
 05-queue-retry-after | ACCEPTED | coordinator | php-05-coordinator | 05-queue-retry-after/results/acceptance.md
 06-queue-idempotency | PROPOSED | owner | php-owner | README.md
 06-queue-idempotency | CONFIRMED | owner | php-owner | 06-queue-idempotency/design.md
+06-queue-idempotency | IMPLEMENTED | executor | php-06-executor | 06-queue-idempotency/run.sh,06-queue-idempotency/experiment.php,06-queue-idempotency/schema.sql
+06-queue-idempotency | FAILED | executor | php-06-executor | 06-queue-idempotency/results/executor-01/environment.txt,06-queue-idempotency/results/executor-01/fresh.txt,06-queue-idempotency/results/executor-01/failure.txt,06-queue-idempotency/results/executor-01/cleanup.txt
+06-queue-idempotency | IMPLEMENTED | executor | php-06-executor | 06-queue-idempotency/run.sh,06-queue-idempotency/experiment.php,06-queue-idempotency/results/executor-02/verification.txt
+06-queue-idempotency | FAILED | executor | php-06-executor | 06-queue-idempotency/results/executor-02/environment.txt,06-queue-idempotency/results/executor-02/fresh.txt,06-queue-idempotency/results/executor-02/failure.txt,06-queue-idempotency/results/executor-02/cleanup.txt
+06-queue-idempotency | IMPLEMENTED | executor | php-06-executor | 06-queue-idempotency/run.sh,06-queue-idempotency/app/PostLedgerJob.php,06-queue-idempotency/results/executor-03/verification.txt
+06-queue-idempotency | EXECUTED | executor | php-06-executor | 06-queue-idempotency/run.sh,06-queue-idempotency/README.md,06-queue-idempotency/results/executor-03/environment.txt,06-queue-idempotency/results/executor-03/fresh.txt,06-queue-idempotency/results/executor-03/after-reset.txt,06-queue-idempotency/results/executor-03/rollback-probe.txt,06-queue-idempotency/results/executor-03/recompute.txt,06-queue-idempotency/results/executor-03/cleanup.txt,06-queue-idempotency/results/executor-03/verification.txt
 ```
 
 ## 待协调

@@ -1,0 +1,6 @@
+up 就绪探针在脚本编译阶段退出，seed 与 run 未执行。
+$ docker compose -p lab-php exec -T queue php -l experiment.php
+
+Fatal error: Cannot redeclare function reset() in experiment.php on line 284
+Errors parsing experiment.php
+exit=255

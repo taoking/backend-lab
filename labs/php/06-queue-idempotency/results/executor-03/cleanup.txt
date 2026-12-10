@@ -1,0 +1,23 @@
+$ ./run.sh down
+ Container lab-php-queue-1 Stopping
+ Container lab-php-queue-1 Stopped
+ Container lab-php-queue-1 Removing
+ Container lab-php-queue-1 Removed
+ Container lab-php-mysql-1 Stopping
+ Container lab-php-redis-1 Stopping
+ Container lab-php-redis-1 Stopped
+ Container lab-php-redis-1 Removing
+ Container lab-php-redis-1 Removed
+ Container lab-php-mysql-1 Stopped
+ Container lab-php-mysql-1 Removing
+ Container lab-php-mysql-1 Removed
+ Network lab-php_default Removing
+ Volume lab-php_mysql-data Removing
+ Volume lab-php_mysql-data Removed
+ Network lab-php_default Removed
+$ docker compose -p lab-php ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+$ docker ps -aq --filter label=com.docker.compose.project=lab-php
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-php
+$ docker network ls -q --filter label=com.docker.compose.project=lab-php
+container_count=0 volume_count=0 network_count=0; port_bindings={} for all containers before down (see environment.txt)

@@ -1,0 +1,24 @@
+{
+    "name": "backend-lab/php-05-queue-retry-after",
+    "description": "Observe Laravel Redis queue reservations and overlapping job execution.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "8.4.28",
+        "ext-pcntl": "*",
+        "laravel/framework": "13.46.0",
+        "predis/predis": "3.8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "QueueLab\\": "app/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.4.28"
+        },
+        "platform-check": true,
+        "sort-packages": true
+    }
+}

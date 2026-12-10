@@ -1,0 +1,11 @@
+$ rg '"event":"rollback_probe"' fresh.txt after-reset.txt
+fresh.txt:{"event":"rollback_probe","stage":"before","mysql_connection_id":20,"business_id":"php06-rollback","ledger_rows":[],"claim_rows":[],"total_cents":0}
+fresh.txt:{"event":"rollback_probe","stage":"writer_uncommitted","mysql_connection_id":19,"business_id":"php06-rollback","ledger_rows":[{"id":4,"business_id":"php06-rollback","amount_cents":100}],"claim_rows":["php06-rollback"],"total_cents":100}
+fresh.txt:{"event":"rollback_probe","stage":"observer_before_rollback","mysql_connection_id":20,"business_id":"php06-rollback","ledger_rows":[],"claim_rows":[],"total_cents":0}
+fresh.txt:{"event":"rollback_probe","stage":"observer_after_rollback","mysql_connection_id":20,"business_id":"php06-rollback","ledger_rows":[],"claim_rows":[],"total_cents":0}
+fresh.txt:{"event":"rollback_probe","stage":"observer_after_retry_commit","mysql_connection_id":20,"business_id":"php06-rollback","ledger_rows":[{"id":5,"business_id":"php06-rollback","amount_cents":100}],"claim_rows":["php06-rollback"],"total_cents":100}
+after-reset.txt:{"event":"rollback_probe","stage":"before","mysql_connection_id":31,"business_id":"php06-rollback","ledger_rows":[],"claim_rows":[],"total_cents":0}
+after-reset.txt:{"event":"rollback_probe","stage":"writer_uncommitted","mysql_connection_id":30,"business_id":"php06-rollback","ledger_rows":[{"id":9,"business_id":"php06-rollback","amount_cents":100}],"claim_rows":["php06-rollback"],"total_cents":100}
+after-reset.txt:{"event":"rollback_probe","stage":"observer_before_rollback","mysql_connection_id":31,"business_id":"php06-rollback","ledger_rows":[],"claim_rows":[],"total_cents":0}
+after-reset.txt:{"event":"rollback_probe","stage":"observer_after_rollback","mysql_connection_id":31,"business_id":"php06-rollback","ledger_rows":[],"claim_rows":[],"total_cents":0}
+after-reset.txt:{"event":"rollback_probe","stage":"observer_after_retry_commit","mysql_connection_id":31,"business_id":"php06-rollback","ledger_rows":[{"id":10,"business_id":"php06-rollback","amount_cents":100}],"claim_rows":["php06-rollback"],"total_cents":100}

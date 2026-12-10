@@ -1,0 +1,48 @@
+name: lab-php
+services:
+  queue:
+    image: lab-php-idempotency:php84-laravel13
+    build: .
+    platform: linux/arm64
+    init: true
+    cpus: 2.0
+    mem_limit: 512m
+    depends_on:
+      - redis
+      - mysql
+    environment:
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      LOG_CHANNEL: stderr
+      LAB_MYSQL_PASSWORD: php06-local-lab
+    command: ["sleep", "infinity"]
+
+  redis:
+    image: redis:8.8.1-alpine@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb
+    platform: linux/arm64
+    cpus: 1.0
+    mem_limit: 128m
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    tmpfs:
+      - /data
+
+  mysql:
+    image: mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
+    platform: linux/arm64
+    cpus: 1.0
+    mem_limit: 768m
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+      MYSQL_DATABASE: php06
+      MYSQL_USER: php06
+      MYSQL_PASSWORD: php06-local-lab
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./schema.sql:/docker-entrypoint-initdb.d/10-schema.sql:ro
+
+volumes:
+  mysql-data:
+
+networks:
+  default:
+    internal: true

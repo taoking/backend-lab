@@ -1,0 +1,13 @@
+$ ./run.sh seed
+{"event":"seed_initial_state","redis_keys":0,"ledger_count":0,"claim_count":0}
+[2026-12-10 16:23:47] production.ERROR: Trait "QueueLab\Queueable" not found {"exception":"[object] (Symfony\\Component\\ErrorHandler\\Error\\FatalError(code: 0): Trait \"QueueLab\\Queueable\" not found at /lab/app/PostLedgerJob.php:13)
+[stacktrace]
+#0 {main}
+"}
+
+In PostLedgerJob.php line 13:
+
+  Trait "QueueLab\Queueable" not found
+
+
+exit=255; 未投递任务，未执行 run。

@@ -1,0 +1,40 @@
+$ ./run.sh down
+ Container lab-php-queue-1 Stopping
+ Container lab-php-queue-1 Stopped
+ Container lab-php-queue-1 Removing
+ Container lab-php-queue-1 Removed
+ Container lab-php-redis-1 Stopping
+ Container lab-php-mysql-1 Stopping
+ Container lab-php-redis-1 Stopped
+ Container lab-php-redis-1 Removing
+ Container lab-php-redis-1 Removed
+ Container lab-php-mysql-1 Stopped
+ Container lab-php-mysql-1 Removing
+ Container lab-php-mysql-1 Removed
+ Volume lab-php_mysql-data Removing
+ Network lab-php_default Removing
+ Volume lab-php_mysql-data Removed
+ Network lab-php_default Removed
+$ docker compose -p lab-php ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+$ docker container ls -q --filter label=com.docker.compose.project=lab-php
+$ docker volume ls -q --filter label=com.docker.compose.project=lab-php
+unknown shorthand flag: 'a' in -aq
+
+Usage:  docker volume ls [OPTIONS]
+
+Run 'docker volume ls --help' for more information
+$ docker network ls -q --filter label=com.docker.compose.project=lab-php
+unknown shorthand flag: 'a' in -aq
+
+Usage:  docker network ls [OPTIONS]
+
+Run 'docker network ls --help' for more information
+container_count=0 volume_count=0 network_count=0
+上面的卷和网络列表查询误用了 -a，最后一行计数来自无效查询。Compose 输出已记录移除，以下用同一清理窗口内的 Docker daemon 事件核对。
+$ docker events --since 1796919880 --until 1796919893 --filter event=destroy
+1796919883 container destroy 3da7c2ff1a56e497ab357065e48be442bbbe80a2ac8c1a3f53a33d753b29e052 lab-php-queue-1
+1796919883 container destroy 83a74daf69e9300c9db909dfe24d70b8b4c72df0d5a3f91ec298587728a39f53 lab-php-redis-1
+1796919884 container destroy eb906a212ec8df8c907378f1d4898f8e83db456281d9ae5f972610c1879542e8 lab-php-mysql-1
+1796919884 volume destroy lab-php_mysql-data
+1796919884 network destroy 68d5c6f91ce040d3c6a661d3c7174e0d25d1ed0e442fa5d8d5d8bd0887571a03 lab-php_default

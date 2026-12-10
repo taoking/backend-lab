@@ -1,0 +1,14 @@
+$ sh -n run.sh
+$ docker compose -p lab-php config --quiet
+$ cmp ../05-queue-retry-after/composer.lock composer.lock
+$ docker run --rm --network none --mount <readonly source> lab-php-idempotency:php84-laravel13 php -l <each PHP file>
+No syntax errors detected in artisan
+No syntax errors detected in experiment.php
+No syntax errors detected in app/Ledger.php
+No syntax errors detected in app/PostLedgerJob.php
+No syntax errors detected in app/QueueObservation.php
+No syntax errors detected in app/Trace.php
+No syntax errors detected in bootstrap/app.php
+No syntax errors detected in config/cache.php
+No syntax errors detected in config/database.php
+No syntax errors detected in config/queue.php

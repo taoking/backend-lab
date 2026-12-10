@@ -2,7 +2,7 @@
 
 ## 任务、验收与下一步
 
-用户确认使用纯 PHP，按 01 → 02 → 03 逐题实施、独立审核、统筹验收。[研究路线](README.md)维护选题与资料，进度由以下事件表派生。
+用户确认使用纯 PHP，按 01 → 02 → 03 逐题实施、独立审核、统筹验收。用户随后指定 04，使用 PHP 与真实 Laravel Octane 验证常驻单例持有请求对象的行为。[研究路线](README.md)维护选题与资料，进度由以下事件表派生。
 
 ## 实验事件
 
@@ -30,6 +30,8 @@
 03-zend-cycle-gc | EXECUTED | executor | php-03-executor | 03-zend-cycle-gc/run.sh,03-zend-cycle-gc/README.md,03-zend-cycle-gc/results/executor-01/environment.txt,03-zend-cycle-gc/results/executor-01/fresh.txt,03-zend-cycle-gc/results/executor-01/after-reset.txt,03-zend-cycle-gc/results/executor-01/cleanup.txt,03-zend-cycle-gc/results/executor-01/roots-probe.txt
 03-zend-cycle-gc | AUDITED | auditor | php-03-auditor | 03-zend-cycle-gc/results/audit-01.md,03-zend-cycle-gc/results/auditor-01/replay.txt,03-zend-cycle-gc/results/auditor-01/environment.txt,03-zend-cycle-gc/results/auditor-01/roots-probe.txt,03-zend-cycle-gc/results/auditor-01/cleanup.txt,03-zend-cycle-gc/results/auditor-01/verification.txt
 03-zend-cycle-gc | ACCEPTED | coordinator | php-03-coordinator | 03-zend-cycle-gc/results/acceptance.md
+04-octane-worker-request | PROPOSED | owner | php-owner | README.md
+04-octane-worker-request | CONFIRMED | owner | php-owner | 04-octane-worker-request/design.md
 ```
 
 ## 待协调
@@ -37,4 +39,5 @@
 - 01 已签收，完成实施首跑、同实例复位与独立复跑，回环端口 `13700` 已释放。[01 验收](01-fpm-worker-queue/results/acceptance.md)
 - 02 已签收，完成实施首跑、同实例复位与独立复跑，回环端口 `13701` 已释放。[02 验收](02-opcache-release/results/acceptance.md)
 - 03 已签收，完成实施首跑、同容器复位与独立复跑，项目资源已释放。[03 验收](03-zend-cycle-gc/results/acceptance.md)
-- Octane 与 Laravel Queue 等待另行立项。
+- 04 已预注册 L2 对照，按实施、独立审核和统筹签收推进。[04 运行前设计](04-octane-worker-request/design.md)
+- Laravel Queue 等待另行立项。

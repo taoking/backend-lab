@@ -7,9 +7,10 @@
 | 01 | 两条慢请求占用 worker 时，轻量请求在哪里等待？ | FPM 静态池为 2 或 3 个 worker。三个对照轮次均观察到 2 worker 组有一个等待连接，3 worker 组由第三个进程完成探针（L2）。 | [实验](01-fpm-worker-queue/README.md) · [验收](01-fpm-worker-queue/results/acceptance.md) |
 | 02 | 发布覆盖同路径文件后，FPM 为什么可能继续执行旧代码？ | 关闭校验组继续命中 v1，开启组根据不同的 mtime 首次访问即执行 v2。显式失效后两组都执行 v2（L2）。 | [实验](02-opcache-release/README.md) · [验收](02-opcache-release/results/acceptance.md) |
 | 03 | `unset()` 后哪些对象还活着，PHP 已用内存和进程 RSS 为什么可能不同步？ | 无环组 256 个对象在移除外部强引用后释放，成环组 256 个对象在显式 GC 后释放。弱引用、GC 状态和三种内存读数均有实测（L2）。 | [实验](03-zend-cycle-gc/README.md) · [验收](03-zend-cycle-gc/results/acceptance.md) |
+| 04 | Octane 的同一 worker 处理连续请求时，单例持有的 `Request` 来自哪一次？ | 对照保留首次 `Request` 与每次使用当前 `Request` 两种实现，用 worker、容器绑定、服务和请求对象的身份定位旧值（L2）。 | [运行前设计](04-octane-worker-request/design.md) |
 
-Octane 常驻 worker 的请求状态、Laravel Queue 的 `retry_after` 与重叠执行保留为后续候选。相关机制见 [Octane 请求注入](https://laravel.com/docs/13.x/octane#request-injection) · [Laravel 队列超时](https://laravel.com/docs/13.x/queues#job-expirations-and-timeouts)。
+Laravel Queue 的 `retry_after` 与重叠执行保留为后续候选。[Laravel 队列超时](https://laravel.com/docs/13.x/queues#job-expirations-and-timeouts)。
 
 ## 共享环境
 
-Compose 项目为 `lab-php`，宿主机方向端口段为 `13700–13799`。01 和 02 的 Nginx 分别绑定至 `127.0.0.1:13700` 和 `127.0.0.1:13701`，FPM 监听位于容器网络内。03 使用隔离的 CLI 容器，无宿主端口。按单题使用和清理资源，镜像以单题设计为准。
+Compose 项目为 `lab-php`，宿主机方向端口段为 `13700–13799`。01 和 02 的 Nginx 分别绑定至 `127.0.0.1:13700` 和 `127.0.0.1:13701`，FPM 监听位于容器网络内。03 使用隔离的 CLI 容器，无宿主端口。04 使用回环端口 `13702`。按单题使用和清理资源，镜像以单题设计为准。

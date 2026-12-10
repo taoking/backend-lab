@@ -29,11 +29,12 @@
 03-zend-cycle-gc | CONFIRMED | owner | php-owner | 03-zend-cycle-gc/design.md
 03-zend-cycle-gc | EXECUTED | executor | php-03-executor | 03-zend-cycle-gc/run.sh,03-zend-cycle-gc/README.md,03-zend-cycle-gc/results/executor-01/environment.txt,03-zend-cycle-gc/results/executor-01/fresh.txt,03-zend-cycle-gc/results/executor-01/after-reset.txt,03-zend-cycle-gc/results/executor-01/cleanup.txt,03-zend-cycle-gc/results/executor-01/roots-probe.txt
 03-zend-cycle-gc | AUDITED | auditor | php-03-auditor | 03-zend-cycle-gc/results/audit-01.md,03-zend-cycle-gc/results/auditor-01/replay.txt,03-zend-cycle-gc/results/auditor-01/environment.txt,03-zend-cycle-gc/results/auditor-01/roots-probe.txt,03-zend-cycle-gc/results/auditor-01/cleanup.txt,03-zend-cycle-gc/results/auditor-01/verification.txt
+03-zend-cycle-gc | ACCEPTED | coordinator | php-03-coordinator | 03-zend-cycle-gc/results/acceptance.md
 ```
 
 ## 待协调
 
 - 01 已签收，完成实施首跑、同实例复位与独立复跑，回环端口 `13700` 已释放。[01 验收](01-fpm-worker-queue/results/acceptance.md)
 - 02 已签收，完成实施首跑、同实例复位与独立复跑，回环端口 `13701` 已释放。[02 验收](02-opcache-release/results/acceptance.md)
-- 03 在 `lab/php-03-zend-cycle-gc` 以两个全新 PHP CLI 进程对照，使用 `lab-php`，无宿主机端口。[03 设计](03-zend-cycle-gc/design.md)
+- 03 已签收，完成实施首跑、同容器复位与独立复跑，项目资源已释放。[03 验收](03-zend-cycle-gc/results/acceptance.md)
 - Octane 与 Laravel Queue 等待另行立项。

@@ -1,0 +1,28 @@
+executor id=7e2610037c84bf4defc2e3d84b5adbb1a3adf777b7af872582d2dc1c80d6759f started=2026-12-10T04:27:15.841297469Z reset retains both
+auditor  id=851630d37c2e7852e8e36e030ad670ed3d42d1f988d8b81cf86e6ba38c91b9d7 started=2026-12-10T04:32:00.313357879Z new container; same image=sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+executor/fresh acyclic pid=43 payload=4194304
+  weak_refs=[0, 256, 256, 256, 256] alive=[0, 256, 0, 0, 0] roots=[0, 512, 257, 256, 257] runs=[0, 0, 0, 1, 1] collected=[0, 0, 0, 0, 0] threshold=[10001, 10001, 10001, 10001, 10001]
+  collect_return=0 mem_caches_return=77824 memory_before_unset=(5716072, 6291456, 30191616) memory_after_unset=(450096, 4194304, 28094464) memory_after_collect=(450256, 4194304, 28094464)
+  unset_delta=(-5265976, -2097152, -2097152) collect_delta=(160, 0, 0) mem_caches_delta=(0, 0, 0)
+executor/fresh cyclic pid=49 payload=4194304
+  weak_refs=[0, 256, 256, 256, 256] alive=[0, 256, 256, 0, 0] roots=[0, 512, 513, 256, 257] runs=[0, 0, 0, 1, 1] collected=[0, 0, 0, 512, 512] threshold=[10001, 10001, 10001, 10001, 10001]
+  collect_return=512 mem_caches_return=77824 memory_before_unset=(5716072, 6291456, 30191616) memory_after_unset=(5713456, 6291456, 30191616) memory_after_collect=(450256, 4194304, 28094464)
+  unset_delta=(-2616, 0, 0) collect_delta=(-5263200, -2097152, -2097152) mem_caches_delta=(0, 0, 0)
+executor/after-reset acyclic pid=67 payload=4194304
+  weak_refs=[0, 256, 256, 256, 256] alive=[0, 256, 0, 0, 0] roots=[0, 512, 257, 256, 257] runs=[0, 0, 0, 1, 1] collected=[0, 0, 0, 0, 0] threshold=[10001, 10001, 10001, 10001, 10001]
+  collect_return=0 mem_caches_return=77824 memory_before_unset=(5716072, 6291456, 30191616) memory_after_unset=(450096, 4194304, 28094464) memory_after_collect=(450256, 4194304, 28094464)
+  unset_delta=(-5265976, -2097152, -2097152) collect_delta=(160, 0, 0) mem_caches_delta=(0, 0, 0)
+executor/after-reset cyclic pid=73 payload=4194304
+  weak_refs=[0, 256, 256, 256, 256] alive=[0, 256, 256, 0, 0] roots=[0, 512, 513, 256, 257] runs=[0, 0, 0, 1, 1] collected=[0, 0, 0, 512, 512] threshold=[10001, 10001, 10001, 10001, 10001]
+  collect_return=512 mem_caches_return=77824 memory_before_unset=(5716072, 6291456, 30187520) memory_after_unset=(5713456, 6291456, 30187520) memory_after_collect=(450256, 4194304, 28090368)
+  unset_delta=(-2616, 0, 0) collect_delta=(-5263200, -2097152, -2097152) mem_caches_delta=(0, 0, 0)
+auditor/replay acyclic pid=49 payload=4194304
+  weak_refs=[0, 256, 256, 256, 256] alive=[0, 256, 0, 0, 0] roots=[0, 512, 257, 256, 257] runs=[0, 0, 0, 1, 1] collected=[0, 0, 0, 0, 0] threshold=[10001, 10001, 10001, 10001, 10001]
+  collect_return=0 mem_caches_return=77824 memory_before_unset=(5716072, 6291456, 30203904) memory_after_unset=(450096, 4194304, 28106752) memory_after_collect=(450256, 4194304, 28106752)
+  unset_delta=(-5265976, -2097152, -2097152) collect_delta=(160, 0, 0) mem_caches_delta=(0, 0, 0)
+auditor/replay cyclic pid=55 payload=4194304
+  weak_refs=[0, 256, 256, 256, 256] alive=[0, 256, 256, 0, 0] roots=[0, 512, 513, 256, 257] runs=[0, 0, 0, 1, 1] collected=[0, 0, 0, 512, 512] threshold=[10001, 10001, 10001, 10001, 10001]
+  collect_return=512 mem_caches_return=77824 memory_before_unset=(5716072, 6291456, 30203904) memory_after_unset=(5713456, 6291456, 30203904) memory_after_collect=(450256, 4194304, 28106752)
+  unset_delta=(-2616, 0, 0) collect_delta=(-5263200, -2097152, -2097152) mem_caches_delta=(0, 0, 0)
+PASS: 32 raw Rss lines multiplied by 1024 across three batches, including readiness
+PASS: independent wrapper probe gives roots 0→256→0→256→0 while target alive=0

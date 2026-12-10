@@ -1,0 +1,34 @@
+$ docker compose -p lab-php -f compose.yaml exec -T cli php -d memory_limit=128M -d zend.enable_gc=1 -d opcache.enable_cli=0 -r 'function roots(): int
+{
+    return gc_status()['"'"'roots'"'"'];
+}
+$wrappers = [];
+for ($i = 0; $i < 256; $i++) {
+    $target = new stdClass();
+    $wrappers[] = WeakReference::create($target);
+    unset($target);
+}
+gc_collect_cycles();
+printf("before_iteration wrappers=%d roots=%d\n", count($wrappers), roots());
+foreach ($wrappers as $wrapper) {
+    // Only the WeakReference wrapper is read.
+}
+unset($wrapper);
+printf("after_iteration_without_get roots=%d\n", roots());
+
+gc_collect_cycles();
+printf("before_get_iteration roots=%d\n", roots());
+$alive = 0;
+foreach ($wrappers as $wrapper) {
+    $alive += (int) ($wrapper->get() !== null);
+}
+unset($wrapper);
+printf("after_get_iteration alive=%d roots=%d\n", $alive, roots());
+unset($wrappers);
+printf("after_unset_wrappers roots=%d\n", roots());'
+before_iteration wrappers=256 roots=0
+after_iteration_without_get roots=256
+before_get_iteration roots=0
+after_get_iteration alive=0 roots=256
+after_unset_wrappers roots=0
+[exit=0]

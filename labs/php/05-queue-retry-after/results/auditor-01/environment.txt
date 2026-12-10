@@ -1,0 +1,133 @@
+$ date -u +%FT%TZ
+2026-12-10T12:39:53Z
+exit=0
+$ git rev-parse HEAD
+e939e75ba365daa007b0a63d349765afe8ae0c8d
+exit=0
+$ uname -sm
+Darwin arm64
+exit=0
+$ docker version --format Docker {{.Server.Version}} {{.Server.Os}}/{{.Server.Arch}}
+Docker 29.4.2 linux/arm64
+exit=0
+$ docker compose version
+Docker Compose version v5.1.3
+exit=0
+$ docker info --format Docker VM {{.OSType}}/{{.Architecture}} logical_cpus={{.NCPU}} memory_bytes={{.MemTotal}}
+Docker VM linux/aarch64 logical_cpus=10 memory_bytes=8321712128
+exit=0
+$ uptime
+20:39  up 1 day, 22:54, 9 users, load averages: 2.52 2.51 2.32
+exit=0
+$ docker ps --format {{.Names}} {{.Image}}
+exit=0
+$ compose ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+exit=0
+$ docker ps -a --filter label=com.docker.compose.project=lab-php
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+exit=0
+$ docker network ls --filter label=com.docker.compose.project=lab-php
+NETWORK ID   NAME      DRIVER    SCOPE
+exit=0
+$ docker volume ls --filter label=com.docker.compose.project=lab-php
+DRIVER    VOLUME NAME
+exit=0
+$ lsof -nP -a -iTCP:13700-13799 -sTCP:LISTEN
+exit=1
+$ find . -name *.pid -o -name *.sock
+exit=0
+$ compose exec -T queue php experiment.php ready
+{"event":"ready","redis_ping":"PONG","architecture":"aarch64","php_sapi":"cli","php":"8.4.28","pcntl":true,"laravel":"13.46.0","predis":"v3.8.0"}
+exit=0
+$ compose exec -T queue php artisan --version
+Laravel Framework 13.46.0
+exit=0
+$ compose exec -T redis redis-server --version
+Redis server v=8.8.1 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=d33bed2818608ed4
+exit=0
+$ compose exec -T redis redis-cli INFO server
+# Server
+redis_version:8.8.1
+redis_git_sha1:00000000
+redis_git_dirty:1
+redis_build_id:d33bed2818608ed4
+redis_mode:standalone
+os:Linux 6.12.76-linuxkit aarch64
+arch_bits:64
+monotonic_clock:ARM CNTVCT @ 24 ticks/us
+multiplexing_api:epoll
+atomicvar_api:c11-builtin
+gcc_version:15.2.0
+process_id:1
+process_supervised:no
+run_id:17b680ae161344f782a2dffa0ad4b6bf43ccda04
+tcp_port:6379
+server_time_usec:1796906395350348
+uptime_in_seconds:1
+uptime_in_days:0
+hz:10
+configured_hz:10
+lru_clock:1744283
+executable:/data/redis-server
+config_file:
+io_threads_active:0
+listener0:name=tcp,bind=*,bind=-::*,port=6379
+exit=0
+$ compose exec -T redis redis-cli CONFIG GET appendonly save
+save
+
+appendonly
+no
+exit=0
+$ compose exec -T redis redis-cli DBSIZE
+0
+exit=0
+$ docker inspect --format {{.Name}} {{.Id}} image={{.Image}} cpus={{.HostConfig.NanoCpus}} memory={{.HostConfig.Memory}} port_bindings={{json .HostConfig.PortBindings}} tmpfs={{json .HostConfig.Tmpfs}} lab-php-queue-1 lab-php-redis-1
+/lab-php-redis-1 b9389720949fe630d2eed31d2f6ff8e34774c2c6594a54cb038ab2e5ad97a1e8 image=sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb cpus=1000000000 memory=134217728 port_bindings={} tmpfs={"/data":""}
+template parsing error: template: :1:167: executing "" at <.HostConfig.Tmpfs>: map has no entry for key "Tmpfs"
+exit=1
+$ docker network inspect --format {{.Name}} {{.Id}} internal={{.Internal}} lab-php_default
+lab-php_default 770c15b0fe220665b53176c5790db5c56d2df43028c91e7e2529d438207555ce internal=true
+exit=0
+$ docker image inspect --format {{.Id}} {{json .RepoDigests}} {{.Os}}/{{.Architecture}} php:8.4.28-fpm-bookworm composer@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877 redis:8.8.1-alpine lab-php-queue:php84-laravel13
+sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df ["php@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df"] linux/arm64
+sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877 ["composer@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877"] linux/arm64
+sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb ["redis@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb"] linux/arm64
+sha256:92ef1e69536b884687a87dc36e1d036d4e418f45bbe5914fa489ed8e6cdb153b ["lab-php-queue@sha256:92ef1e69536b884687a87dc36e1d036d4e418f45bbe5914fa489ed8e6cdb153b"] linux/arm64
+exit=0
+$ uptime
+20:39  up 1 day, 22:55, 9 users, load averages: 2.52 2.51 2.32
+exit=0
+$ docker ps --format {{.Names}} {{.Image}}
+lab-php-queue-1 lab-php-queue:php84-laravel13
+lab-php-redis-1 redis:8.8.1-alpine
+exit=0
+$ date -u +%FT%TZ
+2026-12-10T12:40:24Z
+exit=0
+$ uptime
+20:40  up 1 day, 22:55, 9 users, load averages: 2.46 2.50 2.33
+exit=0
+$ docker ps --format {{.Names}} {{.Image}}
+lab-php-queue-1 lab-php-queue:php84-laravel13
+lab-php-redis-1 redis:8.8.1-alpine
+exit=0
+$ docker top lab-php-queue-1
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                6289                6267                0                   12:39               ?                   00:00:00            /sbin/docker-init -- docker-php-entrypoint sleep infinity
+root                6312                6289                0                   12:39               ?                   00:00:00            sleep infinity
+exit=0
+
+Independent retry of container inspection without the optional Tmpfs field
+$ docker inspect --format {{.Name}} {{.Id}} image={{.Image}} cpus={{.HostConfig.NanoCpus}} memory={{.HostConfig.Memory}} port_bindings={{json .HostConfig.PortBindings}} lab-php-queue-1 lab-php-redis-1
+/lab-php-queue-1 9bf28c6ce7697d31be797336e9fa0c5661ff045066a984ad428986d2d0140c82 image=sha256:92ef1e69536b884687a87dc36e1d036d4e418f45bbe5914fa489ed8e6cdb153b cpus=2000000000 memory=536870912 port_bindings={}
+/lab-php-redis-1 b9389720949fe630d2eed31d2f6ff8e34774c2c6594a54cb038ab2e5ad97a1e8 image=sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb cpus=1000000000 memory=134217728 port_bindings={}
+exit=0
+$ docker exec lab-php-queue-1 sh -c cd /lab/vendor/laravel/framework/src/Illuminate && sha256sum Queue/RedisQueue.php Queue/LuaScripts.php Queue/Worker.php Queue/Jobs/RedisJob.php Queue/CallQueuedHandler.php
+7858559b7083a5edc01055962fb146538bac15d3cd9fa566b43eacf44d2b4925  Queue/RedisQueue.php
+03eee69516a812adf5b7d8a8e42e6148ff88be392be150510e235fadca2c394e  Queue/LuaScripts.php
+4b63d48be3d9f5600e03211980c800a4b4338f9d25c0e48b2c4e193ddfd2a2cc  Queue/Worker.php
+277d13e5eecd5c83f9e88a16d45aaf676ce6e87f7de31d28cce4f829d04911d2  Queue/Jobs/RedisJob.php
+b67ad0989381adcb8d316cffa183d4fe8f38d05765ff399bd3d3525090e6bd07  Queue/CallQueuedHandler.php
+exit=0

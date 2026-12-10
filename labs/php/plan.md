@@ -49,6 +49,7 @@
 05-queue-retry-after | FAILED | executor | php-05-executor | 05-queue-retry-after/results/executor-03/environment.txt,05-queue-retry-after/results/executor-03/fresh.txt,05-queue-retry-after/results/executor-03/failure.txt,05-queue-retry-after/results/executor-03/cleanup.txt
 05-queue-retry-after | IMPLEMENTED | executor | php-05-executor | 05-queue-retry-after/run.sh,05-queue-retry-after/experiment.php
 05-queue-retry-after | EXECUTED | executor | php-05-executor | 05-queue-retry-after/run.sh,05-queue-retry-after/README.md,05-queue-retry-after/results/executor-05/environment.txt,05-queue-retry-after/results/executor-05/fresh.txt,05-queue-retry-after/results/executor-05/after-reset.txt,05-queue-retry-after/results/executor-05/container-logs.txt,05-queue-retry-after/results/executor-05/recompute.txt,05-queue-retry-after/results/executor-05/cleanup.txt
+05-queue-retry-after | AUDITED | auditor | php-05-auditor | 05-queue-retry-after/results/audit-01.md,05-queue-retry-after/results/auditor-01/replay.txt,05-queue-retry-after/results/auditor-01/environment.txt,05-queue-retry-after/results/auditor-01/recompute.txt,05-queue-retry-after/results/auditor-01/cleanup.txt
 ```
 
 ## 待协调

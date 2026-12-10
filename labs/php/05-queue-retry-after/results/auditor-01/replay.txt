@@ -1,0 +1,236 @@
+$ ./run.sh up
+ Image lab-php-queue:php84-laravel13 Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 648B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 926B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 170B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 472B done
+#6 DONE 0.0s
+
+#7 [php_runtime 1/3] FROM docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+#7 resolve docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df done
+#7 DONE 0.0s
+
+#8 [composer_binary 1/1] FROM docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#8 resolve docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877 done
+#8 DONE 0.0s
+
+#9 [php_runtime 3/3] RUN docker-php-ext-install -j2 pcntl
+#9 CACHED
+
+#10 [php_runtime 2/3] WORKDIR /lab
+#10 CACHED
+
+#11 [stage-3 2/6] COPY --from=dependencies /lab/vendor ./vendor
+#11 CACHED
+
+#12 [stage-3 4/6] COPY app/ ./app/
+#12 CACHED
+
+#13 [dependencies 2/4] COPY --from=composer_binary /usr/bin/composer /usr/local/bin/composer
+#13 CACHED
+
+#14 [dependencies 3/4] COPY composer.json composer.lock ./
+#14 CACHED
+
+#15 [stage-3 3/6] COPY artisan composer.json experiment.php ./
+#15 CACHED
+
+#16 [stage-3 1/6] RUN mkdir -p bootstrap/cache storage/logs
+#16 CACHED
+
+#17 [dependencies 1/4] RUN apt-get update     && apt-get install -y --no-install-recommends unzip     && rm -rf /var/lib/apt/lists/*
+#17 CACHED
+
+#18 [dependencies 4/4] RUN composer install --no-dev --no-interaction --no-scripts --prefer-dist --no-progress     && composer check-platform-reqs --no-dev
+#18 CACHED
+
+#19 [stage-3 5/6] COPY bootstrap/ ./bootstrap/
+#19 CACHED
+
+#20 [stage-3 6/6] COPY config/ ./config/
+#20 CACHED
+
+#21 exporting to image
+#21 exporting layers done
+#21 exporting manifest sha256:15a3ca496b184a9734c02a0ace15bd7bb2cfed9e7a8c08cbfceb02517a899ebb done
+#21 exporting config sha256:76a30e6e358ff5a19adab2536f84db32bd2b4471579f1c466702f4698be0dfff done
+#21 exporting attestation manifest sha256:40bc2d655699de8cdc802ed4e1caefe212181476a6add54d644b2f3de9292a42 done
+#21 exporting manifest list sha256:92ef1e69536b884687a87dc36e1d036d4e418f45bbe5914fa489ed8e6cdb153b done
+#21 naming to docker.io/library/lab-php-queue:php84-laravel13 done
+#21 unpacking to docker.io/library/lab-php-queue:php84-laravel13 done
+#21 DONE 0.0s
+
+#22 resolving provenance for metadata file
+#22 DONE 0.0s
+ Image lab-php-queue:php84-laravel13 Built
+ Network lab-php_default Creating
+ Network lab-php_default Created
+ Container lab-php-redis-1 Creating
+ Container lab-php-redis-1 Created
+ Container lab-php-queue-1 Creating
+ Container lab-php-queue-1 Created
+ Container lab-php-redis-1 Starting
+ Container lab-php-redis-1 Started
+ Container lab-php-queue-1 Starting
+ Container lab-php-queue-1 Started
+{"event":"ready","redis_ping":"PONG","architecture":"aarch64","php_sapi":"cli","php":"8.4.28","pcntl":true,"laravel":"13.46.0","predis":"v3.8.0"}
+exit=0
+$ ./run.sh seed
+{"event":"seeded","queue":"php05-fbf1b3db7128","role":"controller","pid":26,"mono_ns":1103722965041,"epoch_us":1796906395954318,"retry_after":3,"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","job_id":"anW6DUzHJjuoZQT7VeX0EHGq9zsKJN0Z","payload_attempts":0,"state":{"ready":1,"reserved":0,"delayed":0,"notify":1,"writes":0}}
+{"event":"seeded","queue":"php05-69ef3f4caec7","role":"controller","pid":26,"mono_ns":1103723691958,"epoch_us":1796906395955045,"retry_after":20,"uuid":"41922885-016b-4b55-a8a9-93015c795591","job_id":"ZdQm55OmWJMGyBD9eMDgSJGX9QSE5Nmq","payload_attempts":0,"state":{"ready":1,"reserved":0,"delayed":0,"notify":1,"writes":0}}
+exit=0
+$ ./run.sh run
+{"event":"arm_start","queue":"php05-fbf1b3db7128","retry_after":3,"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","state":{"ready":1,"reserved":0,"delayed":0,"notify":1,"writes":0}}
+{"event":"worker_output","queue":"php05-fbf1b3db7128","worker_role":"A","stream":"stdout","data":"  2026-12-10 12:39:56 QueueLab\\IncrementJob .......................... RUNNING\n  2026-12-10 12:40:04 QueueLab\\IncrementJob .......................... 8s DONE\n  2026-12-10 12:40:04 Worker STOPPED Interrupted\n"}
+{"event":"worker_output","queue":"php05-fbf1b3db7128","worker_role":"A","stream":"stderr","data":""}
+{"event":"worker_output","queue":"php05-fbf1b3db7128","worker_role":"B","stream":"stdout","data":"  2026-12-10 12:39:59 QueueLab\\IncrementJob .......................... RUNNING\n  2026-12-10 12:39:59 QueueLab\\IncrementJob ...................... 3.00ms DONE\n  2026-12-10 12:40:04 Worker STOPPED Interrupted\n"}
+{"event":"worker_output","queue":"php05-fbf1b3db7128","worker_role":"B","stream":"stderr","data":""}
+{"seq":1,"event":"seeded","queue":"php05-fbf1b3db7128","role":"controller","pid":26,"mono_ns":1103722965041,"epoch_us":1796906395954318,"retry_after":3,"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","job_id":"anW6DUzHJjuoZQT7VeX0EHGq9zsKJN0Z","payload_attempts":0,"state":{"ready":1,"reserved":0,"delayed":0,"notify":1,"writes":0}}
+{"seq":2,"event":"worker_spawn","queue":"php05-fbf1b3db7128","role":"controller","pid":32,"mono_ns":1103834120958,"epoch_us":1796906396065474,"worker_role":"A","worker_pid":39,"command":"'/usr/local/bin/php' '/lab/artisan' 'queue:work' 'redis' '--queue=php05-fbf1b3db7128' '--timeout=15' '--tries=2' '--sleep=1' '--no-interaction' '--no-ansi'"}
+{"seq":3,"event":"worker_start","queue":"php05-fbf1b3db7128","role":"A","pid":39,"mono_ns":1103878616583,"epoch_us":1796906396109970,"connection":"redis","driver":"redis","redis_client":"predis","retry_after":3,"block_for":null,"timeout":"15","tries":"2","sleep":"1"}
+{"seq":4,"event":"poll_start","queue":"php05-fbf1b3db7128","role":"A","pid":39,"mono_ns":1103881473333,"epoch_us":1796906396112826,"poll":1}
+{"seq":5,"event":"job_processing","queue":"php05-fbf1b3db7128","role":"A","pid":39,"mono_ns":1103883090541,"epoch_us":1796906396114443,"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","attempt":1,"poll":1,"reserved_key":"queues:php05-fbf1b3db7128:reserved","reserved":[{"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","attempt":1,"score":1796906399}],"job_timeout":null}
+{"seq":6,"event":"job_start","queue":"php05-fbf1b3db7128","role":"A","pid":39,"mono_ns":1103883872166,"epoch_us":1796906396115225,"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","attempt":1}
+{"seq":7,"event":"worker_spawn","queue":"php05-fbf1b3db7128","role":"controller","pid":32,"mono_ns":1103904441375,"epoch_us":1796906396135794,"worker_role":"B","worker_pid":42,"command":"'/usr/local/bin/php' '/lab/artisan' 'queue:work' 'redis' '--queue=php05-fbf1b3db7128' '--timeout=15' '--tries=2' '--sleep=1' '--no-interaction' '--no-ansi'"}
+{"seq":8,"event":"worker_start","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1103946926875,"epoch_us":1796906396178280,"connection":"redis","driver":"redis","redis_client":"predis","retry_after":3,"block_for":null,"timeout":"15","tries":"2","sleep":"1"}
+{"seq":9,"event":"poll_start","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1103949583333,"epoch_us":1796906396180936,"poll":1}
+{"seq":10,"event":"poll_empty","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1103950021708,"epoch_us":1796906396181375,"poll":1}
+{"seq":11,"event":"poll_start","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1104952946000,"epoch_us":1796906397184299,"poll":2}
+{"seq":12,"event":"poll_empty","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1104953487417,"epoch_us":1796906397184840,"poll":2}
+{"seq":13,"event":"poll_start","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1105959377001,"epoch_us":1796906398190731,"poll":3}
+{"seq":14,"event":"poll_empty","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1105960332709,"epoch_us":1796906398191686,"poll":3}
+{"seq":15,"event":"poll_start","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1106969377543,"epoch_us":1796906399200731,"poll":4}
+{"seq":16,"event":"job_processing","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1106976018043,"epoch_us":1796906399207371,"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","attempt":2,"poll":4,"reserved_key":"queues:php05-fbf1b3db7128:reserved","reserved":[{"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","attempt":2,"score":1796906402}],"job_timeout":null}
+{"seq":17,"event":"job_start","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1106978602251,"epoch_us":1796906399209955,"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","attempt":2}
+{"seq":18,"event":"business_write","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1106978953459,"epoch_us":1796906399210306,"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","attempt":2,"result":1}
+{"seq":19,"event":"job_end","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1106979057418,"epoch_us":1796906399210410,"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","attempt":2}
+{"seq":20,"event":"job_processed","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1106979469459,"epoch_us":1796906399210822,"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","attempt":2,"reserved_count":0}
+{"seq":21,"event":"poll_start","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1106980142959,"epoch_us":1796906399211496,"poll":5}
+{"seq":22,"event":"poll_empty","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1106980591418,"epoch_us":1796906399211944,"poll":5}
+{"seq":23,"event":"poll_start","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1107984865085,"epoch_us":1796906400216219,"poll":6}
+{"seq":24,"event":"poll_empty","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1107986383460,"epoch_us":1796906400217737,"poll":6}
+{"seq":25,"event":"poll_start","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1108997501377,"epoch_us":1796906401228855,"poll":7}
+{"seq":26,"event":"poll_empty","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1108999423710,"epoch_us":1796906401230777,"poll":7}
+{"seq":27,"event":"poll_start","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1110010909003,"epoch_us":1796906402242263,"poll":8}
+{"seq":28,"event":"poll_empty","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1110012619503,"epoch_us":1796906402243972,"poll":8}
+{"seq":29,"event":"poll_start","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1111018651669,"epoch_us":1796906403249357,"poll":9}
+{"seq":30,"event":"poll_empty","queue":"php05-fbf1b3db7128","role":"B","pid":42,"mono_ns":1111019620253,"epoch_us":1796906403250325,"poll":9}
+{"seq":31,"event":"release_signal","queue":"php05-fbf1b3db7128","role":"controller","pid":32,"mono_ns":1111888068878,"epoch_us":1796906404118775,"target_mono_ns":1111883872166}
+{"seq":32,"event":"release_seen","queue":"php05-fbf1b3db7128","role":"A","pid":39,"mono_ns":1111914955086,"epoch_us":1796906404145660,"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","attempt":1}
+{"seq":33,"event":"business_write","queue":"php05-fbf1b3db7128","role":"A","pid":39,"mono_ns":1111915880045,"epoch_us":1796906404146584,"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","attempt":1,"result":2}
+{"seq":34,"event":"job_end","queue":"php05-fbf1b3db7128","role":"A","pid":39,"mono_ns":1111916221003,"epoch_us":1796906404146925,"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","attempt":1}
+{"seq":35,"event":"job_processed","queue":"php05-fbf1b3db7128","role":"A","pid":39,"mono_ns":1111917650795,"epoch_us":1796906404148355,"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","attempt":1,"reserved_count":0}
+{"seq":36,"event":"poll_start","queue":"php05-fbf1b3db7128","role":"A","pid":39,"mono_ns":1111920672211,"epoch_us":1796906404151377,"poll":2}
+{"seq":37,"event":"poll_empty","queue":"php05-fbf1b3db7128","role":"A","pid":39,"mono_ns":1111921645628,"epoch_us":1796906404152350,"poll":2}
+{"seq":38,"event":"worker_exit","queue":"php05-fbf1b3db7128","role":"controller","pid":32,"mono_ns":1111961236545,"epoch_us":1796906404191941,"worker_role":"A","code":0}
+{"seq":39,"event":"worker_exit","queue":"php05-fbf1b3db7128","role":"controller","pid":32,"mono_ns":1111971381670,"epoch_us":1796906404202086,"worker_role":"B","code":0}
+{"event":"arm_final","queue":"php05-fbf1b3db7128","retry_after":3,"uuid":"78f7c0a7-221e-4bb1-a890-e76ba6b12213","state":{"ready":0,"reserved":0,"delayed":0,"notify":0,"writes":2}}
+{"event":"arm_verified","queue":"php05-fbf1b3db7128","retry_after":3,"writes":2}
+{"event":"arm_start","queue":"php05-69ef3f4caec7","retry_after":20,"uuid":"41922885-016b-4b55-a8a9-93015c795591","state":{"ready":1,"reserved":0,"delayed":0,"notify":1,"writes":0}}
+{"event":"worker_output","queue":"php05-69ef3f4caec7","worker_role":"A","stream":"stdout","data":"  2026-12-10 12:40:04 QueueLab\\IncrementJob .......................... RUNNING\n  2026-12-10 12:40:12 QueueLab\\IncrementJob .......................... 8s DONE\n  2026-12-10 12:40:24 Worker STOPPED Interrupted\n"}
+{"event":"worker_output","queue":"php05-69ef3f4caec7","worker_role":"A","stream":"stderr","data":""}
+{"event":"worker_output","queue":"php05-69ef3f4caec7","worker_role":"B","stream":"stdout","data":"  2026-12-10 12:40:24 Worker STOPPED Interrupted\n"}
+{"event":"worker_output","queue":"php05-69ef3f4caec7","worker_role":"B","stream":"stderr","data":""}
+{"seq":1,"event":"seeded","queue":"php05-69ef3f4caec7","role":"controller","pid":26,"mono_ns":1103723691958,"epoch_us":1796906395955045,"retry_after":20,"uuid":"41922885-016b-4b55-a8a9-93015c795591","job_id":"ZdQm55OmWJMGyBD9eMDgSJGX9QSE5Nmq","payload_attempts":0,"state":{"ready":1,"reserved":0,"delayed":0,"notify":1,"writes":0}}
+{"seq":2,"event":"worker_spawn","queue":"php05-69ef3f4caec7","role":"controller","pid":32,"mono_ns":1111973269211,"epoch_us":1796906404203974,"worker_role":"A","worker_pid":45,"command":"'/usr/local/bin/php' '/lab/artisan' 'queue:work' 'redis' '--queue=php05-69ef3f4caec7' '--timeout=15' '--tries=2' '--sleep=1' '--no-interaction' '--no-ansi'"}
+{"seq":3,"event":"worker_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1112034996920,"epoch_us":1796906404265701,"connection":"redis","driver":"redis","redis_client":"predis","retry_after":20,"block_for":null,"timeout":"15","tries":"2","sleep":"1"}
+{"seq":4,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1112037874962,"epoch_us":1796906404268579,"poll":1}
+{"seq":5,"event":"job_processing","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1112039633087,"epoch_us":1796906404270337,"uuid":"41922885-016b-4b55-a8a9-93015c795591","attempt":1,"poll":1,"reserved_key":"queues:php05-69ef3f4caec7:reserved","reserved":[{"uuid":"41922885-016b-4b55-a8a9-93015c795591","attempt":1,"score":1796906424}],"job_timeout":null}
+{"seq":6,"event":"job_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1112040472712,"epoch_us":1796906404271177,"uuid":"41922885-016b-4b55-a8a9-93015c795591","attempt":1}
+{"seq":7,"event":"worker_spawn","queue":"php05-69ef3f4caec7","role":"controller","pid":32,"mono_ns":1112047958045,"epoch_us":1796906404278662,"worker_role":"B","worker_pid":48,"command":"'/usr/local/bin/php' '/lab/artisan' 'queue:work' 'redis' '--queue=php05-69ef3f4caec7' '--timeout=15' '--tries=2' '--sleep=1' '--no-interaction' '--no-ansi'"}
+{"seq":8,"event":"worker_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1112090282128,"epoch_us":1796906404320986,"connection":"redis","driver":"redis","redis_client":"predis","retry_after":20,"block_for":null,"timeout":"15","tries":"2","sleep":"1"}
+{"seq":9,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1112093016878,"epoch_us":1796906404323721,"poll":1}
+{"seq":10,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1112093520795,"epoch_us":1796906404324225,"poll":1}
+{"seq":11,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1113102823129,"epoch_us":1796906405333528,"poll":2}
+{"seq":12,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1113104075962,"epoch_us":1796906405334780,"poll":2}
+{"seq":13,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1114108594713,"epoch_us":1796906406339300,"poll":3}
+{"seq":14,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1114109961338,"epoch_us":1796906406340666,"poll":3}
+{"seq":15,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1115121377046,"epoch_us":1796906407352083,"poll":4}
+{"seq":16,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1115122699755,"epoch_us":1796906407353404,"poll":4}
+{"seq":17,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1116127657297,"epoch_us":1796906408358363,"poll":5}
+{"seq":18,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1116129361672,"epoch_us":1796906408360066,"poll":5}
+{"seq":19,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1117135790922,"epoch_us":1796906409366496,"poll":6}
+{"seq":20,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1117137171131,"epoch_us":1796906409367875,"poll":6}
+{"seq":21,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1118142484756,"epoch_us":1796906410373190,"poll":7}
+{"seq":22,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1118143704089,"epoch_us":1796906410374408,"poll":7}
+{"seq":23,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1119154427465,"epoch_us":1796906411385133,"poll":8}
+{"seq":24,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1119155870215,"epoch_us":1796906411386575,"poll":8}
+{"seq":25,"event":"release_signal","queue":"php05-69ef3f4caec7","role":"controller","pid":32,"mono_ns":1120044678882,"epoch_us":1796906412275385,"target_mono_ns":1120040472712}
+{"seq":26,"event":"release_seen","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1120073779757,"epoch_us":1796906412304484,"uuid":"41922885-016b-4b55-a8a9-93015c795591","attempt":1}
+{"seq":27,"event":"business_write","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1120074473174,"epoch_us":1796906412305177,"uuid":"41922885-016b-4b55-a8a9-93015c795591","attempt":1,"result":1}
+{"seq":28,"event":"job_end","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1120074625924,"epoch_us":1796906412305330,"uuid":"41922885-016b-4b55-a8a9-93015c795591","attempt":1}
+{"seq":29,"event":"job_processed","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1120075702174,"epoch_us":1796906412306406,"uuid":"41922885-016b-4b55-a8a9-93015c795591","attempt":1,"reserved_count":0}
+{"seq":30,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1120077679090,"epoch_us":1796906412308384,"poll":2}
+{"seq":31,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1120078323174,"epoch_us":1796906412309027,"poll":2}
+{"seq":32,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1120164609299,"epoch_us":1796906412395315,"poll":9}
+{"seq":33,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1120165885132,"epoch_us":1796906412396589,"poll":9}
+{"seq":34,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1121086415799,"epoch_us":1796906413317121,"poll":3}
+{"seq":35,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1121087788091,"epoch_us":1796906413318493,"poll":3}
+{"seq":36,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1121177376591,"epoch_us":1796906413408082,"poll":10}
+{"seq":37,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1121178660216,"epoch_us":1796906413409365,"poll":10}
+{"seq":38,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1122099394466,"epoch_us":1796906414330100,"poll":4}
+{"seq":39,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1122100747425,"epoch_us":1796906414331452,"poll":4}
+{"seq":40,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1122182830133,"epoch_us":1796906414413536,"poll":11}
+{"seq":41,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1122184071633,"epoch_us":1796906414414776,"poll":11}
+{"seq":42,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1123105904383,"epoch_us":1796906415336610,"poll":5}
+{"seq":43,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1123107504508,"epoch_us":1796906415338209,"poll":5}
+{"seq":44,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1123195173550,"epoch_us":1796906415425879,"poll":12}
+{"seq":45,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1123196504967,"epoch_us":1796906415427209,"poll":12}
+{"seq":46,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1124115111467,"epoch_us":1796906416345817,"poll":6}
+{"seq":47,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1124116353176,"epoch_us":1796906416347057,"poll":6}
+{"seq":48,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1124202680759,"epoch_us":1796906416433387,"poll":13}
+{"seq":49,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1124204551384,"epoch_us":1796906416435256,"poll":13}
+{"seq":50,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1125123558968,"epoch_us":1796906417354264,"poll":7}
+{"seq":51,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1125124825093,"epoch_us":1796906417355530,"poll":7}
+{"seq":52,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1125215406468,"epoch_us":1796906417446112,"poll":14}
+{"seq":53,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1125216889384,"epoch_us":1796906417447594,"poll":14}
+{"seq":54,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1126134180385,"epoch_us":1796906418364887,"poll":8}
+{"seq":55,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1126135591343,"epoch_us":1796906418366296,"poll":8}
+{"seq":56,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1126219213302,"epoch_us":1796906418449919,"poll":15}
+{"seq":57,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1126220497885,"epoch_us":1796906418451202,"poll":15}
+{"seq":58,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1127146392594,"epoch_us":1796906419377098,"poll":9}
+{"seq":59,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1127147831302,"epoch_us":1796906419378536,"poll":9}
+{"seq":60,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1127231122594,"epoch_us":1796906419461828,"poll":16}
+{"seq":61,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1127232631385,"epoch_us":1796906419463336,"poll":16}
+{"seq":62,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1128157494594,"epoch_us":1796906420388200,"poll":10}
+{"seq":63,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1128158748553,"epoch_us":1796906420389453,"poll":10}
+{"seq":64,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1128235823261,"epoch_us":1796906420466529,"poll":17}
+{"seq":65,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1128237627261,"epoch_us":1796906420468332,"poll":17}
+{"seq":66,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1129160474345,"epoch_us":1796906421391180,"poll":11}
+{"seq":67,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1129161927595,"epoch_us":1796906421392632,"poll":11}
+{"seq":68,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1129238679720,"epoch_us":1796906421469386,"poll":18}
+{"seq":69,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1129240299720,"epoch_us":1796906421471004,"poll":18}
+{"seq":70,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1130164462928,"epoch_us":1796906422395168,"poll":12}
+{"seq":71,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1130165909845,"epoch_us":1796906422396614,"poll":12}
+{"seq":72,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1130242086637,"epoch_us":1796906422472792,"poll":19}
+{"seq":73,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1130243427804,"epoch_us":1796906422474132,"poll":19}
+{"seq":74,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1131167376054,"epoch_us":1796906423398081,"poll":13}
+{"seq":75,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1131168461637,"epoch_us":1796906423399166,"poll":13}
+{"seq":76,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1131254174596,"epoch_us":1796906423484879,"poll":20}
+{"seq":77,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1131254928846,"epoch_us":1796906423485633,"poll":20}
+{"seq":78,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1132172643054,"epoch_us":1796906424403349,"poll":14}
+{"seq":79,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"A","pid":45,"mono_ns":1132174889096,"epoch_us":1796906424405594,"poll":14}
+{"seq":80,"event":"poll_start","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1132266382429,"epoch_us":1796906424497088,"poll":21}
+{"seq":81,"event":"poll_empty","queue":"php05-69ef3f4caec7","role":"B","pid":48,"mono_ns":1132267635596,"epoch_us":1796906424498340,"poll":21}
+{"seq":82,"event":"worker_exit","queue":"php05-69ef3f4caec7","role":"controller","pid":32,"mono_ns":1132299032305,"epoch_us":1796906424529737,"worker_role":"A","code":0}
+{"seq":83,"event":"worker_exit","queue":"php05-69ef3f4caec7","role":"controller","pid":32,"mono_ns":1132305811846,"epoch_us":1796906424536516,"worker_role":"B","code":0}
+{"event":"arm_final","queue":"php05-69ef3f4caec7","retry_after":20,"uuid":"41922885-016b-4b55-a8a9-93015c795591","state":{"ready":0,"reserved":0,"delayed":0,"notify":0,"writes":1}}
+{"event":"arm_verified","queue":"php05-69ef3f4caec7","retry_after":20,"writes":1}
+exit=0

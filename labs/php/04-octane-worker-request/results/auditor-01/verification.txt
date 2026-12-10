@@ -1,0 +1,173 @@
++ sh -n run.sh
+[exit=0]
++ python3 -c from pathlib import Path; compile(Path("client.py").read_bytes(), "client.py", "exec")
+[exit=0]
++ compose config --quiet
+[exit=0]
++ compose exec -T octane sh -eu -c for path in artisan app/*.php bootstrap/*.php config/*.php routes/*.php; do php -l "$path"; done
+No syntax errors detected in artisan
+No syntax errors detected in app/LabServiceProvider.php
+No syntax errors detected in app/RequestReader.php
+No syntax errors detected in app/WorkerObservation.php
+No syntax errors detected in bootstrap/app.php
+No syntax errors detected in config/octane.php
+No syntax errors detected in routes/web.php
+[exit=0]
++ compose exec -T octane sh -eu -c
+        grep -n -A 10 "function warm" vendor/laravel/octane/src/ApplicationFactory.php
+        grep -nE "clone|RequestReceived::class|CurrentApplication::set" vendor/laravel/octane/src/Worker.php
+        grep -n -C 2 "GiveNewRequestInstanceToApplication" vendor/laravel/octane/config/octane.php
+        cat vendor/laravel/octane/src/Listeners/GiveNewRequestInstanceToApplication.php
+
+86:    public function warm(Application $app, array $services = []): Application
+87-    {
+88-        foreach ($services ?: $app->make('config')->get('octane.warm', []) as $service) {
+89-            if (is_string($service) && $app->bound($service)) {
+90-                $app->make($service);
+91-            }
+92-        }
+93-
+94-        return $app;
+95-    }
+96-}
+54:        // the base container instance we will clone from on every request. This will
+80:        // We will clone the application instance so that we have a clean copy to switch
+83:        CurrentApplication::set($sandbox = clone $this->app);
+132:            // it was cloned. Then we will be ready for the next worker iteration loop.
+135:            CurrentApplication::set($this->app);
+161:        // We will clone the application instance so that we have a clean copy to switch
+164:        CurrentApplication::set($sandbox = clone $this->app);
+181:            // it was cloned. Then we will be ready for the next worker iteration loop.
+184:            CurrentApplication::set($this->app);
+195:        CurrentApplication::set($sandbox = clone $this->app);
+207:            CurrentApplication::set($this->app);
+[exit=1]
++ docker run --rm --network none --read-only --label com.docker.compose.project=lab-php --entrypoint /bin/sh sha256:7b0e54be3fb11c0552608416ecdf2b54d8526719d34bf9e0c7b2ec7bbd3667f8 -ec <read-only Octane source inspection>
+
+ApplicationFactory.php (warm)
+    public function warm(Application $app, array $services = []): Application
+    {
+        foreach ($services ?: $app->make('config')->get('octane.warm', []) as $service) {
+            if (is_string($service) && $app->bound($service)) {
+                $app->make($service);
+            }
+        }
+
+        return $app;
+    }
+
+Worker.php (HTTP clone and handling)
+     * Handle an incoming request and send the response to the client.
+     */
+    public function handle(Request $request, RequestContext $context): void
+    {
+        if ($this->client instanceof ServesStaticFiles &&
+            $this->client->canServeRequestAsStaticFile($request, $context)) {
+            $this->client->serveStaticFile($request, $context);
+
+            return;
+        }
+
+        // We will clone the application instance so that we have a clean copy to switch
+        // back to once the request has been handled. This allows us to easily delete
+        // certain instances that got resolved / mutated during a previous request.
+        CurrentApplication::set($sandbox = clone $this->app);
+
+        $gateway = new ApplicationGateway($this->app, $sandbox);
+
+        try {
+            $responded = false;
+
+            ob_start();
+
+            $response = $gateway->handle($request);
+
+            $output = ob_get_contents();
+
+
+ApplicationGateway.php (RequestReceived)
+25-     */
+26-    public function handle(Request $request): Response
+27-    {
+28-        $request->enableHttpMethodParameterOverride();
+29-
+30:        $this->dispatchEvent($this->sandbox, new RequestReceived($this->app, $this->sandbox, $request));
+31-
+32-        if (Octane::hasRouteFor($request->getMethod(), '/'.$request->path())) {
+33-            return Octane::invokeRoute($request, $request->getMethod(), '/'.$request->path());
+34-        }
+35-
+
+Default RequestReceived listeners
+[exit=1]
++ docker run --rm --network none --read-only --label com.docker.compose.project=lab-php --entrypoint /bin/sh sha256:7b0e54be3fb11c0552608416ecdf2b54d8526719d34bf9e0c7b2ec7bbd3667f8 -ec <read-only RequestReceived listener inspection>
+1-<?php
+2-
+3-use Laravel\Octane\Contracts\OperationTerminated;
+4-use Laravel\Octane\Events\OperationReleased;
+5-use Laravel\Octane\Events\RequestHandled;
+6:use Laravel\Octane\Events\RequestReceived;
+7-use Laravel\Octane\Events\RequestTerminated;
+8-use Laravel\Octane\Events\TaskReceived;
+9-use Laravel\Octane\Events\TaskTerminated;
+10-use Laravel\Octane\Events\TickReceived;
+11-use Laravel\Octane\Events\TickTerminated;
+12-use Laravel\Octane\Events\WorkerErrorOccurred;
+13-use Laravel\Octane\Events\WorkerStarting;
+--
+68-
+69-    'listeners' => [
+70-        WorkerStarting::class => [
+71-            EnsureUploadedFilesAreValid::class,
+72-            EnsureUploadedFilesCanBeMoved::class,
+73-        ],
+74-
+75:        RequestReceived::class => [
+76-            ...Octane::prepareApplicationForNextOperation(),
+77-            ...Octane::prepareApplicationForNextRequest(),
+78-            //
+79-        ],
+80-
+81-        RequestHandled::class => [
+82-            //
+vendor/laravel/octane/src/OctaneServiceProvider.php-171-        $this->app->singleton(Listeners\GiveNewApplicationInstanceToSessionManager::class);
+vendor/laravel/octane/src/OctaneServiceProvider.php-172-        $this->app->singleton(Listeners\GiveNewApplicationInstanceToValidationFactory::class);
+vendor/laravel/octane/src/OctaneServiceProvider.php-173-        $this->app->singleton(Listeners\GiveNewApplicationInstanceToViewFactory::class);
+vendor/laravel/octane/src/OctaneServiceProvider.php:174:        $this->app->singleton(Listeners\GiveNewRequestInstanceToApplication::class);
+vendor/laravel/octane/src/OctaneServiceProvider.php-175-        $this->app->singleton(Listeners\GiveNewRequestInstanceToPaginator::class);
+vendor/laravel/octane/src/OctaneServiceProvider.php-176-        $this->app->singleton(Listeners\PrepareInertiaForNextOperation::class);
+vendor/laravel/octane/src/OctaneServiceProvider.php-177-        $this->app->singleton(Listeners\PrepareLivewireForNextOperation::class);
+--
+vendor/laravel/octane/src/Listeners/GiveNewRequestInstanceToApplication.php-2-
+vendor/laravel/octane/src/Listeners/GiveNewRequestInstanceToApplication.php-3-namespace Laravel\Octane\Listeners;
+vendor/laravel/octane/src/Listeners/GiveNewRequestInstanceToApplication.php-4-
+vendor/laravel/octane/src/Listeners/GiveNewRequestInstanceToApplication.php:5:class GiveNewRequestInstanceToApplication
+vendor/laravel/octane/src/Listeners/GiveNewRequestInstanceToApplication.php-6-{
+vendor/laravel/octane/src/Listeners/GiveNewRequestInstanceToApplication.php-7-    /**
+vendor/laravel/octane/src/Listeners/GiveNewRequestInstanceToApplication.php-8-     * Handle the event.
+--
+vendor/laravel/octane/src/Concerns/ProvidesDefaultConfigurationOptions.php-16-            \Laravel\Octane\Listeners\FlushAuthenticationState::class,
+vendor/laravel/octane/src/Concerns/ProvidesDefaultConfigurationOptions.php-17-            \Laravel\Octane\Listeners\EnforceRequestScheme::class,
+vendor/laravel/octane/src/Concerns/ProvidesDefaultConfigurationOptions.php-18-            \Laravel\Octane\Listeners\EnsureRequestServerPortMatchesScheme::class,
+vendor/laravel/octane/src/Concerns/ProvidesDefaultConfigurationOptions.php:19:            \Laravel\Octane\Listeners\GiveNewRequestInstanceToApplication::class,
+vendor/laravel/octane/src/Concerns/ProvidesDefaultConfigurationOptions.php-20-            \Laravel\Octane\Listeners\GiveNewRequestInstanceToPaginator::class,
+vendor/laravel/octane/src/Concerns/ProvidesDefaultConfigurationOptions.php-21-        ];
+vendor/laravel/octane/src/Concerns/ProvidesDefaultConfigurationOptions.php-22-    }
+<?php
+
+namespace Laravel\Octane\Listeners;
+
+class GiveNewRequestInstanceToApplication
+{
+    /**
+     * Handle the event.
+     *
+     * @param  mixed  $event
+     */
+    public function handle($event): void
+    {
+        $event->app->instance('request', $event->request);
+        $event->sandbox->instance('request', $event->request);
+    }
+}
+[exit=0]

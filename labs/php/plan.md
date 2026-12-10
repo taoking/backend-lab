@@ -36,6 +36,7 @@
 04-octane-worker-request | FAILED | executor | php-04-executor | 04-octane-worker-request/results/executor-01/environment.txt,04-octane-worker-request/results/executor-01/fresh.txt,04-octane-worker-request/results/executor-01/failure.txt,04-octane-worker-request/results/executor-01/cleanup.txt
 04-octane-worker-request | IMPLEMENTED | executor | php-04-executor | 04-octane-worker-request/Dockerfile,04-octane-worker-request/run.sh
 04-octane-worker-request | EXECUTED | executor | php-04-executor | 04-octane-worker-request/run.sh,04-octane-worker-request/README.md,04-octane-worker-request/results/executor-02/environment.txt,04-octane-worker-request/results/executor-02/fresh.txt,04-octane-worker-request/results/executor-02/after-reset.txt,04-octane-worker-request/results/executor-02/container-logs.txt,04-octane-worker-request/results/executor-02/cleanup.txt,04-octane-worker-request/results/executor-02/verification.txt
+04-octane-worker-request | AUDITED | auditor | php-04-auditor | 04-octane-worker-request/results/audit-01.md,04-octane-worker-request/results/auditor-01/replay.txt,04-octane-worker-request/results/auditor-01/environment.txt,04-octane-worker-request/results/auditor-01/recompute.txt,04-octane-worker-request/results/auditor-01/verification.txt,04-octane-worker-request/results/auditor-01/container-logs.txt,04-octane-worker-request/results/auditor-01/cleanup.txt
 ```
 
 ## 待协调

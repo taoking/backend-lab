@@ -1,0 +1,27 @@
+Distinct container IDs (auditor, executor, preflight): 08b6467b821daffa6e4790b956f4edbe29012e0e35b754314d8407baf2ea15db 209d79188c1024024d9936cebfa83cd4df04edf6cee32606bfb94691df061777 009e991e353d1ecff82f300d52eab8b50e3e5a0074b585a1d68927056c9d367d
+Executor container ID, start and image identical across reset.
+Auditor effective pool 1 worker, max_jobs=100, RPC loopback, host loopback, 1 CPU / 512 MiB.
+Composer lock sha256: ae6a7ab15f3bbdfd8808fadf0a206b87d225d93a22be60bb4f3cf78f9c974b43 and all four installed package references match.
+executor fresh input=ABC HTTP=[200, 200, 200]
+  A call=1 root=14 sandbox=1259 request=1257 root_bound=true sandbox_bound=true route_bound=true readers_shared=true retain_first=A/1257(first=True,current=True) use_current=A/1257(first=True,current=True)
+  B call=2 root=14 sandbox=1358 request=1253 root_bound=true sandbox_bound=true route_bound=true readers_shared=true retain_first=A/1257(first=True,current=False) use_current=B/1253(first=False,current=True)
+  C call=3 root=14 sandbox=1262 request=1264 root_bound=true sandbox_bound=true route_bound=true readers_shared=true retain_first=A/1257(first=True,current=False) use_current=C/1264(first=False,current=True)
+  rr_pool_rows=[[('20', 'ready', '4')]] worker={'pid': 20, 'boot_marker': 'a8a22e14c7d1e786'}
+  retain_first reads=AAA stale=2/3 service=028ae9a1ffdc6252
+  use_current reads=ABC stale=0/3 service=9d6fa9f061988908
+executor reset input=DEF HTTP=[200, 200, 200]
+  D call=1 root=14 sandbox=1259 request=1257 root_bound=true sandbox_bound=true route_bound=true readers_shared=true retain_first=D/1257(first=True,current=True) use_current=D/1257(first=True,current=True)
+  E call=2 root=14 sandbox=1358 request=1253 root_bound=true sandbox_bound=true route_bound=true readers_shared=true retain_first=D/1257(first=True,current=False) use_current=E/1253(first=False,current=True)
+  F call=3 root=14 sandbox=1262 request=1264 root_bound=true sandbox_bound=true route_bound=true readers_shared=true retain_first=D/1257(first=True,current=False) use_current=F/1264(first=False,current=True)
+  rr_pool_rows=[[('102', 'ready', '1')]] worker={'pid': 102, 'boot_marker': '0c150b750b5f0549'}
+  retain_first reads=DDD stale=2/3 service=09cedf56cc2ab44c
+  use_current reads=DEF stale=0/3 service=45536efb5fd4b66a
+auditor fresh input=ABC HTTP=[200, 200, 200]
+  A call=1 root=14 sandbox=1259 request=1257 root_bound=true sandbox_bound=true route_bound=true readers_shared=true retain_first=A/1257(first=True,current=True) use_current=A/1257(first=True,current=True)
+  B call=2 root=14 sandbox=1358 request=1253 root_bound=true sandbox_bound=true route_bound=true readers_shared=true retain_first=A/1257(first=True,current=False) use_current=B/1253(first=False,current=True)
+  C call=3 root=14 sandbox=1262 request=1264 root_bound=true sandbox_bound=true route_bound=true readers_shared=true retain_first=A/1257(first=True,current=False) use_current=C/1264(first=False,current=True)
+  rr_pool_rows=[[('20', 'ready', '1')], [('20', 'ready', '4')]] worker={'pid': 20, 'boot_marker': '3bc1ce48ea0b59e1'}
+  retain_first reads=AAA stale=2/3 service=a394a700767a88c4
+  use_current reads=ABC stale=0/3 service=5178e571ea858033
+Executor reset readiness and reviewer readiness match the observed worker identities.
+All three formal workers and all six singleton instances have distinct markers across runs.

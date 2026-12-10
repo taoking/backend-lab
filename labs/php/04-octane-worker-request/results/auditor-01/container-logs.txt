@@ -1,0 +1,12 @@
++ compose logs --no-color octane
+octane-1  |
+octane-1  |    INFO  Server running….
+octane-1  |
+octane-1  |
+octane-1  |   Local: http://0.0.0.0:8000
+octane-1  |
+octane-1  |   Press Ctrl+C to stop the server
+octane-1  |
+octane-1  |    INFO  [INFO] RoadRunner server started; version: 3.3.2, buildtime: 2026-12-03T05:52:16+0000.
+octane-1  |
+[exit=0]

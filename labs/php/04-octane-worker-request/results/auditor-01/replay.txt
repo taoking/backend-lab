@@ -1,0 +1,122 @@
++ ./run.sh up
+ Image lab-php-octane:php84-laravel13-rr332 Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 666B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.18kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for ghcr.io/roadrunner-server/roadrunner:3.3.2@sha256:2d7d5af0bc7ec1c25db47f18e2ff1c3272d04ed9edfd37514a8815c178389114
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+#5 DONE 0.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 184B done
+#6 DONE 0.0s
+
+#7 [roadrunner 1/1] FROM ghcr.io/roadrunner-server/roadrunner:3.3.2@sha256:2d7d5af0bc7ec1c25db47f18e2ff1c3272d04ed9edfd37514a8815c178389114
+#7 resolve ghcr.io/roadrunner-server/roadrunner:3.3.2@sha256:2d7d5af0bc7ec1c25db47f18e2ff1c3272d04ed9edfd37514a8815c178389114 done
+#7 DONE 0.0s
+
+#8 [composer_binary 1/1] FROM docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#8 resolve docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877 done
+#8 DONE 0.0s
+
+#9 [php_runtime 1/3] FROM docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+#9 resolve docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df done
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 transferring context: 440B done
+#10 DONE 0.0s
+
+#11 [stage-4 3/9] COPY --from=roadrunner /usr/bin/rr /usr/local/bin/rr
+#11 CACHED
+
+#12 [dependencies 1/4] RUN apt-get update     && apt-get install -y --no-install-recommends unzip     && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [stage-4 1/9] RUN mkdir -p bootstrap/cache public storage/logs
+#13 CACHED
+
+#14 [dependencies 2/4] COPY --from=composer_binary /usr/bin/composer /usr/local/bin/composer
+#14 CACHED
+
+#15 [stage-4 4/9] COPY artisan composer.json ./
+#15 CACHED
+
+#16 [dependencies 4/4] RUN composer install --no-dev --no-interaction --no-scripts --prefer-dist --no-progress     && composer check-platform-reqs --no-dev
+#16 CACHED
+
+#17 [php_runtime 2/3] WORKDIR /lab
+#17 CACHED
+
+#18 [php_runtime 3/3] RUN docker-php-ext-install -j2 pcntl sockets
+#18 CACHED
+
+#19 [stage-4 5/9] COPY app/ ./app/
+#19 CACHED
+
+#20 [stage-4 2/9] COPY --from=dependencies /lab/vendor ./vendor
+#20 CACHED
+
+#21 [stage-4 6/9] COPY bootstrap/ ./bootstrap/
+#21 CACHED
+
+#22 [dependencies 3/4] COPY composer.json composer.lock ./
+#22 CACHED
+
+#23 [stage-4 7/9] COPY config/ ./config/
+#23 CACHED
+
+#24 [stage-4 8/9] COPY routes/ ./routes/
+#24 CACHED
+
+#25 [stage-4 9/9] RUN php -r 'require "vendor/autoload.php";'
+#25 CACHED
+
+#26 exporting to image
+#26 exporting layers done
+#26 exporting manifest sha256:c84f4d0c066453ad4142e695a126d7f1c0e3e0512daeebeb8aa056ef8bb55ef9 done
+#26 exporting config sha256:69a5a8bbd828c9296be9bfc796414954afe6d09418a9705dc9763aec995b4eed done
+#26 exporting attestation manifest sha256:28ee4c45e68d4ca2aa7b3d93cc8aa819e944b91b0b544c8cd8db31844ece4c25 done
+#26 exporting manifest list sha256:7b0e54be3fb11c0552608416ecdf2b54d8526719d34bf9e0c7b2ec7bbd3667f8 done
+#26 naming to docker.io/library/lab-php-octane:php84-laravel13-rr332 done
+#26 unpacking to docker.io/library/lab-php-octane:php84-laravel13-rr332 done
+#26 DONE 0.0s
+
+#27 resolving provenance for metadata file
+#27 DONE 0.0s
+ Image lab-php-octane:php84-laravel13-rr332 Built
+ Network lab-php_default Creating
+ Network lab-php_default Created
+ Container lab-php-octane-1 Creating
+ Container lab-php-octane-1 Created
+ Container lab-php-octane-1 Starting
+ Container lab-php-octane-1 Started
+{"pid":20,"boot_marker":"3bc1ce48ea0b59e1"}
+[exit=0]
++ ./run.sh seed
+Seeded markers: A B C
+[exit=0]
++ ./run.sh run
+> GET /observe  X-Lab-Marker: A
+< HTTP 200
+{"worker":{"pid":20,"boot_marker":"3bc1ce48ea0b59e1"},"current_marker":"A","current_request_id":1257,"current_container_id":1259,"current_request_is_bound":true,"request_received":{"marker":"A","request_id":1257,"root_id":14,"sandbox_id":1259,"distinct_containers":true,"root_request_is_received":true,"sandbox_request_is_received":true,"readers":{"retain_first":{"root_already_resolved":true,"sandbox_already_resolved":true,"same_instance":true,"root_instance_id":1238,"sandbox_instance_id":1238,"root_instance_marker":"a394a700767a88c4","sandbox_instance_marker":"a394a700767a88c4"},"use_current":{"root_already_resolved":true,"sandbox_already_resolved":true,"same_instance":true,"root_instance_id":1239,"sandbox_instance_id":1239,"root_instance_marker":"5178e571ea858033","sandbox_instance_marker":"5178e571ea858033"}}},"retain_first":{"instance_marker":"a394a700767a88c4","instance_id":1238,"call":1,"current_request_id":1257,"read_request_id":1257,"read_is_current":true,"read_is_first_sample":true,"read_marker":"A"},"use_current":{"instance_marker":"5178e571ea858033","instance_id":1239,"call":1,"current_request_id":1257,"read_request_id":1257,"read_is_current":true,"read_is_first_sample":true,"read_marker":"A"}}
+> GET /observe  X-Lab-Marker: B
+< HTTP 200
+{"worker":{"pid":20,"boot_marker":"3bc1ce48ea0b59e1"},"current_marker":"B","current_request_id":1253,"current_container_id":1358,"current_request_is_bound":true,"request_received":{"marker":"B","request_id":1253,"root_id":14,"sandbox_id":1358,"distinct_containers":true,"root_request_is_received":true,"sandbox_request_is_received":true,"readers":{"retain_first":{"root_already_resolved":true,"sandbox_already_resolved":true,"same_instance":true,"root_instance_id":1238,"sandbox_instance_id":1238,"root_instance_marker":"a394a700767a88c4","sandbox_instance_marker":"a394a700767a88c4"},"use_current":{"root_already_resolved":true,"sandbox_already_resolved":true,"same_instance":true,"root_instance_id":1239,"sandbox_instance_id":1239,"root_instance_marker":"5178e571ea858033","sandbox_instance_marker":"5178e571ea858033"}}},"retain_first":{"instance_marker":"a394a700767a88c4","instance_id":1238,"call":2,"current_request_id":1253,"read_request_id":1257,"read_is_current":false,"read_is_first_sample":true,"read_marker":"A"},"use_current":{"instance_marker":"5178e571ea858033","instance_id":1239,"call":2,"current_request_id":1253,"read_request_id":1253,"read_is_current":true,"read_is_first_sample":false,"read_marker":"B"}}
+> GET /observe  X-Lab-Marker: C
+< HTTP 200
+{"worker":{"pid":20,"boot_marker":"3bc1ce48ea0b59e1"},"current_marker":"C","current_request_id":1264,"current_container_id":1262,"current_request_is_bound":true,"request_received":{"marker":"C","request_id":1264,"root_id":14,"sandbox_id":1262,"distinct_containers":true,"root_request_is_received":true,"sandbox_request_is_received":true,"readers":{"retain_first":{"root_already_resolved":true,"sandbox_already_resolved":true,"same_instance":true,"root_instance_id":1238,"sandbox_instance_id":1238,"root_instance_marker":"a394a700767a88c4","sandbox_instance_marker":"a394a700767a88c4"},"use_current":{"root_already_resolved":true,"sandbox_already_resolved":true,"same_instance":true,"root_instance_id":1239,"sandbox_instance_id":1239,"root_instance_marker":"5178e571ea858033","sandbox_instance_marker":"5178e571ea858033"}}},"retain_first":{"instance_marker":"a394a700767a88c4","instance_id":1238,"call":3,"current_request_id":1264,"read_request_id":1257,"read_is_current":false,"read_is_first_sample":true,"read_marker":"A"},"use_current":{"instance_marker":"5178e571ea858033","instance_id":1239,"call":3,"current_request_id":1264,"read_request_id":1264,"read_is_current":true,"read_is_first_sample":false,"read_marker":"C"}}
+retain_first: reads=A A A stale=2/3
+use_current: reads=A B C stale=0/3
+SUPPORTED: worker, singleton identity, request bindings and read sources match the design
+[exit=0]

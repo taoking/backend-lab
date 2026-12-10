@@ -4,7 +4,7 @@
 
 | 题号 | 工程问题 | 最小对照与内部证据 | 入口 |
 | --- | --- | --- | --- |
-| 01 | 两条慢请求占用 worker 时，轻量请求在哪里等待？ | FPM 静态池为 2 或 3 个 worker。对齐活跃进程、监听队列和 PHP 入口顺序（L2）。 | [设计](01-fpm-worker-queue/design.md) |
+| 01 | 两条慢请求占用 worker 时，轻量请求在哪里等待？ | FPM 静态池为 2 或 3 个 worker。三个对照轮次均观察到 2 worker 组有一个等待连接，3 worker 组由第三个进程完成探针（L2）。 | [实验](01-fpm-worker-queue/README.md) · [验收](01-fpm-worker-queue/results/acceptance.md) |
 | 02 | 发布覆盖同路径文件后，FPM 为什么可能继续执行旧代码？ | 固定 `revalidate_freq=0`，只切换 `validate_timestamps`。对齐磁盘修改时间、FPM 内脚本缓存条目和执行版本（L2）。 | [OPcache 配置](https://www.php.net/manual/en/opcache.configuration.php#ini.opcache.validate-timestamps) |
 | 03 | `unset()` 后哪些对象还活着，PHP 已用内存和进程 RSS 为什么可能不同步？ | 对照成环与不成环的对象图，观察弱引用、`gc_status()` 及主动回收前后的 PHP 内存和 RSS（L2）。 | [循环回收](https://www.php.net/manual/en/features.gc.collecting-cycles.php) · [GC 状态](https://www.php.net/manual/en/function.gc-status.php) |
 

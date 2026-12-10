@@ -11,6 +11,11 @@
 02-opcache-release | PROPOSED | owner | php-owner | README.md
 03-zend-cycle-gc | PROPOSED | owner | php-owner | README.md
 01-fpm-worker-queue | CONFIRMED | owner | php-owner | 01-fpm-worker-queue/design.md
+01-fpm-worker-queue | FAILED | executor | php-01-executor | 01-fpm-worker-queue/results/executor-01/environment.txt,01-fpm-worker-queue/results/executor-01/fresh.txt,01-fpm-worker-queue/results/executor-01/failure.txt,01-fpm-worker-queue/results/executor-01/cleanup.txt
+01-fpm-worker-queue | IMPLEMENTED | executor | php-01-executor | 01-fpm-worker-queue/run.sh,01-fpm-worker-queue/experiment.php
+01-fpm-worker-queue | FAILED | executor | php-01-executor | 01-fpm-worker-queue/results/executor-02/environment.txt,01-fpm-worker-queue/results/executor-02/fresh.txt,01-fpm-worker-queue/results/executor-02/failure.txt,01-fpm-worker-queue/results/executor-02/cleanup.txt
+01-fpm-worker-queue | IMPLEMENTED | executor | php-01-executor | 01-fpm-worker-queue/run.sh,01-fpm-worker-queue/experiment.php
+01-fpm-worker-queue | EXECUTED | executor | php-01-executor | 01-fpm-worker-queue/run.sh,01-fpm-worker-queue/README.md,01-fpm-worker-queue/results/executor-03/environment.txt,01-fpm-worker-queue/results/executor-03/fresh.txt,01-fpm-worker-queue/results/executor-03/after-reset.txt,01-fpm-worker-queue/results/executor-03/cleanup.txt
 ```
 
 ## 待协调

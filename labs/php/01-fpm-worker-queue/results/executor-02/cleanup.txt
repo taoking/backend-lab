@@ -1,0 +1,19 @@
+$ ./run.sh down
+ Container lab-php-nginx-1 Stopping
+ Container lab-php-nginx-1 Stopped
+ Container lab-php-nginx-1 Removing
+ Container lab-php-nginx-1 Removed
+ Container lab-php-fpm-1 Stopping
+ Container lab-php-fpm-1 Stopped
+ Container lab-php-fpm-1 Removing
+ Container lab-php-fpm-1 Removed
+ Network lab-php_default Removing
+ Network lab-php_default Removed
+exit=0
+
+$ resources
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+NETWORK ID   NAME      DRIVER    SCOPE
+DRIVER    VOLUME NAME
+127.0.0.1:13700 无监听
+exit=0

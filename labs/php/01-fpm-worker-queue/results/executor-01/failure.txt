@@ -1,0 +1,16 @@
+$ project logs --no-color
+fpm-1    | [10-Dec-2026 03:54:21] NOTICE: fpm is running, pid 1
+fpm-1    | [10-Dec-2026 03:54:21] NOTICE: ready to handle connections
+nginx-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+nginx-1  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+nginx-1  | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+nginx-1  | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+nginx-1  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+nginx-1  | /docker-entrypoint.sh: Configuration complete; ready for start up
+nginx-1  | /two/work id=ready status=200 upstream=172.28.0.2:9000 connect=0.000 header=0.004 response=0.004 request=0.004
+nginx-1  | /two/work id=ready status=200 upstream=172.28.0.2:9000 connect=0.000 header=0.000 response=0.000 request=0.001
+nginx-1  | /three/work id=ready status=200 upstream=172.28.0.2:9010 connect=0.000 header=0.000 response=0.000 request=0.000
+exit=0

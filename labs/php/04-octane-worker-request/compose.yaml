@@ -1,0 +1,33 @@
+name: lab-php
+services:
+  octane:
+    image: lab-php-octane:php84-laravel13-rr332
+    build: .
+    platform: linux/arm64
+    init: true
+    cpus: 1.0
+    mem_limit: 512m
+    ports:
+      - '127.0.0.1:13702:8000'
+    tmpfs:
+      - /run/octane-lab:mode=0755,size=1048576
+    environment:
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      # 固定的合成应用密钥，用于 Octane 默认预解析的 encrypter。
+      APP_KEY: 'base64:Zml4dHVyZS1vbmx5LW9jdGFuZS1sYWItcGhwLTA0ISE='
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      LOG_CHANNEL: stderr
+    command:
+      - php
+      - artisan
+      - octane:start
+      - --server=roadrunner
+      - --host=0.0.0.0
+      - --port=8000
+      - --rpc-host=127.0.0.1
+      - --rpc-port=6001
+      - --workers=1
+      - --max-requests=100
+      - --no-interaction

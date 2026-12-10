@@ -1,0 +1,43 @@
++ ./run.sh reset
+Before reset {"pid":20,"boot_marker":"a8a22e14c7d1e786"}
+After reset {"pid":102,"boot_marker":"0c150b750b5f0549"}
+[exit=0]
++ lab_compose ps -q octane
+209d79188c1024024d9936cebfa83cd4df04edf6cee32606bfb94691df061777
+[exit=0]
++ inspect_container 209d79188c1024024d9936cebfa83cd4df04edf6cee32606bfb94691df061777
+id=209d79188c1024024d9936cebfa83cd4df04edf6cee32606bfb94691df061777 started=2026-12-10T05:02:58.598707547Z image=sha256:5473f4129f17160450d8fe329ac9ddbcf73344651e230d878e577ed6d8110b61 cpu_nanos=1000000000 memory_bytes=536870912
+[exit=0]
+Container unchanged: 209d79188c1024024d9936cebfa83cd4df04edf6cee32606bfb94691df061777
++ rr_workers
+Workers of [http]:
+┌─────┬────────┬───────┬────────┬───────┬─────────┐
+│ PID │ STATUS │ EXECS │ MEMORY │ CPU % │ CREATED │
+├─────┼────────┼───────┼────────┼───────┼─────────┤
+│ 102 │ ready  │ 1     │ 48 MB  │ 4.08  │ now     │
+└─────┴────────┴───────┴────────┴───────┴─────────┘
+[exit=0]
++ ./run.sh seed
+Seeded markers: D E F
+[exit=0]
++ ./run.sh run
+> GET /observe  X-Lab-Marker: D
+< HTTP 200
+{"worker":{"pid":102,"boot_marker":"0c150b750b5f0549"},"current_marker":"D","current_request_id":1257,"current_container_id":1259,"current_request_is_bound":true,"request_received":{"marker":"D","request_id":1257,"root_id":14,"sandbox_id":1259,"distinct_containers":true,"root_request_is_received":true,"sandbox_request_is_received":true,"readers":{"retain_first":{"root_already_resolved":true,"sandbox_already_resolved":true,"same_instance":true,"root_instance_id":1238,"sandbox_instance_id":1238,"root_instance_marker":"09cedf56cc2ab44c","sandbox_instance_marker":"09cedf56cc2ab44c"},"use_current":{"root_already_resolved":true,"sandbox_already_resolved":true,"same_instance":true,"root_instance_id":1239,"sandbox_instance_id":1239,"root_instance_marker":"45536efb5fd4b66a","sandbox_instance_marker":"45536efb5fd4b66a"}}},"retain_first":{"instance_marker":"09cedf56cc2ab44c","instance_id":1238,"call":1,"current_request_id":1257,"read_request_id":1257,"read_is_current":true,"read_is_first_sample":true,"read_marker":"D"},"use_current":{"instance_marker":"45536efb5fd4b66a","instance_id":1239,"call":1,"current_request_id":1257,"read_request_id":1257,"read_is_current":true,"read_is_first_sample":true,"read_marker":"D"}}
+> GET /observe  X-Lab-Marker: E
+< HTTP 200
+{"worker":{"pid":102,"boot_marker":"0c150b750b5f0549"},"current_marker":"E","current_request_id":1253,"current_container_id":1358,"current_request_is_bound":true,"request_received":{"marker":"E","request_id":1253,"root_id":14,"sandbox_id":1358,"distinct_containers":true,"root_request_is_received":true,"sandbox_request_is_received":true,"readers":{"retain_first":{"root_already_resolved":true,"sandbox_already_resolved":true,"same_instance":true,"root_instance_id":1238,"sandbox_instance_id":1238,"root_instance_marker":"09cedf56cc2ab44c","sandbox_instance_marker":"09cedf56cc2ab44c"},"use_current":{"root_already_resolved":true,"sandbox_already_resolved":true,"same_instance":true,"root_instance_id":1239,"sandbox_instance_id":1239,"root_instance_marker":"45536efb5fd4b66a","sandbox_instance_marker":"45536efb5fd4b66a"}}},"retain_first":{"instance_marker":"09cedf56cc2ab44c","instance_id":1238,"call":2,"current_request_id":1253,"read_request_id":1257,"read_is_current":false,"read_is_first_sample":true,"read_marker":"D"},"use_current":{"instance_marker":"45536efb5fd4b66a","instance_id":1239,"call":2,"current_request_id":1253,"read_request_id":1253,"read_is_current":true,"read_is_first_sample":false,"read_marker":"E"}}
+> GET /observe  X-Lab-Marker: F
+< HTTP 200
+{"worker":{"pid":102,"boot_marker":"0c150b750b5f0549"},"current_marker":"F","current_request_id":1264,"current_container_id":1262,"current_request_is_bound":true,"request_received":{"marker":"F","request_id":1264,"root_id":14,"sandbox_id":1262,"distinct_containers":true,"root_request_is_received":true,"sandbox_request_is_received":true,"readers":{"retain_first":{"root_already_resolved":true,"sandbox_already_resolved":true,"same_instance":true,"root_instance_id":1238,"sandbox_instance_id":1238,"root_instance_marker":"09cedf56cc2ab44c","sandbox_instance_marker":"09cedf56cc2ab44c"},"use_current":{"root_already_resolved":true,"sandbox_already_resolved":true,"same_instance":true,"root_instance_id":1239,"sandbox_instance_id":1239,"root_instance_marker":"45536efb5fd4b66a","sandbox_instance_marker":"45536efb5fd4b66a"}}},"retain_first":{"instance_marker":"09cedf56cc2ab44c","instance_id":1238,"call":3,"current_request_id":1264,"read_request_id":1257,"read_is_current":false,"read_is_first_sample":true,"read_marker":"D"},"use_current":{"instance_marker":"45536efb5fd4b66a","instance_id":1239,"call":3,"current_request_id":1264,"read_request_id":1264,"read_is_current":true,"read_is_first_sample":false,"read_marker":"F"}}
+retain_first: reads=D D D stale=2/3
+use_current: reads=D E F stale=0/3
+SUPPORTED: worker, singleton identity, request bindings and read sources match the design
+[exit=0]
++ lab_compose top octane
+SERVICE  #   UID   PID   PPID  C   STIME  TTY  TIME      CMD
+octane   1   root  7167  7144  0   05:02  ?    00:00:00  /sbin/docker-init -- docker-php-entrypoint php artisan octane:start --server=roadrunner --host=0.0.0.0 --port=8000 --rpc-host=127.0.0.1 --rpc-port=6001 --workers=1 --max-requests=100 --no-interaction
+octane   1   root  7204  7167  0   05:02  ?    00:00:00  php artisan octane:start --server=roadrunner --host=0.0.0.0 --port=8000 --rpc-host=127.0.0.1 --rpc-port=6001 --workers=1 --max-requests=100 --no-interaction
+octane   1   root  7210  7204  0   05:02  ?    00:00:00  /usr/local/bin/rr -c /lab/.rr.yaml -o version=3 -o http.address=0.0.0.0:8000 -o server.command=/usr/local/bin/php,/lab/vendor/bin/roadrunner-worker -o http.pool.num_workers=1 -o http.pool.max_jobs=100 -o rpc.listen=tcp://127.0.0.1:6001 -o http.pool.supervisor.exec_ttl=30s -o http.static.dir=/lab/public -o http.middleware=static -o logs.mode=production -o logs.level=warn -o logs.output=stdout -o logs.encoding=json serve
+octane   1   root  7439  7210  0   05:03  ?    00:00:00  /usr/local/bin/php /lab/vendor/bin/roadrunner-worker
+[exit=0]

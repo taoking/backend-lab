@@ -1,0 +1,31 @@
++ date -Iseconds
+2026-12-10T13:03:48+08:00
+[exit=0]
++ sysctl -n vm.loadavg
+{ 2.12 2.08 1.95 }
+[exit=0]
++ docker ps --format {{.Label "com.docker.compose.project"}} {{.Image}}
+lab-php lab-php-octane:php84-laravel13-rr332
+[exit=0]
++ ./run.sh down
+ Container lab-php-octane-1 Stopping
+ Container lab-php-octane-1 Stopped
+ Container lab-php-octane-1 Removing
+ Container lab-php-octane-1 Removed
+ Network lab-php_default Removing
+ Network lab-php_default Removed
+[exit=0]
++ lab_compose ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+[exit=0]
++ docker ps -aq --filter label=com.docker.compose.project=lab-php
+[exit=0]
++ docker network ls -q --filter label=com.docker.compose.project=lab-php
+[exit=0]
++ docker volume ls -q --filter label=com.docker.compose.project=lab-php
+[exit=0]
++ lsof -nP -iTCP:13702 -sTCP:LISTEN
+[exit=1]
++ python3 -c import errno, socket; sock = socket.socket(); sock.settimeout(2); status = sock.connect_ex(("127.0.0.1", 13702)); print(errno.errorcode.get(status, status)); raise SystemExit(status != errno.ECONNREFUSED)
+ECONNREFUSED
+[exit=0]

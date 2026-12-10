@@ -1,0 +1,24 @@
+{
+    "name": "backend-lab/php-04-octane-worker-request",
+    "description": "Observe request identity in a persistent Laravel Octane worker.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "8.4.28",
+        "laravel/framework": "13.46.0",
+        "laravel/octane": "2.27.0",
+        "spiral/roadrunner-http": "4.2.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "OctaneLab\\": "app/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.4.28"
+        },
+        "platform-check": true,
+        "sort-packages": true
+    }
+}

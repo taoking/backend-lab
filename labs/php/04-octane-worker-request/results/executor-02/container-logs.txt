@@ -1,0 +1,12 @@
++ lab_compose logs --no-color --timestamps octane
+octane-1  | 2026-12-10T05:02:58.729489672Z
+octane-1  | 2026-12-10T05:02:58.729516630Z    INFO  Server running….
+octane-1  | 2026-12-10T05:02:58.729519089Z
+octane-1  | 2026-12-10T05:02:58.729519839Z
+octane-1  | 2026-12-10T05:02:58.729520380Z   Local: http://0.0.0.0:8000
+octane-1  | 2026-12-10T05:02:58.729520964Z
+octane-1  | 2026-12-10T05:02:58.729521505Z   Press Ctrl+C to stop the server
+octane-1  | 2026-12-10T05:02:58.729522047Z
+octane-1  | 2026-12-10T05:02:58.752351922Z    INFO  [INFO] RoadRunner server started; version: 3.3.2, buildtime: 2026-12-03T05:52:16+0000.
+octane-1  | 2026-12-10T05:02:58.752368922Z
+[exit=0]

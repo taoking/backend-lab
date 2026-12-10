@@ -1,0 +1,7 @@
++ ./run.sh down
+[exit=0]
++ docker compose -p lab-php ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
++ Compose 标签下的容器、网络、卷
++ lsof -nP -iTCP:13702 -sTCP:LISTEN
+[exit=1]

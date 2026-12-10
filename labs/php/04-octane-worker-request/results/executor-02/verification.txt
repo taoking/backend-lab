@@ -1,0 +1,18 @@
++ lab_compose exec -T octane sh -eu -c for path in artisan app/*.php bootstrap/*.php config/*.php routes/*.php; do php -l "$path"; done
+No syntax errors detected in artisan
+No syntax errors detected in app/LabServiceProvider.php
+No syntax errors detected in app/RequestReader.php
+No syntax errors detected in app/WorkerObservation.php
+No syntax errors detected in bootstrap/app.php
+No syntax errors detected in config/octane.php
+No syntax errors detected in routes/web.php
+[exit=0]
++ sh -n run.sh
+[exit=0]
++ python3 -m py_compile client.py
+[exit=0]
++ composer validate --strict --no-check-all
+./composer.json is valid
+[exit=0]
++ lab_compose config --quiet
+[exit=0]

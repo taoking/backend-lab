@@ -1,0 +1,1 @@
+首轮 ./run.sh up 在构建阶段退出 1，Composer 校验锁文件时报告 roadrunner/goridge 和 roadrunner/worker 缺少 ext-sockets。依赖安装未完成，未启动容器或发送 A/B/C。下一轮在同一个锁定 PHP 基础层编译 sockets 和 pcntl，使依赖校验与实际 CLI 环境一致。PHP、Laravel、Octane、RoadRunner 版本和预注册采样条件不变。

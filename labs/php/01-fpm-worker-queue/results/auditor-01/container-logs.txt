@@ -1,0 +1,20 @@
+fpm-1  | 2026-12-10T04:01:43.134052927Z [10-Dec-2026 04:01:43] NOTICE: fpm is running, pid 1
+fpm-1  | 2026-12-10T04:01:43.134122885Z [10-Dec-2026 04:01:43] NOTICE: ready to handle connections
+nginx-1  | 2026-12-10T04:01:43.184385677Z /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+nginx-1  | 2026-12-10T04:01:43.184397218Z /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+nginx-1  | 2026-12-10T04:01:43.184573177Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+nginx-1  | 2026-12-10T04:01:43.189269927Z 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+nginx-1  | 2026-12-10T04:01:43.192998677Z 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+nginx-1  | 2026-12-10T04:01:43.193074343Z /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+nginx-1  | 2026-12-10T04:01:43.193079260Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+nginx-1  | 2026-12-10T04:01:43.194481218Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+nginx-1  | 2026-12-10T04:01:43.194881260Z /docker-entrypoint.sh: Configuration complete; ready for start up
+nginx-1  | 2026-12-10T04:01:43.207207093Z /two/work id=ready status=200 upstream=172.28.0.2:9000 connect=0.000 header=0.000 response=0.000 request=0.001
+nginx-1  | 2026-12-10T04:01:43.280880968Z /two/work id=ready status=200 upstream=172.28.0.2:9000 connect=0.000 header=0.000 response=0.000 request=0.000
+nginx-1  | 2026-12-10T04:01:43.282644218Z /three/work id=ready status=200 upstream=172.28.0.2:9010 connect=0.000 header=0.000 response=0.000 request=0.000
+nginx-1  | 2026-12-10T04:01:46.869644720Z /two/work id=slow-1 status=200 upstream=172.28.0.2:9000 connect=0.000 header=3.037 response=3.037 request=3.038
+nginx-1  | 2026-12-10T04:01:46.869818845Z /two/work id=slow-2 status=200 upstream=172.28.0.2:9000 connect=0.000 header=3.037 response=3.037 request=3.038
+nginx-1  | 2026-12-10T04:01:46.870165095Z /two/work id=probe status=200 upstream=172.28.0.2:9000 connect=0.000 header=3.006 response=3.006 request=3.006
+nginx-1  | 2026-12-10T04:01:47.232181220Z /three/work id=probe status=200 upstream=172.28.0.2:9010 connect=0.000 header=0.000 response=0.000 request=0.000
+nginx-1  | 2026-12-10T04:01:50.233954972Z /three/work id=slow-2 status=200 upstream=172.28.0.2:9010 connect=0.000 header=3.027 response=3.027 request=3.027
+nginx-1  | 2026-12-10T04:01:50.234037555Z /three/work id=slow-1 status=200 upstream=172.28.0.2:9010 connect=0.000 header=3.027 response=3.027 request=3.027

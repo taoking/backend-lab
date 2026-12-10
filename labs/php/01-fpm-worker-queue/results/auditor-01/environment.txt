@@ -1,0 +1,307 @@
+started_utc=2026-12-10T04:01:42Z
+a6a7f978cca9158b0cd08dbd993e5481e1f5ddc3
+Darwin arm64
+12:01  up 1 day, 14:16, 8 users, load averages: 1.95 1.88 1.88
+Client:
+ Version:           29.4.2
+ API version:       1.54
+ Go version:        go1.26.2
+ Git commit:        055a478
+ Built:             Fri May  1 01:23:38 2026
+ OS/Arch:           darwin/arm64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.72.0 (225998)
+ Engine:
+  Version:          29.4.2
+  API version:      1.54 (minimum version 1.40)
+  Go version:       go1.26.2
+  Git commit:       d329809
+  Built:            Fri May  1 01:25:57 2026
+  OS/Arch:          linux/arm64
+  Experimental:     false
+ containerd:
+  Version:          v2.2.3
+  GitCommit:        77c84241c7cbdd9b4eca2591793e3d4f4317c590
+ runc:
+  Version:          1.3.5
+  GitCommit:        v1.3.5-0-g488fc13e
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+Docker Compose version v5.1.3
+project_containers=[]
+project_networks=[]
+project_volumes=[]
+port_13700_listeners=[]
+ready_utc=2026-12-10T04:01:43Z
+$ docker compose -p lab-php -f compose.yaml config
+name: lab-php
+services:
+  fpm:
+    cpus: 1
+    command:
+      - php-fpm
+      - -F
+      - -y
+      - /lab/php-fpm.conf
+    image: php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+    mem_limit: "268435456"
+    networks:
+      default: null
+    tmpfs:
+      - /run/fpm-queue:mode=1777,size=1048576
+    user: "33:33"
+    volumes:
+      - type: bind
+        source: /Users/tao/workspace/backend-lab-php/labs/php/01-fpm-worker-queue
+        target: /lab
+        read_only: true
+        bind: {}
+  nginx:
+    cpus: 0.5
+    depends_on:
+      fpm:
+        condition: service_started
+        required: true
+    image: nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+    mem_limit: "67108864"
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "13700"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /Users/tao/workspace/backend-lab-php/labs/php/01-fpm-worker-queue/nginx.conf
+        target: /etc/nginx/nginx.conf
+        read_only: true
+        bind: {}
+networks:
+  default:
+    name: lab-php_default
+NAME              IMAGE                                                                                             COMMAND                  SERVICE   CREATED                  STATUS                  PORTS
+lab-php-fpm-1     php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df   "docker-php-entrypoi…"   fpm       1 second ago             Up Less than a second   9000/tcp
+lab-php-nginx-1   nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3       "/docker-entrypoint.…"   nginx     Less than a second ago   Up Less than a second   127.0.0.1:13700->8080/tcp
+container=/lab-php-fpm-1 id=eef47a1198a7392b2206796c5137768a0646420defcf0a6a58cca3b648c1807a started=2026-12-10T04:01:43.079740427Z image_ref=php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df image_id=sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df cpu_nanos=1000000000 memory_bytes=268435456 ports={"9000/tcp":null}
+os=linux arch=arm64 id=sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df repo_digests=["php@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df"]
+container=/lab-php-nginx-1 id=f0c0f396c705a3902dbb882999f8e04a6e895702cc7f1a9bd578e420f37699f7 started=2026-12-10T04:01:43.141599802Z image_ref=nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 image_id=sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 cpu_nanos=500000000 memory_bytes=67108864 ports={"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"13700"}]}
+os=linux arch=arm64 id=sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 repo_digests=["nginx@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"]
+FPM master and child processes
+1 php-fpm: master process (/lab/php-fpm.conf)
+7 php-fpm: pool two
+8 php-fpm: pool two
+9 php-fpm: pool three
+10 php-fpm: pool three
+11 php-fpm: pool three
+20 php-fpm: pool two_status
+23 php-fpm: pool three_status
+FPM state before seed
+total 4
+drwxrwxrwt 2 root     root       60 Dec 10 04:01 .
+drwxr-xr-x 1 root     root     4096 Dec 10 04:01 ..
+-rw-r--r-- 1 www-data www-data    0 Dec 10 04:01 driver.lock
+FPM listeners
+  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode
+   0: 00000000:2332 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22643 1 00000000a8d9cd8c 100 0 0 10 0
+   1: 00000000:2333 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22645 1 00000000539d56d3 100 0 0 10 0
+   2: 00000000:2328 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22642 1 000000006ac861b3 100 0 0 10 0
+   3: 00000000:2329 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22644 1 00000000d4344286 100 0 0 10 0
+   4: 0B00007F:B131 00000000:0000 0A 00000000:00000000 00:00000000 00000000     0        0 16857 1 00000000455e4308 100 0 0 10 0
+   5: 02001CAC:2333 03001CAC:CF58 06 00000000:00000000 03:0000174E 00000000     0        0 0 3 00000000b6c9d70e
+   6: 02001CAC:2329 03001CAC:8A8A 06 00000000:00000000 03:0000174E 00000000     0        0 0 3 000000001b786b42
+   7: 02001CAC:2328 03001CAC:CCBC 06 00000000:00000000 03:00001747 00000000     0        0 0 3 00000000827196ad
+   8: 02001CAC:D7AC 03001CAC:1F90 06 00000000:00000000 03:0000174E 00000000     0        0 0 3 00000000953045a1
+   9: 02001CAC:D7B4 03001CAC:1F90 06 00000000:00000000 03:0000174E 00000000     0        0 0 3 0000000019307a1f
+  10: 02001CAC:D79E 03001CAC:1F90 06 00000000:00000000 03:0000174E 00000000     0        0 0 3 00000000ee54a58b
+  11: 02001CAC:2332 03001CAC:BD38 06 00000000:00000000 03:0000174E 00000000     0        0 0 3 00000000a931153a
+  12: 02001CAC:2328 03001CAC:CCC2 06 00000000:00000000 03:0000174E 00000000     0        0 0 3 0000000060d351bb
+  13: 02001CAC:D794 03001CAC:1F90 06 00000000:00000000 03:0000174E 00000000     0        0 0 3 0000000034f24038
+nginx version: nginx/1.30.8
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+# configuration file /etc/nginx/nginx.conf:
+events { worker_connections 128; }
+
+http {
+    log_format timings '$uri id=$arg_id status=$status upstream=$upstream_addr '
+                       'connect=$upstream_connect_time header=$upstream_header_time '
+                       'response=$upstream_response_time request=$request_time';
+    access_log /dev/stdout timings;
+
+    server {
+        listen 8080;
+        fastcgi_connect_timeout 25s;
+        fastcgi_send_timeout 25s;
+        fastcgi_read_timeout 25s;
+        fastcgi_next_upstream off;
+
+        location = /two/work {
+            include fastcgi_params;
+            fastcgi_param SCRIPT_FILENAME /lab/work.php;
+            fastcgi_param LAB_POOL two;
+            fastcgi_pass fpm:9000;
+        }
+        location = /three/work {
+            include fastcgi_params;
+            fastcgi_param SCRIPT_FILENAME /lab/work.php;
+            fastcgi_param LAB_POOL three;
+            fastcgi_pass fpm:9010;
+        }
+        location = /two/status {
+            access_log off;
+            include fastcgi_params;
+            fastcgi_param SCRIPT_FILENAME /lab/work.php;
+            fastcgi_pass fpm:9001;
+        }
+        location = /three/status {
+            access_log off;
+            include fastcgi_params;
+            fastcgi_param SCRIPT_FILENAME /lab/work.php;
+            fastcgi_pass fpm:9011;
+        }
+    }
+}
+
+# configuration file /etc/nginx/fastcgi_params:
+
+fastcgi_param  QUERY_STRING       $query_string;
+fastcgi_param  REQUEST_METHOD     $request_method;
+fastcgi_param  CONTENT_TYPE       $content_type;
+fastcgi_param  CONTENT_LENGTH     $content_length;
+
+fastcgi_param  SCRIPT_NAME        $fastcgi_script_name;
+fastcgi_param  REQUEST_URI        $request_uri;
+fastcgi_param  DOCUMENT_URI       $document_uri;
+fastcgi_param  DOCUMENT_ROOT      $document_root;
+fastcgi_param  SERVER_PROTOCOL    $server_protocol;
+fastcgi_param  REQUEST_SCHEME     $scheme;
+fastcgi_param  HTTPS              $https if_not_empty;
+
+fastcgi_param  GATEWAY_INTERFACE  CGI/1.1;
+fastcgi_param  SERVER_SOFTWARE    nginx/$nginx_version;
+
+fastcgi_param  REMOTE_ADDR        $remote_addr;
+fastcgi_param  REMOTE_PORT        $remote_port;
+fastcgi_param  SERVER_ADDR        $server_addr;
+fastcgi_param  SERVER_PORT        $server_port;
+fastcgi_param  SERVER_NAME        $server_name;
+
+# PHP only, required if PHP was built with --enable-force-cgi-redirect
+fastcgi_param  REDIRECT_STATUS    200;
+
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+Linux 6.12.76-linuxkit aarch64
+PHP 8.4.28 (cli) (built: Nov 19 2026 14:36:58) (NTS)
+Copyright (c) The PHP Group
+Built by https://github.com/docker-library/php
+Zend Engine v4.4.28, Copyright (c) Zend Technologies
+    with Zend OPcache v8.4.28, Copyright (c), by Zend Technologies
+PHP 8.4.28 (fpm-fcgi) (built: Nov 19 2026 14:36:58) (NTS)
+Copyright (c) The PHP Group
+Built by https://github.com/docker-library/php
+Zend Engine v4.4.28, Copyright (c) Zend Technologies
+    with Zend OPcache v8.4.28, Copyright (c), by Zend Technologies
+[10-Dec-2026 04:01:50] NOTICE: [global]
+[10-Dec-2026 04:01:50] NOTICE: 	pid = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	error_log = /proc/self/fd/2
+[10-Dec-2026 04:01:50] NOTICE: 	syslog.ident = php-fpm
+[10-Dec-2026 04:01:50] NOTICE: 	syslog.facility = 24
+[10-Dec-2026 04:01:50] NOTICE: 	log_buffering = yes
+[10-Dec-2026 04:01:50] NOTICE: 	log_level = unknown value
+[10-Dec-2026 04:01:50] NOTICE: 	log_limit = 1024
+[10-Dec-2026 04:01:50] NOTICE: 	emergency_restart_interval = 0s
+[10-Dec-2026 04:01:50] NOTICE: 	emergency_restart_threshold = 0
+[10-Dec-2026 04:01:50] NOTICE: 	process_control_timeout = 0s
+[10-Dec-2026 04:01:50] NOTICE: 	process.max = 0
+[10-Dec-2026 04:01:50] NOTICE: 	process.priority = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	daemonize = yes
+[10-Dec-2026 04:01:50] NOTICE: 	rlimit_files = 0
+[10-Dec-2026 04:01:50] NOTICE: 	rlimit_core = 0
+[10-Dec-2026 04:01:50] NOTICE: 	events.mechanism = epoll
+[10-Dec-2026 04:01:50] NOTICE:
+[10-Dec-2026 04:01:50] NOTICE: [two]
+[10-Dec-2026 04:01:50] NOTICE: 	prefix = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	user = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	group = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	listen = 0.0.0.0:9000
+[10-Dec-2026 04:01:50] NOTICE: 	listen.backlog = 64
+[10-Dec-2026 04:01:50] NOTICE: 	listen.owner = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	listen.group = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	listen.mode = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	listen.allowed_clients = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	process.priority = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	process.dumpable = no
+[10-Dec-2026 04:01:50] NOTICE: 	pm = static
+[10-Dec-2026 04:01:50] NOTICE: 	pm.max_children = 2
+[10-Dec-2026 04:01:50] NOTICE: 	pm.start_servers = 0
+[10-Dec-2026 04:01:50] NOTICE: 	pm.min_spare_servers = 0
+[10-Dec-2026 04:01:50] NOTICE: 	pm.max_spare_servers = 0
+[10-Dec-2026 04:01:50] NOTICE: 	pm.max_spawn_rate = 32
+[10-Dec-2026 04:01:50] NOTICE: 	pm.process_idle_timeout = 10
+[10-Dec-2026 04:01:50] NOTICE: 	pm.max_requests = 0
+[10-Dec-2026 04:01:50] NOTICE: 	pm.status_path = /two/status
+[10-Dec-2026 04:01:50] NOTICE: 	pm.status_listen = 0.0.0.0:9001
+[10-Dec-2026 04:01:50] NOTICE: 	ping.path = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	ping.response = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	access.log = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	access.format = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	slowlog = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	request_slowlog_timeout = 0s
+[10-Dec-2026 04:01:50] NOTICE: 	request_slowlog_trace_depth = 20
+[10-Dec-2026 04:01:50] NOTICE: 	request_terminate_timeout = 0s
+[10-Dec-2026 04:01:50] NOTICE: 	request_terminate_timeout_track_finished = no
+[10-Dec-2026 04:01:50] NOTICE: 	rlimit_files = 0
+[10-Dec-2026 04:01:50] NOTICE: 	rlimit_core = 0
+[10-Dec-2026 04:01:50] NOTICE: 	chroot = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	chdir = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	catch_workers_output = no
+[10-Dec-2026 04:01:50] NOTICE: 	decorate_workers_output = yes
+[10-Dec-2026 04:01:50] NOTICE: 	clear_env = yes
+[10-Dec-2026 04:01:50] NOTICE: 	security.limit_extensions = .php .phar
+[10-Dec-2026 04:01:50] NOTICE:
+[10-Dec-2026 04:01:50] NOTICE: [three]
+[10-Dec-2026 04:01:50] NOTICE: 	prefix = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	user = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	group = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	listen = 0.0.0.0:9010
+[10-Dec-2026 04:01:50] NOTICE: 	listen.backlog = 64
+[10-Dec-2026 04:01:50] NOTICE: 	listen.owner = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	listen.group = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	listen.mode = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	listen.allowed_clients = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	process.priority = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	process.dumpable = no
+[10-Dec-2026 04:01:50] NOTICE: 	pm = static
+[10-Dec-2026 04:01:50] NOTICE: 	pm.max_children = 3
+[10-Dec-2026 04:01:50] NOTICE: 	pm.start_servers = 0
+[10-Dec-2026 04:01:50] NOTICE: 	pm.min_spare_servers = 0
+[10-Dec-2026 04:01:50] NOTICE: 	pm.max_spare_servers = 0
+[10-Dec-2026 04:01:50] NOTICE: 	pm.max_spawn_rate = 32
+[10-Dec-2026 04:01:50] NOTICE: 	pm.process_idle_timeout = 10
+[10-Dec-2026 04:01:50] NOTICE: 	pm.max_requests = 0
+[10-Dec-2026 04:01:50] NOTICE: 	pm.status_path = /three/status
+[10-Dec-2026 04:01:50] NOTICE: 	pm.status_listen = 0.0.0.0:9011
+[10-Dec-2026 04:01:50] NOTICE: 	ping.path = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	ping.response = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	access.log = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	access.format = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	slowlog = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	request_slowlog_timeout = 0s
+[10-Dec-2026 04:01:50] NOTICE: 	request_slowlog_trace_depth = 20
+[10-Dec-2026 04:01:50] NOTICE: 	request_terminate_timeout = 0s
+[10-Dec-2026 04:01:50] NOTICE: 	request_terminate_timeout_track_finished = no
+[10-Dec-2026 04:01:50] NOTICE: 	rlimit_files = 0
+[10-Dec-2026 04:01:50] NOTICE: 	rlimit_core = 0
+[10-Dec-2026 04:01:50] NOTICE: 	chroot = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	chdir = undefined
+[10-Dec-2026 04:01:50] NOTICE: 	catch_workers_output = no
+[10-Dec-2026 04:01:50] NOTICE: 	decorate_workers_output = yes
+[10-Dec-2026 04:01:50] NOTICE: 	clear_env = yes
+[10-Dec-2026 04:01:50] NOTICE: 	security.limit_extensions = .php .phar
+[10-Dec-2026 04:01:50] NOTICE:
+[10-Dec-2026 04:01:50] NOTICE: configuration file /lab/php-fpm.conf test is successful
+No syntax errors detected in /lab/work.php
+No syntax errors detected in /lab/experiment.php

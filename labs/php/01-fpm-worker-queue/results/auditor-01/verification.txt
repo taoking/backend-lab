@@ -1,0 +1,32 @@
+instances: executor fresh=reset (FPM and Nginx IDs, start times, worker PID sets)
+instances: auditor fresh differs from both executor container IDs
+executor-03/fresh.txt
+  two: total=2 window_ms=3010.984 sample_offsets_ms=+500.895,+1010.320,+1501.669,+2013.128,+2506.448
+    held active/idle/FPM/max/Recv-Q=(2, 0, 1, 1, 1) x5 accepted held_before/held_probe/idle_after=4/4/5
+    slow_pids=7,8 probe_pid=8 gate=open probe_entry_minus_unlock_ms=+1.076 probe_http_done_minus_mark_ms=+21.875 same_worker_slow_exit_to_probe_ms=+0.978
+    idle-after FPM/Recv-Q=[(1, 0), (0, 0)] sample_span_ms=+259.011 nginx_connect/header_s=0.000/3.013 HTTP=3x200
+  three: total=3 window_ms=3002.258 sample_offsets_ms=+515.942,+1003.850,+1500.687,+2015.201,+2503.766
+    held active/idle/FPM/max/Recv-Q=(2, 1, 0, 0, 0) x5 accepted held_before/held_probe/idle_after=3/4/4
+    slow_pids=10,11 probe_pid=9 gate=closed probe_entry_minus_unlock_ms=-3001.864 probe_http_done_minus_mark_ms=-2987.483 same_worker_slow_exit_to_probe_ms=n/a
+    idle-after FPM/Recv-Q=[(0, 0)] sample_span_ms=n/a nginx_connect/header_s=0.000/0.001 HTTP=3x200
+executor-03/after-reset.txt
+  two: total=2 window_ms=3007.079 sample_offsets_ms=+506.216,+1007.393,+1500.762,+2000.911,+2512.029
+    held active/idle/FPM/max/Recv-Q=(2, 0, 1, 1, 1) x5 accepted held_before/held_probe/idle_after=7/7/8
+    slow_pids=7,8 probe_pid=7 gate=open probe_entry_minus_unlock_ms=+0.943 probe_http_done_minus_mark_ms=+22.680 same_worker_slow_exit_to_probe_ms=+0.883
+    idle-after FPM/Recv-Q=[(1, 0), (0, 0)] sample_span_ms=+261.704 nginx_connect/header_s=0.000/3.008 HTTP=3x200
+  three: total=3 window_ms=3009.247 sample_offsets_ms=+514.076,+1010.248,+1501.857,+2002.891,+2501.931
+    held active/idle/FPM/max/Recv-Q=(2, 1, 0, 0, 0) x5 accepted held_before/held_probe/idle_after=6/7/7
+    slow_pids=9,11 probe_pid=10 gate=closed probe_entry_minus_unlock_ms=-3008.974 probe_http_done_minus_mark_ms=-2994.368 same_worker_slow_exit_to_probe_ms=n/a
+    idle-after FPM/Recv-Q=[(0, 0)] sample_span_ms=n/a nginx_connect/header_s=0.000/0.000 HTTP=3x200
+auditor-01/replay.txt
+  two: total=2 window_ms=3004.837 sample_offsets_ms=+513.775,+1005.671,+1513.082,+2005.143,+2511.946
+    held active/idle/FPM/max/Recv-Q=(2, 0, 1, 1, 1) x5 accepted held_before/held_probe/idle_after=4/4/5
+    slow_pids=7,8 probe_pid=7 gate=open probe_entry_minus_unlock_ms=+1.083 probe_http_done_minus_mark_ms=+24.109 same_worker_slow_exit_to_probe_ms=+0.953
+    idle-after FPM/Recv-Q=[(1, 0), (0, 0)] sample_span_ms=+263.725 nginx_connect/header_s=0.000/3.006 HTTP=3x200
+  three: total=3 window_ms=3001.442 sample_offsets_ms=+501.099,+1010.609,+1505.780,+2001.263,+2501.648
+    held active/idle/FPM/max/Recv-Q=(2, 1, 0, 0, 0) x5 accepted held_before/held_probe/idle_after=3/4/4
+    slow_pids=10,11 probe_pid=9 gate=closed probe_entry_minus_unlock_ms=-3000.984 probe_http_done_minus_mark_ms=-2987.378 same_worker_slow_exit_to_probe_ms=n/a
+    idle-after FPM/Recv-Q=[(0, 0)] sample_span_ms=n/a nginx_connect/header_s=0.000/0.000 HTTP=3x200
+reset: same pool/start/socket/counters through reset and new seed, current queues drained
+auditor lifecycle: up, seed, run, down exit 0; project containers, networks, volumes and port 13700 empty
+assertions: PASS

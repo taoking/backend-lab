@@ -1,0 +1,47 @@
+$ ./run.sh up
+ Network lab-php_default Creating
+ Network lab-php_default Created
+ Container lab-php-fpm-1 Creating
+ Container lab-php-fpm-1 Created
+ Container lab-php-nginx-1 Creating
+ Container lab-php-nginx-1 Created
+ Container lab-php-fpm-1 Starting
+ Container lab-php-fpm-1 Started
+ Container lab-php-nginx-1 Starting
+ Container lab-php-nginx-1 Started
+{"pool":"two","id":"ready","pid":7,"php":"8.4.28"}
+[two ready ns=967430804898] status=/two/status, /proc/net/tcp business=:9000 recv_q=0
+pool:                 two
+process manager:      static
+start time:           10/Dec/2026:03:59:28 +0000
+start since:          0
+accepted conn:        2
+listen queue:         0
+max listen queue:     0
+listen queue len:     64
+idle processes:       2
+active processes:     0
+total processes:      2
+max active processes: 1
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+1: 00000000:2328 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 12990 1 000000000e745a8e 100 0 0 10 0
+{"pool":"three","id":"ready","pid":8,"php":"8.4.28"}
+[three ready ns=967432800148] status=/three/status, /proc/net/tcp business=:9010 recv_q=0
+pool:                 three
+process manager:      static
+start time:           10/Dec/2026:03:59:28 +0000
+start since:          0
+accepted conn:        1
+listen queue:         0
+max listen queue:     0
+listen queue len:     64
+idle processes:       3
+active processes:     0
+total processes:      3
+max active processes: 1
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+3: 00000000:2332 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 12991 1 0000000098a6a4e4 100 0 0 10 0

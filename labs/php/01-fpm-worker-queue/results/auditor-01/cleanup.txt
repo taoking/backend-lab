@@ -1,0 +1,20 @@
+$ ./run.sh down
+ Container lab-php-nginx-1 Stopping
+ Container lab-php-nginx-1 Stopped
+ Container lab-php-nginx-1 Removing
+ Container lab-php-nginx-1 Removed
+ Container lab-php-fpm-1 Stopping
+ Container lab-php-fpm-1 Stopped
+ Container lab-php-fpm-1 Removing
+ Container lab-php-fpm-1 Removed
+ Network lab-php_default Removing
+ Network lab-php_default Removed
+down_exit=0
+finished_utc=2026-12-10T04:01:51Z
+12:01  up 1 day, 14:16, 8 users, load averages: 2.40 1.98 1.91
+project_containers=[]
+project_networks=[]
+project_volumes=[]
+port_13700_listeners=[]
+resource_check_exit=0
+replay_exit=0

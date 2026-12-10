@@ -1,0 +1,373 @@
+$ ./run.sh up
+ Network lab-php_default Creating
+ Network lab-php_default Created
+ Container lab-php-fpm-1 Creating
+ Container lab-php-fpm-1 Created
+ Container lab-php-nginx-1 Creating
+ Container lab-php-nginx-1 Created
+ Container lab-php-fpm-1 Starting
+ Container lab-php-fpm-1 Started
+ Container lab-php-nginx-1 Starting
+ Container lab-php-nginx-1 Started
+{"pool":"two","id":"ready","pid":8,"php":"8.4.28"}
+[two ready ns=1102541766960] status=/two/status, /proc/net/tcp business=:9000 recv_q=0
+pool:                 two
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          0
+accepted conn:        2
+listen queue:         0
+max listen queue:     0
+listen queue len:     64
+idle processes:       2
+active processes:     0
+total processes:      2
+max active processes: 1
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+2: 00000000:2328 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22642 1 000000006ac861b3 100 0 0 10 0
+{"pool":"three","id":"ready","pid":9,"php":"8.4.28"}
+[three ready ns=1102543532794] status=/three/status, /proc/net/tcp business=:9010 recv_q=0
+pool:                 three
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          0
+accepted conn:        1
+listen queue:         0
+max listen queue:     0
+listen queue len:     64
+idle processes:       3
+active processes:     0
+total processes:      3
+max active processes: 1
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+0: 00000000:2332 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22643 1 00000000a8d9cd8c 100 0 0 10 0
+up_exit=0
+$ ./run.sh seed
+[two seed] slow-1 slow-2 probe; fresh gate
+[three seed] slow-1 slow-2 probe; fresh gate
+seed_exit=0
+$ ./run.sh run
+[two idle-before ns=1103043438002] status=/two/status, /proc/net/tcp business=:9000 recv_q=0
+pool:                 two
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          0
+accepted conn:        2
+listen queue:         0
+max listen queue:     0
+listen queue len:     64
+idle processes:       2
+active processes:     0
+total processes:      2
+max active processes: 1
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+2: 00000000:2328 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22642 1 000000006ac861b3 100 0 0 10 0
+[two send] id=slow-1 ns=1103044607461
+[two send] id=slow-2 ns=1103044615211
+[two two-held ns=1103123048544] status=/two/status, /proc/net/tcp business=:9000 recv_q=0
+pool:                 two
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          0
+accepted conn:        4
+listen queue:         0
+max listen queue:     0
+listen queue len:     64
+idle processes:       0
+active processes:     2
+total processes:      2
+max active processes: 2
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+2: 00000000:2328 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22642 1 000000006ac861b3 100 0 0 10 0
+[two send] id=probe ns=1103124412086
+[two probe-held ns=1103638188378] status=/two/status, /proc/net/tcp business=:9000 recv_q=1
+pool:                 two
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          1
+accepted conn:        4
+listen queue:         1
+max listen queue:     1
+listen queue len:     64
+idle processes:       0
+active processes:     2
+total processes:      2
+max active processes: 2
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+2: 00000000:2328 00000000:0000 0A 00000000:00000001 00:00000000 00000000    33        0 22642 2 000000006ac861b3 100 0 0 10 0
+[two probe-held ns=1104130084961] status=/two/status, /proc/net/tcp business=:9000 recv_q=1
+pool:                 two
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          1
+accepted conn:        4
+listen queue:         1
+max listen queue:     1
+listen queue len:     64
+idle processes:       0
+active processes:     2
+total processes:      2
+max active processes: 2
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+2: 00000000:2328 00000000:0000 0A 00000000:00000001 00:00000000 00000000    33        0 22642 2 000000006ac861b3 100 0 0 10 0
+[two probe-held ns=1104637495670] status=/two/status, /proc/net/tcp business=:9000 recv_q=1
+pool:                 two
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          2
+accepted conn:        4
+listen queue:         1
+max listen queue:     1
+listen queue len:     64
+idle processes:       0
+active processes:     2
+total processes:      2
+max active processes: 2
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+2: 00000000:2328 00000000:0000 0A 00000000:00000001 00:00000000 00000000    33        0 22642 2 000000006ac861b3 100 0 0 10 0
+[two probe-held ns=1105129557045] status=/two/status, /proc/net/tcp business=:9000 recv_q=1
+pool:                 two
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          2
+accepted conn:        4
+listen queue:         1
+max listen queue:     1
+listen queue len:     64
+idle processes:       0
+active processes:     2
+total processes:      2
+max active processes: 2
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+2: 00000000:2328 00000000:0000 0A 00000000:00000001 00:00000000 00000000    33        0 22642 2 000000006ac861b3 100 0 0 10 0
+[two probe-held ns=1105636359920] status=/two/status, /proc/net/tcp business=:9000 recv_q=1
+pool:                 two
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          3
+accepted conn:        4
+listen queue:         1
+max listen queue:     1
+listen queue len:     64
+idle processes:       0
+active processes:     2
+total processes:      2
+max active processes: 2
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+2: 00000000:2328 00000000:0000 0A 00000000:00000001 00:00000000 00000000    33        0 22642 2 000000006ac861b3 100 0 0 10 0
+[two release] probe_start_ns=1103124413586 mark_start_ns=1106129250670 unlock_start_ns=1106129345004 window_ms=3004.837 probe_http_done=no
+[http done] id=slow-1 ns=1106153260629 status=200 curl=0 body={"pool":"two","id":"slow-1","pid":7}
+[http done] id=slow-2 ns=1106153343629 status=200 curl=0 body={"pool":"two","id":"slow-2","pid":8}
+[http done] id=probe ns=1106153359587 status=200 curl=0 body={"pool":"two","id":"probe","pid":7}
+[two idle-after ns=1106153381670] status=/two/status, /proc/net/tcp business=:9000 recv_q=0
+pool:                 two
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          3
+accepted conn:        5
+listen queue:         1
+max listen queue:     1
+listen queue len:     64
+idle processes:       2
+active processes:     0
+total processes:      2
+max active processes: 2
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+2: 00000000:2328 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22642 1 000000006ac861b3 100 0 0 10 0
+[two idle-after ns=1106417107004] status=/two/status, /proc/net/tcp business=:9000 recv_q=0
+pool:                 two
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          4
+accepted conn:        5
+listen queue:         0
+max listen queue:     1
+listen queue len:     64
+idle processes:       2
+active processes:     0
+total processes:      2
+max active processes: 2
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+2: 00000000:2328 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22642 1 000000006ac861b3 100 0 0 10 0
+[two pass] samples=5 probe_pid=7 slow_pids=7,8
+[two PHP trace.jsonl]
+{"id":"slow-1","pid":7,"event":"entry","ns":1103092999419,"gate":"closed"}
+{"id":"slow-2","pid":8,"event":"entry","ns":1103093013044,"gate":"closed"}
+{"id":"slow-1","pid":7,"event":"exit","ns":1106129474920,"gate":"open"}
+{"id":"slow-2","pid":8,"event":"exit","ns":1106129455712,"gate":"open"}
+{"id":"probe","pid":7,"event":"entry","ns":1106130427879,"gate":"open"}
+{"id":"probe","pid":7,"event":"exit","ns":1106130470629,"gate":"open"}
+[three idle-before ns=1106421406337] status=/three/status, /proc/net/tcp business=:9010 recv_q=0
+pool:                 three
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          4
+accepted conn:        1
+listen queue:         0
+max listen queue:     0
+listen queue len:     64
+idle processes:       3
+active processes:     0
+total processes:      3
+max active processes: 1
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+0: 00000000:2332 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22643 1 00000000a8d9cd8c 100 0 0 10 0
+[three send] id=slow-1 ns=1106423571879
+[three send] id=slow-2 ns=1106423588462
+[three two-held ns=1106488959379] status=/three/status, /proc/net/tcp business=:9010 recv_q=0
+pool:                 three
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          4
+accepted conn:        3
+listen queue:         0
+max listen queue:     0
+listen queue len:     64
+idle processes:       1
+active processes:     2
+total processes:      3
+max active processes: 2
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+0: 00000000:2332 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22643 1 00000000a8d9cd8c 100 0 0 10 0
+[three send] id=probe ns=1106492095546
+[http done] id=probe ns=1106506162421 status=200 curl=0 body={"pool":"three","id":"probe","pid":9}
+[three probe-held ns=1106993197712] status=/three/status, /proc/net/tcp business=:9010 recv_q=0
+pool:                 three
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          4
+accepted conn:        4
+listen queue:         0
+max listen queue:     0
+listen queue len:     64
+idle processes:       1
+active processes:     2
+total processes:      3
+max active processes: 3
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+0: 00000000:2332 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22643 1 00000000a8d9cd8c 100 0 0 10 0
+[three probe-held ns=1107502707088] status=/three/status, /proc/net/tcp business=:9010 recv_q=0
+pool:                 three
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          5
+accepted conn:        4
+listen queue:         0
+max listen queue:     0
+listen queue len:     64
+idle processes:       1
+active processes:     2
+total processes:      3
+max active processes: 3
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+0: 00000000:2332 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22643 1 00000000a8d9cd8c 100 0 0 10 0
+[three probe-held ns=1107997878755] status=/three/status, /proc/net/tcp business=:9010 recv_q=0
+pool:                 three
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          5
+accepted conn:        4
+listen queue:         0
+max listen queue:     0
+listen queue len:     64
+idle processes:       1
+active processes:     2
+total processes:      3
+max active processes: 3
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+0: 00000000:2332 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22643 1 00000000a8d9cd8c 100 0 0 10 0
+[three probe-held ns=1108493361421] status=/three/status, /proc/net/tcp business=:9010 recv_q=0
+pool:                 three
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          6
+accepted conn:        4
+listen queue:         0
+max listen queue:     0
+listen queue len:     64
+idle processes:       1
+active processes:     2
+total processes:      3
+max active processes: 3
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+0: 00000000:2332 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22643 1 00000000a8d9cd8c 100 0 0 10 0
+[three probe-held ns=1108993746672] status=/three/status, /proc/net/tcp business=:9010 recv_q=0
+pool:                 three
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          6
+accepted conn:        4
+listen queue:         0
+max listen queue:     0
+listen queue len:     64
+idle processes:       1
+active processes:     2
+total processes:      3
+max active processes: 3
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+0: 00000000:2332 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22643 1 00000000a8d9cd8c 100 0 0 10 0
+[three release] probe_start_ns=1106492098546 mark_start_ns=1109493540464 unlock_start_ns=1109493623672 window_ms=3001.442 probe_http_done=yes
+[http done] id=slow-1 ns=1109515130964 status=200 curl=0 body={"pool":"three","id":"slow-1","pid":10}
+[http done] id=slow-2 ns=1109515211922 status=200 curl=0 body={"pool":"three","id":"slow-2","pid":11}
+[three idle-after ns=1109515235839] status=/three/status, /proc/net/tcp business=:9010 recv_q=0
+pool:                 three
+process manager:      static
+start time:           10/Dec/2026:04:01:43 +0000
+start since:          7
+accepted conn:        4
+listen queue:         0
+max listen queue:     0
+listen queue len:     64
+idle processes:       3
+active processes:     0
+total processes:      3
+max active processes: 3
+max children reached: 0
+slow requests:        0
+memory peak:          2097152
+0: 00000000:2332 00000000:0000 0A 00000000:00000000 00:00000000 00000000    33        0 22643 1 00000000a8d9cd8c 100 0 0 10 0
+[three pass] samples=5 probe_pid=9 slow_pids=10,11
+[three PHP trace.jsonl]
+{"id":"slow-2","pid":11,"event":"entry","ns":1106469049754,"gate":"closed"}
+{"id":"slow-1","pid":10,"event":"entry","ns":1106469058629,"gate":"closed"}
+{"id":"probe","pid":9,"event":"entry","ns":1106492639212,"gate":"closed"}
+{"id":"probe","pid":9,"event":"exit","ns":1106492701379,"gate":"closed"}
+{"id":"slow-1","pid":10,"event":"exit","ns":1109493734255,"gate":"open"}
+{"id":"slow-2","pid":11,"event":"exit","ns":1109493734339,"gate":"open"}
+run_exit=0

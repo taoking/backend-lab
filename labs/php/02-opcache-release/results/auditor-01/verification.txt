@@ -1,0 +1,17 @@
++ python3 /tmp/backend-lab-php02-auditor-verify.py
+v1 mtime=1700000000 sha256=5feecaca6d2c36d859a27246dbdf95cdf9bdf4136d766dada22d000339ec6a69
+v2 mtime=1700000060 sha256=417c57ce113a6ecf84b1fa2ea95709ca7cf970062951bb278c41ff5dbc05c293
+results/executor-03/fresh.txt | HTTP 200 samples=16
+  unchecked 015069b96bf9 master/worker=1/7 cache_start=1796876047 restarts=0 config=0 disk_inode=2->3 v1 warm hits=0->1 first-publish=v1 hits=1->2 ts=None->None invalidate=true cached=false discarded=592 bytes post-invalidate=v2 hits=0
+  checked 0fc626c907d8 master/worker=1/7 cache_start=1796876047 restarts=0 config=1 disk_inode=2->3 v1 warm hits=0->1 first-publish=v2 hits=1->0 ts=1700000000->1700000060 invalidate=true cached=false discarded=592 bytes post-invalidate=v2 hits=0
+results/executor-03/after-reset.txt | HTTP 200 samples=16
+  unchecked reset disk=null, cached=false, discarded=592 bytes
+  unchecked 015069b96bf9 master/worker=1/7 cache_start=1796876047 restarts=0 config=0 disk_inode=4->5 v1 warm hits=0->1 first-publish=v1 hits=1->2 ts=None->None invalidate=true cached=false discarded=592 bytes post-invalidate=v2 hits=0
+  checked reset disk=null, cached=false, discarded=592 bytes
+  checked 0fc626c907d8 master/worker=1/7 cache_start=1796876047 restarts=0 config=1 disk_inode=4->5 v1 warm hits=0->1 first-publish=v2 hits=1->0 ts=1700000000->1700000060 invalidate=true cached=false discarded=592 bytes post-invalidate=v2 hits=0
+results/auditor-01/replay.txt | HTTP 200 samples=16
+  unchecked acc77c14971c master/worker=1/7 cache_start=1796876349 restarts=0 config=0 disk_inode=2->3 v1 warm hits=0->1 first-publish=v1 hits=1->2 ts=None->None invalidate=true cached=false discarded=592 bytes post-invalidate=v2 hits=0
+  checked 3f6f93e68a66 master/worker=1/7 cache_start=1796876349 restarts=0 config=1 disk_inode=2->3 v1 warm hits=0->1 first-publish=v2 hits=1->0 ts=1700000000->1700000060 invalidate=true cached=false discarded=592 bytes post-invalidate=v2 hits=0
+Independent audit tmpfs device markers: ['0:90', '0:91']
+Author fresh/reset identities identical. Independent FPM hostnames distinct from both author arms.
+PASS

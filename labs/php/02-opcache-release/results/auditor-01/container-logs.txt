@@ -1,0 +1,33 @@
++ docker compose -p lab-php -f compose.yaml logs --no-color --timestamps
+nginx-1      | 2026-12-10T04:19:09.767214967Z /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+checked-1    | 2026-12-10T04:19:09.697727425Z [10-Dec-2026 04:19:09] NOTICE: fpm is running, pid 1
+checked-1    | 2026-12-10T04:19:09.697886758Z [10-Dec-2026 04:19:09] NOTICE: ready to handle connections
+nginx-1      | 2026-12-10T04:19:09.767230383Z /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+nginx-1      | 2026-12-10T04:19:09.767689050Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+unchecked-1  | 2026-12-10T04:19:09.705136800Z [10-Dec-2026 04:19:09] NOTICE: fpm is running, pid 1
+unchecked-1  | 2026-12-10T04:19:09.705374050Z [10-Dec-2026 04:19:09] NOTICE: ready to handle connections
+nginx-1      | 2026-12-10T04:19:09.774431675Z 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+nginx-1      | 2026-12-10T04:19:09.777476675Z 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+nginx-1      | 2026-12-10T04:19:09.777565550Z /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+nginx-1      | 2026-12-10T04:19:09.777686175Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+nginx-1      | 2026-12-10T04:19:09.779260800Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+nginx-1      | 2026-12-10T04:19:09.779634967Z /docker-entrypoint.sh: Configuration complete; ready for start up
+nginx-1      | 2026-12-10T04:19:09.793771883Z 172.28.0.1 - - [10/Dec/2026:04:19:09 +0000] "GET /unchecked/probe?action=inspect HTTP/1.1" 200 639 "-" "curl/8.14.1"
+nginx-1      | 2026-12-10T04:19:09.805331925Z 172.28.0.1 - - [10/Dec/2026:04:19:09 +0000] "GET /checked/probe?action=inspect HTTP/1.1" 200 639 "-" "curl/8.14.1"
+nginx-1      | 2026-12-10T04:19:09.884197758Z 172.28.0.3 - - [10/Dec/2026:04:19:09 +0000] "GET /unchecked/probe?action=inspect HTTP/1.1" 200 639 "-" "-"
+nginx-1      | 2026-12-10T04:19:09.884797050Z 172.28.0.3 - - [10/Dec/2026:04:19:09 +0000] "GET /checked/probe?action=inspect HTTP/1.1" 200 639 "-" "-"
+nginx-1      | 2026-12-10T04:19:10.793718759Z 172.28.0.3 - - [10/Dec/2026:04:19:10 +0000] "POST /unchecked/probe?action=seed HTTP/1.1" 200 820 "-" "-"
+nginx-1      | 2026-12-10T04:19:10.794227842Z 172.28.0.3 - - [10/Dec/2026:04:19:10 +0000] "POST /checked/probe?action=seed HTTP/1.1" 200 820 "-" "-"
+nginx-1      | 2026-12-10T04:19:10.873962425Z 172.28.0.3 - - [10/Dec/2026:04:19:10 +0000] "GET /unchecked/probe?action=execute HTTP/1.1" 200 1078 "-" "-"
+nginx-1      | 2026-12-10T04:19:10.874407884Z 172.28.0.3 - - [10/Dec/2026:04:19:10 +0000] "GET /checked/probe?action=execute HTTP/1.1" 200 1110 "-" "-"
+nginx-1      | 2026-12-10T04:19:10.875031425Z 172.28.0.3 - - [10/Dec/2026:04:19:10 +0000] "GET /unchecked/probe?action=execute HTTP/1.1" 200 1243 "-" "-"
+nginx-1      | 2026-12-10T04:19:10.875364300Z 172.28.0.3 - - [10/Dec/2026:04:19:10 +0000] "GET /checked/probe?action=execute HTTP/1.1" 200 1307 "-" "-"
+nginx-1      | 2026-12-10T04:19:10.876176467Z 172.28.0.3 - - [10/Dec/2026:04:19:10 +0000] "POST /unchecked/probe?action=publish HTTP/1.1" 200 1227 "-" "-"
+nginx-1      | 2026-12-10T04:19:10.876641217Z 172.28.0.3 - - [10/Dec/2026:04:19:10 +0000] "POST /checked/probe?action=publish HTTP/1.1" 200 1291 "-" "-"
+nginx-1      | 2026-12-10T04:19:10.877337550Z 172.28.0.3 - - [10/Dec/2026:04:19:10 +0000] "GET /unchecked/probe?action=execute HTTP/1.1" 200 1243 "-" "-"
+nginx-1      | 2026-12-10T04:19:10.877640467Z 172.28.0.3 - - [10/Dec/2026:04:19:10 +0000] "GET /checked/probe?action=execute HTTP/1.1" 200 1309 "-" "-"
+nginx-1      | 2026-12-10T04:19:10.878190759Z 172.28.0.3 - - [10/Dec/2026:04:19:10 +0000] "POST /unchecked/probe?action=invalidate HTTP/1.1" 200 1279 "-" "-"
+nginx-1      | 2026-12-10T04:19:10.878522217Z 172.28.0.3 - - [10/Dec/2026:04:19:10 +0000] "POST /checked/probe?action=invalidate HTTP/1.1" 200 1337 "-" "-"
+nginx-1      | 2026-12-10T04:19:10.879048467Z 172.28.0.3 - - [10/Dec/2026:04:19:10 +0000] "GET /unchecked/probe?action=execute HTTP/1.1" 200 1247 "-" "-"
+nginx-1      | 2026-12-10T04:19:10.879348509Z 172.28.0.3 - - [10/Dec/2026:04:19:10 +0000] "GET /checked/probe?action=execute HTTP/1.1" 200 1304 "-" "-"
+[exit=0]

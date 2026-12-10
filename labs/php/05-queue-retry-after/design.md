@@ -4,10 +4,12 @@
 
 ## 固定环境与最小对照
 
-- PHP 8.4.28 CLI（`pcntl` 已启用）、Laravel 13.46.0、Predis 3.2.0、Redis 8.8.1。PHP 使用 `php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df`，Redis 使用 `redis:8.8.1-alpine@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb`。提交 Composer lock，并在实跑归档镜像、框架版本、扩展及资源限制。
+- PHP 8.4.28 CLI（`pcntl` 已启用）、Laravel 13.46.0、Predis 3.8.0、Redis 8.8.1。PHP 使用 `php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df`，Redis 使用 `redis:8.8.1-alpine@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb`。提交 Composer lock，并在实跑归档镜像、框架版本、扩展及资源限制。
 - Compose 项目为 `lab-php`。PHP 容器上限 2 CPU、512 MiB，Redis 上限 1 CPU、128 MiB，无宿主端口。关闭 Redis AOF 与 RDB 持久化，数据仅在本题容器中存在。每臂使用新的空队列名字空间，同一任务只入队一次。仅清理本题资源。
 - 每臂使用两个真实 `queue:work redis` 进程 A、B，固定 `--timeout=15 --tries=2 --sleep=1`，Redis 队列 `block_for=null`，任务无独立超时值、无显式重投与额外重试，唯一自变量是 `retry_after`。短预约组 3 秒，长预约组 20 秒。
 - A 先领任务并在处理函数内等待释放信号，两臂都在 A 进入处理函数约 8 秒后由控制器发出同样的释放信号，释放条件只由 A 的开始时间决定。B 在确认 A 进入处理函数后启动并持续轮询，两臂都要求 B 在首次预约到期前完成至少一次空轮询。任何拿到尝试编号 2 的进程立即执行与 A 相同的合成业务写入，即对本臂计数器 `INCR` 一次。本实验的写入没有去重。
+
+首次依赖预检中，Composer 的默认安全检查拦截了 Predis 3.2.0。正式运行前，两臂统一锁定通过默认依赖解析与安全检查的 Predis 3.8.0，沿用原自变量、运行步骤和判据。[Predis 版本](https://packagist.org/packages/predis/predis)
 
 ## 内部证据与判据
 

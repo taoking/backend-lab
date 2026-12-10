@@ -1,0 +1,46 @@
++ ./run.sh up
+ Container lab-php-cli-1 Creating
+ Container lab-php-cli-1 Created
+ Container lab-php-cli-1 Starting
+ Container lab-php-cli-1 Started
+php=8.4.28 sapi=cli arch=aarch64 memory_limit=128M zend.enable_gc=1 gc_enabled=1 opcache.enable_cli=0 USE_ZEND_ALLOC=1 seed_present=no
+stage=ready weak_refs=0 alive=0 roots=0 runs=0 collected=0 threshold=10001 php_used_bytes=416704 php_real_bytes=2097152 rss_bytes=25698304
+Rss:               25096 kB
+[exit=0]
++ docker compose -p lab-php -f compose.yaml exec -T cli php -d memory_limit=128M -d zend.enable_gc=1 -d opcache.enable_cli=0 -r 'function roots(): int { return gc_status()["roots"]; }
+$references = [];
+for ($i = 0; $i < 256; $i++) {
+    $node = new stdClass();
+    $references[] = WeakReference::create($node);
+    unset($node);
+}
+gc_collect_cycles();
+printf("start weak_refs=%d roots=%d\n", count($references), roots());
+foreach ($references as $reference) {
+    // 只遍历包装器，不读目标对象。
+}
+unset($reference);
+printf("after_iteration_without_get roots=%d\n", roots());
+gc_collect_cycles();
+$alive = 0;
+foreach ($references as $reference) {
+    $alive += (int) ($reference->get() !== null);
+}
+unset($reference);
+printf("after_iteration_with_get alive=%d roots=%d\n", $alive, roots());
+unset($references);
+printf("after_unset_references roots=%d\n", roots());' </dev/null
+start weak_refs=256 roots=0
+after_iteration_without_get roots=256
+after_iteration_with_get alive=0 roots=256
+after_unset_references roots=0
+[exit=0]
++ ./run.sh down
+ Container lab-php-cli-1 Stopping
+ Container lab-php-cli-1 Stopped
+ Container lab-php-cli-1 Removing
+ Container lab-php-cli-1 Removed
+[exit=0]
++ docker compose -p lab-php -f compose.yaml ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+[exit=0]

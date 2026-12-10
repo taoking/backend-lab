@@ -1,0 +1,18 @@
++ ./run.sh down
+ Container lab-php-cli-1 Stopping
+ Container lab-php-cli-1 Stopped
+ Container lab-php-cli-1 Removing
+ Container lab-php-cli-1 Removed
+[exit=0]
++ compose ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+[exit=0]
++ docker ps -aq --filter label=com.docker.compose.project=lab-php
+[exit=0]
++ docker network ls -q --filter label=com.docker.compose.project=lab-php
+[exit=0]
++ docker volume ls -q --filter label=com.docker.compose.project=lab-php
+[exit=0]
++ date -Iseconds
+2026-12-10T12:27:18+08:00
+[exit=0]

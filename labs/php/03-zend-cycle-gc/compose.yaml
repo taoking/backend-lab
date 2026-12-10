@@ -1,0 +1,15 @@
+name: lab-php
+services:
+  cli:
+    image: php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+    platform: linux/arm64
+    command: [sleep, infinity]
+    cpus: 1.0
+    mem_limit: 256m
+    network_mode: none
+    environment:
+      USE_ZEND_ALLOC: '1'
+    volumes:
+      - ./experiment.php:/lab/experiment.php:ro
+    tmpfs:
+      - /run/zend-cycle-gc:mode=1777,size=1048576

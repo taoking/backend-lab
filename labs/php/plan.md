@@ -27,6 +27,7 @@
 02-opcache-release | AUDITED | auditor | php-02-auditor | 02-opcache-release/results/audit-01.md,02-opcache-release/results/auditor-01/replay.txt,02-opcache-release/results/auditor-01/environment.txt,02-opcache-release/results/auditor-01/container-logs.txt,02-opcache-release/results/auditor-01/cleanup.txt,02-opcache-release/results/auditor-01/verification.txt
 02-opcache-release | ACCEPTED | coordinator | php-02-coordinator | 02-opcache-release/results/acceptance.md
 03-zend-cycle-gc | CONFIRMED | owner | php-owner | 03-zend-cycle-gc/design.md
+03-zend-cycle-gc | EXECUTED | executor | php-03-executor | 03-zend-cycle-gc/run.sh,03-zend-cycle-gc/README.md,03-zend-cycle-gc/results/executor-01/environment.txt,03-zend-cycle-gc/results/executor-01/fresh.txt,03-zend-cycle-gc/results/executor-01/after-reset.txt,03-zend-cycle-gc/results/executor-01/cleanup.txt,03-zend-cycle-gc/results/executor-01/roots-probe.txt
 ```
 
 ## 待协调

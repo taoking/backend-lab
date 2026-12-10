@@ -1,0 +1,48 @@
++ compose ps -q cli
+7e2610037c84bf4defc2e3d84b5adbb1a3adf777b7af872582d2dc1c80d6759f
+[exit=0]
++ inspect 7e2610037c84bf4defc2e3d84b5adbb1a3adf777b7af872582d2dc1c80d6759f
+id=7e2610037c84bf4defc2e3d84b5adbb1a3adf777b7af872582d2dc1c80d6759f started=2026-12-10T04:27:15.841297469Z image=sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df cpu_nanos=1000000000 memory_bytes=268435456 network_mode=none
+[exit=0]
++ ./run.sh reset
+reset seed_present=no
+[exit=0]
++ ./run.sh seed
+seed={"pairs":128,"payload_bytes":16384}
+[exit=0]
++ ./run.sh run
+arm=acyclic pid=67 pairs=128 bytes_per_node=16384
+stage=initial weak_refs=0 alive=0 roots=0 runs=0 collected=0 threshold=10001 php_used_bytes=417272 php_real_bytes=2097152 rss_bytes=25706496
+Rss:               25104 kB
+allocated_payload_bytes=4194304
+stage=allocated weak_refs=256 alive=256 roots=512 runs=0 collected=0 threshold=10001 php_used_bytes=5716072 php_real_bytes=6291456 rss_bytes=30191616
+Rss:               29484 kB
+stage=after_unset weak_refs=256 alive=0 roots=257 runs=0 collected=0 threshold=10001 php_used_bytes=450096 php_real_bytes=4194304 rss_bytes=28094464
+Rss:               27436 kB
+gc_collect_cycles_return=0
+stage=after_collect weak_refs=256 alive=0 roots=256 runs=1 collected=0 threshold=10001 php_used_bytes=450256 php_real_bytes=4194304 rss_bytes=28094464
+Rss:               27436 kB
+gc_mem_caches_return_bytes=77824
+stage=after_mem_caches weak_refs=256 alive=0 roots=257 runs=1 collected=0 threshold=10001 php_used_bytes=450256 php_real_bytes=4194304 rss_bytes=28094464
+Rss:               27436 kB
+arm=cyclic pid=73 pairs=128 bytes_per_node=16384
+stage=initial weak_refs=0 alive=0 roots=0 runs=0 collected=0 threshold=10001 php_used_bytes=417272 php_real_bytes=2097152 rss_bytes=25702400
+Rss:               25100 kB
+allocated_payload_bytes=4194304
+stage=allocated weak_refs=256 alive=256 roots=512 runs=0 collected=0 threshold=10001 php_used_bytes=5716072 php_real_bytes=6291456 rss_bytes=30187520
+Rss:               29480 kB
+stage=after_unset weak_refs=256 alive=256 roots=513 runs=0 collected=0 threshold=10001 php_used_bytes=5713456 php_real_bytes=6291456 rss_bytes=30187520
+Rss:               29480 kB
+gc_collect_cycles_return=512
+stage=after_collect weak_refs=256 alive=0 roots=256 runs=1 collected=512 threshold=10001 php_used_bytes=450256 php_real_bytes=4194304 rss_bytes=28090368
+Rss:               27432 kB
+gc_mem_caches_return_bytes=77824
+stage=after_mem_caches weak_refs=256 alive=0 roots=257 runs=1 collected=512 threshold=10001 php_used_bytes=450256 php_real_bytes=4194304 rss_bytes=28090368
+Rss:               27432 kB
+[exit=0]
++ compose ps -q cli
+7e2610037c84bf4defc2e3d84b5adbb1a3adf777b7af872582d2dc1c80d6759f
+[exit=0]
++ inspect 7e2610037c84bf4defc2e3d84b5adbb1a3adf777b7af872582d2dc1c80d6759f
+id=7e2610037c84bf4defc2e3d84b5adbb1a3adf777b7af872582d2dc1c80d6759f started=2026-12-10T04:27:15.841297469Z image=sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df cpu_nanos=1000000000 memory_bytes=268435456 network_mode=none
+[exit=0]

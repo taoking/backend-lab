@@ -1,0 +1,54 @@
++ date -Iseconds
+2026-12-10T12:27:11+08:00
+[exit=0]
++ uname -mrs
+Darwin 27.3.0 arm64
+[exit=0]
++ uptime
+12:27  up 1 day, 14:42, 8 users, load averages: 2.19 1.88 1.98
+[exit=0]
++ docker version --format client={{.Client.Version}} server={{.Server.Version}} os={{.Server.Os}} arch={{.Server.Arch}}
+client=29.4.2 server=29.4.2 os=linux arch=arm64
+[exit=0]
++ docker compose version
+Docker Compose version v5.1.3
+[exit=0]
++ docker ps --format {{.Names}} {{.Image}}
+[exit=0]
++ compose ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+[exit=0]
++ docker ps -aq --filter label=com.docker.compose.project=lab-php
+[exit=0]
++ docker network ls -q --filter label=com.docker.compose.project=lab-php
+[exit=0]
++ docker volume ls -q --filter label=com.docker.compose.project=lab-php
+[exit=0]
++ docker image inspect --format id={{.Id}} arch={{.Architecture}} os={{.Os}} digests={{json .RepoDigests}} php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+id=sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df arch=arm64 os=linux digests=["php@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df"]
+[exit=0]
++ compose ps -q cli
+7e2610037c84bf4defc2e3d84b5adbb1a3adf777b7af872582d2dc1c80d6759f
+[exit=0]
++ inspect 7e2610037c84bf4defc2e3d84b5adbb1a3adf777b7af872582d2dc1c80d6759f
+id=7e2610037c84bf4defc2e3d84b5adbb1a3adf777b7af872582d2dc1c80d6759f started=2026-12-10T04:27:15.841297469Z image=sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df cpu_nanos=1000000000 memory_bytes=268435456 network_mode=none
+[exit=0]
++ docker port 7e2610037c84bf4defc2e3d84b5adbb1a3adf777b7af872582d2dc1c80d6759f
+[exit=0]
++ compose exec -T cli uname -mrs
+Linux 6.12.76-linuxkit aarch64
+[exit=0]
++ compose exec -T cli cat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max
+100000 100000
+268435456
+[exit=0]
++ compose exec -T cli php -v
+PHP 8.4.28 (cli) (built: Nov 19 2026 14:36:58) (NTS)
+Copyright (c) The PHP Group
+Built by https://github.com/docker-library/php
+Zend Engine v4.4.28, Copyright (c) Zend Technologies
+    with Zend OPcache v8.4.28, Copyright (c), by Zend Technologies
+[exit=0]
++ compose exec -T cli php -l /lab/experiment.php
+No syntax errors detected in /lab/experiment.php
+[exit=0]

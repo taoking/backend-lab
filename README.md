@@ -30,6 +30,12 @@ cd backend-lab
 
 列表只是示例，可以随时增加其他方向。
 
+## 综合场景
+
+| 场景 | 保留端口段 | 入口 |
+| --- | --- | --- |
+| MySQL 与 RabbitMQ 事务 Outbox | 13800–13899 | [路线](scenarios/transactional-outbox/README.md) · [面试题](scenarios/transactional-outbox/interview.md) |
+
 ## 目录约定
 
 ```

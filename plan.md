@@ -10,8 +10,15 @@
 | RabbitMQ | 13600–13699 | [研究路线](labs/rabbitmq/README.md) · [任务计划](labs/rabbitmq/plan.md) · [面试索引](labs/rabbitmq/interview.md) |
 | PHP | 13700–13799 | [研究路线](labs/php/README.md) · [任务计划](labs/php/plan.md) · [面试索引](labs/php/interview.md) |
 
+## 综合场景
+
+| 场景 | 保留端口段 | 入口与进度 |
+| --- | --- | --- |
+| MySQL 与 RabbitMQ 事务 Outbox | 13800–13899 | [路线](scenarios/transactional-outbox/README.md) · [任务计划](scenarios/transactional-outbox/plan.md) |
+
 ## 当前活跃分支与资源状态
 
+- 事务 Outbox 在 `lab/scenario-01-transactional-outbox` 实施与独立复跑，占用 Compose 项目 `lab-scenario-transactional-outbox`，无宿主端口。[场景计划](scenarios/transactional-outbox/plan.md)
 - 已验收 36 道实验，MySQL 6 道、Redis 6 道、Java 11 道、RabbitMQ 7 道、PHP 6 道。上阶段 GitHub 基线为 `65d59b9`。
 - Redis 05 已签收。实施与审核各实跑两轮，项目容器、卷、网络、专用数据目录和回环端口 `13479` 均已释放。[Redis 05 验收](labs/redis/05-rdb-cow-thp/results/acceptance.md)
 - Java 10 已签收，回环端口 `13520` 及运行资源已释放。Java 11 已签收。jcstress 动态回环端口、实验 JVM 和运行目录均已释放。[验收](labs/java/11-safe-publication-c2/results/acceptance.md)

@@ -1,0 +1,31 @@
++ ./run.sh down
+ Container lab-php-nginx-1 Stopping
+ Container lab-php-nginx-1 Stopped
+ Container lab-php-nginx-1 Removing
+ Container lab-php-nginx-1 Removed
+ Container lab-php-checked-1 Stopping
+ Container lab-php-unchecked-1 Stopping
+ Container lab-php-checked-1 Stopped
+ Container lab-php-checked-1 Removing
+ Container lab-php-unchecked-1 Stopped
+ Container lab-php-unchecked-1 Removing
+ Container lab-php-checked-1 Removed
+ Container lab-php-unchecked-1 Removed
+ Network lab-php_default Removing
+ Network lab-php_default Removed
+[exit=0]
++ docker compose -p lab-php -f compose.yaml ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+[exit=0]
++ docker ps -aq --filter label=com.docker.compose.project=lab-php
+[exit=0]
++ docker network ls -q --filter label=com.docker.compose.project=lab-php
+[exit=0]
++ docker volume ls -q --filter label=com.docker.compose.project=lab-php
+[exit=0]
++ lsof -nP -iTCP:13701 -sTCP:LISTEN
+[exit=1]
++ date -Iseconds
+2026-12-10T12:12:22+08:00
+[exit=0]
+采集总耗时 2.02 s

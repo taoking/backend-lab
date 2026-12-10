@@ -19,6 +19,11 @@
 01-fpm-worker-queue | AUDITED | auditor | php-01-auditor | 01-fpm-worker-queue/results/audit-01.md,01-fpm-worker-queue/results/auditor-01/replay.txt,01-fpm-worker-queue/results/auditor-01/environment.txt,01-fpm-worker-queue/results/auditor-01/container-logs.txt,01-fpm-worker-queue/results/auditor-01/cleanup.txt,01-fpm-worker-queue/results/auditor-01/verification.txt
 01-fpm-worker-queue | ACCEPTED | coordinator | php-01-coordinator | 01-fpm-worker-queue/results/acceptance.md
 02-opcache-release | CONFIRMED | owner | php-owner | 02-opcache-release/design.md
+02-opcache-release | FAILED | executor | php-02-executor | 02-opcache-release/results/executor-01/environment.txt,02-opcache-release/results/executor-01/fresh.txt,02-opcache-release/results/executor-01/failure.txt,02-opcache-release/results/executor-01/container-logs.txt,02-opcache-release/results/executor-01/cleanup.txt
+02-opcache-release | IMPLEMENTED | executor | php-02-executor | 02-opcache-release/run.sh,02-opcache-release/experiment.php,02-opcache-release/probe.php
+02-opcache-release | FAILED | executor | php-02-executor | 02-opcache-release/results/executor-02/environment.txt,02-opcache-release/results/executor-02/fresh.txt,02-opcache-release/results/executor-02/failure.txt,02-opcache-release/results/executor-02/container-logs.txt,02-opcache-release/results/executor-02/cleanup.txt
+02-opcache-release | IMPLEMENTED | executor | php-02-executor | 02-opcache-release/run.sh,02-opcache-release/experiment.php,02-opcache-release/probe.php
+02-opcache-release | EXECUTED | executor | php-02-executor | 02-opcache-release/run.sh,02-opcache-release/README.md,02-opcache-release/results/executor-03/environment.txt,02-opcache-release/results/executor-03/fresh.txt,02-opcache-release/results/executor-03/after-reset.txt,02-opcache-release/results/executor-03/cleanup.txt
 ```
 
 ## 待协调

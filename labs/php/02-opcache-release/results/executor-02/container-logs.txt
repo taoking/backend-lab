@@ -1,0 +1,31 @@
++ docker compose -p lab-php -f compose.yaml logs --no-color --tail 60
+unchecked-1  | [10-Dec-2026 04:12:20] NOTICE: fpm is running, pid 1
+unchecked-1  | [10-Dec-2026 04:12:20] NOTICE: ready to handle connections
+nginx-1      | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+nginx-1      | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+nginx-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+nginx-1      | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+nginx-1      | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+nginx-1      | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+nginx-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+nginx-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+nginx-1      | /docker-entrypoint.sh: Configuration complete; ready for start up
+nginx-1      | 172.28.0.1 - - [10/Dec/2026:04:12:21 +0000] "GET /unchecked/probe?action=inspect HTTP/1.1" 200 621 "-" "curl/8.14.1"
+nginx-1      | 172.28.0.1 - - [10/Dec/2026:04:12:21 +0000] "GET /checked/probe?action=inspect HTTP/1.1" 200 621 "-" "curl/8.14.1"
+nginx-1      | 172.28.0.3 - - [10/Dec/2026:04:12:21 +0000] "GET /unchecked/probe?action=inspect HTTP/1.1" 200 621 "-" "-"
+nginx-1      | 172.28.0.3 - - [10/Dec/2026:04:12:21 +0000] "GET /checked/probe?action=inspect HTTP/1.1" 200 621 "-" "-"
+nginx-1      | 172.28.0.3 - - [10/Dec/2026:04:12:21 +0000] "POST /unchecked/probe?action=seed HTTP/1.1" 200 759 "-" "-"
+nginx-1      | 172.28.0.3 - - [10/Dec/2026:04:12:21 +0000] "POST /checked/probe?action=seed HTTP/1.1" 200 759 "-" "-"
+nginx-1      | 172.28.0.3 - - [10/Dec/2026:04:12:21 +0000] "GET /unchecked/probe?action=execute HTTP/1.1" 200 1042 "-" "-"
+nginx-1      | 172.28.0.3 - - [10/Dec/2026:04:12:21 +0000] "GET /checked/probe?action=execute HTTP/1.1" 200 1074 "-" "-"
+nginx-1      | 172.28.0.3 - - [10/Dec/2026:04:12:21 +0000] "GET /unchecked/probe?action=execute HTTP/1.1" 200 1207 "-" "-"
+nginx-1      | 172.28.0.3 - - [10/Dec/2026:04:12:21 +0000] "GET /checked/probe?action=execute HTTP/1.1" 200 1271 "-" "-"
+nginx-1      | 172.28.0.3 - - [10/Dec/2026:04:12:21 +0000] "POST /unchecked/probe?action=publish HTTP/1.1" 200 1191 "-" "-"
+nginx-1      | 172.28.0.3 - - [10/Dec/2026:04:12:21 +0000] "POST /checked/probe?action=publish HTTP/1.1" 200 1255 "-" "-"
+nginx-1      | 172.28.0.3 - - [10/Dec/2026:04:12:21 +0000] "GET /unchecked/probe?action=execute HTTP/1.1" 200 1207 "-" "-"
+nginx-1      | 172.28.0.3 - - [10/Dec/2026:04:12:21 +0000] "GET /checked/probe?action=execute HTTP/1.1" 200 1271 "-" "-"
+nginx-1      | 172.28.0.3 - - [10/Dec/2026:04:12:21 +0000] "POST /unchecked/probe?action=invalidate HTTP/1.1" 200 1216 "-" "-"
+nginx-1      | 172.28.0.3 - - [10/Dec/2026:04:12:21 +0000] "POST /checked/probe?action=invalidate HTTP/1.1" 200 1271 "-" "-"
+checked-1    | [10-Dec-2026 04:12:20] NOTICE: fpm is running, pid 1
+checked-1    | [10-Dec-2026 04:12:20] NOTICE: ready to handle connections
+[exit=0]

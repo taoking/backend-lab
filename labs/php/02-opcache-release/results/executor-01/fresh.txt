@@ -1,0 +1,23 @@
++ ./run.sh up
+ Network lab-php_default Creating
+ Network lab-php_default Created
+ Container lab-php-checked-1 Creating
+ Container lab-php-unchecked-1 Creating
+ Container lab-php-checked-1 Created
+ Container lab-php-unchecked-1 Created
+ Container lab-php-nginx-1 Creating
+ Container lab-php-nginx-1 Created
+ Container lab-php-unchecked-1 Starting
+ Container lab-php-checked-1 Starting
+ Container lab-php-checked-1 Started
+ Container lab-php-unchecked-1 Started
+ Container lab-php-nginx-1 Starting
+ Container lab-php-nginx-1 Started
+[ready] GET http://nginx:8080/unchecked/probe?action=inspect
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"e5ffc077a4fb","master_pid":1,"worker_pid":7,"start_time":1796875896,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"0","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":null,"target":null}}
+[ready] GET http://nginx:8080/checked/probe?action=inspect
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"2d6fc2cc9f29","master_pid":1,"worker_pid":7,"start_time":1796875896,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"1","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":null,"target":null}}
+ready OK
+[exit=0]

@@ -1,0 +1,85 @@
++ ./run.sh up
+ Network lab-php_default Creating
+ Network lab-php_default Created
+ Container lab-php-checked-1 Creating
+ Container lab-php-unchecked-1 Creating
+ Container lab-php-checked-1 Created
+ Container lab-php-unchecked-1 Created
+ Container lab-php-nginx-1 Creating
+ Container lab-php-nginx-1 Created
+ Container lab-php-checked-1 Starting
+ Container lab-php-unchecked-1 Starting
+ Container lab-php-checked-1 Started
+ Container lab-php-unchecked-1 Started
+ Container lab-php-nginx-1 Starting
+ Container lab-php-nginx-1 Started
+[ready] GET http://nginx:8080/unchecked/probe?action=inspect
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"959ff4beb897","master_pid":1,"worker_pid":7,"start_time":1796875940,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"0","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":null,"target":null}}
+[ready] GET http://nginx:8080/checked/probe?action=inspect
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"6649d111287b","master_pid":1,"worker_pid":7,"start_time":1796875940,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"1","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":null,"target":null}}
+ready OK
+[exit=0]
++ ./run.sh seed
+[seed-v1] POST http://nginx:8080/unchecked/probe?action=seed
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"959ff4beb897","master_pid":1,"worker_pid":7,"start_time":1796875940,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"0","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":null,"target":null},"after":{"disk":{"mtime":1700000000,"sha256":"5feecaca6d2c36d859a27246dbdf95cdf9bdf4136d766dada22d000339ec6a69","inode":2},"target":null}}
+[seed-v1] POST http://nginx:8080/checked/probe?action=seed
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"6649d111287b","master_pid":1,"worker_pid":7,"start_time":1796875940,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"1","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":null,"target":null},"after":{"disk":{"mtime":1700000000,"sha256":"5feecaca6d2c36d859a27246dbdf95cdf9bdf4136d766dada22d000339ec6a69","inode":2},"target":null}}
+seed OK
+[exit=0]
++ ./run.sh run
+[cold-v1] GET http://nginx:8080/unchecked/probe?action=execute
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"959ff4beb897","master_pid":1,"worker_pid":7,"start_time":1796875940,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"0","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":{"mtime":1700000000,"sha256":"5feecaca6d2c36d859a27246dbdf95cdf9bdf4136d766dada22d000339ec6a69","inode":2},"target":null},"executed":"v1","after":{"disk":{"mtime":1700000000,"sha256":"5feecaca6d2c36d859a27246dbdf95cdf9bdf4136d766dada22d000339ec6a69","inode":2},"target":{"full_path":"/run/opcache-release/release.php","hits":0,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"revalidate":0}}}
+[cold-v1] GET http://nginx:8080/checked/probe?action=execute
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"6649d111287b","master_pid":1,"worker_pid":7,"start_time":1796875940,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"1","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":{"mtime":1700000000,"sha256":"5feecaca6d2c36d859a27246dbdf95cdf9bdf4136d766dada22d000339ec6a69","inode":2},"target":null},"executed":"v1","after":{"disk":{"mtime":1700000000,"sha256":"5feecaca6d2c36d859a27246dbdf95cdf9bdf4136d766dada22d000339ec6a69","inode":2},"target":{"full_path":"/run/opcache-release/release.php","hits":0,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"timestamp":1700000000,"revalidate":1796875941}}}
+
+Warning: Undefined variable $hits） in /lab/experiment.php on line 70
+
+Warning: Undefined variable $hits） in /lab/experiment.php on line 70
+[warm-v1] GET http://nginx:8080/unchecked/probe?action=execute
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"959ff4beb897","master_pid":1,"worker_pid":7,"start_time":1796875940,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"0","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":{"mtime":1700000000,"sha256":"5feecaca6d2c36d859a27246dbdf95cdf9bdf4136d766dada22d000339ec6a69","inode":2},"target":{"full_path":"/run/opcache-release/release.php","hits":0,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"revalidate":0}},"executed":"v1","after":{"disk":{"mtime":1700000000,"sha256":"5feecaca6d2c36d859a27246dbdf95cdf9bdf4136d766dada22d000339ec6a69","inode":2},"target":{"full_path":"/run/opcache-release/release.php","hits":1,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"revalidate":0}}}
+[warm-v1] GET http://nginx:8080/checked/probe?action=execute
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"6649d111287b","master_pid":1,"worker_pid":7,"start_time":1796875940,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"1","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":{"mtime":1700000000,"sha256":"5feecaca6d2c36d859a27246dbdf95cdf9bdf4136d766dada22d000339ec6a69","inode":2},"target":{"full_path":"/run/opcache-release/release.php","hits":0,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"timestamp":1700000000,"revalidate":1796875941}},"executed":"v1","after":{"disk":{"mtime":1700000000,"sha256":"5feecaca6d2c36d859a27246dbdf95cdf9bdf4136d766dada22d000339ec6a69","inode":2},"target":{"full_path":"/run/opcache-release/release.php","hits":1,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"timestamp":1700000000,"revalidate":1796875941}}}
+
+Warning: Undefined variable $hits） in /lab/experiment.php on line 70
+
+Warning: Undefined variable $hits） in /lab/experiment.php on line 70
+
+Warning: Undefined variable $hits） in /lab/experiment.php on line 70
+
+Warning: Undefined variable $hits） in /lab/experiment.php on line 70
+[replace-v1-with-v2] POST http://nginx:8080/unchecked/probe?action=publish
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"959ff4beb897","master_pid":1,"worker_pid":7,"start_time":1796875940,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"0","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":{"mtime":1700000000,"sha256":"5feecaca6d2c36d859a27246dbdf95cdf9bdf4136d766dada22d000339ec6a69","inode":2},"target":{"full_path":"/run/opcache-release/release.php","hits":1,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"revalidate":0}},"after":{"disk":{"mtime":1700000060,"sha256":"417c57ce113a6ecf84b1fa2ea95709ca7cf970062951bb278c41ff5dbc05c293","inode":3},"target":{"full_path":"/run/opcache-release/release.php","hits":1,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"revalidate":0}}}
+[replace-v1-with-v2] POST http://nginx:8080/checked/probe?action=publish
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"6649d111287b","master_pid":1,"worker_pid":7,"start_time":1796875940,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"1","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":{"mtime":1700000000,"sha256":"5feecaca6d2c36d859a27246dbdf95cdf9bdf4136d766dada22d000339ec6a69","inode":2},"target":{"full_path":"/run/opcache-release/release.php","hits":1,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"timestamp":1700000000,"revalidate":1796875941}},"after":{"disk":{"mtime":1700000060,"sha256":"417c57ce113a6ecf84b1fa2ea95709ca7cf970062951bb278c41ff5dbc05c293","inode":3},"target":{"full_path":"/run/opcache-release/release.php","hits":1,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"timestamp":1700000000,"revalidate":1796875941}}}
+[first-after-publish] GET http://nginx:8080/unchecked/probe?action=execute
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"959ff4beb897","master_pid":1,"worker_pid":7,"start_time":1796875940,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"0","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":{"mtime":1700000060,"sha256":"417c57ce113a6ecf84b1fa2ea95709ca7cf970062951bb278c41ff5dbc05c293","inode":3},"target":{"full_path":"/run/opcache-release/release.php","hits":1,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"revalidate":0}},"executed":"v1","after":{"disk":{"mtime":1700000060,"sha256":"417c57ce113a6ecf84b1fa2ea95709ca7cf970062951bb278c41ff5dbc05c293","inode":3},"target":{"full_path":"/run/opcache-release/release.php","hits":2,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"revalidate":0}}}
+[first-after-publish] GET http://nginx:8080/checked/probe?action=execute
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"6649d111287b","master_pid":1,"worker_pid":7,"start_time":1796875940,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"1","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":{"mtime":1700000060,"sha256":"417c57ce113a6ecf84b1fa2ea95709ca7cf970062951bb278c41ff5dbc05c293","inode":3},"target":{"full_path":"/run/opcache-release/release.php","hits":1,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"timestamp":1700000000,"revalidate":1796875941}},"executed":"v2","after":{"disk":{"mtime":1700000060,"sha256":"417c57ce113a6ecf84b1fa2ea95709ca7cf970062951bb278c41ff5dbc05c293","inode":3},"target":{"full_path":"/run/opcache-release/release.php","hits":0,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"timestamp":1700000060,"revalidate":1796875941}}}
+
+Warning: Undefined variable $hits） in /lab/experiment.php on line 70
+
+Warning: Undefined variable $hits） in /lab/experiment.php on line 70
+
+Warning: Undefined variable $hits） in /lab/experiment.php on line 70
+
+Warning: Undefined variable $hits） in /lab/experiment.php on line 70
+[forced-invalidate] POST http://nginx:8080/unchecked/probe?action=invalidate
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"959ff4beb897","master_pid":1,"worker_pid":7,"start_time":1796875940,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"0","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":{"mtime":1700000060,"sha256":"417c57ce113a6ecf84b1fa2ea95709ca7cf970062951bb278c41ff5dbc05c293","inode":3},"target":{"full_path":"/run/opcache-release/release.php","hits":2,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"revalidate":0}},"invalidate_return":true,"after":{"disk":{"mtime":1700000060,"sha256":"417c57ce113a6ecf84b1fa2ea95709ca7cf970062951bb278c41ff5dbc05c293","inode":3},"target":{"full_path":"/run/opcache-release/release.php","hits":2,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"revalidate":0}}}
+[forced-invalidate] POST http://nginx:8080/checked/probe?action=invalidate
+HTTP/1.1 200 OK
+{"sapi":"fpm-fcgi","php":"8.4.28","identity":{"hostname":"6649d111287b","master_pid":1,"worker_pid":7,"start_time":1796875940,"last_restart_time":0,"oom_restarts":0,"hash_restarts":0,"manual_restarts":0},"config":{"enable":"1","enable_cli":"0","validate_timestamps":"1","revalidate_freq":"0","file_update_protection":"0","file_cache":"","file_cache_only":"0","enable_file_override":"0","jit":"disable","jit_buffer_size":"0"},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0},"path":"/run/opcache-release/release.php","before":{"disk":{"mtime":1700000060,"sha256":"417c57ce113a6ecf84b1fa2ea95709ca7cf970062951bb278c41ff5dbc05c293","inode":3},"target":{"full_path":"/run/opcache-release/release.php","hits":0,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"timestamp":1700000060,"revalidate":1796875941}},"invalidate_return":true,"after":{"disk":{"mtime":1700000060,"sha256":"417c57ce113a6ecf84b1fa2ea95709ca7cf970062951bb278c41ff5dbc05c293","inode":3},"target":{"full_path":"/run/opcache-release/release.php","hits":0,"memory_consumption":592,"last_used":"Thu Dec 10 04:12:21 2026","last_used_timestamp":1796875941,"timestamp":0,"revalidate":1796875941}}}
+unchecked 显式失效未清除目标
+[exit=1]

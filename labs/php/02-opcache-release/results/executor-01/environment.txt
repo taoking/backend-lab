@@ -1,0 +1,56 @@
++ date -Iseconds
+2026-12-10T12:11:33+08:00
+[exit=0]
++ uname -sm
+Darwin arm64
+[exit=0]
++ sw_vers -productVersion
+27.3
+[exit=0]
++ uptime
+12:11  up 1 day, 14:26, 8 users, load averages: 1.51 1.93 1.95
+[exit=0]
++ docker version --format 'client={{.Client.Version}} server={{.Server.Version}} os={{.Server.Os}} platform={{.Server.Arch}}'
+client=29.4.2 server=29.4.2 os=linux platform=arm64
+[exit=0]
++ docker compose version
+Docker Compose version v5.1.3
+[exit=0]
++ docker ps --format '{{.Names}} {{.Image}}'
+[exit=0]
++ docker compose -p lab-php -f compose.yaml ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+[exit=0]
++ docker ps -aq --filter label=com.docker.compose.project=lab-php
+[exit=0]
++ docker network ls -q --filter label=com.docker.compose.project=lab-php
+[exit=0]
++ docker volume ls -q --filter label=com.docker.compose.project=lab-php
+[exit=0]
++ lsof -nP -iTCP:13701 -sTCP:LISTEN
+[exit=1]
++ docker image inspect --format '{{.Id}} arch={{.Architecture}} os={{.Os}} digests={{json .RepoDigests}}' php:8.4.28-fpm-bookworm
+sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df arch=arm64 os=linux digests=["php@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df"]
+[exit=0]
++ docker image inspect --format '{{.Id}} arch={{.Architecture}} os={{.Os}} digests={{json .RepoDigests}}' nginx:1.30.8-alpine
+sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 arch=arm64 os=linux digests=["nginx@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"]
+[exit=0]
++ docker compose -p lab-php -f compose.yaml ps -q unchecked
+e5ffc077a4fb29c3d434ab2b266f0464fdf84d8ede94888034fd667802e066d5
+[exit=0]
++ docker inspect --format '{{.Name}} id={{.Id}} hostname={{.Config.Hostname}} started={{.State.StartedAt}} running={{.State.Running}} restart_count={{.RestartCount}} image={{.Image}} nano_cpus={{.HostConfig.NanoCpus}} memory_bytes={{.HostConfig.Memory}} tmpfs={{json .HostConfig.Tmpfs}}' e5ffc077a4fb29c3d434ab2b266f0464fdf84d8ede94888034fd667802e066d5
+/lab-php-unchecked-1 id=e5ffc077a4fb29c3d434ab2b266f0464fdf84d8ede94888034fd667802e066d5 hostname=e5ffc077a4fb started=2026-12-10T04:11:36.29725159Z running=true restart_count=0 image=sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df nano_cpus=1000000000 memory_bytes=268435456 tmpfs={"/run/opcache-release":"mode=1777,size=1048576"}
+[exit=0]
++ docker compose -p lab-php -f compose.yaml ps -q checked
+2d6fc2cc9f2978f3c576ed2022c4e78464a1dcdc6148d315d0c9683a96d502f0
+[exit=0]
++ docker inspect --format '{{.Name}} id={{.Id}} hostname={{.Config.Hostname}} started={{.State.StartedAt}} running={{.State.Running}} restart_count={{.RestartCount}} image={{.Image}} nano_cpus={{.HostConfig.NanoCpus}} memory_bytes={{.HostConfig.Memory}} tmpfs={{json .HostConfig.Tmpfs}}' 2d6fc2cc9f2978f3c576ed2022c4e78464a1dcdc6148d315d0c9683a96d502f0
+/lab-php-checked-1 id=2d6fc2cc9f2978f3c576ed2022c4e78464a1dcdc6148d315d0c9683a96d502f0 hostname=2d6fc2cc9f29 started=2026-12-10T04:11:36.296966548Z running=true restart_count=0 image=sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df nano_cpus=1000000000 memory_bytes=268435456 tmpfs={"/run/opcache-release":"mode=1777,size=1048576"}
+[exit=0]
++ docker compose -p lab-php -f compose.yaml ps -q nginx
+e7bb67beddd53a3da116d361bffb8ebcb25f8dfcb10bab83aee5f3a312220d00
+[exit=0]
++ docker inspect --format '{{.Name}} id={{.Id}} hostname={{.Config.Hostname}} started={{.State.StartedAt}} running={{.State.Running}} restart_count={{.RestartCount}} image={{.Image}} nano_cpus={{.HostConfig.NanoCpus}} memory_bytes={{.HostConfig.Memory}} tmpfs={{json .HostConfig.Tmpfs}}' e7bb67beddd53a3da116d361bffb8ebcb25f8dfcb10bab83aee5f3a312220d00
+
+template parsing error: template: :1:251: executing "" at <.HostConfig.Tmpfs>: map has no entry for key "Tmpfs"
+[exit=1]

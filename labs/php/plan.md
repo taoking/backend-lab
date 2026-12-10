@@ -61,6 +61,7 @@
 06-queue-idempotency | FAILED | executor | php-06-executor | 06-queue-idempotency/results/executor-02/environment.txt,06-queue-idempotency/results/executor-02/fresh.txt,06-queue-idempotency/results/executor-02/failure.txt,06-queue-idempotency/results/executor-02/cleanup.txt
 06-queue-idempotency | IMPLEMENTED | executor | php-06-executor | 06-queue-idempotency/run.sh,06-queue-idempotency/app/PostLedgerJob.php,06-queue-idempotency/results/executor-03/verification.txt
 06-queue-idempotency | EXECUTED | executor | php-06-executor | 06-queue-idempotency/run.sh,06-queue-idempotency/README.md,06-queue-idempotency/results/executor-03/environment.txt,06-queue-idempotency/results/executor-03/fresh.txt,06-queue-idempotency/results/executor-03/after-reset.txt,06-queue-idempotency/results/executor-03/rollback-probe.txt,06-queue-idempotency/results/executor-03/recompute.txt,06-queue-idempotency/results/executor-03/cleanup.txt,06-queue-idempotency/results/executor-03/verification.txt
+06-queue-idempotency | AUDITED | auditor | php-06-auditor | 06-queue-idempotency/results/audit-02.md,06-queue-idempotency/results/auditor-02/replay.txt,06-queue-idempotency/results/auditor-02/environment.txt,06-queue-idempotency/results/auditor-02/sql-verify.txt,06-queue-idempotency/results/auditor-02/recompute.txt,06-queue-idempotency/results/auditor-02/cleanup.txt,06-queue-idempotency/results/auditor-02/container-logs.txt,06-queue-idempotency/results/auditor-01/diagnostic.txt
 ```
 
 ## 待协调

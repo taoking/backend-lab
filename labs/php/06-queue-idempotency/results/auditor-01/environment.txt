@@ -1,0 +1,134 @@
+utc=2026-12-10T16:29:14Z
+Darwin arm64
+vm.loadavg: { 2.72 2.94 2.85 }
+hw.ncpu: 10
+docker_client=29.4.2 docker_server=29.4.2 os=linux arch=arm64
+Docker Compose version v5.1.3
+bc82ea50fbc04f4c865ae5694486a2c0a8c4a24c
+2d41ed72f20a99fe320f3fcac9d42ea4a65e0f3d34716cdfedd213e8470f33b6  composer.lock
+$ docker ps --format {{.Names}}
+$ docker ps -aq / docker network ls -q / docker volume ls -q (project=lab-php)
+
+preflight_project_resources=0
+$ ./run.sh up
+ Image lab-php-idempotency:php84-laravel13 Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 654B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 967B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 508B done
+#6 DONE 0.0s
+
+#7 [php_runtime 1/3] FROM docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+#7 resolve docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df done
+#7 DONE 0.0s
+
+#8 [composer_binary 1/1] FROM docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#8 resolve docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877 done
+#8 DONE 0.0s
+
+#9 [dependencies 2/4] COPY --from=composer_binary /usr/bin/composer /usr/local/bin/composer
+#9 CACHED
+
+#10 [php_runtime 2/3] WORKDIR /lab
+#10 CACHED
+
+#11 [dependencies 4/4] RUN composer install --no-dev --no-interaction --no-scripts --prefer-dist --no-progress     && composer check-platform-reqs --no-dev
+#11 CACHED
+
+#12 [stage-3 1/7] RUN docker-php-ext-install -j2 pdo_mysql
+#12 CACHED
+
+#13 [stage-3 4/7] COPY artisan composer.json experiment.php ./
+#13 CACHED
+
+#14 [dependencies 1/4] RUN apt-get update     && apt-get install -y --no-install-recommends unzip     && rm -rf /var/lib/apt/lists/*
+#14 CACHED
+
+#15 [dependencies 3/4] COPY composer.json composer.lock ./
+#15 CACHED
+
+#16 [stage-3 5/7] COPY app/ ./app/
+#16 CACHED
+
+#17 [stage-3 6/7] COPY bootstrap/ ./bootstrap/
+#17 CACHED
+
+#18 [php_runtime 3/3] RUN docker-php-ext-install -j2 pcntl
+#18 CACHED
+
+#19 [stage-3 3/7] COPY --from=dependencies /lab/vendor ./vendor
+#19 CACHED
+
+#20 [stage-3 2/7] RUN mkdir -p bootstrap/cache storage/logs
+#20 CACHED
+
+#21 [stage-3 7/7] COPY config/ ./config/
+#21 CACHED
+
+#22 exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:73978e23385d5afebf4a2d3a4206df79ee04ae3f8adfcc4b925b2cfda33b2c71 done
+#22 exporting config sha256:85b00dec641c828388c30515af1b6a4d1150fb541bc0c6a68951c3230ad64592 done
+#22 exporting attestation manifest sha256:09cfc6525b4905b846b7cf442c60754cd84ec350e3da94e0f1f37cdc8db3fae6 done
+#22 exporting manifest list sha256:217d4e4a5955d21922ea70e115e9338243aca04757cac131d2e26865df77be94 done
+#22 naming to docker.io/library/lab-php-idempotency:php84-laravel13 done
+#22 unpacking to docker.io/library/lab-php-idempotency:php84-laravel13 done
+#22 DONE 0.0s
+
+#23 resolving provenance for metadata file
+#23 DONE 0.0s
+ Image lab-php-idempotency:php84-laravel13 Built
+ Network lab-php_default Creating
+ Network lab-php_default Created
+ Volume lab-php_mysql-data Creating
+ Volume lab-php_mysql-data Created
+ Container lab-php-mysql-1 Creating
+ Container lab-php-redis-1 Creating
+ Container lab-php-mysql-1 Created
+ Container lab-php-redis-1 Created
+ Container lab-php-queue-1 Creating
+ Container lab-php-queue-1 Created
+ Container lab-php-mysql-1 Starting
+ Container lab-php-redis-1 Starting
+ Container lab-php-mysql-1 Started
+ Container lab-php-redis-1 Started
+ Container lab-php-queue-1 Starting
+ Container lab-php-queue-1 Started
+{"event":"ready","redis_ping":"PONG","architecture":"aarch64","php_sapi":"cli","php":"8.4.28","pcntl":true,"pdo_mysql":true,"laravel":"13.46.0","predis":"v3.8.0","mysql":"8.4.13","mysql_server_uuid":"d77cbfef-f4b6-11f1-9f32-d29162c845e3","mysql_user":"php06@%","isolation":"REPEATABLE-READ","ledger_count":0,"claim_count":0}
+$ docker compose -p lab-php -f compose.yaml ps -a
+NAME              IMAGE                                                                                        COMMAND                  SERVICE   CREATED         STATUS         PORTS
+lab-php-mysql-1   mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00         "docker-entrypoint.s…"   mysql     5 seconds ago   Up 4 seconds   3306/tcp, 33060/tcp
+lab-php-queue-1   lab-php-idempotency:php84-laravel13                                                          "docker-php-entrypoi…"   queue     5 seconds ago   Up 4 seconds   9000/tcp
+lab-php-redis-1   redis:8.8.1-alpine@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb   "docker-entrypoint.s…"   redis     5 seconds ago   Up 4 seconds   6379/tcp
+$ docker inspect (Compose containers)
+name=/lab-php-queue-1 container=f2bb2475e68876286ef9bcd4ae7dc85f1445cd46fd35e38f4bef8ab27d066779 image=sha256:217d4e4a5955d21922ea70e115e9338243aca04757cac131d2e26865df77be94 ref=lab-php-idempotency:php84-laravel13 nano_cpus=2000000000 memory_bytes=536870912 ports={}
+image_id=sha256:217d4e4a5955d21922ea70e115e9338243aca04757cac131d2e26865df77be94 os=linux arch=arm64 repo_digests=["lab-php-idempotency@sha256:217d4e4a5955d21922ea70e115e9338243aca04757cac131d2e26865df77be94"]
+name=/lab-php-redis-1 container=cb83ccbd26cc1858901cca30d2f6c65d05eec36960810e894a6e9a00f824565f image=sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb ref=redis:8.8.1-alpine@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb nano_cpus=1000000000 memory_bytes=134217728 ports={}
+image_id=sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb os=linux arch=arm64 repo_digests=["redis@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb"]
+name=/lab-php-mysql-1 container=cae988ec3527337f30c023cf92533733e16811b71d584453e8b55a3d2e0d776d image=sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 ref=mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 nano_cpus=1000000000 memory_bytes=805306368 ports={}
+image_id=sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 os=linux arch=arm64 repo_digests=["mysql@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00"]
+network=lab-php_default internal=true
+volume=lab-php_mysql-data driver=local
+redis_version:8.8.1
+os:Linux 6.12.76-linuxkit aarch64
+run_id:a1206ec4295b395de804cc7748e27cc6f93881d8
+$ docker compose -p lab-php -f compose.yaml exec -T redis redis-cli DBSIZE
+0
+$ docker compose -p lab-php -f compose.yaml exec -T queue php -i (PDO client)
+Client API version => mysqlnd 8.4.28

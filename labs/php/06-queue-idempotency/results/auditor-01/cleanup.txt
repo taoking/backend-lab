@@ -1,0 +1,28 @@
+utc=2026-12-10T16:29:21Z
+vm.loadavg: { 2.82 2.95 2.86 }
+$ docker ps --format {{.Names}} (before down)
+lab-php-queue-1
+lab-php-redis-1
+lab-php-mysql-1
+$ ./run.sh down
+ Container lab-php-queue-1 Stopping
+ Container lab-php-queue-1 Stopped
+ Container lab-php-queue-1 Removing
+ Container lab-php-queue-1 Removed
+ Container lab-php-mysql-1 Stopping
+ Container lab-php-redis-1 Stopping
+ Container lab-php-redis-1 Stopped
+ Container lab-php-redis-1 Removing
+ Container lab-php-redis-1 Removed
+ Container lab-php-mysql-1 Stopped
+ Container lab-php-mysql-1 Removing
+ Container lab-php-mysql-1 Removed
+ Network lab-php_default Removing
+ Volume lab-php_mysql-data Removing
+ Volume lab-php_mysql-data Removed
+ Network lab-php_default Removed
+down_exit=0
+$ docker ps -aq / docker network ls -q / docker volume ls -q (project=lab-php)
+
+remaining_project_resources=0
+replay_exit=0

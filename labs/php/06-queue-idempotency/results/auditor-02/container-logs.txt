@@ -1,0 +1,116 @@
+utc=2026-12-10T16:30:43Z
+$ docker compose -p lab-php -f compose.yaml logs --no-color
+mysql-1  | 2026-12-10 16:30:21+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13.1-1.el9 started.
+mysql-1  | 2026-12-10 16:30:21+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+mysql-1  | 2026-12-10 16:30:21+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13.1-1.el9 started.
+redis-1  | Starting Redis Server
+redis-1  | 1:C 10 Dec 2026 16:30:21.275 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1  | 1:C 10 Dec 2026 16:30:21.275 * Redis version=8.8.1, bits=64, commit=00000000, modified=1, pid=1, just started
+redis-1  | 1:C 10 Dec 2026 16:30:21.275 * Configuration loaded
+redis-1  | 1:M 10 Dec 2026 16:30:21.275 * monotonic clock: ARM CNTVCT @ 24 ticks/us
+redis-1  | 1:M 10 Dec 2026 16:30:21.276 * Running mode=standalone, port=6379.
+redis-1  | 1:M 10 Dec 2026 16:30:21.276 * <bf> RedisBloom version 8.8.2 (Git=unknown)
+redis-1  | 1:M 10 Dec 2026 16:30:21.276 * <bf> Registering configuration options: [
+redis-1  | 1:M 10 Dec 2026 16:30:21.276 * <bf> 	{ bf-error-rate       :      0.01 }
+redis-1  | 1:M 10 Dec 2026 16:30:21.276 * <bf> 	{ bf-initial-size     :       100 }
+redis-1  | 1:M 10 Dec 2026 16:30:21.276 * <bf> 	{ bf-expansion-factor :         2 }
+redis-1  | 1:M 10 Dec 2026 16:30:21.276 * <bf> 	{ cf-bucket-size      :         2 }
+redis-1  | 1:M 10 Dec 2026 16:30:21.276 * <bf> 	{ cf-initial-size     :      1024 }
+redis-1  | 1:M 10 Dec 2026 16:30:21.276 * <bf> 	{ cf-max-iterations   :        20 }
+redis-1  | 1:M 10 Dec 2026 16:30:21.276 * <bf> 	{ cf-expansion-factor :         1 }
+redis-1  | 1:M 10 Dec 2026 16:30:21.276 * <bf> 	{ cf-max-expansions   :        32 }
+redis-1  | 1:M 10 Dec 2026 16:30:21.276 * <bf> ]
+redis-1  | 1:M 10 Dec 2026 16:30:21.276 * Module 'bf' loaded from /usr/local/lib/redis/modules//redisbloom.so
+redis-1  | 1:M 10 Dec 2026 16:30:21.280 * <search> search-workers default: 10 (min of MAX_WORKER_THREADS=16 and CPU cores)
+mysql-1  | 2026-12-10 16:30:21+00:00 [Note] [Entrypoint]: Initializing database files
+mysql-1  | 2026-12-10T16:30:21.451485Z 0 [System] [MY-015017] [Server] MySQL Server Initialization - start.
+redis-1  | 1:M 10 Dec 2026 16:30:21.280 * <search> Redis version found by RedisSearch : 8.8.1 - oss
+redis-1  | 1:M 10 Dec 2026 16:30:21.280 * <search> RediSearch version 8.8.0 (Git=d2ae026)
+redis-1  | 1:M 10 Dec 2026 16:30:21.280 * <search> Low level api version 1 initialized successfully
+redis-1  | 1:M 10 Dec 2026 16:30:21.280 * <search> gc: ON, prefix min length: 2, min word length to stem: 4, prefix max expansions: 200, query timeout (ms): 500, timeout policy: return, oom policy: return, cursor read size: 1000, cursor max idle (ms): 300000, max doctable size: 1000000, max number of search results:  1000000, default scorer: BM25STD,
+mysql-1  | 2026-12-10T16:30:21.452032Z 0 [System] [MY-013169] [Server] /usr/sbin/mysqld (mysqld 8.4.13) initializing of server in progress as process 80
+mysql-1  | 2026-12-10T16:30:21.452033Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.1'
+mysql-1  | 2026-12-10T16:30:21.454899Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+mysql-1  | 2026-12-10T16:30:21.553475Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+mysql-1  | 2026-12-10T16:30:21.958564Z 6 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.
+redis-1  | 1:M 10 Dec 2026 16:30:21.280 * <search> Initialized thread pools!
+redis-1  | 1:M 10 Dec 2026 16:30:21.280 * <search> Enabled workers threadpool of size 10
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <search> Subscribe to config changes
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <search> Subscribe to cluster slot migration events
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <search> Enabled role change notification
+mysql-1  | 2026-12-10T16:30:23.347744Z 0 [System] [MY-015018] [Server] MySQL Server Initialization - end.
+mysql-1  | 2026-12-10 16:30:23+00:00 [Note] [Entrypoint]: Database files initialized
+mysql-1  | 2026-12-10 16:30:23+00:00 [Note] [Entrypoint]: Starting temporary server
+mysql-1  | 2026-12-10T16:30:23.392341Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+mysql-1  | 2026-12-10T16:30:23.527733Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.13) starting as process 122
+mysql-1  | 2026-12-10T16:30:23.527735Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.1'
+mysql-1  | 2026-12-10T16:30:23.531299Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <search> Cluster configuration: AUTO partitions, type: 0, coordinator timeout: 0ms
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * Module 'search' loaded from /usr/local/lib/redis/modules//redisearch.so
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> RedisTimeSeries version 80800, git_sha=42ca4f1078fca732b7f9256adbf25914d67e1cc9
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> Redis version found by RedisTimeSeries : 8.8.1 - oss
+mysql-1  | 2026-12-10T16:30:23.582722Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+mysql-1  | 2026-12-10T16:30:23.682464Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+mysql-1  | 2026-12-10T16:30:23.682481Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+mysql-1  | 2026-12-10T16:30:23.683409Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+mysql-1  | 2026-12-10T16:30:23.689682Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Socket: /var/run/mysqld/mysqlx.sock
+mysql-1  | 2026-12-10T16:30:23.689708Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 0  MySQL Community Server - GPL.
+mysql-1  | 2026-12-10 16:30:23+00:00 [Note] [Entrypoint]: Temporary server started.
+mysql-1  | '/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+mysql-1  | 2026-12-10 16:30:24+00:00 [Note] [Entrypoint]: GENERATED ROOT PASSWORD: [REDACTED]
+mysql-1  | 2026-12-10 16:30:24+00:00 [Note] [Entrypoint]: Creating database php06
+mysql-1  | 2026-12-10 16:30:24+00:00 [Note] [Entrypoint]: Creating user php06
+mysql-1  | 2026-12-10 16:30:24+00:00 [Note] [Entrypoint]: Giving user php06 access to schema php06
+mysql-1  |
+mysql-1  | 2026-12-10 16:30:24+00:00 [Note] [Entrypoint]: /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/10-schema.sql
+mysql-1  |
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> Registering configuration options: [
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> 	{ ts-compaction-policy   :              }
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> 	{ ts-num-threads         :            3 }
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> 	{ ts-retention-policy    :            0 }
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> 	{ ts-duplicate-policy    :        block }
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> 	{ ts-encoding            :   compressed }
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> ]
+mysql-1  |
+mysql-1  | 2026-12-10 16:30:24+00:00 [Note] [Entrypoint]: Stopping temporary server
+mysql-1  | 2026-12-10T16:30:24.205037Z 14 [System] [MY-013172] [Server] Received SHUTDOWN from user root. Shutting down mysqld (Version: 8.4.13).
+mysql-1  | 2026-12-10T16:30:25.182702Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 8.4.13)  MySQL Community Server - GPL.
+mysql-1  | 2026-12-10T16:30:25.182732Z 0 [System] [MY-015016] [Server] MySQL Server - end.
+mysql-1  | 2026-12-10 16:30:25+00:00 [Note] [Entrypoint]: Temporary server stopped
+mysql-1  |
+mysql-1  | 2026-12-10 16:30:25+00:00 [Note] [Entrypoint]: MySQL init process done. Ready for start up.
+mysql-1  |
+mysql-1  | 2026-12-10T16:30:25.222338Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+mysql-1  | 2026-12-10T16:30:25.359573Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.13) starting as process 1
+mysql-1  | 2026-12-10T16:30:25.359575Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.1'
+mysql-1  | 2026-12-10T16:30:25.361364Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> Detected redis oss
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> Subscribe to ASM events
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * <timeseries> Enabled diskless replication
+redis-1  | 1:M 10 Dec 2026 16:30:21.282 * Module 'timeseries' loaded from /usr/local/lib/redis/modules//redistimeseries.so
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 * <ReJSON> Created new data type 'ReJSON-RL'
+mysql-1  | 2026-12-10T16:30:25.410528Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 * <ReJSON> version: 80800 git sha: unknown branch: unknown
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 * <ReJSON> Exported RedisJSON_V1 API
+mysql-1  | 2026-12-10T16:30:25.505254Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+mysql-1  | 2026-12-10T16:30:25.505269Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+mysql-1  | 2026-12-10T16:30:25.506108Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+mysql-1  | 2026-12-10T16:30:25.512052Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+mysql-1  | 2026-12-10T16:30:25.512085Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 * <ReJSON> Exported RedisJSON_V2 API
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 * <ReJSON> Exported RedisJSON_V3 API
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 * <ReJSON> Exported RedisJSON_V4 API
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 * <ReJSON> Exported RedisJSON_V5 API
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 * <ReJSON> Exported RedisJSON_V6 API
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 * <ReJSON> Exported RedisJSON_V7 API
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 * <ReJSON> Enabled diskless replication
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 * <ReJSON> Initialized shared string cache, thread safe: true.
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 * <search> Acquired RedisJSON_V7 API
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 * Server initialized
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 * Ready to accept connections tcp
+redis-1  | 1:M 10 Dec 2026 16:30:21.283 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.

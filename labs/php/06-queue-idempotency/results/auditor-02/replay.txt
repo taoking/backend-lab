@@ -1,0 +1,108 @@
+utc=2026-12-10T16:30:26Z
+$ ./run.sh seed
+{"event":"seed_initial_state","redis_keys":0,"ledger_count":0,"claim_count":0}
+{"event":"seeded","queue":"php06-f2d4a28b242b","role":"controller","pid":43,"mono_ns":766172397224,"epoch_us":1796920226829313,"arm":"direct","business_id":"php06-direct","uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","job_id":"XJSBB4gDMHEeNB6g3t3xj458MOmP0PTN","payload_attempts":0,"state":{"ready":1,"reserved":0,"delayed":0,"notify":1}}
+{"event":"seeded","queue":"php06-897bcba23dcf","role":"controller","pid":43,"mono_ns":766172823391,"epoch_us":1796920226829740,"arm":"deduplicate","business_id":"php06-deduplicate","uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","job_id":"7vb0yyw0RevEuN9fXBZWu5m4FGeAWFsL","payload_attempts":0,"state":{"ready":1,"reserved":0,"delayed":0,"notify":1}}
+seed_exit=0
+$ ./run.sh run
+{"event":"arm_start","arm":"direct","queue":"php06-f2d4a28b242b","business_id":"php06-direct","uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","state":{"ready":1,"reserved":0,"delayed":0,"notify":1}}
+{"event":"worker_output","queue":"php06-f2d4a28b242b","worker_role":"A","stream":"stdout","data":"  2026-12-10 16:30:26 QueueLab\\PostLedgerJob ......................... RUNNING\n  2026-12-10 16:30:35 QueueLab\\PostLedgerJob ......................... 8s DONE\n  2026-12-10 16:30:35 Worker STOPPED Interrupted\n"}
+{"event":"worker_output","queue":"php06-f2d4a28b242b","worker_role":"B","stream":"stdout","data":"  2026-12-10 16:30:29 QueueLab\\PostLedgerJob ......................... RUNNING\n  2026-12-10 16:30:29 QueueLab\\PostLedgerJob ..................... 5.75ms DONE\n  2026-12-10 16:30:35 Worker STOPPED Interrupted\n"}
+{"seq":1,"event":"seeded","queue":"php06-f2d4a28b242b","role":"controller","pid":43,"mono_ns":766172397224,"epoch_us":1796920226829313,"arm":"direct","business_id":"php06-direct","uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","job_id":"XJSBB4gDMHEeNB6g3t3xj458MOmP0PTN","payload_attempts":0,"state":{"ready":1,"reserved":0,"delayed":0,"notify":1}}
+{"seq":2,"event":"worker_spawn","queue":"php06-f2d4a28b242b","role":"controller","pid":49,"mono_ns":766283838183,"epoch_us":1796920226940754,"worker_role":"A","worker_pid":55,"command":"'/usr/local/bin/php' '/lab/artisan' 'queue:work' 'redis' '--queue=php06-f2d4a28b242b' '--timeout=15' '--tries=2' '--sleep=1' '--no-interaction' '--no-ansi'"}
+{"seq":3,"event":"worker_start","queue":"php06-f2d4a28b242b","role":"A","pid":55,"mono_ns":766326399516,"epoch_us":1796920226983316,"connection":"redis","driver":"redis","redis_client":"predis","retry_after":3,"block_for":null,"timeout":"15","tries":"2","sleep":"1"}
+{"seq":4,"event":"poll_start","queue":"php06-f2d4a28b242b","role":"A","pid":55,"mono_ns":766329503349,"epoch_us":1796920226986420,"poll":1}
+{"seq":5,"event":"job_processing","queue":"php06-f2d4a28b242b","role":"A","pid":55,"mono_ns":766331120099,"epoch_us":1796920226988036,"uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","attempt":1,"poll":1,"reserved_key":"queues:php06-f2d4a28b242b:reserved","reserved":[{"uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","attempt":1,"score":1796920229}],"job_timeout":null}
+{"seq":6,"event":"job_start","queue":"php06-f2d4a28b242b","role":"A","pid":55,"mono_ns":766331939016,"epoch_us":1796920226988855,"uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","attempt":1,"business_id":"php06-direct"}
+{"seq":7,"event":"worker_spawn","queue":"php06-f2d4a28b242b","role":"controller","pid":49,"mono_ns":766355338766,"epoch_us":1796920227012255,"worker_role":"B","worker_pid":58,"command":"'/usr/local/bin/php' '/lab/artisan' 'queue:work' 'redis' '--queue=php06-f2d4a28b242b' '--timeout=15' '--tries=2' '--sleep=1' '--no-interaction' '--no-ansi'"}
+{"seq":8,"event":"worker_start","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":766399526891,"epoch_us":1796920227056443,"connection":"redis","driver":"redis","redis_client":"predis","retry_after":3,"block_for":null,"timeout":"15","tries":"2","sleep":"1"}
+{"seq":9,"event":"poll_start","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":766402455933,"epoch_us":1796920227059372,"poll":1}
+{"seq":10,"event":"poll_empty","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":766402906974,"epoch_us":1796920227059823,"poll":1}
+{"seq":11,"event":"poll_start","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":767403901975,"epoch_us":1796920228060819,"poll":2}
+{"seq":12,"event":"poll_empty","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":767404763767,"epoch_us":1796920228061680,"poll":2}
+{"seq":13,"event":"poll_start","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":768406517975,"epoch_us":1796920229063435,"poll":3}
+{"seq":14,"event":"job_processing","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":768410740559,"epoch_us":1796920229067657,"uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","attempt":2,"poll":3,"reserved_key":"queues:php06-f2d4a28b242b:reserved","reserved":[{"uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","attempt":2,"score":1796920232}],"job_timeout":null}
+{"seq":15,"event":"job_start","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":768412847184,"epoch_us":1796920229069763,"uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","attempt":2,"business_id":"php06-direct"}
+{"seq":16,"event":"transaction_begin","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":768414371600,"epoch_us":1796920229071288,"uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","attempt":2,"business_id":"php06-direct","mysql_connection_id":11}
+{"seq":17,"event":"transaction_commit","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":768416190475,"epoch_us":1796920229073107,"uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","attempt":2,"business_id":"php06-direct","mysql_connection_id":11,"amount_cents":100}
+{"seq":18,"event":"job_end","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":768416308600,"epoch_us":1796920229073225,"uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","attempt":2,"business_id":"php06-direct","outcome":"posted"}
+{"seq":19,"event":"job_processed","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":768416815184,"epoch_us":1796920229073731,"uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","attempt":2,"reserved_count":0}
+{"seq":20,"event":"poll_start","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":768417481892,"epoch_us":1796920229074398,"poll":4}
+{"seq":21,"event":"poll_empty","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":768417906059,"epoch_us":1796920229074822,"poll":4}
+{"seq":22,"event":"poll_start","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":769424249476,"epoch_us":1796920230081166,"poll":5}
+{"seq":23,"event":"poll_empty","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":769425057184,"epoch_us":1796920230081973,"poll":5}
+{"seq":24,"event":"poll_start","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":770429276351,"epoch_us":1796920231086194,"poll":6}
+{"seq":25,"event":"poll_empty","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":770430068810,"epoch_us":1796920231086985,"poll":6}
+{"seq":26,"event":"poll_start","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":771432073102,"epoch_us":1796920232088991,"poll":7}
+{"seq":27,"event":"poll_empty","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":771433052810,"epoch_us":1796920232089969,"poll":7}
+{"seq":28,"event":"poll_start","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":772437312686,"epoch_us":1796920233094230,"poll":8}
+{"seq":29,"event":"poll_empty","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":772438154894,"epoch_us":1796920233095071,"poll":8}
+{"seq":30,"event":"poll_start","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":773440342353,"epoch_us":1796920234097260,"poll":9}
+{"seq":31,"event":"poll_empty","queue":"php06-f2d4a28b242b","role":"B","pid":58,"mono_ns":773441342269,"epoch_us":1796920234098259,"poll":9}
+{"seq":32,"event":"release_signal","queue":"php06-f2d4a28b242b","role":"controller","pid":49,"mono_ns":774334782645,"epoch_us":1796920234991700,"target_mono_ns":774331939016}
+{"seq":33,"event":"release_seen","queue":"php06-f2d4a28b242b","role":"A","pid":55,"mono_ns":774351694895,"epoch_us":1796920235008611,"uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","attempt":1,"business_id":"php06-direct"}
+{"seq":34,"event":"transaction_begin","queue":"php06-f2d4a28b242b","role":"A","pid":55,"mono_ns":774353396728,"epoch_us":1796920235010313,"uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","attempt":1,"business_id":"php06-direct","mysql_connection_id":12}
+{"seq":35,"event":"transaction_commit","queue":"php06-f2d4a28b242b","role":"A","pid":55,"mono_ns":774355137187,"epoch_us":1796920235012054,"uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","attempt":1,"business_id":"php06-direct","mysql_connection_id":12,"amount_cents":100}
+{"seq":36,"event":"job_end","queue":"php06-f2d4a28b242b","role":"A","pid":55,"mono_ns":774355308270,"epoch_us":1796920235012225,"uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","attempt":1,"business_id":"php06-direct","outcome":"posted"}
+{"seq":37,"event":"job_processed","queue":"php06-f2d4a28b242b","role":"A","pid":55,"mono_ns":774356020228,"epoch_us":1796920235012937,"uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","attempt":1,"reserved_count":0}
+{"seq":38,"event":"poll_start","queue":"php06-f2d4a28b242b","role":"A","pid":55,"mono_ns":774357552312,"epoch_us":1796920235014469,"poll":2}
+{"seq":39,"event":"poll_empty","queue":"php06-f2d4a28b242b","role":"A","pid":55,"mono_ns":774358199103,"epoch_us":1796920235015115,"poll":2}
+{"seq":40,"event":"worker_exit","queue":"php06-f2d4a28b242b","role":"controller","pid":49,"mono_ns":774365470187,"epoch_us":1796920235022387,"worker_role":"A","code":0}
+{"seq":41,"event":"worker_exit","queue":"php06-f2d4a28b242b","role":"controller","pid":49,"mono_ns":774371262645,"epoch_us":1796920235028179,"worker_role":"B","code":0}
+{"event":"arm_final","arm":"direct","queue":"php06-f2d4a28b242b","business_id":"php06-direct","uuid":"3cae1041-aed9-47a5-8bc0-86db4d440246","state":{"ready":0,"reserved":0,"delayed":0,"notify":0},"observer_connection_id":13,"ledger_rows":[{"id":1,"business_id":"php06-direct","amount_cents":100},{"id":2,"business_id":"php06-direct","amount_cents":100}],"claim_rows":[],"total_cents":200}
+{"event":"arm_verified","arm":"direct","attempts":2,"ledger_rows":2,"total_cents":200}
+{"event":"arm_start","arm":"deduplicate","queue":"php06-897bcba23dcf","business_id":"php06-deduplicate","uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","state":{"ready":1,"reserved":0,"delayed":0,"notify":1}}
+{"event":"worker_output","queue":"php06-897bcba23dcf","worker_role":"A","stream":"stdout","data":"  2026-12-10 16:30:35 QueueLab\\PostLedgerJob ......................... RUNNING\n  2026-12-10 16:30:43 QueueLab\\PostLedgerJob ......................... 8s DONE\n  2026-12-10 16:30:43 Worker STOPPED Interrupted\n"}
+{"event":"worker_output","queue":"php06-897bcba23dcf","worker_role":"B","stream":"stdout","data":"  2026-12-10 16:30:38 QueueLab\\PostLedgerJob ......................... RUNNING\n  2026-12-10 16:30:38 QueueLab\\PostLedgerJob ..................... 6.12ms DONE\n  2026-12-10 16:30:43 Worker STOPPED Interrupted\n"}
+{"seq":1,"event":"seeded","queue":"php06-897bcba23dcf","role":"controller","pid":43,"mono_ns":766172823391,"epoch_us":1796920226829740,"arm":"deduplicate","business_id":"php06-deduplicate","uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","job_id":"7vb0yyw0RevEuN9fXBZWu5m4FGeAWFsL","payload_attempts":0,"state":{"ready":1,"reserved":0,"delayed":0,"notify":1}}
+{"seq":2,"event":"worker_spawn","queue":"php06-897bcba23dcf","role":"controller","pid":49,"mono_ns":774375079645,"epoch_us":1796920235031996,"worker_role":"A","worker_pid":61,"command":"'/usr/local/bin/php' '/lab/artisan' 'queue:work' 'redis' '--queue=php06-897bcba23dcf' '--timeout=15' '--tries=2' '--sleep=1' '--no-interaction' '--no-ansi'"}
+{"seq":3,"event":"worker_start","queue":"php06-897bcba23dcf","role":"A","pid":61,"mono_ns":774438669645,"epoch_us":1796920235095586,"connection":"redis","driver":"redis","redis_client":"predis","retry_after":3,"block_for":null,"timeout":"15","tries":"2","sleep":"1"}
+{"seq":4,"event":"poll_start","queue":"php06-897bcba23dcf","role":"A","pid":61,"mono_ns":774441576103,"epoch_us":1796920235098492,"poll":1}
+{"seq":5,"event":"job_processing","queue":"php06-897bcba23dcf","role":"A","pid":61,"mono_ns":774443328228,"epoch_us":1796920235100244,"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":1,"poll":1,"reserved_key":"queues:php06-897bcba23dcf:reserved","reserved":[{"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":1,"score":1796920238}],"job_timeout":null}
+{"seq":6,"event":"job_start","queue":"php06-897bcba23dcf","role":"A","pid":61,"mono_ns":774444215020,"epoch_us":1796920235101131,"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":1,"business_id":"php06-deduplicate"}
+{"seq":7,"event":"worker_spawn","queue":"php06-897bcba23dcf","role":"controller","pid":49,"mono_ns":774459655103,"epoch_us":1796920235116571,"worker_role":"B","worker_pid":64,"command":"'/usr/local/bin/php' '/lab/artisan' 'queue:work' 'redis' '--queue=php06-897bcba23dcf' '--timeout=15' '--tries=2' '--sleep=1' '--no-interaction' '--no-ansi'"}
+{"seq":8,"event":"worker_start","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":774504123770,"epoch_us":1796920235161040,"connection":"redis","driver":"redis","redis_client":"predis","retry_after":3,"block_for":null,"timeout":"15","tries":"2","sleep":"1"}
+{"seq":9,"event":"poll_start","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":774506889353,"epoch_us":1796920235163806,"poll":1}
+{"seq":10,"event":"poll_empty","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":774507368395,"epoch_us":1796920235164285,"poll":1}
+{"seq":11,"event":"poll_start","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":775513134145,"epoch_us":1796920236170051,"poll":2}
+{"seq":12,"event":"poll_empty","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":775513941604,"epoch_us":1796920236170858,"poll":2}
+{"seq":13,"event":"poll_start","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":776518194729,"epoch_us":1796920237175112,"poll":3}
+{"seq":14,"event":"poll_empty","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":776518898063,"epoch_us":1796920237175814,"poll":3}
+{"seq":15,"event":"poll_start","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":777522950813,"epoch_us":1796920238179868,"poll":4}
+{"seq":16,"event":"job_processing","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":777527062271,"epoch_us":1796920238183979,"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":2,"poll":4,"reserved_key":"queues:php06-897bcba23dcf:reserved","reserved":[{"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":2,"score":1796920241}],"job_timeout":null}
+{"seq":17,"event":"job_start","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":777529041271,"epoch_us":1796920238185958,"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":2,"business_id":"php06-deduplicate"}
+{"seq":18,"event":"transaction_begin","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":777530466021,"epoch_us":1796920238187382,"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":2,"business_id":"php06-deduplicate","mysql_connection_id":14}
+{"seq":19,"event":"claim_inserted","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":777530885563,"epoch_us":1796920238187802,"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":2,"business_id":"php06-deduplicate","mysql_connection_id":14}
+{"seq":20,"event":"transaction_commit","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":777532580396,"epoch_us":1796920238189497,"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":2,"business_id":"php06-deduplicate","mysql_connection_id":14,"amount_cents":100}
+{"seq":21,"event":"job_end","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":777532743021,"epoch_us":1796920238189659,"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":2,"business_id":"php06-deduplicate","outcome":"posted"}
+{"seq":22,"event":"job_processed","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":777533431396,"epoch_us":1796920238190348,"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":2,"reserved_count":0}
+{"seq":23,"event":"poll_start","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":777533992730,"epoch_us":1796920238190909,"poll":5}
+{"seq":24,"event":"poll_empty","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":777534434646,"epoch_us":1796920238191351,"poll":5}
+{"seq":25,"event":"poll_start","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":778536427980,"epoch_us":1796920239193345,"poll":6}
+{"seq":26,"event":"poll_empty","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":778537075022,"epoch_us":1796920239193991,"poll":6}
+{"seq":27,"event":"poll_start","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":779539197022,"epoch_us":1796920240196114,"poll":7}
+{"seq":28,"event":"poll_empty","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":779539877106,"epoch_us":1796920240196793,"poll":7}
+{"seq":29,"event":"poll_start","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":780543399106,"epoch_us":1796920241200628,"poll":8}
+{"seq":30,"event":"poll_empty","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":780544252397,"epoch_us":1796920241201479,"poll":8}
+{"seq":31,"event":"poll_start","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":781547271856,"epoch_us":1796920242204500,"poll":9}
+{"seq":32,"event":"poll_empty","queue":"php06-897bcba23dcf","role":"B","pid":64,"mono_ns":781548036189,"epoch_us":1796920242205263,"poll":9}
+{"seq":33,"event":"release_signal","queue":"php06-897bcba23dcf","role":"controller","pid":49,"mono_ns":782448650606,"epoch_us":1796920243105879,"target_mono_ns":782444215020}
+{"seq":34,"event":"release_seen","queue":"php06-897bcba23dcf","role":"A","pid":61,"mono_ns":782461129273,"epoch_us":1796920243118356,"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":1,"business_id":"php06-deduplicate"}
+{"seq":35,"event":"transaction_begin","queue":"php06-897bcba23dcf","role":"A","pid":61,"mono_ns":782462175273,"epoch_us":1796920243119402,"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":1,"business_id":"php06-deduplicate","mysql_connection_id":15}
+{"seq":36,"event":"claim_duplicate","queue":"php06-897bcba23dcf","role":"A","pid":61,"mono_ns":782462514690,"epoch_us":1796920243119742,"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":1,"business_id":"php06-deduplicate","mysql_connection_id":15,"sqlstate":"23000","mysql_error":1062,"mysql_message":"Duplicate entry 'php06-deduplicate' for key 'operation_claims.PRIMARY'"}
+{"seq":37,"event":"transaction_rollback","queue":"php06-897bcba23dcf","role":"A","pid":61,"mono_ns":782462642606,"epoch_us":1796920243119870,"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":1,"business_id":"php06-deduplicate","mysql_connection_id":15}
+{"seq":38,"event":"job_end","queue":"php06-897bcba23dcf","role":"A","pid":61,"mono_ns":782462722315,"epoch_us":1796920243119949,"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":1,"business_id":"php06-deduplicate","outcome":"duplicate"}
+{"seq":39,"event":"job_processed","queue":"php06-897bcba23dcf","role":"A","pid":61,"mono_ns":782463126690,"epoch_us":1796920243120354,"uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","attempt":1,"reserved_count":0}
+{"seq":40,"event":"poll_start","queue":"php06-897bcba23dcf","role":"A","pid":61,"mono_ns":782464159815,"epoch_us":1796920243121387,"poll":2}
+{"seq":41,"event":"poll_empty","queue":"php06-897bcba23dcf","role":"A","pid":61,"mono_ns":782464590481,"epoch_us":1796920243121818,"poll":2}
+{"seq":42,"event":"worker_exit","queue":"php06-897bcba23dcf","role":"controller","pid":49,"mono_ns":782474474773,"epoch_us":1796920243131702,"worker_role":"A","code":0}
+{"seq":43,"event":"worker_exit","queue":"php06-897bcba23dcf","role":"controller","pid":49,"mono_ns":782478472190,"epoch_us":1796920243135699,"worker_role":"B","code":0}
+{"event":"arm_final","arm":"deduplicate","queue":"php06-897bcba23dcf","business_id":"php06-deduplicate","uuid":"baf618ef-53b0-467f-879b-3a0139a463e7","state":{"ready":0,"reserved":0,"delayed":0,"notify":0},"observer_connection_id":16,"ledger_rows":[{"id":3,"business_id":"php06-deduplicate","amount_cents":100}],"claim_rows":["php06-deduplicate"],"total_cents":100}
+{"event":"arm_verified","arm":"deduplicate","attempts":2,"ledger_rows":1,"total_cents":100}
+{"event":"rollback_probe","stage":"before","mysql_connection_id":18,"business_id":"php06-rollback","ledger_rows":[],"claim_rows":[],"total_cents":0}
+{"event":"rollback_probe","stage":"writer_uncommitted","mysql_connection_id":17,"business_id":"php06-rollback","ledger_rows":[{"id":4,"business_id":"php06-rollback","amount_cents":100}],"claim_rows":["php06-rollback"],"total_cents":100}
+{"event":"rollback_probe","stage":"observer_before_rollback","mysql_connection_id":18,"business_id":"php06-rollback","ledger_rows":[],"claim_rows":[],"total_cents":0}
+{"event":"rollback_probe","stage":"observer_after_rollback","mysql_connection_id":18,"business_id":"php06-rollback","ledger_rows":[],"claim_rows":[],"total_cents":0}
+{"event":"rollback_probe","stage":"observer_after_retry_commit","mysql_connection_id":18,"business_id":"php06-rollback","ledger_rows":[{"id":5,"business_id":"php06-rollback","amount_cents":100}],"claim_rows":["php06-rollback"],"total_cents":100}
+run_exit=0
+utc=2026-12-10T16:30:43Z

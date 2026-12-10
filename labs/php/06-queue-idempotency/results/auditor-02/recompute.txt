@@ -1,0 +1,33 @@
+fresh instances: author={'queue': '5f2ce342489d0cc245c2915fd44577877dc3240af05a0e5dd2497e7a5e0f9cef', 'redis': 'd7df17906eb5ec1edddefd80d2719ce0f75702deae43d0fd42fafb95982bce6c', 'mysql': 'aa96beb85e6d8742dd94fdb481d36b7cdc9d2207f31edbbaf8362dd87e778f78'}, redis=43faaf3934d3786e8e60e47ece9f0543fed9022f, mysql=47852eeb-f4b6-11f1-a260-8edafca35de8
+fresh instances: auditor={'queue': '01a70f2fd16467c17af2e2e11575b63ee0937e7da9ba8df6b441705fd45ea2e4', 'redis': '3a27f323c6a5c70ea5c8877be87c911be2143ff37297886ec1ec7ea144c1cd32', 'mysql': '45c4c9abb21af25ea60f663dc08d4479b33cfd278d128bc9ce88332629d9faae'}, redis=d91227737958e469979ada7e2fe7c88127e21eb1, mysql=fe662848-f4b6-11f1-ad92-b6a7a0c535d9
+author reset same instance: {'redis_keys': 5, 'ledger_count': 4, 'claim_count': 2} -> {'redis_keys': 0, 'ledger_count': 0, 'claim_count': 0}
+results/executor-03/fresh.txt
+  direct: uuid=630a04aa-f02a-4fbc-9408-e4be6b27bf47; PIDs A/B=60/63; scores A/B=1796919923/1796919926; B pre-expiry empty polls=3
+    B claim after A expiry=260.086 ms; B processed before release=4914.039 ms; release drift=1.244 ms; A processed after release=17.622 ms
+    MySQL B/A/observer=[13, 14, 15]; ledger / claim / cents=(2, 0, 200); Redis ready/reserved/delayed/notify=0
+  duplicate code/message: 23000/1062 Duplicate entry 'php06-deduplicate' for key 'operation_claims.PRIMARY'
+  deduplicate: uuid=66ad377f-7f64-41ee-b8ac-213dd7611fe1; PIDs A/B=66/69; scores A/B=1796919931/1796919934; B pre-expiry empty polls=3
+    B claim after A expiry=371.299 ms; B processed before release=4915.779 ms; release drift=0.530 ms; A processed after release=22.175 ms
+    MySQL B/A/observer=[16, 17, 18]; ledger / claim / cents=(1, 1, 100); Redis ready/reserved/delayed/notify=0
+  probe: writer=19 observer=20; (ledger, claim, cents)=[(0, 0, 0), (1, 1, 100), (0, 0, 0), (0, 0, 0), (1, 1, 100)]; rolled back ledger=4, committed ledger=5
+results/executor-03/after-reset.txt
+  direct: uuid=6f29c47d-d0dc-4b01-bfcc-9d174fc09d0f; PIDs A/B=91/94; scores A/B=1796919939/1796919942; B pre-expiry empty polls=2
+    B claim after A expiry=65.169 ms; B processed before release=5922.269 ms; release drift=4.737 ms; A processed after release=13.535 ms
+    MySQL B/A/observer=[24, 25, 26]; ledger / claim / cents=(2, 0, 200); Redis ready/reserved/delayed/notify=0
+  duplicate code/message: 23000/1062 Duplicate entry 'php06-deduplicate' for key 'operation_claims.PRIMARY'
+  deduplicate: uuid=85978e23-13aa-47a9-9823-471146e59858; PIDs A/B=97/100; scores A/B=1796919948/1796919951; B pre-expiry empty polls=3
+    B claim after A expiry=156.034 ms; B processed before release=4923.160 ms; release drift=3.030 ms; A processed after release=28.105 ms
+    MySQL B/A/observer=[27, 28, 29]; ledger / claim / cents=(1, 1, 100); Redis ready/reserved/delayed/notify=0
+  probe: writer=30 observer=31; (ledger, claim, cents)=[(0, 0, 0), (1, 1, 100), (0, 0, 0), (0, 0, 0), (1, 1, 100)]; rolled back ledger=9, committed ledger=10
+  reset preserved AUTO_INCREMENT: author first run last committed id=5, rerun first id=6
+results/auditor-02/replay.txt
+  direct: uuid=3cae1041-aed9-47a5-8bc0-86db4d440246; PIDs A/B=55/58; scores A/B=1796920229/1796920232; B pre-expiry empty polls=2
+    B claim after A expiry=67.657 ms; B processed before release=5917.967 ms; release drift=2.844 ms; A processed after release=21.238 ms
+    MySQL B/A/observer=[11, 12, 13]; ledger / claim / cents=(2, 0, 200); Redis ready/reserved/delayed/notify=0
+  duplicate code/message: 23000/1062 Duplicate entry 'php06-deduplicate' for key 'operation_claims.PRIMARY'
+  deduplicate: uuid=baf618ef-53b0-467f-879b-3a0139a463e7; PIDs A/B=61/64; scores A/B=1796920238/1796920241; B pre-expiry empty polls=3
+    B claim after A expiry=183.979 ms; B processed before release=4915.219 ms; release drift=4.436 ms; A processed after release=14.476 ms
+    MySQL B/A/observer=[14, 15, 16]; ledger / claim / cents=(1, 1, 100); Redis ready/reserved/delayed/notify=0
+  probe: writer=17 observer=18; (ledger, claim, cents)=[(0, 0, 0), (1, 1, 100), (0, 0, 0), (0, 0, 0), (1, 1, 100)]; rolled back ledger=4, committed ledger=5
+  independent mysql CLI ledger=[(1, 'php06-direct', 100), (2, 'php06-direct', 100), (3, 'php06-deduplicate', 100), (5, 'php06-rollback', 100)]; claims=['php06-deduplicate', 'php06-rollback']; Redis trace/manifest/release keys=5
+PASS (independent Python assertions using raw JSON events and MySQL CLI output)

@@ -26,10 +26,12 @@
 02-opcache-release | EXECUTED | executor | php-02-executor | 02-opcache-release/run.sh,02-opcache-release/README.md,02-opcache-release/results/executor-03/environment.txt,02-opcache-release/results/executor-03/fresh.txt,02-opcache-release/results/executor-03/after-reset.txt,02-opcache-release/results/executor-03/cleanup.txt
 02-opcache-release | AUDITED | auditor | php-02-auditor | 02-opcache-release/results/audit-01.md,02-opcache-release/results/auditor-01/replay.txt,02-opcache-release/results/auditor-01/environment.txt,02-opcache-release/results/auditor-01/container-logs.txt,02-opcache-release/results/auditor-01/cleanup.txt,02-opcache-release/results/auditor-01/verification.txt
 02-opcache-release | ACCEPTED | coordinator | php-02-coordinator | 02-opcache-release/results/acceptance.md
+03-zend-cycle-gc | CONFIRMED | owner | php-owner | 03-zend-cycle-gc/design.md
 ```
 
 ## 待协调
 
 - 01 已签收，完成实施首跑、同实例复位与独立复跑，回环端口 `13700` 已释放。[01 验收](01-fpm-worker-queue/results/acceptance.md)
 - 02 已签收，完成实施首跑、同实例复位与独立复跑，回环端口 `13701` 已释放。[02 验收](02-opcache-release/results/acceptance.md)
-- 03 在 02 签收后冻结设计。Octane 与 Laravel Queue 等待另行立项。
+- 03 在 `lab/php-03-zend-cycle-gc` 以两个全新 PHP CLI 进程对照，使用 `lab-php`，无宿主机端口。[03 设计](03-zend-cycle-gc/design.md)
+- Octane 与 Laravel Queue 等待另行立项。

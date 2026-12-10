@@ -17,6 +17,7 @@
 - Java 10 已签收，回环端口 `13520` 及运行资源已释放。Java 11 已签收。jcstress 动态回环端口、实验 JVM 和运行目录均已释放。[验收](labs/java/11-safe-publication-c2/results/acceptance.md)
 - Redis 06（PHP）已签收。实施与独立审核共完成 12 臂，`lab-redis` 项目容器、网络、卷和临时目录已释放，实验无宿主端口。[Redis 06 验收](labs/redis/06-sentinel-failover/results/acceptance.md)
 - PHP 01、02 已签收，`lab-php` 项目容器、网络、卷和回环端口 `13700`、`13701` 已释放。下一题为 Zend 引用计数与循环回收。[PHP 01 验收](labs/php/01-fpm-worker-queue/results/acceptance.md) · [PHP 02 验收](labs/php/02-opcache-release/results/acceptance.md)
+- PHP 03 已定稿，分支 `lab/php-03-zend-cycle-gc`，方向工作树 `../backend-lab-php`，Compose `lab-php`，无宿主端口。[PHP 03 设计](labs/php/03-zend-cycle-gc/design.md)
 
 ## 本轮已验收的两项扩展
 

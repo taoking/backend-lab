@@ -1,0 +1,32 @@
+$ date -u +%FT%TZ
+2026-12-10T16:49:00Z
+$ ./run.sh down
+ Container lab-scenario-transactional-outbox-php-1 Stopping 
+ Container lab-scenario-transactional-outbox-php-1 Stopped 
+ Container lab-scenario-transactional-outbox-php-1 Removing 
+ Container lab-scenario-transactional-outbox-php-1 Removed 
+ Container lab-scenario-transactional-outbox-rabbitmq-1 Stopping 
+ Container lab-scenario-transactional-outbox-mysql-1 Stopping 
+ Container lab-scenario-transactional-outbox-rabbitmq-1 Stopped 
+ Container lab-scenario-transactional-outbox-rabbitmq-1 Removing 
+ Container lab-scenario-transactional-outbox-mysql-1 Stopped 
+ Container lab-scenario-transactional-outbox-mysql-1 Removing 
+ Container lab-scenario-transactional-outbox-rabbitmq-1 Removed 
+ Container lab-scenario-transactional-outbox-mysql-1 Removed 
+ Network lab-scenario-transactional-outbox_default Removing 
+ Volume lab-scenario-transactional-outbox_mysql-data Removing 
+ Volume lab-scenario-transactional-outbox_rabbitmq-data Removing 
+ Volume lab-scenario-transactional-outbox_mysql-data Removed 
+ Volume lab-scenario-transactional-outbox_rabbitmq-data Removed 
+ Network lab-scenario-transactional-outbox_default Removed 
+down_exit=0
+$ compose ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+$ docker ps -a --filter label=com.docker.compose.project=lab-scenario-transactional-outbox
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker volume ls --filter label=com.docker.compose.project=lab-scenario-transactional-outbox
+DRIVER    VOLUME NAME
+$ docker network ls --filter label=com.docker.compose.project=lab-scenario-transactional-outbox
+NETWORK ID   NAME      DRIVER    SCOPE
+$ find ../../.. -maxdepth 3 -type d -name .lab-data
+remaining_project_containers=0 remaining_project_volumes=0 remaining_project_networks=0

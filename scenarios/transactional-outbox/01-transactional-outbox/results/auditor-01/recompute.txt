@@ -1,0 +1,24 @@
+Independent Python 3 recompute from process exits, SQL rows, publisher callbacks, queue and delivery traces. group_result excluded.
+results/executor-01/fresh.txt seed=(empty SQL, empty queue)
+  A producer_pid=61 observer_connection=12 post_exit=(orders=1, pending=0, ready=0) confirm/get/ack/conflicts/ledger=(0,0,0,0,0) cents=0
+  B producer_pid=64 observer_connection=19 post_exit=(orders=1, pending=1, ready=0) confirm/get/ack/conflicts/ledger=(1,1,1,0,1) cents=100
+  C first_relay_pid=68 second_relay_pid=69 sql_connection=28 after_first_exit=(pending=1, ready=1)
+  C producer_pid=67 observer_connection=26 post_exit=(orders=1, pending=1, ready=0) confirm/get/ack/conflicts/ledger=(2,2,2,1,1) cents=100
+  rollback inserts=(1,1) independent_connection=35 final=(orders=0, outbox=0, ready=0)
+results/executor-01/after-reset.txt seed=(empty SQL, empty queue)
+  A producer_pid=91 observer_connection=42 post_exit=(orders=1, pending=0, ready=0) confirm/get/ack/conflicts/ledger=(0,0,0,0,0) cents=0
+  B producer_pid=94 observer_connection=49 post_exit=(orders=1, pending=1, ready=0) confirm/get/ack/conflicts/ledger=(1,1,1,0,1) cents=100
+  C first_relay_pid=98 second_relay_pid=99 sql_connection=58 after_first_exit=(pending=1, ready=1)
+  C producer_pid=97 observer_connection=56 post_exit=(orders=1, pending=1, ready=0) confirm/get/ack/conflicts/ledger=(2,2,2,1,1) cents=100
+  rollback inserts=(1,1) independent_connection=65 final=(orders=0, outbox=0, ready=0)
+results/auditor-01/replay.txt seed=(empty SQL, empty queue)
+  A producer_pid=61 observer_connection=12 post_exit=(orders=1, pending=0, ready=0) confirm/get/ack/conflicts/ledger=(0,0,0,0,0) cents=0
+  B producer_pid=64 observer_connection=19 post_exit=(orders=1, pending=1, ready=0) confirm/get/ack/conflicts/ledger=(1,1,1,0,1) cents=100
+  C first_relay_pid=68 second_relay_pid=69 sql_connection=28 after_first_exit=(pending=1, ready=1)
+  C producer_pid=67 observer_connection=26 post_exit=(orders=1, pending=1, ready=0) confirm/get/ack/conflicts/ledger=(2,2,2,1,1) cents=100
+  rollback inserts=(1,1) independent_connection=35 final=(orders=0, outbox=0, ready=0)
+mysql_uuid executor=c635be93-f4b8-11f1-9d8c-8a3fffec5225 auditor=799b5d9a-f4b9-11f1-b73a-06f65f66d95b distinct=true
+executor_reset same_container_ids_and_start_times=true deleted={'ledger': 2, 'processed_events': 2, 'outbox': 2, 'orders': 3} discarded=0
+broker_management {'publish': 3, 'get': 3, 'ack': 3, 'redeliver': 0} ready=0 unacknowledged=0 consumers=0
+container_log_temporary_root_password_masked=true
+Independent recompute PASS

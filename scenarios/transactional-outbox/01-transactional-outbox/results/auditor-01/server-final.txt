@@ -1,0 +1,64 @@
+$ date -u +%FT%TZ
+2026-12-10T16:48:37Z
+$ compose exec -T mysql sh -c MYSQL_PWD=\"\$MYSQL_PASSWORD\"\ mysql\ --host=127.0.0.1\ --user=\"\$MYSQL_USER\"\ --database=\"\$MYSQL_DATABASE\"\ --table
++---------------+--------------------------------------+---------------------+
+| mysql_version | server_uuid                          | observer_connection |
++---------------+--------------------------------------+---------------------+
+| 8.4.13        | 799b5d9a-f4b9-11f1-b73a-06f65f66d95b |                  38 |
++---------------+--------------------------------------+---------------------+
++------------------+--------+
+| TABLE_NAME       | ENGINE |
++------------------+--------+
+| ledger           | InnoDB |
+| orders           | InnoDB |
+| outbox           | InnoDB |
+| processed_events | InnoDB |
++------------------+--------+
++------------------+------------+------------+-------------+
+| TABLE_NAME       | INDEX_NAME | NON_UNIQUE | COLUMN_NAME |
++------------------+------------+------------+-------------+
+| ledger           | order_id   |          1 | order_id    |
+| ledger           | PRIMARY    |          0 | id          |
+| processed_events | PRIMARY    |          0 | event_id    |
++------------------+------------+------------+-------------+
++----------+--------------+
+| order_id | amount_cents |
++----------+--------------+
+| order-A  |          100 |
+| order-B  |          100 |
+| order-C  |          100 |
++----------+--------------+
++----------+----------+--------------+----------------------------+
+| event_id | order_id | amount_cents | sent_at                    |
++----------+----------+--------------+----------------------------+
+| event-B  | order-B  |          100 | 2026-12-10 16:48:36.936826 |
+| event-C  | order-C  |          100 | 2026-12-10 16:48:37.026142 |
++----------+----------+--------------+----------------------------+
++----------+
+| event_id |
++----------+
+| event-B  |
+| event-C  |
++----------+
++----+----------+----------+--------------+
+| id | event_id | order_id | amount_cents |
++----+----------+----------+--------------+
+|  1 | event-B  | order-B  |          100 |
+|  2 | event-C  | order-C  |          100 |
++----+----------+----------+--------------+
++----------+-------------+-------------+
+| event_id | ledger_rows | total_cents |
++----------+-------------+-------------+
+| event-B  |           1 |         100 |
+| event-C  |           1 |         100 |
++----------+-------------+-------------+
++-----------------+-----------------+
+| rollback_orders | rollback_outbox |
++-----------------+-----------------+
+|               0 |               0 |
++-----------------+-----------------+
+$ compose exec -T rabbitmq rabbitmqctl -q --formatter json list_queues -p outbox-lab name type durable messages_ready messages_unacknowledged consumers
+[
+{"name":"order-created","type":"classic","messages_unacknowledged":0,"consumers":0,"durable":true,"messages_ready":0}
+]
+$ compose exec -T rabbitmq rabbitmqctl -q list_connections name vhost state

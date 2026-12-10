@@ -18,9 +18,11 @@
 01-fpm-worker-queue | EXECUTED | executor | php-01-executor | 01-fpm-worker-queue/run.sh,01-fpm-worker-queue/README.md,01-fpm-worker-queue/results/executor-03/environment.txt,01-fpm-worker-queue/results/executor-03/fresh.txt,01-fpm-worker-queue/results/executor-03/after-reset.txt,01-fpm-worker-queue/results/executor-03/cleanup.txt
 01-fpm-worker-queue | AUDITED | auditor | php-01-auditor | 01-fpm-worker-queue/results/audit-01.md,01-fpm-worker-queue/results/auditor-01/replay.txt,01-fpm-worker-queue/results/auditor-01/environment.txt,01-fpm-worker-queue/results/auditor-01/container-logs.txt,01-fpm-worker-queue/results/auditor-01/cleanup.txt,01-fpm-worker-queue/results/auditor-01/verification.txt
 01-fpm-worker-queue | ACCEPTED | coordinator | php-01-coordinator | 01-fpm-worker-queue/results/acceptance.md
+02-opcache-release | CONFIRMED | owner | php-owner | 02-opcache-release/design.md
 ```
 
 ## 待协调
 
 - 01 已签收，完成实施首跑、同实例复位与独立复跑，回环端口 `13700` 已释放。[01 验收](01-fpm-worker-queue/results/acceptance.md)
-- 02、03 沿用已确认的顺序，在上一题签收后冻结各自设计。Octane 与 Laravel Queue 等待另行立项。
+- 02 在 `lab/php-02-opcache-release` 以 PHP-FPM 独立内存缓存对照，回环端口 `13701`。[02 设计](02-opcache-release/design.md)
+- 03 在 02 签收后冻结设计。Octane 与 Laravel Queue 等待另行立项。

@@ -1,0 +1,175 @@
+$ ./run.sh up
+ Image lab-scenario-transactional-outbox-php:8.4.28 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 687B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 866B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [php_runtime 1/3] FROM docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+#6 resolve docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df done
+#6 DONE 0.0s
+
+#7 [composer_binary 1/1] FROM docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#7 resolve docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877 done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 103B done
+#8 DONE 0.0s
+
+#9 [php_runtime 3/3] RUN docker-php-ext-install -j2 pdo_mysql sockets
+#9 CACHED
+
+#10 [php_runtime 2/3] WORKDIR /lab
+#10 CACHED
+
+#11 [dependencies 2/4] COPY --from=composer_binary /usr/bin/composer /usr/local/bin/composer
+#11 CACHED
+
+#12 [dependencies 1/4] RUN apt-get update     && apt-get install -y --no-install-recommends unzip     && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [dependencies 4/4] RUN composer install --no-dev --no-interaction --no-scripts --prefer-dist --no-progress     && composer check-platform-reqs --no-dev
+#13 CACHED
+
+#14 [stage-3 2/3] COPY experiment.php ./
+#14 CACHED
+
+#15 [stage-3 1/3] COPY --from=dependencies /lab/vendor ./vendor
+#15 CACHED
+
+#16 [dependencies 3/4] COPY composer.json composer.lock ./
+#16 CACHED
+
+#17 [stage-3 3/3] RUN php -l experiment.php && php experiment.php dependencies
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:1d6f10ae95cd29084ab8a306e84054445cf7c0f93f0e3971e71172dace9cb776 done
+#18 exporting config sha256:9b5619d9908a085f0c8262a4a55ec8a0367dca4745f527f1880173adca86c4ff done
+#18 exporting attestation manifest sha256:30519907fb1e2da203228e1043acd89e80ea38ffb77d7005b44e3a20a1e9edda done
+#18 exporting manifest list sha256:6f55f188956b56c34124f5d79ffe37cd65a54cccbed1e893978745d5954e1b3c done
+#18 naming to docker.io/library/lab-scenario-transactional-outbox-php:8.4.28 done
+#18 unpacking to docker.io/library/lab-scenario-transactional-outbox-php:8.4.28 done
+#18 DONE 0.0s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.0s
+ Image lab-scenario-transactional-outbox-php:8.4.28 Built 
+ Network lab-scenario-transactional-outbox_default Creating 
+ Network lab-scenario-transactional-outbox_default Created 
+ Volume lab-scenario-transactional-outbox_mysql-data Creating 
+ Volume lab-scenario-transactional-outbox_mysql-data Created 
+ Volume lab-scenario-transactional-outbox_rabbitmq-data Creating 
+ Volume lab-scenario-transactional-outbox_rabbitmq-data Created 
+ Container lab-scenario-transactional-outbox-rabbitmq-1 Creating 
+ Container lab-scenario-transactional-outbox-mysql-1 Creating 
+ Container lab-scenario-transactional-outbox-mysql-1 Created 
+ Container lab-scenario-transactional-outbox-rabbitmq-1 Created 
+ Container lab-scenario-transactional-outbox-php-1 Creating 
+ Container lab-scenario-transactional-outbox-php-1 Created 
+ Container lab-scenario-transactional-outbox-mysql-1 Starting 
+ Container lab-scenario-transactional-outbox-rabbitmq-1 Starting 
+ Container lab-scenario-transactional-outbox-mysql-1 Started 
+ Container lab-scenario-transactional-outbox-rabbitmq-1 Started 
+ Container lab-scenario-transactional-outbox-php-1 Starting 
+ Container lab-scenario-transactional-outbox-php-1 Started 
+{"event":"runtime","at":"2026-12-10T16:43:10.651888+00:00","pid":31,"php":"8.4.28","sapi":"cli","pdo_drivers":["sqlite","mysql"],"php_amqplib":"v3.7.5"}
+{"event":"publish_attempt","at":"2026-12-10T16:43:10.664611+00:00","pid":31,"event_id":"event-probe","order_id":"order-probe","amount_cents":100,"queue":"amq.gen-Hpheh8APEnqeeQ5eMV3mjA","mandatory":true,"persistent":true}
+{"event":"publisher_callback","at":"2026-12-10T16:43:10.664951+00:00","pid":31,"kind":"ack","event_id":"event-probe"}
+{"event":"ready","at":"2026-12-10T16:43:10.666476+00:00","pid":31,"mysql":{"version":"8.4.13","server_uuid":"c635be93-f4b8-11f1-9d8c-8a3fffec5225","reachable":1},"vhost":"outbox-lab","probe_consumer_ack":true}
+$ ./run.sh seed
+{"event":"seed","at":"2026-12-10T16:43:11.893353+00:00","pid":49,"rows":{"orders":0,"outbox":0,"processed_events":0,"ledger":0},"queue":"order-created","messages_ready":0,"consumers":0}
+$ ./run.sh run
+{"event":"observer_sql","at":"2026-12-10T16:43:11.989350+00:00","pid":55,"group":"A","phase":"initial","event_id":"event-A","connection_id":10,"counts":{"orders":0,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:11.992899+00:00","pid":55,"group":"A","phase":"initial","event_id":"event-A","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"producer_commit","at":"2026-12-10T16:43:11.999940+00:00","pid":61,"event_id":"event-A","order_id":"order-A","amount_cents":100,"connection_id":11,"outbox_rows":0}
+{"event":"worker_exit","at":"2026-12-10T16:43:12.010972+00:00","pid":55,"role":"producer","worker_pid":61,"event_id":"event-A","phase":"after_producer_commit","signal_sent":9,"running":false,"signaled":true,"termination_signal":9,"exit_code":-1}
+{"event":"observer_sql","at":"2026-12-10T16:43:12.011938+00:00","pid":55,"group":"A","phase":"after_producer_exit","event_id":"event-A","connection_id":12,"counts":{"orders":1,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[{"order_id":"order-A","amount_cents":100}],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:12.013396+00:00","pid":55,"group":"A","phase":"after_producer_exit","event_id":"event-A","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"relay_select","at":"2026-12-10T16:43:12.019586+00:00","pid":62,"event_id":"event-A","connection_id":13,"pending_row":null}
+{"event":"worker_exit","at":"2026-12-10T16:43:12.030942+00:00","pid":55,"role":"relay","worker_pid":62,"event_id":"event-A","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:12.031748+00:00","pid":55,"group":"A","phase":"after_recovery","event_id":"event-A","connection_id":14,"counts":{"orders":1,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[{"order_id":"order-A","amount_cents":100}],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:12.033156+00:00","pid":55,"group":"A","phase":"after_recovery","event_id":"event-A","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"worker_exit","at":"2026-12-10T16:43:12.053389+00:00","pid":55,"role":"consumer","worker_pid":63,"event_id":"event-A","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:12.054283+00:00","pid":55,"group":"A","phase":"final","event_id":"event-A","connection_id":16,"counts":{"orders":1,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[{"order_id":"order-A","amount_cents":100}],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:12.055450+00:00","pid":55,"group":"A","phase":"final","event_id":"event-A","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"group_result","at":"2026-12-10T16:43:12.055476+00:00","pid":55,"group":"A","event_id":"event-A","publisher_acks":0,"deliveries":0,"consumer_acks":0,"duplicates":0,"ledger_rows":0,"total_cents":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:12.056225+00:00","pid":55,"group":"B","phase":"initial","event_id":"event-B","connection_id":17,"counts":{"orders":0,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:12.057298+00:00","pid":55,"group":"B","phase":"initial","event_id":"event-B","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"producer_commit","at":"2026-12-10T16:43:12.064486+00:00","pid":64,"event_id":"event-B","order_id":"order-B","amount_cents":100,"connection_id":18,"outbox_rows":1}
+{"event":"worker_exit","at":"2026-12-10T16:43:12.075638+00:00","pid":55,"role":"producer","worker_pid":64,"event_id":"event-B","phase":"after_producer_commit","signal_sent":9,"running":false,"signaled":true,"termination_signal":9,"exit_code":-1}
+{"event":"observer_sql","at":"2026-12-10T16:43:12.076431+00:00","pid":55,"group":"B","phase":"after_producer_exit","event_id":"event-B","connection_id":19,"counts":{"orders":1,"pending":1,"sent":0,"processed":0,"ledger":0},"orders":[{"order_id":"order-B","amount_cents":100}],"outbox":[{"event_id":"event-B","order_id":"order-B","amount_cents":100,"sent_at":null}],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:12.077684+00:00","pid":55,"group":"B","phase":"after_producer_exit","event_id":"event-B","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"relay_select","at":"2026-12-10T16:43:12.083545+00:00","pid":65,"event_id":"event-B","connection_id":20,"pending_row":{"event_id":"event-B","order_id":"order-B","amount_cents":100}}
+{"event":"publish_attempt","at":"2026-12-10T16:43:12.086459+00:00","pid":65,"event_id":"event-B","order_id":"order-B","amount_cents":100,"queue":"order-created","mandatory":true,"persistent":true}
+{"event":"publisher_callback","at":"2026-12-10T16:43:12.087051+00:00","pid":65,"kind":"ack","event_id":"event-B"}
+{"event":"relay_mark_sent","at":"2026-12-10T16:43:12.087856+00:00","pid":65,"event_id":"event-B","order_id":"order-B","amount_cents":100,"connection_id":20,"changed_rows":1}
+{"event":"worker_exit","at":"2026-12-10T16:43:12.098688+00:00","pid":55,"role":"relay","worker_pid":65,"event_id":"event-B","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:12.099410+00:00","pid":55,"group":"B","phase":"after_recovery","event_id":"event-B","connection_id":21,"counts":{"orders":1,"pending":0,"sent":1,"processed":0,"ledger":0},"orders":[{"order_id":"order-B","amount_cents":100}],"outbox":[{"event_id":"event-B","order_id":"order-B","amount_cents":100,"sent_at":"2026-12-10 16:43:12.087154"}],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:12.100599+00:00","pid":55,"group":"B","phase":"after_recovery","event_id":"event-B","queue":"order-created","messages_ready":1,"consumers":0}
+{"event":"consumer_delivery","at":"2026-12-10T16:43:12.109502+00:00","pid":66,"event_id":"event-B","order_id":"order-B","amount_cents":100,"delivery_tag":1,"redelivered":false}
+{"event":"consumer_commit","at":"2026-12-10T16:43:12.110449+00:00","pid":66,"event_id":"event-B","order_id":"order-B","amount_cents":100}
+{"event":"consumer_ack","at":"2026-12-10T16:43:12.110473+00:00","pid":66,"event_id":"event-B","order_id":"order-B","amount_cents":100,"delivery_tag":1,"redelivered":false,"outcome":"committed"}
+{"event":"worker_exit","at":"2026-12-10T16:43:12.121744+00:00","pid":55,"role":"consumer","worker_pid":66,"event_id":"event-B","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:12.122461+00:00","pid":55,"group":"B","phase":"final","event_id":"event-B","connection_id":23,"counts":{"orders":1,"pending":0,"sent":1,"processed":1,"ledger":1},"orders":[{"order_id":"order-B","amount_cents":100}],"outbox":[{"event_id":"event-B","order_id":"order-B","amount_cents":100,"sent_at":"2026-12-10 16:43:12.087154"}],"processed_events":["event-B"],"ledger":[{"event_id":"event-B","order_id":"order-B","amount_cents":100}]}
+{"event":"observer_queue","at":"2026-12-10T16:43:12.123612+00:00","pid":55,"group":"B","phase":"final","event_id":"event-B","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"group_result","at":"2026-12-10T16:43:12.123635+00:00","pid":55,"group":"B","event_id":"event-B","publisher_acks":1,"deliveries":1,"consumer_acks":1,"duplicates":0,"ledger_rows":1,"total_cents":100}
+{"event":"observer_sql","at":"2026-12-10T16:43:12.124319+00:00","pid":55,"group":"C","phase":"initial","event_id":"event-C","connection_id":24,"counts":{"orders":0,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:12.125290+00:00","pid":55,"group":"C","phase":"initial","event_id":"event-C","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"producer_commit","at":"2026-12-10T16:43:12.131695+00:00","pid":67,"event_id":"event-C","order_id":"order-C","amount_cents":100,"connection_id":25,"outbox_rows":1}
+{"event":"worker_exit","at":"2026-12-10T16:43:12.142709+00:00","pid":55,"role":"producer","worker_pid":67,"event_id":"event-C","phase":"after_producer_commit","signal_sent":9,"running":false,"signaled":true,"termination_signal":9,"exit_code":-1}
+{"event":"observer_sql","at":"2026-12-10T16:43:12.143349+00:00","pid":55,"group":"C","phase":"after_producer_exit","event_id":"event-C","connection_id":26,"counts":{"orders":1,"pending":1,"sent":0,"processed":0,"ledger":0},"orders":[{"order_id":"order-C","amount_cents":100}],"outbox":[{"event_id":"event-C","order_id":"order-C","amount_cents":100,"sent_at":null}],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:12.144654+00:00","pid":55,"group":"C","phase":"after_producer_exit","event_id":"event-C","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"relay_select","at":"2026-12-10T16:43:12.150386+00:00","pid":68,"event_id":"event-C","connection_id":27,"pending_row":{"event_id":"event-C","order_id":"order-C","amount_cents":100}}
+{"event":"publish_attempt","at":"2026-12-10T16:43:12.153071+00:00","pid":68,"event_id":"event-C","order_id":"order-C","amount_cents":100,"queue":"order-created","mandatory":true,"persistent":true}
+{"event":"publisher_callback","at":"2026-12-10T16:43:12.153586+00:00","pid":68,"kind":"ack","event_id":"event-C"}
+{"event":"worker_exit","at":"2026-12-10T16:43:12.163722+00:00","pid":55,"role":"first-relay","worker_pid":68,"event_id":"event-C","phase":"after_publisher_confirm","signal_sent":9,"running":false,"signaled":true,"termination_signal":9,"exit_code":-1}
+{"event":"observer_sql","at":"2026-12-10T16:43:12.164443+00:00","pid":55,"group":"C","phase":"after_first_relay_exit","event_id":"event-C","connection_id":28,"counts":{"orders":1,"pending":1,"sent":0,"processed":0,"ledger":0},"orders":[{"order_id":"order-C","amount_cents":100}],"outbox":[{"event_id":"event-C","order_id":"order-C","amount_cents":100,"sent_at":null}],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:12.165594+00:00","pid":55,"group":"C","phase":"after_first_relay_exit","event_id":"event-C","queue":"order-created","messages_ready":1,"consumers":0}
+{"event":"relay_select","at":"2026-12-10T16:43:12.171457+00:00","pid":69,"event_id":"event-C","connection_id":29,"pending_row":{"event_id":"event-C","order_id":"order-C","amount_cents":100}}
+{"event":"publish_attempt","at":"2026-12-10T16:43:12.174411+00:00","pid":69,"event_id":"event-C","order_id":"order-C","amount_cents":100,"queue":"order-created","mandatory":true,"persistent":true}
+{"event":"publisher_callback","at":"2026-12-10T16:43:12.174877+00:00","pid":69,"kind":"ack","event_id":"event-C"}
+{"event":"relay_mark_sent","at":"2026-12-10T16:43:12.175739+00:00","pid":69,"event_id":"event-C","order_id":"order-C","amount_cents":100,"connection_id":29,"changed_rows":1}
+{"event":"worker_exit","at":"2026-12-10T16:43:12.186250+00:00","pid":55,"role":"relay","worker_pid":69,"event_id":"event-C","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:12.187108+00:00","pid":55,"group":"C","phase":"after_recovery","event_id":"event-C","connection_id":30,"counts":{"orders":1,"pending":0,"sent":1,"processed":0,"ledger":0},"orders":[{"order_id":"order-C","amount_cents":100}],"outbox":[{"event_id":"event-C","order_id":"order-C","amount_cents":100,"sent_at":"2026-12-10 16:43:12.174962"}],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:12.188304+00:00","pid":55,"group":"C","phase":"after_recovery","event_id":"event-C","queue":"order-created","messages_ready":2,"consumers":0}
+{"event":"consumer_delivery","at":"2026-12-10T16:43:12.196983+00:00","pid":70,"event_id":"event-C","order_id":"order-C","amount_cents":100,"delivery_tag":1,"redelivered":false}
+{"event":"consumer_commit","at":"2026-12-10T16:43:12.198364+00:00","pid":70,"event_id":"event-C","order_id":"order-C","amount_cents":100}
+{"event":"consumer_ack","at":"2026-12-10T16:43:12.198396+00:00","pid":70,"event_id":"event-C","order_id":"order-C","amount_cents":100,"delivery_tag":1,"redelivered":false,"outcome":"committed"}
+{"event":"consumer_delivery","at":"2026-12-10T16:43:12.198586+00:00","pid":70,"event_id":"event-C","order_id":"order-C","amount_cents":100,"delivery_tag":2,"redelivered":false}
+{"event":"consumer_duplicate_rollback","at":"2026-12-10T16:43:12.198805+00:00","pid":70,"event_id":"event-C","order_id":"order-C","amount_cents":100,"sqlstate":"23000","mysql_errno":1062}
+{"event":"consumer_ack","at":"2026-12-10T16:43:12.198825+00:00","pid":70,"event_id":"event-C","order_id":"order-C","amount_cents":100,"delivery_tag":2,"redelivered":false,"outcome":"duplicate"}
+{"event":"worker_exit","at":"2026-12-10T16:43:12.209947+00:00","pid":55,"role":"consumer","worker_pid":70,"event_id":"event-C","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:12.210751+00:00","pid":55,"group":"C","phase":"final","event_id":"event-C","connection_id":32,"counts":{"orders":1,"pending":0,"sent":1,"processed":1,"ledger":1},"orders":[{"order_id":"order-C","amount_cents":100}],"outbox":[{"event_id":"event-C","order_id":"order-C","amount_cents":100,"sent_at":"2026-12-10 16:43:12.174962"}],"processed_events":["event-C"],"ledger":[{"event_id":"event-C","order_id":"order-C","amount_cents":100}]}
+{"event":"observer_queue","at":"2026-12-10T16:43:12.211822+00:00","pid":55,"group":"C","phase":"final","event_id":"event-C","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"group_result","at":"2026-12-10T16:43:12.211844+00:00","pid":55,"group":"C","event_id":"event-C","publisher_acks":2,"deliveries":2,"consumer_acks":2,"duplicates":1,"ledger_rows":1,"total_cents":100}
+{"event":"observer_sql","at":"2026-12-10T16:43:12.212439+00:00","pid":55,"group":"rollback","phase":"initial","event_id":"event-rollback","connection_id":33,"counts":{"orders":0,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:12.213462+00:00","pid":55,"group":"rollback","phase":"initial","event_id":"event-rollback","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"producer_inserts","at":"2026-12-10T16:43:12.219674+00:00","pid":71,"event_id":"event-rollback","order_id":"order-rollback","amount_cents":100,"connection_id":34,"order_rows":1,"outbox_rows":1}
+{"event":"producer_rollback","at":"2026-12-10T16:43:12.219922+00:00","pid":71,"event_id":"event-rollback","order_id":"order-rollback","amount_cents":100,"connection_id":34}
+{"event":"worker_exit","at":"2026-12-10T16:43:12.230654+00:00","pid":55,"role":"rollback","worker_pid":71,"event_id":"event-rollback","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:12.231355+00:00","pid":55,"group":"rollback","phase":"after_rollback","event_id":"event-rollback","connection_id":35,"counts":{"orders":0,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:12.232617+00:00","pid":55,"group":"rollback","phase":"after_rollback","event_id":"event-rollback","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"relay_select","at":"2026-12-10T16:43:12.238240+00:00","pid":72,"event_id":"event-rollback","connection_id":36,"pending_row":null}
+{"event":"worker_exit","at":"2026-12-10T16:43:12.248726+00:00","pid":55,"role":"relay","worker_pid":72,"event_id":"event-rollback","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:12.249391+00:00","pid":55,"group":"rollback","phase":"after_recovery","event_id":"event-rollback","connection_id":37,"counts":{"orders":0,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:12.250615+00:00","pid":55,"group":"rollback","phase":"after_recovery","event_id":"event-rollback","queue":"order-created","messages_ready":0,"consumers":0}
+$ compose exec -T rabbitmq rabbitmqctl -q --formatter json list_queues -p outbox-lab name type durable messages_ready messages_unacknowledged consumers
+[
+{"name":"order-created","type":"classic","messages_unacknowledged":0,"consumers":0,"durable":true,"messages_ready":0}
+]

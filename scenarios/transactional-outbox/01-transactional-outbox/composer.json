@@ -1,0 +1,11 @@
+{
+    "name": "backend-lab/transactional-outbox",
+    "description": "MySQL transactional outbox and RabbitMQ publisher confirms",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "~8.4.0",
+        "ext-pdo_mysql": "*",
+        "php-amqplib/php-amqplib": "3.7.5"
+    }
+}

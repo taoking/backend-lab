@@ -1,0 +1,14 @@
+Recompute from raw JSON events by event_id. Bootstrap event-probe is excluded.
+fresh.txt: seed SQL and queue empty
+  A: producer SIGKILL, committed order=1; publisher_ACK/delivery/consumer_ACK/duplicate/ledger=(0, 0, 0, 0, 0), cents=0
+  B: producer SIGKILL, committed order=1; publisher_ACK/delivery/consumer_ACK/duplicate/ledger=(1, 1, 1, 0, 1), cents=100
+  C: producer SIGKILL, committed order=1; publisher_ACK/delivery/consumer_ACK/duplicate/ledger=(2, 2, 2, 1, 1), cents=100
+  C: distinct Relay PIDs 68 and 69; first SIGKILL pending=1 ready=1; after recovery ready=2; MySQL duplicate 23000/1062
+  rollback: two INSERTs, independent SQL order=0 outbox=0, no publish attempt, ready=0
+after-reset.txt: seed SQL and queue empty
+  A: producer SIGKILL, committed order=1; publisher_ACK/delivery/consumer_ACK/duplicate/ledger=(0, 0, 0, 0, 0), cents=0
+  B: producer SIGKILL, committed order=1; publisher_ACK/delivery/consumer_ACK/duplicate/ledger=(1, 1, 1, 0, 1), cents=100
+  C: producer SIGKILL, committed order=1; publisher_ACK/delivery/consumer_ACK/duplicate/ledger=(2, 2, 2, 1, 1), cents=100
+  C: distinct Relay PIDs 98 and 99; first SIGKILL pending=1 ready=1; after recovery ready=2; MySQL duplicate 23000/1062
+  rollback: two INSERTs, independent SQL order=0 outbox=0, no publish attempt, ready=0
+Both runs PASS

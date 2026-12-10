@@ -7,6 +7,8 @@
 ```lab-events
 01-transactional-outbox | PROPOSED | owner | outbox-owner | README.md
 01-transactional-outbox | CONFIRMED | owner | outbox-owner | 01-transactional-outbox/design.md
+01-transactional-outbox | IMPLEMENTED | executor | outbox-01-executor | 01-transactional-outbox/run.sh,01-transactional-outbox/experiment.php
+01-transactional-outbox | EXECUTED | executor | outbox-01-executor | 01-transactional-outbox/run.sh,01-transactional-outbox/README.md,01-transactional-outbox/results/executor-01/environment.txt,01-transactional-outbox/results/executor-01/build.txt,01-transactional-outbox/results/executor-01/fresh.txt,01-transactional-outbox/results/executor-01/after-reset.txt,01-transactional-outbox/results/executor-01/recompute.txt,01-transactional-outbox/results/executor-01/cleanup.txt
 ```
 
 ## 资源和交接

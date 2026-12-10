@@ -1,0 +1,96 @@
+$ date -u +%FT%TZ
+2026-12-10T16:43:32Z
+instances_before_reset
+name=/lab-scenario-transactional-outbox-php-1 container_id=6f091a76214eb4187b61c9556726a584e5dfe3fb7343c34cae64d6756a0dc413 started_at=2026-12-10T16:43:05.996028261Z
+name=/lab-scenario-transactional-outbox-mysql-1 container_id=702a67428d738248927eeff938a4143f05fae144b6eb21451a3dee45552207e3 started_at=2026-12-10T16:43:05.906819845Z
+name=/lab-scenario-transactional-outbox-rabbitmq-1 container_id=762f48607853990b5e87a2aa4faa6769e98ac2c1ea7b661106f19ced00daf550 started_at=2026-12-10T16:43:05.898949303Z
+$ ./run.sh reset
+{"event":"reset","at":"2026-12-10T16:43:32.627965+00:00","pid":73,"rows_deleted":{"ledger":2,"processed_events":2,"outbox":2,"orders":3},"queue":"order-created","messages_discarded":0}
+$ ./run.sh seed
+{"event":"seed","at":"2026-12-10T16:43:32.719962+00:00","pid":79,"rows":{"orders":0,"outbox":0,"processed_events":0,"ledger":0},"queue":"order-created","messages_ready":0,"consumers":0}
+$ ./run.sh run
+{"event":"observer_sql","at":"2026-12-10T16:43:32.810964+00:00","pid":85,"group":"A","phase":"initial","event_id":"event-A","connection_id":40,"counts":{"orders":0,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:32.814752+00:00","pid":85,"group":"A","phase":"initial","event_id":"event-A","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"producer_commit","at":"2026-12-10T16:43:32.822258+00:00","pid":91,"event_id":"event-A","order_id":"order-A","amount_cents":100,"connection_id":41,"outbox_rows":0}
+{"event":"worker_exit","at":"2026-12-10T16:43:32.832699+00:00","pid":85,"role":"producer","worker_pid":91,"event_id":"event-A","phase":"after_producer_commit","signal_sent":9,"running":false,"signaled":true,"termination_signal":9,"exit_code":-1}
+{"event":"observer_sql","at":"2026-12-10T16:43:32.833476+00:00","pid":85,"group":"A","phase":"after_producer_exit","event_id":"event-A","connection_id":42,"counts":{"orders":1,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[{"order_id":"order-A","amount_cents":100}],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:32.835028+00:00","pid":85,"group":"A","phase":"after_producer_exit","event_id":"event-A","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"relay_select","at":"2026-12-10T16:43:32.841560+00:00","pid":92,"event_id":"event-A","connection_id":43,"pending_row":null}
+{"event":"worker_exit","at":"2026-12-10T16:43:32.852726+00:00","pid":85,"role":"relay","worker_pid":92,"event_id":"event-A","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:32.853550+00:00","pid":85,"group":"A","phase":"after_recovery","event_id":"event-A","connection_id":44,"counts":{"orders":1,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[{"order_id":"order-A","amount_cents":100}],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:32.855071+00:00","pid":85,"group":"A","phase":"after_recovery","event_id":"event-A","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"worker_exit","at":"2026-12-10T16:43:32.875348+00:00","pid":85,"role":"consumer","worker_pid":93,"event_id":"event-A","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:32.876135+00:00","pid":85,"group":"A","phase":"final","event_id":"event-A","connection_id":46,"counts":{"orders":1,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[{"order_id":"order-A","amount_cents":100}],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:32.877346+00:00","pid":85,"group":"A","phase":"final","event_id":"event-A","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"group_result","at":"2026-12-10T16:43:32.877368+00:00","pid":85,"group":"A","event_id":"event-A","publisher_acks":0,"deliveries":0,"consumer_acks":0,"duplicates":0,"ledger_rows":0,"total_cents":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:32.878133+00:00","pid":85,"group":"B","phase":"initial","event_id":"event-B","connection_id":47,"counts":{"orders":0,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:32.879261+00:00","pid":85,"group":"B","phase":"initial","event_id":"event-B","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"producer_commit","at":"2026-12-10T16:43:32.886217+00:00","pid":94,"event_id":"event-B","order_id":"order-B","amount_cents":100,"connection_id":48,"outbox_rows":1}
+{"event":"worker_exit","at":"2026-12-10T16:43:32.898974+00:00","pid":85,"role":"producer","worker_pid":94,"event_id":"event-B","phase":"after_producer_commit","signal_sent":9,"running":false,"signaled":true,"termination_signal":9,"exit_code":-1}
+{"event":"observer_sql","at":"2026-12-10T16:43:32.899753+00:00","pid":85,"group":"B","phase":"after_producer_exit","event_id":"event-B","connection_id":49,"counts":{"orders":1,"pending":1,"sent":0,"processed":0,"ledger":0},"orders":[{"order_id":"order-B","amount_cents":100}],"outbox":[{"event_id":"event-B","order_id":"order-B","amount_cents":100,"sent_at":null}],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:32.901352+00:00","pid":85,"group":"B","phase":"after_producer_exit","event_id":"event-B","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"relay_select","at":"2026-12-10T16:43:32.907870+00:00","pid":95,"event_id":"event-B","connection_id":50,"pending_row":{"event_id":"event-B","order_id":"order-B","amount_cents":100}}
+{"event":"publish_attempt","at":"2026-12-10T16:43:32.910892+00:00","pid":95,"event_id":"event-B","order_id":"order-B","amount_cents":100,"queue":"order-created","mandatory":true,"persistent":true}
+{"event":"publisher_callback","at":"2026-12-10T16:43:32.911464+00:00","pid":95,"kind":"ack","event_id":"event-B"}
+{"event":"relay_mark_sent","at":"2026-12-10T16:43:32.912315+00:00","pid":95,"event_id":"event-B","order_id":"order-B","amount_cents":100,"connection_id":50,"changed_rows":1}
+{"event":"worker_exit","at":"2026-12-10T16:43:32.924382+00:00","pid":85,"role":"relay","worker_pid":95,"event_id":"event-B","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:32.925231+00:00","pid":85,"group":"B","phase":"after_recovery","event_id":"event-B","connection_id":51,"counts":{"orders":1,"pending":0,"sent":1,"processed":0,"ledger":0},"orders":[{"order_id":"order-B","amount_cents":100}],"outbox":[{"event_id":"event-B","order_id":"order-B","amount_cents":100,"sent_at":"2026-12-10 16:43:32.911569"}],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:32.926427+00:00","pid":85,"group":"B","phase":"after_recovery","event_id":"event-B","queue":"order-created","messages_ready":1,"consumers":0}
+{"event":"consumer_delivery","at":"2026-12-10T16:43:32.935422+00:00","pid":96,"event_id":"event-B","order_id":"order-B","amount_cents":100,"delivery_tag":1,"redelivered":false}
+{"event":"consumer_commit","at":"2026-12-10T16:43:32.936428+00:00","pid":96,"event_id":"event-B","order_id":"order-B","amount_cents":100}
+{"event":"consumer_ack","at":"2026-12-10T16:43:32.936456+00:00","pid":96,"event_id":"event-B","order_id":"order-B","amount_cents":100,"delivery_tag":1,"redelivered":false,"outcome":"committed"}
+{"event":"worker_exit","at":"2026-12-10T16:43:32.949142+00:00","pid":85,"role":"consumer","worker_pid":96,"event_id":"event-B","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:32.949920+00:00","pid":85,"group":"B","phase":"final","event_id":"event-B","connection_id":53,"counts":{"orders":1,"pending":0,"sent":1,"processed":1,"ledger":1},"orders":[{"order_id":"order-B","amount_cents":100}],"outbox":[{"event_id":"event-B","order_id":"order-B","amount_cents":100,"sent_at":"2026-12-10 16:43:32.911569"}],"processed_events":["event-B"],"ledger":[{"event_id":"event-B","order_id":"order-B","amount_cents":100}]}
+{"event":"observer_queue","at":"2026-12-10T16:43:32.951089+00:00","pid":85,"group":"B","phase":"final","event_id":"event-B","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"group_result","at":"2026-12-10T16:43:32.951114+00:00","pid":85,"group":"B","event_id":"event-B","publisher_acks":1,"deliveries":1,"consumer_acks":1,"duplicates":0,"ledger_rows":1,"total_cents":100}
+{"event":"observer_sql","at":"2026-12-10T16:43:32.951861+00:00","pid":85,"group":"C","phase":"initial","event_id":"event-C","connection_id":54,"counts":{"orders":0,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:32.952858+00:00","pid":85,"group":"C","phase":"initial","event_id":"event-C","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"producer_commit","at":"2026-12-10T16:43:32.959426+00:00","pid":97,"event_id":"event-C","order_id":"order-C","amount_cents":100,"connection_id":55,"outbox_rows":1}
+{"event":"worker_exit","at":"2026-12-10T16:43:32.969743+00:00","pid":85,"role":"producer","worker_pid":97,"event_id":"event-C","phase":"after_producer_commit","signal_sent":9,"running":false,"signaled":true,"termination_signal":9,"exit_code":-1}
+{"event":"observer_sql","at":"2026-12-10T16:43:32.970425+00:00","pid":85,"group":"C","phase":"after_producer_exit","event_id":"event-C","connection_id":56,"counts":{"orders":1,"pending":1,"sent":0,"processed":0,"ledger":0},"orders":[{"order_id":"order-C","amount_cents":100}],"outbox":[{"event_id":"event-C","order_id":"order-C","amount_cents":100,"sent_at":null}],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:32.971558+00:00","pid":85,"group":"C","phase":"after_producer_exit","event_id":"event-C","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"relay_select","at":"2026-12-10T16:43:32.977363+00:00","pid":98,"event_id":"event-C","connection_id":57,"pending_row":{"event_id":"event-C","order_id":"order-C","amount_cents":100}}
+{"event":"publish_attempt","at":"2026-12-10T16:43:32.980214+00:00","pid":98,"event_id":"event-C","order_id":"order-C","amount_cents":100,"queue":"order-created","mandatory":true,"persistent":true}
+{"event":"publisher_callback","at":"2026-12-10T16:43:32.980744+00:00","pid":98,"kind":"ack","event_id":"event-C"}
+{"event":"worker_exit","at":"2026-12-10T16:43:32.993670+00:00","pid":85,"role":"first-relay","worker_pid":98,"event_id":"event-C","phase":"after_publisher_confirm","signal_sent":9,"running":false,"signaled":true,"termination_signal":9,"exit_code":-1}
+{"event":"observer_sql","at":"2026-12-10T16:43:32.994417+00:00","pid":85,"group":"C","phase":"after_first_relay_exit","event_id":"event-C","connection_id":58,"counts":{"orders":1,"pending":1,"sent":0,"processed":0,"ledger":0},"orders":[{"order_id":"order-C","amount_cents":100}],"outbox":[{"event_id":"event-C","order_id":"order-C","amount_cents":100,"sent_at":null}],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:32.995539+00:00","pid":85,"group":"C","phase":"after_first_relay_exit","event_id":"event-C","queue":"order-created","messages_ready":1,"consumers":0}
+{"event":"relay_select","at":"2026-12-10T16:43:33.001552+00:00","pid":99,"event_id":"event-C","connection_id":59,"pending_row":{"event_id":"event-C","order_id":"order-C","amount_cents":100}}
+{"event":"publish_attempt","at":"2026-12-10T16:43:33.004523+00:00","pid":99,"event_id":"event-C","order_id":"order-C","amount_cents":100,"queue":"order-created","mandatory":true,"persistent":true}
+{"event":"publisher_callback","at":"2026-12-10T16:43:33.004952+00:00","pid":99,"kind":"ack","event_id":"event-C"}
+{"event":"relay_mark_sent","at":"2026-12-10T16:43:33.005852+00:00","pid":99,"event_id":"event-C","order_id":"order-C","amount_cents":100,"connection_id":59,"changed_rows":1}
+{"event":"worker_exit","at":"2026-12-10T16:43:33.016637+00:00","pid":85,"role":"relay","worker_pid":99,"event_id":"event-C","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:33.017435+00:00","pid":85,"group":"C","phase":"after_recovery","event_id":"event-C","connection_id":60,"counts":{"orders":1,"pending":0,"sent":1,"processed":0,"ledger":0},"orders":[{"order_id":"order-C","amount_cents":100}],"outbox":[{"event_id":"event-C","order_id":"order-C","amount_cents":100,"sent_at":"2026-12-10 16:43:33.005053"}],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:33.018694+00:00","pid":85,"group":"C","phase":"after_recovery","event_id":"event-C","queue":"order-created","messages_ready":2,"consumers":0}
+{"event":"consumer_delivery","at":"2026-12-10T16:43:33.027400+00:00","pid":100,"event_id":"event-C","order_id":"order-C","amount_cents":100,"delivery_tag":1,"redelivered":false}
+{"event":"consumer_commit","at":"2026-12-10T16:43:33.028411+00:00","pid":100,"event_id":"event-C","order_id":"order-C","amount_cents":100}
+{"event":"consumer_ack","at":"2026-12-10T16:43:33.028439+00:00","pid":100,"event_id":"event-C","order_id":"order-C","amount_cents":100,"delivery_tag":1,"redelivered":false,"outcome":"committed"}
+{"event":"consumer_delivery","at":"2026-12-10T16:43:33.028633+00:00","pid":100,"event_id":"event-C","order_id":"order-C","amount_cents":100,"delivery_tag":2,"redelivered":false}
+{"event":"consumer_duplicate_rollback","at":"2026-12-10T16:43:33.028843+00:00","pid":100,"event_id":"event-C","order_id":"order-C","amount_cents":100,"sqlstate":"23000","mysql_errno":1062}
+{"event":"consumer_ack","at":"2026-12-10T16:43:33.028870+00:00","pid":100,"event_id":"event-C","order_id":"order-C","amount_cents":100,"delivery_tag":2,"redelivered":false,"outcome":"duplicate"}
+{"event":"worker_exit","at":"2026-12-10T16:43:33.039719+00:00","pid":85,"role":"consumer","worker_pid":100,"event_id":"event-C","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:33.040560+00:00","pid":85,"group":"C","phase":"final","event_id":"event-C","connection_id":62,"counts":{"orders":1,"pending":0,"sent":1,"processed":1,"ledger":1},"orders":[{"order_id":"order-C","amount_cents":100}],"outbox":[{"event_id":"event-C","order_id":"order-C","amount_cents":100,"sent_at":"2026-12-10 16:43:33.005053"}],"processed_events":["event-C"],"ledger":[{"event_id":"event-C","order_id":"order-C","amount_cents":100}]}
+{"event":"observer_queue","at":"2026-12-10T16:43:33.041922+00:00","pid":85,"group":"C","phase":"final","event_id":"event-C","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"group_result","at":"2026-12-10T16:43:33.041963+00:00","pid":85,"group":"C","event_id":"event-C","publisher_acks":2,"deliveries":2,"consumer_acks":2,"duplicates":1,"ledger_rows":1,"total_cents":100}
+{"event":"observer_sql","at":"2026-12-10T16:43:33.042792+00:00","pid":85,"group":"rollback","phase":"initial","event_id":"event-rollback","connection_id":63,"counts":{"orders":0,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:33.044156+00:00","pid":85,"group":"rollback","phase":"initial","event_id":"event-rollback","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"producer_inserts","at":"2026-12-10T16:43:33.050895+00:00","pid":101,"event_id":"event-rollback","order_id":"order-rollback","amount_cents":100,"connection_id":64,"order_rows":1,"outbox_rows":1}
+{"event":"producer_rollback","at":"2026-12-10T16:43:33.051658+00:00","pid":101,"event_id":"event-rollback","order_id":"order-rollback","amount_cents":100,"connection_id":64}
+{"event":"worker_exit","at":"2026-12-10T16:43:33.064080+00:00","pid":85,"role":"rollback","worker_pid":101,"event_id":"event-rollback","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:33.064854+00:00","pid":85,"group":"rollback","phase":"after_rollback","event_id":"event-rollback","connection_id":65,"counts":{"orders":0,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:33.066207+00:00","pid":85,"group":"rollback","phase":"after_rollback","event_id":"event-rollback","queue":"order-created","messages_ready":0,"consumers":0}
+{"event":"relay_select","at":"2026-12-10T16:43:33.072013+00:00","pid":102,"event_id":"event-rollback","connection_id":66,"pending_row":null}
+{"event":"worker_exit","at":"2026-12-10T16:43:33.082945+00:00","pid":85,"role":"relay","worker_pid":102,"event_id":"event-rollback","phase":"completed","signal_sent":null,"running":false,"signaled":false,"termination_signal":0,"exit_code":0}
+{"event":"observer_sql","at":"2026-12-10T16:43:33.083678+00:00","pid":85,"group":"rollback","phase":"after_recovery","event_id":"event-rollback","connection_id":67,"counts":{"orders":0,"pending":0,"sent":0,"processed":0,"ledger":0},"orders":[],"outbox":[],"processed_events":[],"ledger":[]}
+{"event":"observer_queue","at":"2026-12-10T16:43:33.085012+00:00","pid":85,"group":"rollback","phase":"after_recovery","event_id":"event-rollback","queue":"order-created","messages_ready":0,"consumers":0}
+$ compose exec -T rabbitmq rabbitmqctl -q --formatter json list_queues -p outbox-lab name type durable messages_ready messages_unacknowledged consumers
+[
+{"name":"order-created","type":"classic","messages_unacknowledged":0,"consumers":0,"durable":true,"messages_ready":0}
+]
+instances_after_run
+name=/lab-scenario-transactional-outbox-php-1 container_id=6f091a76214eb4187b61c9556726a584e5dfe3fb7343c34cae64d6756a0dc413 started_at=2026-12-10T16:43:05.996028261Z
+name=/lab-scenario-transactional-outbox-mysql-1 container_id=702a67428d738248927eeff938a4143f05fae144b6eb21451a3dee45552207e3 started_at=2026-12-10T16:43:05.906819845Z
+name=/lab-scenario-transactional-outbox-rabbitmq-1 container_id=762f48607853990b5e87a2aa4faa6769e98ac2c1ea7b661106f19ced00daf550 started_at=2026-12-10T16:43:05.898949303Z
+same_containers_and_start_times=true
+$ uptime
+ 0:43  up 2 days,  2:58, 12 users, load averages: 2.75 3.15 3.00

@@ -1,0 +1,46 @@
+name: lab-scenario-transactional-outbox
+
+services:
+  php:
+    build: .
+    image: lab-scenario-transactional-outbox-php:8.4.28
+    init: true
+    cpus: 1.0
+    mem_limit: 512m
+    depends_on:
+      - mysql
+      - rabbitmq
+    command: ["sleep", "infinity"]
+
+  mysql:
+    image: mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
+    cpus: 1.0
+    mem_limit: 768m
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: outbox_lab
+      MYSQL_USER: outbox
+      MYSQL_PASSWORD: outbox-local
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./schema.sql:/docker-entrypoint-initdb.d/10-schema.sql:ro
+
+  rabbitmq:
+    image: rabbitmq:4.3.4-management-alpine@sha256:09b39ca8a3e884e91cab8842cd41264de21aab0625e1f1d016a9a3135ba590ef
+    hostname: rabbitmq
+    cpus: 2.0
+    mem_limit: 1g
+    environment:
+      RABBITMQ_DEFAULT_USER: outbox
+      RABBITMQ_DEFAULT_PASS: outbox-local
+      RABBITMQ_DEFAULT_VHOST: outbox-lab
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+
+volumes:
+  mysql-data:
+  rabbitmq-data:
+
+networks:
+  default:
+    internal: true

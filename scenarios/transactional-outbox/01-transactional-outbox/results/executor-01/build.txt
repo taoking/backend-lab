@@ -1,0 +1,421 @@
+ Image lab-scenario-transactional-outbox-php:8.4.28 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 687B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 866B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#4 ...
+
+#5 [auth] library/composer:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#4 DONE 3.2s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [php_runtime 1/3] FROM docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df
+#7 resolve docker.io/library/php:8.4.28-fpm-bookworm@sha256:e4b1eec29a5be22428aa93fb43da75a0e39006e403da0c3e93631dde92f067df 0.0s done
+#7 DONE 0.0s
+
+#8 [composer_binary 1/1] FROM docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877
+#8 resolve docker.io/library/composer:2.9.7@sha256:02062f7719ec9433a9d4256cfba1c792db96dc9db60a4a92e48264c9e166b877 0.0s done
+#8 CACHED
+
+#9 [php_runtime 2/3] WORKDIR /lab
+#9 CACHED
+
+#10 [internal] load build context
+#10 transferring context: 31.32kB done
+#10 DONE 0.0s
+
+#11 [php_runtime 3/3] RUN docker-php-ext-install -j2 pdo_mysql sockets
+#11 0.835 Configuring for:
+#11 0.835 PHP Version:             8.4
+#11 0.835 PHP Api Version:         20240924
+#11 0.835 Zend Module Api No:      20240924
+#11 0.835 Zend Extension Api No:   420240924
+#11 1.057 checking for grep that handles long lines and -e... /usr/bin/grep
+#11 1.058 checking for egrep... /usr/bin/grep -E
+#11 1.058 checking for a sed that does not truncate output... /usr/bin/sed
+#11 1.066 checking build system type... aarch64-unknown-linux-gnu
+#11 1.068 checking host system type... aarch64-unknown-linux-gnu
+#11 1.068 checking target system type... aarch64-unknown-linux-gnu
+#11 1.077 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#11 1.088 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#11 1.091 checking for gawk... no
+#11 1.091 checking for nawk... nawk
+#11 1.091 checking if nawk is broken... no
+#11 1.092 checking for pkg-config... /usr/bin/pkg-config
+#11 1.092 checking pkg-config is at least version 0.9.0... yes
+#11 1.093 checking for cc... cc
+#11 1.100 checking whether the C compiler works... yes
+#11 1.117 checking for C compiler default output file name... a.out
+#11 1.117 checking for suffix of executables... 
+#11 1.130 checking whether we are cross compiling... no
+#11 1.144 checking for suffix of object files... o
+#11 1.152 checking whether the compiler supports GNU C... yes
+#11 1.159 checking whether cc accepts -g... yes
+#11 1.166 checking for cc option to enable C11 features... none needed
+#11 1.184 checking how to run the C preprocessor... cc -E
+#11 1.200 checking for icc... no
+#11 1.204 checking for suncc... no
+#11 1.207 checking for system library directory... lib
+#11 1.207 checking if compiler supports -Wl,-rpath,... yes
+#11 1.224 checking for PHP prefix... /usr/local
+#11 1.224 checking for PHP includes... -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib
+#11 1.224 checking for PHP extension directory... /usr/local/lib/php/extensions/no-debug-non-zts-20240924
+#11 1.224 checking for PHP installed headers prefix... /usr/local/include/php
+#11 1.224 checking if debugging is enabled... no
+#11 1.229 checking if PHP is built with thread safety (ZTS)... no
+#11 1.234 
+#11 1.234 Configuring extension
+#11 1.234 checking for MySQL support for PDO... yes, shared
+#11 1.235 checking for MySQL Unix socket location... 
+#11 1.235 checking for PDO includes... /usr/local/include/php/ext
+#11 1.237 
+#11 1.237 Configuring libtool
+#11 1.237 checking for a sed that does not truncate output... /usr/bin/sed
+#11 1.238 checking for ld used by cc... /usr/bin/ld
+#11 1.239 checking if the linker (/usr/bin/ld) is GNU ld... yes
+#11 1.240 checking for /usr/bin/ld option to reload object files... -r
+#11 1.240 checking for BSD-compatible nm... /usr/bin/nm -B
+#11 1.241 checking whether ln -s works... yes
+#11 1.241 checking how to recognize dependent libraries... pass_all
+#11 1.241 checking for stdio.h... yes
+#11 1.248 checking for stdlib.h... yes
+#11 1.257 checking for string.h... yes
+#11 1.264 checking for inttypes.h... yes
+#11 1.271 checking for stdint.h... yes
+#11 1.279 checking for strings.h... yes
+#11 1.286 checking for sys/stat.h... yes
+#11 1.294 checking for sys/types.h... yes
+#11 1.302 checking for unistd.h... yes
+#11 1.310 checking for dlfcn.h... yes
+#11 1.318 checking the maximum length of command line arguments... 1572864
+#11 1.319 checking command to parse /usr/bin/nm -B output from cc object... ok
+#11 1.340 checking for objdir... .libs
+#11 1.341 checking for ar... ar
+#11 1.342 checking for ranlib... ranlib
+#11 1.342 checking for strip... strip
+#11 1.359 checking if cc supports -fno-rtti -fno-exceptions... no
+#11 1.366 checking for cc option to produce PIC... -fPIC
+#11 1.366 checking if cc PIC flag -fPIC works... yes
+#11 1.372 checking if cc static flag -static works... yes
+#11 1.396 checking if cc supports -c -o file.o... yes
+#11 1.404 checking whether the cc linker (/usr/bin/ld) supports shared libraries... yes
+#11 1.408 checking whether -lc should be explicitly linked in... no
+#11 1.416 checking dynamic linker characteristics... GNU/Linux ld.so
+#11 1.420 checking how to hardcode library paths into programs... immediate
+#11 1.420 checking whether stripping libraries is possible... yes
+#11 1.421 checking if libtool supports shared libraries... yes
+#11 1.421 checking whether to build shared libraries... yes
+#11 1.421 checking whether to build static libraries... no
+#11 1.458 
+#11 1.458 creating libtool
+#11 1.464 appending configuration tag "CXX" to libtool
+#11 1.465 
+#11 1.465 Generating files
+#11 1.472 configure: creating build directories
+#11 1.478 configure: creating Makefile
+#11 1.478 configure: patching config.h.in
+#11 1.479 configure: creating ./config.status
+#11 1.492 config.status: creating config.h
+#11 1.502 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/pdo_mysql.c -o pdo_mysql.lo  -MMD -MF pdo_mysql.dep -MT pdo_mysql.lo
+#11 1.502 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_driver.c -o mysql_driver.lo  -MMD -MF mysql_driver.dep -MT mysql_driver.lo
+#11 1.530 mkdir .libs
+#11 1.531  cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/pdo_mysql.c -MMD -MF pdo_mysql.dep -MT pdo_mysql.lo  -fPIC -DPIC -o .libs/pdo_mysql.o
+#11 1.531  cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_driver.c -MMD -MF mysql_driver.dep -MT mysql_driver.lo  -fPIC -DPIC -o .libs/mysql_driver.o
+#11 1.673 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_statement.c -o mysql_statement.lo  -MMD -MF mysql_statement.dep -MT mysql_statement.lo
+#11 1.700  cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_statement.c -MMD -MF mysql_statement.dep -MT mysql_statement.lo  -fPIC -DPIC -o .libs/mysql_statement.o
+#11 1.738 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_sql_parser.c -o mysql_sql_parser.lo  -MMD -MF mysql_sql_parser.dep -MT mysql_sql_parser.lo
+#11 1.764  cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_sql_parser.c -MMD -MF mysql_sql_parser.dep -MT mysql_sql_parser.lo  -fPIC -DPIC -o .libs/mysql_sql_parser.o
+#11 1.881 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=link cc -shared -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE  -Wl,-O1 -pie  -o pdo_mysql.la -export-dynamic -avoid-version -prefer-pic -module -rpath /usr/src/php/ext/pdo_mysql/modules  pdo_mysql.lo mysql_driver.lo mysql_statement.lo mysql_sql_parser.lo 
+#11 1.913 cc -shared  .libs/pdo_mysql.o .libs/mysql_driver.o .libs/mysql_statement.o .libs/mysql_sql_parser.o   -Wl,-O1 -Wl,-soname -Wl,pdo_mysql.so -o .libs/pdo_mysql.so
+#11 1.919 creating pdo_mysql.la
+#11 1.921 (cd .libs && rm -f pdo_mysql.la && ln -s ../pdo_mysql.la pdo_mysql.la)
+#11 1.921 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=install cp ./pdo_mysql.la /usr/src/php/ext/pdo_mysql/modules
+#11 1.930 cp ./.libs/pdo_mysql.so /usr/src/php/ext/pdo_mysql/modules/pdo_mysql.so
+#11 1.931 cp ./.libs/pdo_mysql.lai /usr/src/php/ext/pdo_mysql/modules/pdo_mysql.la
+#11 1.937 PATH="$PATH:/sbin" ldconfig -n /usr/src/php/ext/pdo_mysql/modules
+#11 1.938 ----------------------------------------------------------------------
+#11 1.938 Libraries have been installed in:
+#11 1.938    /usr/src/php/ext/pdo_mysql/modules
+#11 1.938 
+#11 1.938 If you ever happen to want to link against installed libraries
+#11 1.938 in a given directory, LIBDIR, you must either use libtool, and
+#11 1.938 specify the full pathname of the library, or use the `-LLIBDIR'
+#11 1.938 flag during linking and do at least one of the following:
+#11 1.938    - add LIBDIR to the `LD_LIBRARY_PATH' environment variable
+#11 1.938      during execution
+#11 1.938    - add LIBDIR to the `LD_RUN_PATH' environment variable
+#11 1.938      during linking
+#11 1.938    - use the `-Wl,--rpath -Wl,LIBDIR' linker flag
+#11 1.938    - have your system administrator add LIBDIR to `/etc/ld.so.conf'
+#11 1.938 
+#11 1.938 See any operating system documentation about shared libraries for
+#11 1.938 more information, such as the ld(1) and ld.so(8) manual pages.
+#11 1.939 ----------------------------------------------------------------------
+#11 1.939 
+#11 1.939 Build complete.
+#11 1.940 Don't forget to run 'make test'.
+#11 1.940 
+#11 1.948 + strip --strip-all modules/pdo_mysql.so
+#11 1.956 Installing shared extensions:     /usr/local/lib/php/extensions/no-debug-non-zts-20240924/
+#11 1.985 find . -name \*.gcno -o -name \*.gcda | xargs rm -f
+#11 1.986 find . -name \*.lo -o -name \*.o -o -name \*.dep | xargs rm -f
+#11 1.987 find . -name \*.la -o -name \*.a | xargs rm -f
+#11 1.988 find . -name \*.so | xargs rm -f
+#11 1.989 find . -name .libs -a -type d|xargs rm -rf
+#11 1.990 rm -f libphp.la      modules/* libs/*
+#11 1.991 rm -f ext/opcache/jit/ir/gen_ir_fold_hash
+#11 1.991 rm -f ext/opcache/jit/ir/minilua
+#11 1.992 rm -f ext/opcache/jit/ir/ir_fold_hash.h
+#11 1.992 rm -f ext/opcache/jit/ir/ir_emit_x86.h
+#11 1.992 rm -f ext/opcache/jit/ir/ir_emit_aarch64.h
+#11 2.001 Configuring for:
+#11 2.001 PHP Version:             8.4
+#11 2.001 PHP Api Version:         20240924
+#11 2.001 Zend Module Api No:      20240924
+#11 2.001 Zend Extension Api No:   420240924
+#11 2.214 checking for grep that handles long lines and -e... /usr/bin/grep
+#11 2.215 checking for egrep... /usr/bin/grep -E
+#11 2.215 checking for a sed that does not truncate output... /usr/bin/sed
+#11 2.223 checking build system type... aarch64-unknown-linux-gnu
+#11 2.225 checking host system type... aarch64-unknown-linux-gnu
+#11 2.225 checking target system type... aarch64-unknown-linux-gnu
+#11 2.233 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#11 2.244 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#11 2.247 checking for gawk... no
+#11 2.247 checking for nawk... nawk
+#11 2.247 checking if nawk is broken... no
+#11 2.248 checking for pkg-config... /usr/bin/pkg-config
+#11 2.248 checking pkg-config is at least version 0.9.0... yes
+#11 2.248 checking for cc... cc
+#11 2.255 checking whether the C compiler works... yes
+#11 2.267 checking for C compiler default output file name... a.out
+#11 2.268 checking for suffix of executables... 
+#11 2.280 checking whether we are cross compiling... no
+#11 2.294 checking for suffix of object files... o
+#11 2.301 checking whether the compiler supports GNU C... yes
+#11 2.307 checking whether cc accepts -g... yes
+#11 2.314 checking for cc option to enable C11 features... none needed
+#11 2.332 checking how to run the C preprocessor... cc -E
+#11 2.347 checking for icc... no
+#11 2.351 checking for suncc... no
+#11 2.354 checking for system library directory... lib
+#11 2.354 checking if compiler supports -Wl,-rpath,... yes
+#11 2.371 checking for PHP prefix... /usr/local
+#11 2.371 checking for PHP includes... -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib
+#11 2.371 checking for PHP extension directory... /usr/local/lib/php/extensions/no-debug-non-zts-20240924
+#11 2.371 checking for PHP installed headers prefix... /usr/local/include/php
+#11 2.371 checking if debugging is enabled... no
+#11 2.376 checking if PHP is built with thread safety (ZTS)... no
+#11 2.381 
+#11 2.381 Configuring extension
+#11 2.381 checking whether to enable sockets support... yes, shared
+#11 2.381 checking for hstrerror... yes
+#11 2.394 checking for if_nametoindex... yes
+#11 2.407 checking for if_indextoname... yes
+#11 2.420 checking for sockatmark... yes
+#11 2.433 checking for stdio.h... yes
+#11 2.439 checking for stdlib.h... yes
+#11 2.446 checking for string.h... yes
+#11 2.453 checking for inttypes.h... yes
+#11 2.461 checking for stdint.h... yes
+#11 2.468 checking for strings.h... yes
+#11 2.476 checking for sys/stat.h... yes
+#11 2.483 checking for sys/types.h... yes
+#11 2.491 checking for unistd.h... yes
+#11 2.498 checking for sys/sockio.h... no
+#11 2.507 checking for linux/filter.h... yes
+#11 2.516 checking for struct sockaddr_storage.ss_family... yes
+#11 2.524 checking for struct ucred... yes
+#11 2.538 checking for struct cmsgcred... no
+#11 2.547 
+#11 2.547 Configuring libtool
+#11 2.547 checking for a sed that does not truncate output... /usr/bin/sed
+#11 2.548 checking for ld used by cc... /usr/bin/ld
+#11 2.549 checking if the linker (/usr/bin/ld) is GNU ld... yes
+#11 2.550 checking for /usr/bin/ld option to reload object files... -r
+#11 2.550 checking for BSD-compatible nm... /usr/bin/nm -B
+#11 2.551 checking whether ln -s works... yes
+#11 2.551 checking how to recognize dependent libraries... pass_all
+#11 2.551 checking for dlfcn.h... yes
+#11 2.560 checking the maximum length of command line arguments... 1572864
+#11 2.561 checking command to parse /usr/bin/nm -B output from cc object... ok
+#11 2.582 checking for objdir... .libs
+#11 2.583 checking for ar... ar
+#11 2.583 checking for ranlib... ranlib
+#11 2.583 checking for strip... strip
+#11 2.600 checking if cc supports -fno-rtti -fno-exceptions... no
+#11 2.606 checking for cc option to produce PIC... -fPIC
+#11 2.606 checking if cc PIC flag -fPIC works... yes
+#11 2.613 checking if cc static flag -static works... yes
+#11 2.633 checking if cc supports -c -o file.o... yes
+#11 2.641 checking whether the cc linker (/usr/bin/ld) supports shared libraries... yes
+#11 2.645 checking whether -lc should be explicitly linked in... no
+#11 2.653 checking dynamic linker characteristics... GNU/Linux ld.so
+#11 2.658 checking how to hardcode library paths into programs... immediate
+#11 2.658 checking whether stripping libraries is possible... yes
+#11 2.658 checking if libtool supports shared libraries... yes
+#11 2.658 checking whether to build shared libraries... yes
+#11 2.659 checking whether to build static libraries... no
+#11 2.696 
+#11 2.696 creating libtool
+#11 2.701 appending configuration tag "CXX" to libtool
+#11 2.703 
+#11 2.703 Generating files
+#11 2.710 configure: creating build directories
+#11 2.716 configure: creating Makefile
+#11 2.716 configure: patching config.h.in
+#11 2.717 configure: creating ./config.status
+#11 2.730 config.status: creating config.h
+#11 2.740 /bin/bash /usr/src/php/ext/sockets/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/sockets -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/sockets/sockets.c -o sockets.lo  -MMD -MF sockets.dep -MT sockets.lo
+#11 2.740 /bin/bash /usr/src/php/ext/sockets/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/sockets -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/sockets/multicast.c -o multicast.lo  -MMD -MF multicast.dep -MT multicast.lo
+#11 2.768 mkdir .libs
+#11 2.769  cc -I. -I/usr/src/php/ext/sockets -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/sockets/sockets.c -MMD -MF sockets.dep -MT sockets.lo  -fPIC -DPIC -o .libs/sockets.o
+#11 2.769  cc -I. -I/usr/src/php/ext/sockets -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/sockets/multicast.c -MMD -MF multicast.dep -MT multicast.lo  -fPIC -DPIC -o .libs/multicast.o
+#11 2.907 /bin/bash /usr/src/php/ext/sockets/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/sockets -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/sockets/conversions.c -o conversions.lo  -MMD -MF conversions.dep -MT conversions.lo
+#11 2.934  cc -I. -I/usr/src/php/ext/sockets -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/sockets/conversions.c -MMD -MF conversions.dep -MT conversions.lo  -fPIC -DPIC -o .libs/conversions.o
+#11 3.156 /bin/bash /usr/src/php/ext/sockets/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/sockets -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/sockets/sockaddr_conv.c -o sockaddr_conv.lo  -MMD -MF sockaddr_conv.dep -MT sockaddr_conv.lo
+#11 3.182  cc -I. -I/usr/src/php/ext/sockets -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/sockets/sockaddr_conv.c -MMD -MF sockaddr_conv.dep -MT sockaddr_conv.lo  -fPIC -DPIC -o .libs/sockaddr_conv.o
+#11 3.243 /bin/bash /usr/src/php/ext/sockets/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/sockets -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/sockets/sendrecvmsg.c -o sendrecvmsg.lo  -MMD -MF sendrecvmsg.dep -MT sendrecvmsg.lo
+#11 3.268  cc -I. -I/usr/src/php/ext/sockets -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/sockets/sendrecvmsg.c -MMD -MF sendrecvmsg.dep -MT sendrecvmsg.lo  -fPIC -DPIC -o .libs/sendrecvmsg.o
+#11 3.393 /bin/bash /usr/src/php/ext/sockets/libtool --tag=CC --mode=link cc -shared -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE  -Wl,-O1 -pie  -o sockets.la -export-dynamic -avoid-version -prefer-pic -module -rpath /usr/src/php/ext/sockets/modules  sockets.lo multicast.lo conversions.lo sockaddr_conv.lo sendrecvmsg.lo 
+#11 3.422 cc -shared  .libs/sockets.o .libs/multicast.o .libs/conversions.o .libs/sockaddr_conv.o .libs/sendrecvmsg.o   -Wl,-O1 -Wl,-soname -Wl,sockets.so -o .libs/sockets.so
+#11 3.428 creating sockets.la
+#11 3.430 (cd .libs && rm -f sockets.la && ln -s ../sockets.la sockets.la)
+#11 3.431 /bin/bash /usr/src/php/ext/sockets/libtool --tag=CC --mode=install cp ./sockets.la /usr/src/php/ext/sockets/modules
+#11 3.439 cp ./.libs/sockets.so /usr/src/php/ext/sockets/modules/sockets.so
+#11 3.440 cp ./.libs/sockets.lai /usr/src/php/ext/sockets/modules/sockets.la
+#11 3.447 PATH="$PATH:/sbin" ldconfig -n /usr/src/php/ext/sockets/modules
+#11 3.447 ----------------------------------------------------------------------
+#11 3.447 Libraries have been installed in:
+#11 3.447    /usr/src/php/ext/sockets/modules
+#11 3.447 
+#11 3.447 If you ever happen to want to link against installed libraries
+#11 3.447 in a given directory, LIBDIR, you must either use libtool, and
+#11 3.447 specify the full pathname of the library, or use the `-LLIBDIR'
+#11 3.447 flag during linking and do at least one of the following:
+#11 3.447    - add LIBDIR to the `LD_LIBRARY_PATH' environment variable
+#11 3.447      during execution
+#11 3.447    - add LIBDIR to the `LD_RUN_PATH' environment variable
+#11 3.447      during linking
+#11 3.447    - use the `-Wl,--rpath -Wl,LIBDIR' linker flag
+#11 3.447    - have your system administrator add LIBDIR to `/etc/ld.so.conf'
+#11 3.447 
+#11 3.447 See any operating system documentation about shared libraries for
+#11 3.447 more information, such as the ld(1) and ld.so(8) manual pages.
+#11 3.448 ----------------------------------------------------------------------
+#11 3.448 
+#11 3.449 Build complete.
+#11 3.449 Don't forget to run 'make test'.
+#11 3.449 
+#11 3.455 + strip --strip-all modules/sockets.so
+#11 3.463 Installing shared extensions:     /usr/local/lib/php/extensions/no-debug-non-zts-20240924/
+#11 3.474 Installing header files:          /usr/local/include/php/
+#11 3.495 find . -name \*.gcno -o -name \*.gcda | xargs rm -f
+#11 3.496 find . -name \*.lo -o -name \*.o -o -name \*.dep | xargs rm -f
+#11 3.497 find . -name \*.la -o -name \*.a | xargs rm -f
+#11 3.498 find . -name \*.so | xargs rm -f
+#11 3.499 find . -name .libs -a -type d|xargs rm -rf
+#11 3.500 rm -f libphp.la      modules/* libs/*
+#11 3.501 rm -f ext/opcache/jit/ir/gen_ir_fold_hash
+#11 3.501 rm -f ext/opcache/jit/ir/minilua
+#11 3.501 rm -f ext/opcache/jit/ir/ir_fold_hash.h
+#11 3.502 rm -f ext/opcache/jit/ir/ir_emit_x86.h
+#11 3.502 rm -f ext/opcache/jit/ir/ir_emit_aarch64.h
+#11 DONE 3.6s
+
+#12 [dependencies 1/4] RUN apt-get update     && apt-get install -y --no-install-recommends unzip     && rm -rf /var/lib/apt/lists/*
+#12 1.655 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#12 4.074 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#12 4.527 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#12 4.948 Get:4 http://deb.debian.org/debian bookworm/main arm64 Packages [8689 kB]
+#12 9.347 Get:5 http://deb.debian.org/debian bookworm-updates/main arm64 Packages [6936 B]
+#12 9.691 Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 Packages [389 kB]
+#12 9.845 Fetched 9327 kB in 10s (959 kB/s)
+#12 9.845 Reading package lists...
+#12 10.04 Reading package lists...
+#12 10.24 Building dependency tree...
+#12 10.30 Reading state information...
+#12 10.35 Suggested packages:
+#12 10.35   zip
+#12 10.36 The following NEW packages will be installed:
+#12 10.36   unzip
+#12 11.11 0 upgraded, 1 newly installed, 0 to remove and 20 not upgraded.
+#12 11.11 Need to get 158 kB of archives.
+#12 11.11 After this operation, 503 kB of additional disk space will be used.
+#12 11.11 Get:1 http://deb.debian.org/debian-security bookworm-security/main arm64 unzip arm64 6.0-28+deb12u1 [158 kB]
+#12 13.03 debconf: delaying package configuration, since apt-utils is not installed
+#12 13.04 Fetched 158 kB in 3s (61.1 kB/s)
+#12 13.05 Selecting previously unselected package unzip.
+#12 13.05 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 13283 files and directories currently installed.)
+#12 13.08 Preparing to unpack .../unzip_6.0-28+deb12u1_arm64.deb ...
+#12 13.08 Unpacking unzip (6.0-28+deb12u1) ...
+#12 13.09 Setting up unzip (6.0-28+deb12u1) ...
+#12 DONE 13.1s
+
+#13 [dependencies 2/4] COPY --from=composer_binary /usr/bin/composer /usr/local/bin/composer
+#13 DONE 0.0s
+
+#14 [dependencies 3/4] COPY composer.json composer.lock ./
+#14 DONE 0.0s
+
+#15 [dependencies 4/4] RUN composer install --no-dev --no-interaction --no-scripts --prefer-dist --no-progress     && composer check-platform-reqs --no-dev
+#15 0.163 Installing dependencies from lock file
+#15 0.164 Verifying lock file contents can be installed on current platform.
+#15 0.168 Package operations: 4 installs, 0 updates, 0 removals
+#15 0.170   - Downloading symfony/polyfill-php82 (v1.43.0)
+#15 0.171   - Downloading paragonie/constant_time_encoding (v3.1.5)
+#15 0.171   - Downloading phpseclib/phpseclib (4.0.4)
+#15 0.171   - Downloading php-amqplib/php-amqplib (v3.7.5)
+#15 7.863   - Installing symfony/polyfill-php82 (v1.43.0): Extracting archive
+#15 7.866   - Installing paragonie/constant_time_encoding (v3.1.5): Extracting archive
+#15 7.868   - Installing phpseclib/phpseclib (4.0.4): Extracting archive
+#15 7.869   - Installing php-amqplib/php-amqplib (v3.7.5): Extracting archive
+#15 9.494 Generating autoload files
+#15 9.500 2 packages you are using are looking for funding.
+#15 9.500 Use the `composer fund` command to find out more!
+#15 9.574 Checking non-dev platform requirements for packages in the vendor dir
+#15 9.577 ext-mbstring  8.4.28   success 
+#15 9.577 ext-pdo_mysql 8.4.28   success 
+#15 9.577 ext-sockets   8.4.28   success 
+#15 9.577 php           8.4.28   success 
+#15 DONE 9.6s
+
+#16 [stage-3 1/3] COPY --from=dependencies /lab/vendor ./vendor
+#16 DONE 0.0s
+
+#17 [stage-3 2/3] COPY experiment.php ./
+#17 DONE 0.0s
+
+#18 [stage-3 3/3] RUN php -l experiment.php && php experiment.php dependencies
+#18 0.110 No syntax errors detected in experiment.php
+#18 0.118 {"event":"runtime","at":"2026-12-10T16:42:28.836322+00:00","pid":8,"php":"8.4.28","sapi":"cli","pdo_drivers":["sqlite","mysql"],"php_amqplib":"v3.7.5"}
+#18 DONE 0.1s
+
+#19 exporting to image
+#19 exporting layers 0.1s done
+#19 exporting manifest sha256:1d6f10ae95cd29084ab8a306e84054445cf7c0f93f0e3971e71172dace9cb776 done
+#19 exporting config sha256:9b5619d9908a085f0c8262a4a55ec8a0367dca4745f527f1880173adca86c4ff done
+#19 exporting attestation manifest sha256:d768d703aae6f93ff0acd01c1340721d811256a5d732504c35ba15e9e368767a done
+#19 exporting manifest list sha256:b58fd6fe78a0b78c8bda226161c7e495757868185c62c88daf6d666849bd93d4
+#19 exporting manifest list sha256:b58fd6fe78a0b78c8bda226161c7e495757868185c62c88daf6d666849bd93d4 done
+#19 naming to docker.io/library/lab-scenario-transactional-outbox-php:8.4.28 done
+#19 unpacking to docker.io/library/lab-scenario-transactional-outbox-php:8.4.28 0.0s done
+#19 DONE 0.1s
+
+#20 resolving provenance for metadata file
+#20 DONE 0.0s
+ Image lab-scenario-transactional-outbox-php:8.4.28 Built 
